@@ -77,6 +77,7 @@ ngOnInit(): void {
   
   
   this.IsChildPolicyExist = localStorage.getItem('IsChildPolicyExist')
+  
  
   if(this.IsChildPolicyExist == 'true'){
     this.showSaveButtion = true
@@ -146,9 +147,9 @@ getAllDriverList(){
       let obj = JSON.parse(response)
     //  this.listOfAllDriver = obj.Drivers;
 
-    this.listOfAllDriver = obj.Drivers.map((driver: any) => ({
+    this.listOfAllDriver = obj.drivers.map((driver: any) => ({
       ...driver,
-      Experience: this.getDriverExperience(driver.YearofLicenceIssued) // Calculate experience dynamically
+      Experience: this.getDriverExperience(driver.yearofLicenceIssued) // Calculate experience dynamically
     }));
      
      this.driverLength = this.listOfAllDriver.length
@@ -188,7 +189,7 @@ getAllDeleteDriverList(){
       this.showSpiner  = false ;
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.allDeleteDriverList = obj.Drivers
+     this.allDeleteDriverList = obj.drivers
 
     }
   )
@@ -215,8 +216,8 @@ addEditDriver(data:any) {
   const dialogRef = this.dialog.open(AddEditDriverComponent, {
     width: '800px',
     // height: '700px',
-    data: {DriverID:data.DriverID ,AccountID:this.accountId,DriverName:data.DriverName,ChildPolicyID:data.ChildPolicyID, MarkedPolicyID:data.MarkedPolicyID ,YearofLicenceIssued:data.YearofLicenceIssued ,DateofBirth:data.DateofBirth ,StateLicenced:data.StateLicenced,DateofAdded:data.DateofAdded,Action:data.Action
-      ,Description:data.Description,DriverStage:data.DriverStage,DriverType:data.DriverType,EndorsementID:data.EndorsementID, AuthType:data.AuthType,MailReceived:data.MailReceived,Stage:data.Stage,EffectiveDate:data.EffectiveDate,EnteredBy:data.EnteredBy,MartialStatus:data.MartialStatus,Gender:data.Gender,DriverLicenceNo:data.DriverLicenceNo }
+    data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
+      ,Description:data.description,DriverStage:data.driverStage,DriverType:data.driverType,EndorsementID:data.endorsementID, AuthType:data.authType,MailReceived:data.mailReceived,Stage:data.stage,EffectiveDate:data.effectiveDate,EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
     
   });
 
@@ -230,8 +231,16 @@ addDataByExcelFile(data:any){
   const dialogRef = this.dialog.open(EditDataByExcelComponent, {
     width: '600px',
     height: '500px',
-    data: {DriverID:data.DriverID ,AccountID:this.accountId,DriverName:data.DriverName,ChildPolicyID:data.ChildPolicyID, MarkedPolicyID:data.MarkedPolicyID ,YearofLicenceIssued:data.YearofLicenceIssued ,DateofBirth:data.DateofBirth ,StateLicenced:data.StateLicenced,DateofAdded:data.DateofAdded,Action:data.Action
-      ,Description:data.Description,DriverStage:data.DriverStage,DriverType:data.DriverType,EndorsementID:data.EndorsementID, AuthType:data.AuthType,MailReceived:data.MailReceived,Stage:data.Stage,EffectiveDate:data.EffectiveDate,EnteredBy:data.EnteredBy,MartialStatus:data.MartialStatus,Gender:data.Gender,DriverLicenceNo:data.DriverLicenceNo }
+    data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
+      ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
+      YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
+      StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
+      ,Description:data.description,DriverStage:data.driverStage,
+      DriverType:data.driverType,EndorsementID:data.endorsementID,
+       AuthType:data.authType,MailReceived:data.mailReceived,
+       Stage:data.stage,EffectiveDate:data.effectiveDate,
+       EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
+       Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
     
   });
 }
@@ -243,8 +252,16 @@ replaceDataByExcleFile(data:any){
   const dialogRef = this.dialog.open(ReplaceAllDriverComponent, {
     width: '600px',
     height: '500px',
-    data: {DriverID:data.DriverID ,AccountID:this.accountId,DriverName:data.DriverName,ChildPolicyID:data.ChildPolicyID, MarkedPolicyID:data.MarkedPolicyID ,YearofLicenceIssued:data.YearofLicenceIssued ,DateofBirth:data.DateofBirth ,StateLicenced:data.StateLicenced,DateofAdded:data.DateofAdded,Action:data.Action
-      ,Description:data.Description,DriverStage:data.DriverStage,DriverType:data.DriverType,EndorsementID:data.EndorsementID, AuthType:data.AuthType,MailReceived:data.MailReceived,Stage:data.Stage,EffectiveDate:data.EffectiveDate,EnteredBy:data.EnteredBy,MartialStatus:data.MartialStatus,Gender:data.Gender,DriverLicenceNo:data.DriverLicenceNo }
+  data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
+      ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
+      YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
+      StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
+      ,Description:data.description,DriverStage:data.driverStage,
+      DriverType:data.driverType,EndorsementID:data.endorsementID,
+       AuthType:data.authType,MailReceived:data.mailReceived,
+       Stage:data.stage,EffectiveDate:data.effectiveDate,
+       EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
+       Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
     
   });
 }
@@ -254,7 +271,7 @@ replaceDataByExcleFile(data:any){
 
   id =''
   delete(data:any) {
-    this.id = data.DriverID;
+    this.id = data.driverID;
      
     if(this.teamName ==='Endorsement Team'){
     this.EndorsementID 
@@ -262,16 +279,16 @@ replaceDataByExcleFile(data:any){
     this.dialog.open(DeleteDriverComponent ,{
       width: '450px',
       height:'270px',
-      data:{DriverID:this.id ,EndorsementID:this.EndorsementID,ChildPolicyID:data.ChildPolicyID,AccountID:data.AccountID}
+      data:{DriverID:this.id ,EndorsementID:this.EndorsementID,ChildPolicyID:data.childPolicyID,AccountID:data.accountID}
 
     });
     }
     else {
- this.EndorsementID = data.EndorsementID
+ this.EndorsementID = data.endorsementID
     this.dialog.open(DeleteDriverComponent ,{
       width: '450px',
       height:'270px',
-      data:{DriverID:this.id ,EndorsementID:this.EndorsementID,ChildPolicyID:data.ChildPolicyID,AccountID:data.AccountID}
+      data:{DriverID:this.id ,EndorsementID:this.EndorsementID,ChildPolicyID:data.childPolicyID,AccountID:data.accountID}
 
     });
     }
@@ -288,20 +305,20 @@ replaceDataByExcleFile(data:any){
 
     // Convert data into a structured format for Excel
     const formattedData = this.listOfAllDriver.map((data:any) => ({
-      'Driver Name': data.DriverName,
-      'Driver Stage': data.DriverStage,
-      'Date of Birth': new Date(data.DateofBirth).toLocaleDateString(),
-      'Year of License Issued': new Date(data.YearofLicenceIssued).toLocaleDateString(),
+      'Driver Name': data.driverName,
+      'Driver Stage': data.driverStage,
+      'Date of Birth': new Date(data.dateofBirth).toLocaleDateString(),
+      'Year of License Issued': new Date(data.yearofLicenceIssued).toLocaleDateString(),
       
-      'State Licensed': data.StateLicenced,
-      'Driver Licence No': data.DriverLicenceNo,
-      'Experience': data.Experience,
+      'State Licensed': data.stateLicenced,
+      'Driver Licence No': data.driverLicenceNo,
+      'Experience': data.experience,
       
-      Age: data.Age,
+      Age: data.age,
     
       
-      'Enter By ': data.EnteredBy,
-      'Update By': data.EnteredBy,
+      'Enter By ': data.enteredBy,
+      'Update By': data.enteredBy,
     }));
 
     // Create a worksheet

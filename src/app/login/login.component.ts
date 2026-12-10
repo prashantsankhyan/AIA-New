@@ -75,8 +75,8 @@ startClock() {
   makeForm(){
    
     this.confirmLogin = this.fb.group({
-      UserName:[''],
-      Password:['',],
+      userName:[''],
+      password:['',],
       
     });
   }
@@ -138,18 +138,18 @@ handleStorageChange = (event: StorageEvent) => {
         console.log(obj)
        
 
-        if(obj.Response == '1'){
+        if(obj.response == '1'){
          this.dispalyFull = false;
          this.loginDone = true
           
           this.clearTeamName()
-          this.loginId =obj.LoginDetail[0].LoginID
+          this.loginId =obj.loginDetail[0].loginID
         
         
-          let teamName =obj.LoginDetail[0].Team
-          let Password =obj.LoginDetail[0].Password
-          let UserName =obj.LoginDetail[0].UserName
-          let TeamType =obj.LoginDetail[0].TeamType
+          let teamName =obj.loginDetail[0].team
+          let Password =obj.loginDetail[0].password
+          let UserName =obj.loginDetail[0].userName
+          let TeamType =obj.loginDetail[0].teamType
           console.log('TeamName from server:', `"${teamName}"`);
          
           localStorage.setItem('teamName',teamName)
@@ -176,7 +176,7 @@ this.router.navigate(['/dashboard'])
         }
         else{
 
-          if(obj.ErrorMessage ==='Already Login To Another Machine'){
+          if(obj.errorMessage ==='Already Login To Another Machine'){
              this.alredyExitMesssgae = true
           }
         this.showWrongPassword = true;
@@ -215,8 +215,8 @@ this.router.navigate(['/dashboard'])
   saveUserData(): void {
     if (this.confirmLogin.valid) {
       const userData = {
-        UserName: this.confirmLogin.value.UserName,
-        Password: this.confirmLogin.value.Password
+        userName: this.confirmLogin.value.userName,
+        password: this.confirmLogin.value.password
       };
       
      
@@ -235,8 +235,8 @@ saveLoginTime() {
   }
 
   const payload = {
-    LoginID: this.loginId,
-    Login_StartDateTime: this.currentTime.toISOString()
+    loginID: this.loginId,
+    login_StartDateTime: this.currentTime.toISOString()
   };
 
   console.log('Payload:', payload);

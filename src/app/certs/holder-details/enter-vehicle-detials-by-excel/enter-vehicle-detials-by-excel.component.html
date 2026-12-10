@@ -1,29 +1,90 @@
-<div class="container-fluid">
- <div class="col-sm-12 mt-3">
-                     <label>Upload file here</label>
-                     <div class=" file-container center  text-center" >
-                         
-                         <label>Upload file here</label>
-                         <input
-                         type="file"
-                         class="file"
-                         placeholder="File Name"
-                         multiple
-                         accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav"
-                         
-                         (change)= "onFileUpload($event)"  [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-                         <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                             <div *ngIf ="f['abc'].errors">FIle is required</div>
-                         </div>
-                         <label>Upload file here</label>
-                     </div>
-                 </div>
-                 <mat-dialog-actions align="end">
-   <a  href="javascript:void(0)" (click)="onSubmit()"> <img src="assets/save_8361323.png" width="50px" height="50px" ></a>
- 
-   
-   
-</mat-dialog-actions>
-   
-</div>
 
+<div class="container-fluid">
+
+  <div class="col-sm-12 mt-3">
+
+    <label class="fw-bold mb-2">Upload file here</label>
+
+    <div class="file-container center text-center p-3 border rounded">
+
+      <label class="mb-2">
+        Select Excel / Document Files
+      </label>
+
+      <input
+        type="file"
+        class="form-control"
+        multiple
+        accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+        (change)="onFileUpload($event)"
+        [ngClass]="{
+          'is-invalid': submit && f['abc'].errors
+        }"
+      />
+
+      <div
+        *ngIf="submit && f['abc'].errors"
+        class="invalid-feedback d-block">
+
+        File is required
+
+      </div>
+
+      <!-- SELECTED FILE NAMES -->
+
+      <div *ngIf="selectedFiles.length > 0" class="mt-3 text-start">
+
+        <h6 class="fw-bold text-primary">
+          Selected Files
+        </h6>
+
+        <div
+          *ngFor="let file of selectedFiles; let i = index"
+          class="d-flex align-items-center justify-content-between border rounded p-2 mb-2">
+
+          <div class="text-truncate">
+
+            <i class="fas fa-file-excel text-success me-2"></i>
+
+            <span>{{ file.name }}</span>
+
+            <small class="text-muted ms-2">
+              ({{ (file.size / 1024).toFixed(2) }} KB)
+            </small>
+
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-danger ms-2"
+            (click)="removeFile(i)">
+
+            <i class="fas fa-times"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <mat-dialog-actions align="end">
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="onSubmit()"
+      [disabled]="isSaving">
+
+      <i class="fas fa-save me-2"></i>
+
+      {{ isSaving ? 'Uploading...' : 'Save' }}
+
+    </button>
+
+  </mat-dialog-actions>
+
+</div>

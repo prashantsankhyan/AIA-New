@@ -1,3 +1,4 @@
+
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
@@ -6,79 +7,115 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class SearchEndrosementPipe implements PipeTransform {
 
-   
   transform(items: any[], criteria: any): any[] {
-    if (!items) return [];
+
+    if (!items || !Array.isArray(items)) return [];
     if (!criteria) return items;
 
-    const { Entered, EndorsementType, Stage , Description} = criteria;
-
+    const entered = criteria.Entered || criteria.entered;
+    const endorsementType = criteria.EndorsementType || criteria.endorsementType;
+    const stage = criteria.Stage || criteria.stage;
+    const description = criteria.Description || criteria.description;
 
     return items.filter(item => {
-      const matchesEntered = Entered ? this.dateMatches(item.Entered, Entered) : true;
-      const matchesStage = Stage ? (item.Stage ? item.Stage.toLowerCase().includes(Stage.toLowerCase()) : false) : true;
-      const matchesEndorsementType = EndorsementType ? (item.EndorsementType ? item.EndorsementType.toLowerCase().includes(EndorsementType.toLowerCase()) : false) : true;
-      const matchesDescription = Description ? (item.Description ? item.Description.toLowerCase().includes(Description.toLowerCase()) : false) : true;
-      const result = matchesEntered && matchesStage && matchesEndorsementType && matchesDescription;
 
-     
-      return result;
+      const matchesEntered = entered
+        ? this.dateMatches(item.entered ?? item.Entered, entered)
+        : true;
+
+      const matchesStage = stage
+        ? this.textMatches(item.stage ?? item.Stage, stage)
+        : true;
+
+      const matchesEndorsementType = endorsementType
+        ? this.textMatches(item.endorsementType ?? item.EndorsementType, endorsementType)
+        : true;
+
+      const matchesDescription = description
+        ? this.textMatches(item.description ?? item.Description, description)
+        : true;
+
+      return (
+        matchesEntered &&
+        matchesStage &&
+        matchesEndorsementType &&
+        matchesDescription
+      );
     });
   }
 
-  private dateMatches(itemDate: string, criteriaDate: string): boolean {
-    if (!itemDate || !criteriaDate) return false;
+  private textMatches(value: any, search: string): boolean {
+    if (value === null || value === undefined) return false;
 
-    const itemDateParsed = this.parseDate(itemDate);
-    const criteriaDateParsed = this.parseDate(criteriaDate);
-
-    if (!itemDateParsed || !criteriaDateParsed) {
-      console.warn(`Invalid dates: Item Date - ${itemDateParsed}, Criteria Date - ${criteriaDateParsed}`);
-      return false;
-    }
-
-  
-    return itemDateParsed.toDateString() === criteriaDateParsed.toDateString();
+    return String(value)
+      .toLowerCase()
+      .includes(String(search).trim().toLowerCase());
   }
 
-  private parseDate(dateString: string): Date | null {
-    // Remove the time component if present
-    dateString = dateString.split('T')[0];
+  private dateMatches(itemDate: any, criteriaDate: any): boolean {
 
-    // Handle ISO format (yyyy-MM-dd)
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
-      const parsedDate = new Date(dateString);
-      if (!isNaN(parsedDate.getTime())) {
-       
-        return parsedDate;
-      }
+    if (!itemDate || !criteriaDate) return false;
+
+    const itemParsed = this.parseDate(itemDate);
+    const criteriaParsed = this.parseDate(criteriaDate);
+
+    if (!itemParsed || !criteriaParsed) return false;
+
+    return (
+      itemParsed.getFullYear() === criteriaParsed.getFullYear() &&
+      itemParsed.getMonth() === criteriaParsed.getMonth() &&
+      itemParsed.getDate() === criteriaParsed.getDate()
+    );
+  }
+
+  private parseDate(value: any): Date | null {
+
+    if (!value) return null;
+
+    // Date object
+    if (value instanceof Date) {
+      return isNaN(value.getTime()) ? null : value;
     }
 
-    // Handle MM-dd-yyyy format
-    const dashParts = dateString.split('-');
-    if (dashParts.length === 3) {
-      const [month, day, year] = dashParts.map(part => parseInt(part, 10));
-      const parsedDate = new Date(year, month - 1, day); // month is 0-based
-      if (parsedDate.getFullYear() === year && parsedDate.getMonth() === month - 1 && parsedDate.getDate() === day) {
-        console.log(`Parsed date (MM-dd-yyyy format): ${parsedDate.toISOString()}`);
-        return parsedDate;
-      }
+    const dateString = String(value).trim();
+
+    // ISO format: yyyy-MM-dd or yyyy-MM-ddTHH:mm:ss
+    const isoMatch = dateString.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+    if (isoMatch) {
+      return this.createValidDate(
+        +isoMatch[1],
+        +isoMatch[2],
+        +isoMatch[3]
+      );
     }
 
-    // Handle MM/dd/yyyy format
-    const slashParts = dateString.split('/');
-    if (slashParts.length === 3) {
-      const [month, day, year] = slashParts.map(part => parseInt(part, 10));
-      const parsedDate = new Date(year, month - 1, day); // month is 0-based
-      if (parsedDate.getFullYear() === year && parsedDate.getMonth() === month - 1 && parsedDate.getDate() === day) {
-        console.log(`Parsed date (MM/dd/yyyy format): ${parsedDate.toISOString()}`);
-        return parsedDate;
-      }
+    // MM-dd-yyyy or MM/dd/yyyy
+    const parts = dateString.split(/[-/]/);
+
+    if (parts.length === 3) {
+      const month = Number(parts[0]);
+      const day = Number(parts[1]);
+      const year = Number(parts[2]);
+
+      return this.createValidDate(year, month, day);
     }
 
-    // Return null if parsing fails
-    console.warn(`Invalid date format: ${dateString}`);
     return null;
   }
 
+  private createValidDate(year: number, month: number, day: number): Date | null {
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
+    }
+
+    return date;
+  }
 }

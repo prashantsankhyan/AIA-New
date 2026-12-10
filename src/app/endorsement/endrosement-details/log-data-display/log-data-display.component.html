@@ -1,0 +1,270 @@
+
+<div *ngIf="showSpiner">
+  <app-spinner></app-spinner>
+</div>
+
+<div *ngIf="!showSpiner" class="container-fluid driver-vehicle-modal">
+
+  <!-- Header -->
+  <div class="modal-page-header">
+    <div>
+      <h5>Driver & Vehicle Details</h5>
+      <p>Review driver and vehicle information</p>
+    </div>
+
+    <button type="button" class="close-btn" (click)="cancleModel()">
+      <i class="fa fa-times"></i>
+    </button>
+  </div>
+
+
+  <!-- DRIVER DETAILS -->
+  <div class="info-card">
+
+    <div class="info-card-header">
+      <div class="heading-left">
+        <div class="heading-icon driver-color">
+          <i class="fa fa-id-card"></i>
+        </div>
+        <div>
+          <h6>Driver Information</h6>
+          <small>Driver and licence details</small>
+        </div>
+      </div>
+
+      <span class="total-badge">
+        {{ listOfAllDriver.length }} Drivers
+      </span>
+    </div>
+
+    <!-- Driver Search -->
+    <div class="search-area">
+      <div class="row g-2">
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-search"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaDrvier.DriverName"
+                   (ngModelChange)="onDriverNameChange($event)"
+                   placeholder="Search Driver By Name">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-id-card-o"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaDrvier.DriverLicenceNo"
+                   (ngModelChange)="onDriverLicenceNoChange($event)"
+                   placeholder="Search By Licence">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-map-marker"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaDrvier.StateLicenced"
+                   (ngModelChange)="onStateLicencedChange($event)"
+                   placeholder="Search By State">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Driver Table -->
+    <div class="table-scroll driver-table-scroll">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Driver Name</th>
+            <th>Driver Stage</th>
+            <th>Date Of Birth</th>
+            <th>Issued Year</th>
+            <th>State</th>
+            <th>Licence No</th>
+            <th>Age</th>
+            <th>Experience</th>
+            <th>Enter By</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let data of listOfAllDriver | searchDriver:searchCriteriaDrvier; let i = index">
+
+            <td>{{i + 1}}</td>
+            <td class="fw-semibold">{{data?.driverName}}</td>
+            <td>{{data?.driverStage}}</td>
+            <td>{{data?.dateofBirth | date:'MM/dd/yyyy'}}</td>
+            <td>{{data?.yearofLicenceIssued | date:'MM/dd/yyyy'}}</td>
+            <td>{{data?.stateLicenced}}</td>
+            <td>{{data?.driverLicenceNo}}</td>
+            <td>{{data?.age}}</td>
+            <td>{{data?.experience}}</td>
+
+            <td>
+              {{ data?.enteredBy === '' || data?.enteredBy == null
+                 ? data?.updatedBy + ' (updated)'
+                 : data?.enteredBy }}
+            </td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="data?.renewalStatus == 'Fresh' ? 'new-status' : 'renew-status'">
+                {{data?.renewalStatus == "Fresh" ? 'NEW' : 'RENEW'}}
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="(listOfAllDriver | searchDriver:searchCriteriaDrvier).length === 0">
+            <td colspan="11" class="no-records">
+              <i class="fa fa-users"></i>
+              <span>No Driver Records Found</span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- VEHICLE DETAILS -->
+  <div class="info-card vehicle-card">
+
+    <div class="info-card-header">
+      <div class="heading-left">
+        <div class="heading-icon vehicle-color">
+          <i class="fa fa-truck"></i>
+        </div>
+
+        <div>
+          <h6>Vehicle Information</h6>
+          <small>Vehicle and ownership details</small>
+        </div>
+      </div>
+
+      <span class="total-badge vehicle-badge">
+        {{ listOfAllVehicle.length }} Vehicles
+      </span>
+    </div>
+
+    <!-- Vehicle Search -->
+    <div class="search-area">
+
+      <div class="row g-2">
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-calendar"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaVehicle.Year"
+                   (ngModelChange)="onYearChange($event)"
+                   placeholder="Search By Year">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-car"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaVehicle.Model"
+                   (ngModelChange)="onModelChange($event)"
+                   placeholder="Search By Model">
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-4">
+          <div class="custom-search">
+            <i class="fa fa-barcode"></i>
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="searchCriteriaVehicle.VIN"
+                   (ngModelChange)="onVINChange($event)"
+                   placeholder="Search By VIN">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Vehicle Table -->
+    <div class="table-scroll vehicle-table-scroll">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Year</th>
+            <th>Make</th>
+            <th>Model</th>
+            <th>VIN</th>
+            <th>Ownership Type</th>
+            <th>Vehicle Type</th>
+            <th>Body Type</th>
+            <th>Value</th>
+            <th>Entered By</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let data of listOfAllVehicle | searchVehicle:searchCriteriaVehicle; let i = index">
+
+            <td>{{i + 1}}</td>
+            <td>{{data?.year}}</td>
+            <td>{{data?.make}}</td>
+            <td class="fw-semibold">{{data?.model}}</td>
+            <td>{{data?.vin}}</td>
+            <td>{{data?.ownerShipType}}</td>
+            <td>{{data?.vehicleType}}</td>
+            <td>{{data?.bodyType}}</td>
+
+            <td class="fw-semibold">
+              {{data?.value | currency:'USD':'symbol'}}
+            </td>
+
+            <td>
+              <ng-container *ngIf="data?.updatedBy; else enteredByOnly">
+                {{data?.updatedBy}}
+                <small class="updated-label">(Updated)</small>
+              </ng-container>
+
+              <ng-template #enteredByOnly>
+                {{data?.enteredBy}}
+              </ng-template>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="(listOfAllVehicle | searchVehicle:searchCriteriaVehicle).length === 0">
+            <td colspan="10" class="no-records">
+              <i class="fa fa-truck"></i>
+              <span>No Vehicle Records Found</span>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

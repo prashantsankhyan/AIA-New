@@ -1,17 +1,42 @@
+<form [formGroup]="addEditHolderForm">
+  <mat-dialog-content class="mat-typography card">
+    <div class="form-floating">
+      <textarea
+        class="form-control"
+        formControlName="holdingDetails"
+        placeholder="Leave a comment here"
+        style="height: 120px; width: 350px;">
+      </textarea>
 
-  <form [formGroup]="addEditHolderForm">
- <mat-dialog-content class="mat-typography card">
- <div class="form-floating">
-  <textarea class="form-control" formControlName="HoldingDetails"  placeholder="Leave a comment here"  style="height: 120px; width: 350px;"></textarea>
-  <label style="color: rgba(0, 0, 0, 0.449)">Enter Holder Details</label>
-</div>
-</mat-dialog-content>
-  </form>
+      <label style="color: rgba(0, 0, 0, 0.449)">
+        Enter Holder Details
+      </label>
+
+      <div
+        class="text-danger"
+        *ngIf="submit && f['holdingDetails'].hasError('required')">
+        Holder Details is required.
+      </div>
+    </div>
+  </mat-dialog-content>
+</form>
 
 <mat-dialog-actions align="end">
-   <a *ngIf ="showButton" href="javascript:void(0)"(click)="onSubmit()"> <img src="assets/save_8361323.png" width="50px" height="50px" ></a>
- 
-   
-   
+  <button
+    *ngIf="showButton"
+    type="button"
+    (click)="onSubmit()"
+    [disabled]="isSaving || addEditHolderForm.invalid"
+    style="border: none; background: transparent;">
+
+    <img
+      src="assets/save_8361323.png"
+      width="50"
+      height="50"
+      alt="Save">
+  </button>
+
+  <span *ngIf="isSaving">
+    Saving...
+  </span>
 </mat-dialog-actions>
- 

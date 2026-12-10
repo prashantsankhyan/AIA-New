@@ -1004,3 +1004,812 @@ a {
   }
 
 }
+
+.claim-selection-container {
+  padding: 20px;
+  background: #f4f7fb;
+  min-height: 100%;
+}
+
+/* Header */
+.claim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.claim-header h4 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.claim-header p {
+  color: #64748b;
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.claim-count {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Search Panel */
+.claim-search-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  margin-bottom: 20px;
+}
+
+.search-item label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dbe3ec;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 12px;
+  height: 42px;
+  transition: 0.2s;
+}
+
+.search-input i {
+  color: #1397d5;
+  margin-right: 10px;
+}
+
+.search-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #334155;
+  background: transparent;
+  min-width: 0;
+}
+
+.search-input:focus-within {
+  border-color: #1397d5;
+  box-shadow: 0 0 0 3px rgba(19,151,213,0.10);
+}
+
+/* Table Card */
+.claim-table-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.table-heading h5 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+.table-heading span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Table */
+.claim-table-wrapper {
+  max-height: 65vh;
+  overflow: auto;
+}
+
+.claim-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+
+.claim-table thead th {
+  background: #123b63;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 14px 12px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border: none;
+}
+
+.claim-table tbody td {
+  padding: 13px 12px;
+  font-size: 12px;
+  color: #475569;
+  vertical-align: middle;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.claim-table tbody tr {
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.claim-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.claim-table tbody tr:hover {
+  background: #eaf5fc;
+}
+
+.account-name {
+  font-weight: 700;
+  color: #123b63;
+  font-size: 13px;
+}
+
+.account-contact {
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.bda-label {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 10px;
+}
+
+.lookup-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.no-records {
+  text-align: center;
+  padding: 40px !important;
+  color: #94a3b8 !important;
+}
+
+.no-records i {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.no-records p {
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .claim-search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .claim-selection-container {
+    padding: 10px;
+  }
+
+  .claim-search-panel {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .claim-header h4 {
+    font-size: 18px;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .claim-table-wrapper {
+    max-height: 60vh;
+  }
+}
+
+/* Main text */
+.claim-selection-container {
+  color: #172033;
+  font-weight: 500;
+}
+
+/* Header */
+.claim-header h4 {
+  color: #111827;
+  font-weight: 800;
+}
+
+.claim-header p {
+  color: #374151;
+  font-weight: 500;
+}
+
+.claim-count {
+  color: #075985;
+  font-weight: 700;
+}
+
+/* Search */
+.search-item label {
+  color: #111827;
+  font-weight: 600;
+  font-family: system-ui;
+}
+
+.search-input input {
+  color: #111827;
+  font-weight: 600;
+}
+
+.search-input input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+.search-input i {
+  color: #087db5;
+}
+
+/* Table heading */
+.table-heading h5 {
+  color: #111827;
+  font-weight: 800;
+}
+
+.table-heading span {
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Table */
+.claim-table tbody td {
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: 'Poppins'
+}
+
+.claim-table thead th {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Table rows */
+.claim-table tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+.claim-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.claim-table tbody tr:hover {
+  background: #dbeafe;
+}
+
+/* Account */
+.account-name {
+  color: #111827;
+  font-weight: 800;
+}
+
+.account-contact {
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Badges */
+.bda-label {
+  color: #075985;
+  font-weight: 700;
+}
+
+.lookup-badge {
+  color: #1e40af;
+  font-weight: 800;
+}
+
+/* Empty records */
+.no-records {
+  color: #374151 !important;
+  font-weight: 600;
+}
+
+
+/* ==========================================
+   ACCOUNT SELECTION PAGE
+========================================== */
+
+.account-selection-page {
+  // padding: 20px;
+  background: #f4f7fb;
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #293b55;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.selection-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.selection-title-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e8efff;
+  color: #426bb4;
+  font-size: 21px;
+}
+
+.endorsement-title-icon {
+  background: #e8f5f4;
+  color: #27817d;
+}
+
+.selection-title h4 {
+  margin: 0;
+  color: #203451;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.selection-title p {
+  color: #94a1b2;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.account-count,
+.table-record-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #eaf0ff;
+  color: #456bb1;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   FILTER CARD
+========================================== */
+
+.account-filter-card,
+.account-table-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  box-shadow: 0 3px 13px rgba(32, 55, 85, 0.04);
+}
+
+.account-filter-card {
+  padding: 18px 20px 21px;
+  margin-bottom: 20px;
+}
+
+.filter-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #344c6e;
+  font-size: 13px;
+  font-weight: 750;
+  margin-bottom: 17px;
+}
+
+.filter-title i {
+  color: #5579ba;
+  font-size: 15px;
+}
+
+.account-filter-card label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #596a81;
+}
+
+/* ==========================================
+   SEARCH INPUT
+========================================== */
+
+.account-search-input {
+  display: flex;
+  align-items: center;
+  height: 41px;
+  padding: 0 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #f9fbfd;
+  transition: all 0.2s ease;
+}
+
+.account-search-input:focus-within {
+  background: #fff;
+  border-color: #6b8ed0;
+  box-shadow: 0 0 0 3px rgba(78, 119, 190, 0.10);
+}
+
+.account-search-input i {
+  color: #91a0b4;
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+.account-search-input input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344760;
+  font-size: 12px;
+}
+
+.account-search-input input::placeholder {
+  color: #a9b4c2;
+}
+
+/* ==========================================
+   TABLE CARD HEADER
+========================================== */
+
+.account-table-card {
+  overflow: hidden;
+}
+
+.account-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.account-table-heading h5 {
+  color: #283d5b;
+  font-size: 15px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.account-table-heading p {
+  color: #9aa6b5;
+  font-size: 11px;
+  margin: 4px 0 0;
+}
+
+/* ==========================================
+   FIXED HEIGHT SCROLL TABLE
+========================================== */
+
+.account-table-wrapper {
+  width: 100%;
+  height: 480px;
+  max-height: 480px;
+  overflow: auto;
+  position: relative;
+}
+
+.account-table {
+  width: 100%;
+  min-width: 1100px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.account-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #263e61;
+  color: #fff;
+  padding: 14px 13px;
+  border: none;
+  border-bottom: 2px solid #1b3151;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.account-table tbody td {
+  padding: 11px 13px;
+  font-size: 12px;
+  color: #53637a;
+  height: 57px;
+  vertical-align: middle;
+  border-bottom: 1px solid #edf0f4;
+  border-right: 1px solid #f2f4f7;
+  white-space: nowrap;
+}
+
+.account-table tbody tr {
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.account-table tbody tr:nth-child(even) {
+  background: #f8fafd;
+}
+
+.account-table tbody tr:hover {
+  background: #edf4ff;
+}
+
+/* ==========================================
+   ACCOUNT NAME
+========================================== */
+
+.account-name-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+}
+
+.account-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: #4a70b7;
+  font-size: 14px;
+}
+
+.endorsement-avatar {
+  background: #e8f5f4;
+  color: #27817d;
+}
+
+.account-name-content div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-name-content span {
+  color: #304766;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.account-name-content small {
+  color: #9ba7b6;
+  font-size: 10px;
+}
+
+/* ==========================================
+   CODE / EMAIL / ADDRESS
+========================================== */
+
+.account-code {
+  background: #edf3ff;
+  color: #456bb1;
+  // padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.email-cell {
+  color: #54709a !important;
+}
+
+.address-cell {
+  max-width: 290px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================
+   BALANCE
+========================================== */
+
+.balance-cell {
+  color: #238267 !important;
+  font-weight: 750;
+  font-size: 13px !important;
+}
+
+/* ==========================================
+   SELECT ACCOUNT BUTTON
+========================================== */
+
+.select-account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: #eaf1ff;
+  color: #426bb4;
+  transition: all 0.2s ease;
+}
+
+.account-table tbody tr:hover .select-account-btn {
+  background: #426bb4;
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.account-empty-state {
+  text-align: center !important;
+  padding: 65px 15px !important;
+  white-space: normal !important;
+}
+
+.account-empty-state i {
+  display: block;
+  font-size: 38px;
+  color: #bbc7d6;
+  margin-bottom: 12px;
+}
+
+.account-empty-state h6 {
+  color: #40516b;
+  font-size: 14px;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.account-empty-state p {
+  color: #9aa6b5;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.account-table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 18px;
+  background: #fbfcfe;
+  border-top: 1px solid #edf0f5;
+  color: #98a4b3;
+  font-size: 10px;
+}
+
+.account-table-footer i {
+  color: #6285c2;
+  margin-right: 5px;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.account-table-wrapper::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.account-table-wrapper::-webkit-scrollbar-track {
+  background: #f0f3f7;
+}
+
+.account-table-wrapper::-webkit-scrollbar-thumb {
+  background: #c1ccda;
+  border-radius: 10px;
+  border: 2px solid #f0f3f7;
+}
+
+.account-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #8497b1;
+}
+
+/* ==========================================
+   SPINNER
+========================================== */
+
+.account-spinner {
+  padding: 35px;
+  text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .account-selection-page {
+    padding: 12px 9px;
+  }
+
+  .selection-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .selection-title h4 {
+    font-size: 17px;
+  }
+
+  .account-filter-card {
+    padding: 15px;
+  }
+
+  .account-table-wrapper {
+    height: 420px;
+    max-height: 420px;
+  }
+
+  .account-table-footer {
+    flex-direction: column;
+  }
+
+}

@@ -61,11 +61,12 @@ showVehicleValue = false; // true = show value, false = hide value
 bottomLabeledPolicies: { label: string, name: string, type: string }[] = [];
 allLabeledPolicies: any[] = [];
 
-fixedRows: any[] = [];
+fixedRows:any[]= [];
+
   listOfPolicy: any[] = []; // assume this is loaded somewhere
   trucks: any[] = [];
    hideTrailers = false; // ✅ checkbox bound to this
-  idPairs: { MarkedPolicyID: number, ChildPolicyID: number }[] = [];
+  idPairs: { markedPolicyID: number, childPolicyID: number }[] = [];
   pagedTrucks: any[][] = [];
 showPageMode: 'all' | 'one' = 'all';
 selectedPage = 1;
@@ -106,9 +107,10 @@ ngOnInit(): void {
 
      this.formattedProducer = this.formatProducerAddress(this.producer);
      this.getAllPolciyBaseOfAccountId();
-     this.changePolicyType()
+     this.changePolicyType();
  
      this.getRemakrsOfHolder();
+    
      
 
    
@@ -119,7 +121,7 @@ ngOnInit(): void {
         data=>{
           let respone = JSON.stringify(data)
           let obj  = JSON.parse(respone)
-          this.accountNotes= obj.AccountNotes ;
+          this.accountNotes= obj.accountNotes ;
         }
       )
 
@@ -157,21 +159,28 @@ showPoclicy(){
      
 }
 
- changePolicyType(){
-      this.http.getAllDataId(ApiUrl.getAllPolicyByAccountId,this.AccountID).subscribe(
-        data=>{
-        
+policyDisplayList: any[] = [];
 
-          let respone = JSON.stringify(data)
-          let obj  = JSON.parse(respone)
-          this.listOfPolicy= obj.ChildPolicys ;
-        
-          console.log('policy',this.listOfPolicy)
-          
-        }
-      )
+changePolicyType() {
+  this.http.getAllDataId(
+    ApiUrl.getAllPolicyByAccountId,
+    this.AccountID
+  ).subscribe({
+    next: (response: any) => {
 
-  }
+      console.log('API RESPONSE:', response);
+
+      this.listOfPolicy = response?.childPolicys || [];
+
+      console.log('POLICY LIST:', this.listOfPolicy);
+      console.log('FIRST POLICY:', this.listOfPolicy[0]?.lineName);
+
+    },
+    error: (error: any) => {
+      console.error('Policy API Error:', error);
+    }
+  });
+}
 
 
 
@@ -199,12 +208,12 @@ getInsurerLabel(index: number): string {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.ListOfChildPolicy = obj.Accounts;
-        this.ListOfaccountDetails = obj.ChildPolicy;
-        this.trailerInterChange = obj.TrailerInterChange || [];
+        this.ListOfChildPolicy = obj.accounts;
+        this.ListOfaccountDetails = obj.childPolicy;
+        this.trailerInterChange = obj.trailerInterChange || [];
 
-console.log('Trailer InterChange:', this.trailerInterChange);
-        this.issueDetails = this.ListOfaccountDetails.map((p: any) => p.IssueDetail);
+console.log('ListOfaccountDetails InterChange:', this.ListOfaccountDetails);
+        this.issueDetails = this.ListOfaccountDetails.map((p: any) => p.issueDetail);
 
       // Ensure exactly 7 rows always — fill missing with nulls
       this.sevenRows = Array.from({ length: 7 }, (_, i) => i);
@@ -212,42 +221,51 @@ console.log('Trailer InterChange:', this.trailerInterChange);
         this.issueDetails.push(null); // pad with nulls
       }
 this.alPolicies = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'AL'
+  (item: any) => item.child_Policy?.description === 'AL'
 );
 
 this.pdPolicies = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'APD'
+  (item: any) => item.child_Policy?.description === 'APD'
 );
 
 this.mtcPolicies = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'MTC'
+  (item: any) => item.child_Policy?.description === 'MTC'
 );
 this.glPolicy = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'GL'
+  (item: any) => item.child_Policy?.description === 'GL'
 );
 this.contCargo = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'CONT.CARGO'
+  (item: any) => item.child_Policy?.description === 'CONT.CARGO'
 );
 this.contLIABILITY = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'CONT.LIABILITY'
+  (item: any) => item.child_Policy?.description === 'CONT.LIABILITY'
 );
 this.XS = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'XS'
+  (item: any) => item.child_Policy?.description === 'XS'
 );
 this.contingentXS = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'CONT.XS'
+  (item: any) => item.child_Policy?.description === 'CONT.XS'
 );
 this.nonTruckLiabilty = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'NTL'
+  (item: any) => item.child_Policy?.description === 'NTL'
 );
 this.Umbrella = this.ListOfaccountDetails.filter(
-  (item: any) => item.ChildPolicies?.Description === 'UMBRELLA'
+  (item: any) => item.child_Policy?.description === 'UMBRELLA'
 );
 
 
 
+console.log('GL POLICY FULL:', this.glPolicy);
 
+console.log(
+  'CHILD POLICIES:',
+  this.glPolicy?.[0]?.child_Policy
+);
 
+console.log(
+  'CHILD POLICY NAME:',
+  this.glPolicy?.[0]?.child_Policy?.childPolicyName
+);
 
 console.log('AL Policies:', this.alPolicies);
 console.log('PD Policies:', this.pdPolicies);
@@ -261,18 +279,22 @@ this.buildDisplayedEffectiveDates();
 this.buildDisplayedPolicyNames();
 this.buildDisplayedExpirationDates()
 this.buildDisplayedLimitDeductibles();
+console.log('GL POLICY DATA:', this.glPolicy);
+console.log('GL POLICY LENGTH:', this.glPolicy.length);
+console.log('TOP LABELS:', this.topLabeledPolicies);
+console.log('GL LABEL:', this.getLabelByType('glPolicy'));
       }
 
     )   
   }
   buildDisplayedPolicies(): void {
   const allPolicies = [
-    { key: 'Motor Truck Cargo', data: this.mtcPolicies, match: (p:any )=> p?.ChildPolicies?.Description === 'MTC' },
-    { key: 'Physical Damage', data: this.pdPolicies, match: (p:any ) => p?.ChildPolicies?.Description === 'APD' || p?.ChildPolicies?.ChildPolicyName === 'PD' },
-    { key: 'Contingent Cargo', data: this.contCargo, match: (p:any ) => p?.ChildPolicies?.Description === 'CONT.CARGO' },
-    { key: 'Contingent Liability', data: this.contLIABILITY, match:(p:any ) => p?.ChildPolicies?.Description === 'CONT.LIABILITY' },
-    { key: 'Contingent Excess Liability', data: this.contingentXS, match: (p:any ) => p?.ChildPolicies?.Description === 'CONT.XS' },
-    { key: 'Non Trucking Liability', data: this.nonTruckLiabilty, match: (p:any ) => p?.ChildPolicies?.Description === 'NTL' }
+    { key: 'Motor Truck Cargo', data: this.mtcPolicies, match: (p:any )=> p?.child_Policy?.description === 'MTC' },
+    { key: 'Physical Damage', data: this.pdPolicies, match: (p:any ) => p?.child_Policy?.description === 'APD' || p?.child_Policy?.childPolicyName === 'PD' },
+    { key: 'Contingent Cargo', data: this.contCargo, match: (p:any ) => p?.child_Policy?.description === 'CONT.CARGO' },
+    { key: 'Contingent Liability', data: this.contLIABILITY, match:(p:any ) => p?.child_Policy?.description === 'CONT.LIABILITY' },
+    { key: 'Contingent Excess Liability', data: this.contingentXS, match: (p:any ) => p?.child_Policy?.description === 'CONT.XS' },
+    { key: 'Non Trucking Liability', data: this.nonTruckLiabilty, match: (p:any ) => p?.child_Policy?.description === 'NTL' }
   ];
 
   const filled = allPolicies.filter(p => p.data?.length > 0 && p.match(p.data[0]));
@@ -280,6 +302,7 @@ this.buildDisplayedLimitDeductibles();
 
   // Merge: filled first, then empty
   this.displayedPolicies = [...filled.map(p => ({ label: p.key })), ...empty.map(p => ({ label: '' }))];
+  console.log('DISPLAYED POLICIES:', this.displayedPolicies);
 }
 
   buildDisplayedEffectiveDates(): void {
@@ -295,7 +318,7 @@ this.buildDisplayedLimitDeductibles();
   // Extract up to 6 formatted dates
   const dates: (string | null)[] = policies
     .map(p => {
-      const eff = p?.ChildPolicies?.Effective;
+      const eff = p?.child_Policy?.effective;
       if (eff) {
         const d = new Date(eff);
         // Format manually as MM/dd/yyyy
@@ -325,7 +348,7 @@ buildDisplayedPolicyNames(): void {
   ];
 
   const names: (string | null)[] = policies
-    .map(p => p?.ChildPolicies?.ChildPolicyName || null)
+    .map(p => p?.child_Policy?.childPolicyName || null)
     .filter(name => name !== null)
     .slice(0, 6);
 
@@ -346,7 +369,7 @@ buildDisplayedExpirationDates(): void {
   ];
 
   const dates: (Date | null)[] = policies
-    .map(p => p?.ChildPolicies?.Expiration ?? null)
+    .map(p => p?.child_Policy?.expiration ?? null)
     .filter(d => d !== null)
     .slice(0, 6);
 
@@ -362,60 +385,60 @@ buildDisplayedLimitDeductibles(): void {
 
   // MTC
   this.mtcPolicies.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'MTC') {
+    if (p?.child_Policy?.description === 'MTC') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.MTC || '',
-        deductible: p?.ClientSummData?.[0]?.MTC_Deductible || ''
+        limit: p?.clientSummData?.[0]?.mtc || '',
+        deductible: p?.clientSummData?.[0]?.mtC_Deductible || ''
       });
     }
   });
 
   // PD
   this.pdPolicies.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'APD' || p?.ChildPolicies?.ChildPolicyName === 'PD') {
+    if (p?.child_Policy?.description === 'APD' || p?.child_Policy?.childPolicyName === 'PD') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.PhysicalDamage || '',
-        deductible: p?.ClientSummData?.[0]?.PhyDamage_Deductible || ''
+        limit: p?.clientSummData?.[0]?.physicalDamage || '',
+        deductible: p?.clientSummData?.[0]?.phyDamage_Deductible || ''
       });
     }
   });
 
   // CONT.CARGO
   this.contCargo.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'CONT.CARGO') {
+    if (p?.child_Policy?.description === 'CONT.CARGO') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.Contingent_CargoLimit || '',
-        deductible: p?.ClientSummData?.[0]?.Contingent_Deductible || ''
+        limit: p?.clientSummData?.[0]?.contingent_CargoLimit || '',
+        deductible: p?.clientSummData?.[0]?.contingent_Deductible || ''
       });
     }
   });
 
   // CONT.LIABILITY
   this.contLIABILITY.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'CONT.LIABILITY') {
+    if (p?.child_Policy?.description === 'CONT.LIABILITY') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.ContingentLiability_Limit || '',
-        deductible: p?.ClientSummData?.[0]?.ContingentLiability_Deductible || ''
+        limit: p?.clientSummData?.[0]?.contingentLiability_Limit || '',
+        deductible: p?.clientSummData?.[0]?.contingentLiability_Deductible || ''
       });
     }
   });
 
   // CONT.XS
   this.contingentXS.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'CONT.XS') {
+    if (p?.child_Policy?.Description === 'CONT.XS') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.Contingent_XS_Limit || '',
-        deductible: p?.ClientSummData?.[0]?.Contingent_XS_Deductible || ''
+        limit: p?.clientSummData?.[0]?.contingent_XS_Limit || '',
+        deductible: p?.clientSummData?.[0]?.contingent_XS_Deductible || ''
       });
     }
   });
 
   // NTL
   this.nonTruckLiabilty.forEach((p:any) => {
-    if (p?.ChildPolicies?.Description === 'NTL') {
+    if (p?.child_Policy?.description === 'NTL') {
       rows.push({
-        limit: p?.ClientSummData?.[0]?.NonTrucking_Limit || '',
-        deductible: p?.ClientSummData?.[0]?.NonTrucking_Deductible || ''
+        limit: p?.clientSummData?.[0]?.nonTrucking_Limit || '',
+        deductible: p?.clientSummData?.[0]?.nonTrucking_Deductible || ''
       });
     }
   });
@@ -438,6 +461,7 @@ buildDisplayedLimitDeductibles(): void {
 }
 
 assignLabels() {
+  
   const topPolicies = [
     {
       exists: this.glPolicy.length > 0,
@@ -519,19 +543,24 @@ assignLabels() {
     label: String.fromCharCode(65 + index),
     name: policy.name,
     type: policy.type,
-    issuingCompanyName: policy.data[0]?.IssueDetail?.IssuingCompanyName || '',
-    naic: policy.data[0]?.IssueDetail?.NAIC || ''
+    issuingCompanyName: policy.data[0]?.issueDetail?.issuingCompanyName || '',
+    naic: policy.data[0]?.issueDetail?.naic || ''
   }));
   
+   console.log('FINAL TOP LABELS:', this.topLabeledPolicies);
+  console.log('FINAL BOTTOM LABELS:', this.bottomLabeledPolicies);
 }
 
 getLabelByType(type: string): string {
+ 
   const foundTop = this.topLabeledPolicies.find(p => p.type === type);
   if (foundTop) return foundTop.label;
 
   const foundBottom = this.bottomLabeledPolicies.find(p => p.type === type);
   return foundBottom ? foundBottom.label : '';
+  
 }
+
 onPolicyLabelChange(event: Event, policy: { label: string; name: string; type: string }) {
   const input = event.target as HTMLInputElement;
   // take first character, uppercase it
@@ -614,13 +643,13 @@ get mtcPoliciesText(): string {
   const lines: string[] = [];
 
   const filtered = this.mtcPolicies.filter(
-    (p: any) => p?.ChildPolicies?.Description === 'MTC'
+    (p: any) => p?.child_Policy?.description === 'MTC'
   );
 
   filtered.forEach((p: any) => {
-    const mtcLimit = p?.ClientSummData?.[0]?.MTC || '';
-    const deductible = p?.ClientSummData?.[0]?.MTC_Deductible || '';
-    const referBreakdown = p?.ClientSummData?.[0]?.MTC_Refer_Breakdown || '';
+    const mtcLimit = p?.clientSummData?.[0]?.mtc || '';
+    const deductible = p?.clientSummData?.[0]?.mtC_Deductible || '';
+    const referBreakdown = p?.clientSummData?.[0]?.mtC_Refer_Breakdown || '';
 
     // if (mtcLimit) {
     //   lines.push(`Cargo Limit: ${mtcLimit}`);
@@ -638,9 +667,9 @@ get mtcPoliciesText(): string {
   
 this.trailerInterChange.forEach((t: any) => {
 
-  const trailerLimit = this.formatCurrency(t.Trailer_limit);
+  const trailerLimit = this.formatCurrency(t.trailer_limit);
   const trailerDeductible = this.formatCurrency(
-    t.Trailer_Interchange_Deductible
+    t.trailer_Interchange_Deductible
   );
 
  if (trailerLimit || trailerDeductible) {
@@ -669,34 +698,58 @@ this.trailerInterChange.forEach((t: any) => {
 //   });
 // }
  
-initFixedRows() {
-  const rowsCount = 7;
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  this.fixedRows = Array.from({ length: rowsCount }, (_, i) => {
-    const policy = this.allLabeledPolicies[i] || { issuingCompanyName: '', naic: '' };
+// initFixedRows() {
+//   const rowsCount = 7;
+//   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+//   this.fixedRows = Array.from({ length: rowsCount }, (_, i) => {
+//     const policy = this.allLabeledPolicies[i] || { issuingCompanyName: '', naic: '' };
+//     console.log('asd',policy)
+//     return {
+//       label: alphabet[i],
+//       issuingCompanyName: policy.issuingCompanyName,
+//       naic: policy.naic
+//     };
+//   });
+// }
+
+
+initFixedRows(): void {
+  const alphabet = 'ABCDEFG';
+
+  this.fixedRows = Array.from({ length: 7 }, (_, i) => {
+    const policy = this.allLabeledPolicies?.[i] || {};
+
     return {
       label: alphabet[i],
-      issuingCompanyName: policy.issuingCompanyName,
-      naic: policy.naic
+      issuingCompanyName: policy.issuingCompanyName || '',
+      naic: policy.naic || ''
     };
   });
+
+  console.log('FINAL DATA:', this.fixedRows);
 }
 
-
+getInsurer(index: number): any {
+  return this.fixedRows?.[index] || {
+    label: String.fromCharCode(65 + index),
+    issuingCompanyName: '',
+    naic: ''
+  };
+}
 
 ///Vehicle ///
  togglePolicySelection(data: any): void {
-  
-    const { MarkedPolicyID, ChildPolicyID } = data;
+   
+    const { markedPolicyID, childPolicyID } = data;
     
     const index = this.idPairs.findIndex(pair =>
-      pair.MarkedPolicyID === MarkedPolicyID && pair.ChildPolicyID === ChildPolicyID
+      pair.markedPolicyID === markedPolicyID && pair.childPolicyID === childPolicyID
     );
 
     if (index > -1) {
       this.idPairs.splice(index, 1); // Deselect
     } else {
-      this.idPairs.push({ MarkedPolicyID, ChildPolicyID }); // Select
+      this.idPairs.push({ markedPolicyID, childPolicyID }); // Select
 
      
     }
@@ -705,7 +758,7 @@ initFixedRows() {
 
   isSelected(data: any): boolean {
     return this.idPairs.some(
-      pair => pair.MarkedPolicyID === data.MarkedPolicyID && pair.ChildPolicyID === data.ChildPolicyID
+      pair => pair.markedPolicyID === data.markedPolicyID && pair.childPolicyID === data.childPolicyID
     );
   }
 
@@ -723,7 +776,7 @@ loadedPolicies = new Set<string>();
 
 getAllEndroesemnt(data: any): void {
 
-  const key = `${data.MarkedPolicyID}_${data.ChildPolicyID}`;
+  const key = `${data.markedPolicyID}_${data.childPolicyID}`;
 
   // Skip if this policy has already been loaded
   if (this.loadedPolicies.has(key)) {
@@ -734,14 +787,14 @@ getAllEndroesemnt(data: any): void {
 
   this.http.getAllDataByTwoId(
     ApiUrl.getAllEndrosementByPolicyId,
-    data.MarkedPolicyID,
-    data.ChildPolicyID
+    data.markedPolicyID,
+    data.childPolicyID
   ).subscribe((res: any) => {
 
-    const endorsements = (res?.Endorsements || []).map((e: any) => ({
+    const endorsements = (res?.endorsements || []).map((e: any) => ({
       ...e,
-      MarkedPolicyID: data.MarkedPolicyID,
-      ChildPolicyID: data.ChildPolicyID
+      MarkedPolicyID: data.markedPolicyID,
+      ChildPolicyID: data.childPolicyID
     }));
 
     this.listOfEndorsements.push(...endorsements);
@@ -757,16 +810,16 @@ useEndorsementVehicles = false;
 vehicleMap: { [key: string]: any[] } = {};
 getVehicle(data: any) {
 
-  const key = `${data.MarkedPolicyID}_${data.ChildPolicyID}_${data.EndorsementID}`;
+  const key = `${data.markedPolicyID}_${data.childPolicyID}_${data.endorsementID}`;
 
   this.http.getAllDataByTwoId(
     ApiUrl.submitChangeRequestForDriverAndVehicle,
-    data.AccountID,
-    data.EndorsementID
+    data.accountID,
+    data.endorsementID
   ).subscribe((res: any) => {
 
     // Store vehicles for this endorsement
-    this.vehicleMap[key] = res?.Vehicles || [];
+    this.vehicleMap[key] = res?.vehicles || [];
 
     // Merge all selected endorsement vehicles
     this.listOfAllVehicle = Object.values(this.vehicleMap).flat();
@@ -848,11 +901,11 @@ getAllTrucksParallel(): void {
   }
 
   const requests = this.idPairs.map(pair => {
-    const url = `https://www.the-aia.com/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.MarkedPolicyID}/${pair.ChildPolicyID}`;
+    const url = `https://www.the-aia.com/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.markedPolicyID}/${pair.childPolicyID}`;
 
     return this.httpClient.get<any>(url).pipe(
       catchError(error => {
-        console.error(`Error for policy ${pair.MarkedPolicyID}/${pair.ChildPolicyID}:`, error);
+        console.error(`Error for policy ${pair.markedPolicyID}/${pair.childPolicyID}:`, error);
         return of({ Vehicles: [] });
       })
     );
@@ -892,7 +945,7 @@ getHolderDetails() {
   ).subscribe(data => {
     this.showSpiner = false;
     const obj = JSON.parse(JSON.stringify(data));
-    this.holderTrucks = obj.Holding_Vehicles || [];
+    this.holderTrucks = obj.holding_Vehicles || [];
 
     console.log('Fetched trucks (from Holder):', this.holderTrucks.length);
 
@@ -910,9 +963,9 @@ mergeAndDisplayTrucks(): void {
     new Map(
       combined.map(t => {
         // Normalize VIN + fallback
-        const cleanVin = (t.VIN || '').trim().toUpperCase() || 'NOVIN';
-        const cleanType = (t.Type || t.BodyType || '').trim().toUpperCase() || 'NOTYPE';
-        const cleanId = t.Id || t.VehicleID || 'NOID';
+        const cleanVin = (t.vin || '').trim().toUpperCase() || 'NOVIN';
+        const cleanType = (t.type || t.bodyType || '').trim().toUpperCase() || 'NOTYPE';
+        const cleanId = t.id || t.vehicleID || 'NOID';
         const key = `${cleanVin}_${cleanType}_${cleanId}`;
 
         console.log('Vehicle Key:', key);

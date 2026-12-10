@@ -101,7 +101,7 @@ getListOfData() {
     const obj = JSON.parse(JSON.stringify(data));
 
     this.listOfData = obj;
-    const name = this.listOfData?.AccountName?.toLowerCase().trim() || '';
+    const name = this.listOfData?.accountName?.toLowerCase().trim() || '';
        
     if (name.endsWith('inc')) {
       this.selectedOption = 'Corporation';
@@ -112,35 +112,35 @@ getListOfData() {
     } else {
       this.selectedOption = 'Individual';
     }
-    this.primacryName = obj.AccountPrimaryDetail;
+    this.primacryName = obj.accountPrimaryDetail;
 
-    const vehicles = obj.Vehicles || [];
+    const vehicles = obj.vehicles || [];
     this.vehicleDetails = vehicles;
 
     const emptyVehicle = {
-      Year: '',
-      Make: '',
-      BodyType: '',
-      Value: null,
-      VIN: ''
+      year: '',
+      make: '',
+      bodyType: '',
+      value: null,
+      vin: ''
     };
 
    this.fixedVehicleRows = [...vehicles];
   
 // this.updateVehicleRows();
 
-   this.driverDetails = (obj.Drivers || []).map((driver: any) => ({
+   this.driverDetails = (obj.drivers || []).map((driver: any) => ({
   ...driver,
-  Experience: this.getDriverExperience(driver.YearofLicenceIssued),
+  Experience: this.getDriverExperience(driver.yearofLicenceIssued),
   selected: false // Add selection flag
 }));
 
     const emptyDriver = {
-      Name: '',
-      DOB: '',
-      LicenseNumber: '',
-      YearofLicenceIssued: '',
-      Experience: ''
+      name: '',
+      dob: '',
+      licenseNumber: '',
+      yearofLicenceIssued: '',
+      experience: ''
     };
 
    const limitedDrivers = this.driverDetails.slice(0);
@@ -149,8 +149,8 @@ getListOfData() {
 
  
 
-    this.ClientSummary = obj.ClientSummary;
-    this.TotalVehiclesTractor = obj.Detail;
+    this.ClientSummary = obj.clientSummary;
+    this.TotalVehiclesTractor = obj.detail;
 
     console.log("Vehicle Details:", this.vehicleDetails);
     console.log("Driver Details:", this.driverDetails);
@@ -169,11 +169,11 @@ getListOfData() {
 
     resetVehicleList() {
      const emptyVehicle = {
-    Year: '',
-    Make: '',
-    BodyType: '',
-    Value: null,
-    VIN: '',
+    year: '',
+    make: '',
+    bodyType: '',
+    value: null,
+    vin: '',
     hidden: false
   };
 
@@ -227,7 +227,7 @@ displaySelectedDrivers() {
   getCommodity(){
     this.http.getAllDataByTwoId(ApiUrl.GetAllCommodityByChildandMarkedPolicyID,this.MarkedPolicyId,this.ChildPolicyID).subscribe(
       (data) => {
-        this.listOfCommodity = data.Commodity;
+        this.listOfCommodity = data.commodity;
         console.log('this.listOfCommodity',this.listOfCommodity)
       
       

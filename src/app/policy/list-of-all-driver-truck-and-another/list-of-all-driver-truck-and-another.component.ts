@@ -57,21 +57,21 @@ getListOfAllData(): void {
       this.listOfAllData = data || {};
 
       // Active
-      this.filteredDrivers = this.listOfAllData.Drivers || [];
-      this.filteredVehicles = this.listOfAllData.Vehicles || [];
+      this.filteredDrivers = this.listOfAllData.drivers || [];
+      this.filteredVehicles = this.listOfAllData.vehicles || [];
 
       // Deleted
       this.filteredDeletedDrivers =
-        this.listOfAllData.DeletedDrivers || [];
+        this.listOfAllData.deletedDrivers || [];
 
       this.filteredDeletedVehicles =
-        this.listOfAllData.DeletedVehicles || [];
+        this.listOfAllData.deletedVehicles || [];
 
-      console.log('Drivers:', this.listOfAllData.Drivers);
-      console.log('Deleted Drivers:', this.listOfAllData.DeletedDrivers);
+      console.log('Drivers:', this.listOfAllData.deletedDrivers);
+      console.log('Deleted Drivers:', this.listOfAllData.deletedDrivers);
 
-      console.log('Vehicles:', this.listOfAllData.Vehicles);
-      console.log('Deleted Vehicles:', this.listOfAllData.DeletedVehicles);
+      console.log('Vehicles:', this.listOfAllData.vehicles);
+      console.log('Deleted Vehicles:', this.listOfAllData.deletedVehicles);
 
       this.showEndrosementList = false;
     },
@@ -95,16 +95,16 @@ onSearchChange(): void {
   if (!search) {
 
     this.filteredDrivers =
-      this.listOfAllData?.Drivers || [];
+      this.listOfAllData?.drivers || [];
 
     this.filteredVehicles =
-      this.listOfAllData?.Vehicles || [];
+      this.listOfAllData?.vehicles || [];
 
     this.filteredDeletedDrivers =
-      this.listOfAllData?.DeletedDrivers || [];
+      this.listOfAllData?.deletedDrivers || [];
 
     this.filteredDeletedVehicles =
-      this.listOfAllData?.DeletedVehicles || [];
+      this.listOfAllData?.deletedVehicles || [];
 
     return;
   }
@@ -114,10 +114,10 @@ onSearchChange(): void {
   // ============================
 
   this.filteredDrivers =
-    (this.listOfAllData?.Drivers || []).filter((driver: any) =>
-      String(driver.DriverName || '').toLowerCase().includes(search) ||
-      String(driver.DriverLicenceNo || '').toLowerCase().includes(search) ||
-      String(driver.StateLicenced || '').toLowerCase().includes(search)
+    (this.listOfAllData?.drivers || []).filter((driver: any) =>
+      String(driver.driverName || '').toLowerCase().includes(search) ||
+      String(driver.driverLicenceNo || '').toLowerCase().includes(search) ||
+      String(driver.stateLicenced || '').toLowerCase().includes(search)
     );
 
 
@@ -127,9 +127,9 @@ onSearchChange(): void {
 
   this.filteredDeletedDrivers =
     (this.listOfAllData?.DeletedDrivers || []).filter((driver: any) =>
-      String(driver.DriverName || '').toLowerCase().includes(search) ||
-      String(driver.DriverLicenceNo || '').toLowerCase().includes(search) ||
-      String(driver.StateLicenced || '').toLowerCase().includes(search)
+      String(driver.driverName || '').toLowerCase().includes(search) ||
+      String(driver.driverLicenceNo || '').toLowerCase().includes(search) ||
+      String(driver.stateLicenced || '').toLowerCase().includes(search)
     );
 
 
@@ -138,12 +138,12 @@ onSearchChange(): void {
   // ============================
 
   this.filteredVehicles =
-    (this.listOfAllData?.Vehicles || []).filter((vehicle: any) =>
-      String(vehicle.VehicleType || '').toLowerCase().includes(search) ||
-      String(vehicle.Year || '').toLowerCase().includes(search) ||
-      String(vehicle.Make || '').toLowerCase().includes(search) ||
-      String(vehicle.Model || '').toLowerCase().includes(search) ||
-      String(vehicle.VIN || '').toLowerCase().includes(search)
+    (this.listOfAllData?.vehicles || []).filter((vehicle: any) =>
+      String(vehicle.vehicleType || '').toLowerCase().includes(search) ||
+      String(vehicle.year || '').toLowerCase().includes(search) ||
+      String(vehicle.make || '').toLowerCase().includes(search) ||
+      String(vehicle.model || '').toLowerCase().includes(search) ||
+      String(vehicle.vin || '').toLowerCase().includes(search)
     );
 
 
@@ -153,11 +153,11 @@ onSearchChange(): void {
 
   this.filteredDeletedVehicles =
     (this.listOfAllData?.DeletedVehicles || []).filter((vehicle: any) =>
-      String(vehicle.VehicleType || '').toLowerCase().includes(search) ||
-      String(vehicle.Year || '').toLowerCase().includes(search) ||
-      String(vehicle.Make || '').toLowerCase().includes(search) ||
-      String(vehicle.Model || '').toLowerCase().includes(search) ||
-      String(vehicle.VIN || '').toLowerCase().includes(search)
+      String(vehicle.vehicleType || '').toLowerCase().includes(search) ||
+      String(vehicle.year || '').toLowerCase().includes(search) ||
+      String(vehicle.make || '').toLowerCase().includes(search) ||
+      String(vehicle.model || '').toLowerCase().includes(search) ||
+      String(vehicle.vin || '').toLowerCase().includes(search)
     );
 }
 

@@ -117,21 +117,21 @@
         
            <tr  *ngFor ="let data of listOfAllVehicle|searchVehicle:searchCriteriaVehicle;let i = index">
             <td>{{i + 1}}</td>
-             <td>{{data?.Year}}</td>
-             <td>{{data?.Make}}</td>
-             <td>{{data?.Model}}</td>
-             <td>{{data?.VIN}}</td>
-             <td>{{data?.OwnerShipType}}</td>
-             <td>{{data?.VehicleType}}</td>
-             <td>{{data?.BodyType}}</td>
-             <td>{{data?.Value | currency:'USD':'symbol'}}</td>
+             <td>{{data?.year}}</td>
+             <td>{{data?.make}}</td>
+             <td>{{data?.model}}</td>
+             <td>{{data?.vin}}</td>
+             <td>{{data?.ownerShipType}}</td>
+             <td>{{data?.vehicleType}}</td>
+             <td>{{data?.bodyType}}</td>
+             <td>{{data?.value | currency:'USD':'symbol'}}</td>
              <td>
 
               <ng-container *ngIf="data?.UpdatedBy; else enteredByOnly">
-                {{ data?.UpdatedBy }} (Updated by {{ data?.EnteredBy }})
+                {{ data?.updatedBy }} (Updated by {{ data?.enteredBy }})
               </ng-container>
               <ng-template #enteredByOnly>
-                {{ data?.EnteredBy }}
+                {{ data?.enteredBy }}
               </ng-template>
              </td>
            

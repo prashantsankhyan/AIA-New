@@ -1,655 +1,266 @@
-/* =========================================================
-   MAIN DIALOG
-   ========================================================= */
 
-.marked-policy-dialog {
+.marked-policy-container {
   width: 100%;
-  background: #f5f7fa;
-  color: #1f2937;
+  background: #fff;
+  border-radius: 8px;
   overflow: hidden;
+  color: #333;
+  font-family: Arial, sans-serif;
 }
 
-
-/* =========================================================
-   HEADER
-   ========================================================= */
-
-.policy-dialog-header {
-  height: 72px;
-  padding: 0 24px;
-
+/* Header */
+.form-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
 
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #777;
+  }
 }
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.header-icon {
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 10px;
-
-  background: #eef4ff;
-  color: #2563eb;
-
-  font-size: 18px;
-}
-
-.header-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #172033;
-  line-height: 1.2;
-}
-
-.header-subtitle {
-  margin-top: 3px;
-
-  font-size: 11px;
-  color: #7b8494;
-}
-
-.header-close {
-  width: 36px;
-  height: 36px;
-
-  border: 0;
-  border-radius: 8px;
-
-  background: #f3f4f6;
-  color: #6b7280;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  line-height: 1;
+  color: #777;
   cursor: pointer;
+  padding: 0 5px;
 
-  transition: all .2s ease;
+  &:hover {
+    color: #222;
+  }
 }
 
-.header-close:hover {
-  background: #fee2e2;
-  color: #dc2626;
+/* Form content */
+.form-content {
+  padding: 20px 22px;
+  max-height: 70vh;
 }
 
-
-/* =========================================================
-   CONTENT
-   ========================================================= */
-
-.marked-policy-content {
-  padding: 18px 22px !important;
-  margin: 0 !important;
-
-  background: #f5f7fa;
-
-  max-height: calc(100vh - 145px);
-  overflow-y: auto;
-}
-
-
-/* =========================================================
-   SECTION
-   ========================================================= */
-
-.design-section {
-  background: #ffffff;
-
-  border: 1px solid #e4e8ee;
-  border-radius: 12px;
-
-  padding: 18px 20px 20px;
-
-  margin-bottom: 15px;
-
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-
-.section-title {
+.section-heading {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e5e5e5;
 
-  gap: 11px;
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+  }
 
-  margin-bottom: 18px;
+  span {
+    font-size: 12px;
+    color: #777;
+  }
 }
 
-.section-title-icon {
-  width: 35px;
-  height: 35px;
-
-  border-radius: 8px;
-
-  background: #f1f5ff;
-  color: #315ee7;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 14px;
-}
-
-.section-title h3 {
-  margin: 0;
-
-  font-size: 17px;
-  font-weight: 700;
-
-  color: #020508;
-}
-
-.section-title span {
-  display: block;
-
-  // margin-top: 2px;
-
-  font-size: 12px;
-  color: #8a94a4;
-}
-
-
-/* =========================================================
-   TOP POLICY GRID
-   ========================================================= */
-
-.policy-info-grid {
+/* Basic information grid */
+.form-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  column-gap: 12px;
-  row-gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
 }
 
-
-/* =========================================================
-   FIELD
-   ========================================================= */
-
-.modern-field {
-  min-width: 0;
-}
-
-.modern-field > label {
+.form-field {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  min-width: 0;
 
-  gap: 6px;
+  label {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
 
-  margin-bottom: 2px;
+    span {
+      color: #dc3545;
+    }
+  }
+}
 
+.form-control {
+  width: 100%;
+  height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #333;
   font-size: 13px;
-  font-weight: 600;
-
-  color: #4b5563;
-}
-
-.modern-field > label i {
-  font-size: 10px;
-  color: #64748b;
-}
-
-
-/* =========================================================
-   INPUT WRAPPER
-   ========================================================= */
-
-.field-control {
-  position: relative;
-  width: 100%;
-}
-
-.field-icon {
-  position: absolute;
-
-  left: 13px;
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  z-index: 2;
-
-  color: #94a3b8;
-
-  font-size: 12px;
-
-  pointer-events: none;
-}
-
-
-/* =========================================================
-   INPUT
-   ========================================================= */
-
-.modern-input {
-  width: 100%;
-  height: 42px;
-
-  box-sizing: border-box;
-
-  border: 1px solid #d9dee7;
-  border-radius: 8px;
-
-  background: #ffffff;
-
-  color: #1f2937;
-
-  font-size: 15px;
-
-  padding: 0 12px 0 37px;
-
   outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
 
-  transition:
-    border-color .2s ease,
-    box-shadow .2s ease,
-    background .2s ease;
+  &:focus {
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.08);
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+
+  &.is-invalid {
+    border-color: #dc3545;
+  }
 }
 
-.modern-input::placeholder {
-  color: #a5adba;
-}
-
-.modern-input:focus {
-  border-color: #5b7cfa;
-
-  box-shadow:
-    0 0 0 3px rgba(91, 124, 250, .10);
-
-  background: #ffffff;
-}
-
-
-/* =========================================================
-   SELECT
-   ========================================================= */
-
-.modern-select {
-  appearance: none;
-  -webkit-appearance: none;
-
-  padding-right: 36px;
-
-  cursor: pointer;
-}
-
-.select-arrow {
-  position: absolute;
-
-  right: 13px;
-  top: 50%;
-
-  transform: translateY(-50%);
-
-  color: #9aa3b1;
-
-  font-size: 10px;
-
-  pointer-events: none;
-}
-
-
-/* =========================================================
-   READONLY
-   ========================================================= */
-
-.readonly-control .modern-input {
-  background: #f7f8fa;
-  color: #667085;
-
+.readonly-field {
+  background: #f5f5f5;
+  color: #666;
   cursor: not-allowed;
 }
 
-.readonly-control .field-icon {
-  color: #a5adba;
-}
-
-
-/* =========================================================
-   ERROR
-   ========================================================= */
-
-.modern-error {
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
-  margin-top: 5px;
-
-  color: #dc2626;
-
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.modern-error i {
-  font-size: 9px;
-}
-
-
-/* =========================================================
-   INVALID INPUT
-   ========================================================= */
-
-.modern-input.is-invalid {
-  border-color: #ef4444 !important;
-
-  box-shadow:
-    0 0 0 2px rgba(239, 68, 68, .06);
-}
-
-
-/* =========================================================
-   POLICY DETAILS
-   ========================================================= */
-
-.policy-detail-section {
-  padding-bottom: 16px;
-}
-
-
-/* =========================================================
-   COLUMN HEADER
-   ========================================================= */
-
-.policy-column-header {
-  display: grid;
-
-  grid-template-columns:
-    1.05fr
-    1.1fr
-    1fr
-    1.2fr;
-
-  gap: 14px;
-
-  padding: 0 12px 8px;
-}
-
-.policy-column-header > div {
-  display: flex;
-  align-items: center;
-
-  gap: 6px;
-
-  color: #64748b;
-
-  font-size: 13px;
-  font-weight: 700;
-
-  text-transform: uppercase;
-  letter-spacing: .3px;
-}
-
-.policy-column-header i {
-  font-size: 9px;
-  color: #94a3b8;
-}
-
-
-/* =========================================================
-   POLICY ROW
-   ========================================================= */
-
-.policy-detail-row {
-  display: grid;
-
-  grid-template-columns:
-    1.05fr
-    1.1fr
-    1fr
-    1.2fr;
-
-  gap: 14px;
-
-  padding: 13px;
-
-  margin-bottom: 10px;
-
-  border: 1px solid #e3e7ed;
-
-  border-radius: 9px;
-
-  background: #f9fafb;
-
-  transition: all .2s ease;
-}
-
-.policy-detail-row:hover {
-  border-color: #d5dce7;
-
-  background: #ffffff;
-
-  box-shadow:
-    0 3px 10px rgba(15, 23, 42, .04);
-}
-
-
-/* =========================================================
-   DETAIL FIELD
-   ========================================================= */
-
-.detail-field {
-  min-width: 0;
-}
-
-.mobile-field-label {
-  display: none;
-}
-
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.modern-dialog-actions {
-  min-height: 64px !important;
-
-  padding: 11px 22px !important;
-
-  margin: 0 !important;
-
-  background: #ffffff;
-
-  border-top: 1px solid #e5e7eb;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: flex-end;
-
-  gap: 9px;
-}
-
-
-/* =========================================================
-   SAVE BUTTON
-   ========================================================= */
-
-.modern-save-btn,
-.modern-cancel-btn {
-  height: 37px;
-
-  min-width: 95px;
-
-  padding: 0 16px;
-
-  border-radius: 7px;
-
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 7px;
-
-  text-decoration: none;
-
+.error-text {
+  display: block;
+  margin-top: 4px;
+  color: #dc3545;
   font-size: 11px;
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition: all .2s ease;
 }
 
-.modern-save-btn {
-  background: #2563eb;
-  color: #ffffff;
-
-  box-shadow:
-    0 2px 5px rgba(37, 99, 235, .20);
+/* Policy details */
+.policy-heading {
+  margin-top: 5px;
 }
 
-.modern-save-btn:hover {
-  background: #1d4ed8;
-
-  transform: translateY(-1px);
-
-  box-shadow:
-    0 4px 10px rgba(37, 99, 235, .25);
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
 }
 
-.modern-cancel-btn {
-  background: #ffffff;
+.policy-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
 
-  color: #475569;
+  thead {
+    background: #f5f6f8;
 
-  border: 1px solid #d9dee7;
+    th {
+      padding: 11px 10px;
+      border: 1px solid #e2e5e9;
+      color: #444;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    td {
+      padding: 10px;
+      border: 1px solid #e2e5e9;
+      vertical-align: top;
+    }
+
+    .form-control {
+      min-width: 140px;
+    }
+  }
 }
 
-.modern-cancel-btn:hover {
-  background: #fef2f2;
-
-  border-color: #fecaca;
-
-  color: #dc2626;
+.no-data {
+  padding: 22px !important;
+  color: #888;
+  font-size: 13px;
 }
 
-.modern-save-btn i,
-.modern-cancel-btn i {
-  font-size: 10px;
-}
-
-
-/* =========================================================
-   LOADER
-   ========================================================= */
-
-.policy-loader {
-  min-height: 300px;
-
+/* Footer */
+.form-footer {
   display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 13px 22px;
+  margin: 0;
+  border-top: 1px solid #e5e5e5;
+  background: #fafafa;
+}
 
-  align-items: center;
+.btn-cancel,
+.btn-save {
+  min-width: 85px;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-cancel {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #444;
+
+  &:hover {
+    background: #f1f1f1;
+  }
+}
+
+.btn-save {
+  border: 1px solid #3f51b5;
+  background: #3f51b5;
+  color: #fff;
+
+  &:hover {
+    background: #303f9f;
+  }
+}
+
+/* Loader */
+.policy-loader {
+  display: flex;
   justify-content: center;
-
-  background: #ffffff;
+  align-items: center;
+  min-height: 250px;
 }
 
-
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
-
-.marked-policy-content::-webkit-scrollbar {
-  width: 6px;
+/* Responsive */
+@media (max-width: 992px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.marked-policy-content::-webkit-scrollbar-track {
-  background: transparent;
-}
+@media (max-width: 576px) {
+  .form-header {
+    padding: 13px 15px;
 
-.marked-policy-content::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-
-  border-radius: 10px;
-}
-
-.marked-policy-content::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 1050px) {
-
-  .policy-info-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    h2 {
+      font-size: 17px;
+    }
   }
 
-  .policy-column-header,
-  .policy-detail-row {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+  .form-content {
+    padding: 16px 14px;
   }
 
-}
-
-
-@media (max-width: 700px) {
-
-  .policy-dialog-header {
-    padding: 0 14px;
-  }
-
-  .marked-policy-content {
-    padding: 12px !important;
-  }
-
-  .design-section {
-    padding: 14px;
-  }
-
-  .policy-info-grid {
+  .form-grid {
     grid-template-columns: 1fr;
+    gap: 13px;
   }
 
-  .policy-column-header {
-    display: none;
+  .form-footer {
+    padding: 12px 14px;
   }
-
-  .policy-detail-row {
-    grid-template-columns: 1fr;
-
-    padding: 12px;
-  }
-
-  .mobile-field-label {
-    display: block;
-
-    margin-bottom: 5px;
-
-    font-size: 10px;
-    font-weight: 600;
-
-    color: #64748b;
-  }
-
-  .modern-dialog-actions {
-    padding: 10px 12px !important;
-  }
-
 }

@@ -126,7 +126,7 @@ getListOfData() {
     const obj = JSON.parse(JSON.stringify(data));
 
     this.listOfData = obj;
-    const name = this.listOfData?.AccountName?.toLowerCase().trim() || '';
+    const name = this.listOfData?.accountName?.toLowerCase().trim() || '';
        
     if (name.endsWith('inc')) {
       this.selectedOption = 'Corporation';
@@ -137,17 +137,17 @@ getListOfData() {
     } else {
       this.selectedOption = 'Individual';
     }
-    this.primacryName = obj.AccountPrimaryDetail;
+    this.primacryName = obj.accountPrimaryDetail;
 
-    const vehicles = obj.Vehicles || [];
+    const vehicles = obj.vehicles || [];
     this.vehicleDetails = vehicles;
 
     const emptyVehicle = {
-      Year: '',
-      Make: '',
-      BodyType: '',
-      Value: null,
-      VIN: ''
+      year: '',
+      make: '',
+      bodyType: '',
+      value: null,
+      vin: ''
     };
     
 
@@ -157,18 +157,18 @@ getListOfData() {
    this.fixedVehicleRows.push({ ...emptyVehicle });
    }
    this.updateVehicleRows();
-   this.driverDetails = (obj.Drivers || []).map((driver: any) => ({
+   this.driverDetails = (obj.drivers || []).map((driver: any) => ({
   ...driver,
-   Experience: this.getDriverExperience(driver.YearofLicenceIssued),
+   Experience: this.getDriverExperience(driver.yearofLicenceIssued),
   selected: false // Add selection flag
 }));
 
     const emptyDriver = {
-      Name: '',
-      DOB: '',
-      LicenseNumber: '',
-      YearofLicenceIssued: '',
-      Experience: ''
+      name: '',
+      dob: '',
+      licenseNumber: '',
+      yearofLicenceIssued: '',
+      experience: ''
     };
 
     this.fixedDriverRows = [...this.driverDetails];
@@ -176,8 +176,8 @@ getListOfData() {
       this.fixedDriverRows.push({ ...emptyDriver });
     }
 
-    this.ClientSummary = obj.ClientSummary;
-    this.TotalVehiclesTractor = obj.Detail;
+    this.ClientSummary = obj.clientSummary;
+    this.TotalVehiclesTractor = obj.detail;
 
     console.log("Vehicle Details:", this.vehicleDetails);
     console.log("Driver Details:", this.driverDetails);
@@ -248,11 +248,11 @@ displaySelectedVehicles(): void {
 
   while (this.fixedVehicleRows.length < this.selectedVehicleRowCount) {
     this.fixedVehicleRows.push({
-      Year: '',
-      Make: '',
-      BodyType: '',
-      Value: null,
-      VIN: '',
+      year: '',
+      make: '',
+      bodyType: '',
+      value: null,
+      vin: '',
       hidden: false
     });
   }
@@ -260,12 +260,12 @@ displaySelectedVehicles(): void {
 
    resetVehicleList() {
   const emptyVehicle = {
-    Year: '',
-    Make: '',
-    BodyType: '',
-    Value: null,
-    VIN: '',
-    hidden: false
+   year: '',
+      make: '',
+      bodyType: '',
+      value: null,
+      vin: '',
+      hidden: false
   };
 
   // Copy real vehicles with `hidden: false`
@@ -285,11 +285,11 @@ displaySelectedVehicles(): void {
 
   updateVehicleRows() {
   const emptyVehicle = {
-    Year: '',
-    Make: '',
-    BodyType: '',
-    Value: null,
-    VIN: ''
+    uear: '',
+    make: '',
+    bodyType: '',
+    value: null,
+    vin: ''
   };
 
   // Slice the original vehicleDetails array to the selected count
@@ -306,10 +306,10 @@ displaySelectedVehicles(): void {
 displaySelectedDrivers() {
   const selectedDrivers = this.driverDetails.filter((d:any) => d.selected);
   const emptyDriver = {
-    DriverName: '',
-    DriverLicenceNo: '',
-    StateLicenced: '',
-    Experience: ''
+    driverName: '',
+    driverLicenceNo: '',
+    stateLicenced: '',
+    experience: ''
   };
 
   this.fixedDriverRows = [...selectedDrivers];
@@ -320,11 +320,11 @@ displaySelectedDrivers() {
 }
 resetDriverList() {
   const emptyDriver = {
-    Name: '',
-    DOB: '',
-    LicenseNumber: '',
-    YearofLicenceIssued: '',
-    Experience: ''
+    name: '',
+    dob: '',
+    licenseNumber: '',
+    yearofLicenceIssued: '',
+    experience: ''
   };
 
   this.fixedDriverRows = [...this.driverDetails];
@@ -340,7 +340,7 @@ resetDriverList() {
   getCommodity(){
     this.http.getAllDataByTwoId(ApiUrl.GetAllCommodityByChildandMarkedPolicyID,this.MarkedPolicyId,this.ChildPolicyID).subscribe(
       (data) => {
-        this.listOfCommodity = data.Commodity;
+        this.listOfCommodity = data.commodity;
         console.log('this.listOfCommodity',this.listOfCommodity)
       
       

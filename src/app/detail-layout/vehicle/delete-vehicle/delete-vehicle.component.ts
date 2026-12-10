@@ -100,7 +100,8 @@ if (this.ExpirationDate) {
      
     });
   }
- onSubmit() {
+
+onSubmit() {
 
   this.messageSuccess = false;
   this.submit = true;
@@ -112,7 +113,7 @@ if (this.ExpirationDate) {
 
   const selectedReason = this.deleteForm.get('Reason')?.value;
 
-  // None of These selected
+  // Handle manual reason
   if (selectedReason === 'None of These') {
 
     if (!this.manualReason.trim()) {
@@ -121,63 +122,62 @@ if (this.ExpirationDate) {
       return;
     }
 
-    // Replace None of These with manual reason
     this.deleteForm.patchValue({
       Reason: this.manualReason.trim()
     });
   }
 
-  // Now Reason contains only final value
-  let obj = JSON.parse(
-    JSON.stringify(this.deleteForm.value)
-  );
+  const obj = JSON.parse(JSON.stringify(this.deleteForm.value));
 
-  console.log('Final Reason:', obj.Reason);
+  console.log('Delete Request:', obj);
 
-  if (this.VehicleID) {
-    obj.VehicleID = this.VehicleID;
-  }
+  this.http.deleteAddQuery(ApiUrl.deleteVehicle, obj)
+    .subscribe({
 
-this.http.deleteAddQuery(ApiUrl.deleteVehicle, obj)
-  .subscribe({
-    next: (data: any) => {
+      next: (data: any) => {
 
-      console.log('Delete Response:', data);
+        console.log('Delete Response:', data);
 
-      if (data?.Data?.Response === 1) {
+        // Direct API response
+        if (data?.response === 1) {
 
-        this.toastr.success(
-          data.Data.ErrorMessage || 'Record Delete Successfully',
-          ''
-        );
+          this.toastr.success(
+            data.errorMessage || 'Record Delete Successfully',
+            '',
+            { timeOut: 3000 }
+          );
 
-        // Close dialog and tell parent that record was deleted
-        this.dialogRef.close({
-          deleted: true,
-          VehicleID: this.VehicleID
-        });
+          // Close dialog and notify parent
+          this.dialogRef.close({
+            deleted: true,
+            VehicleID: this.VehicleID
+          });
 
-      } else {
+        } else {
+
+          this.toastr.error(
+            data?.errorMessage || 'Unable to delete record',
+            ''
+          );
+
+          this.messageSuccess = true;
+        }
+      },
+
+      error: (error) => {
+
+        console.error('Delete error:', error);
 
         this.toastr.error(
-          data?.Data?.ErrorMessage || 'Unable to delete record',
+          'Something went wrong while deleting record',
           ''
         );
 
+        this.messageSuccess = true;
       }
-    },
-
-    error: (error) => {
-
-      console.error('Delete error:', error);
-
-      this.toastr.error(
-        'Something went wrong while deleting record',
-        ''
-      );
-    }
-  });
+    });
 }
+
 
   deleteRecord(){
     this.closeComponent()

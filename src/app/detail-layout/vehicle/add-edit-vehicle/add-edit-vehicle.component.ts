@@ -140,6 +140,7 @@ if (this.ExpirationDate) {
     this.OwnerShipType
     
   }
+
   load(){
     this.VehicleID = this.data.VehicleID ;
     if(this.VehicleID == undefined) {
@@ -158,7 +159,7 @@ if (this.ExpirationDate) {
    
     
     this.addEditVehicleForm.controls['MarkedPolicyID'].setValue(obj.MarkedPolicyID)
-    this.addEditVehicleForm.controls['ChildPolicyID'].setValue(obj.ChildPolicyID)
+    this.addEditVehicleForm.controls['ChildPolicyID'].setValue(this.ChildPolicyID)
     
     this.addEditVehicleForm.controls['EndorsementID'].setValue(this.EndorsementID)
     this.addEditVehicleForm.controls['Year'].setValue(obj.Year)
@@ -267,78 +268,97 @@ if (this.ExpirationDate) {
 
 
 
-  onSubmit() {
-   this.submit = true ; 
-   this.messageSuccess = false;
-   this.saveOneClick = false
-    if(!this.addEditVehicleForm.valid){
-      this.messageSuccess = true;
-      this.saveOneClick = true
-      
-      return
-    }
-    this.messageSuccess = false;
-   let obj = JSON.parse(JSON.stringify(this.addEditVehicleForm.value))
+ onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
+  this.saveOneClick = false;
 
-   if(this.VehicleID){
-    obj['VehicleID'] = this.VehicleID
+  if (!this.addEditVehicleForm.valid) {
+    this.messageSuccess = true;
+    this.saveOneClick = true;
+    return;
   }
 
-    this.http.addEditData(ApiUrl.addEditAllVehicle,obj).pipe(timeout(60000), // 1 minute timeout
-    catchError((error) => {
-      // Handle timeout or network errors here
-      if (error.name === 'TimeoutError') {
-        this.errorMessage = 'The request timed out. Please check your internet connection.';
-      } else {
-        this.errorMessage = 'An unexpected error occurred. Please try again later.';
-      }
-      // this.showSpinner = false; // Hide the spinner
-      this.error(); // Show error message
-      return throwError(error); // Propagate the error
-    })).subscribe(
-      data => {
-        
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-         
+  this.messageSuccess = false;
 
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-          this.error();
-          this.messageSuccess = true;
-        
-        }
-        else{
-          if(obj.Data.ErrorMessage == "Existing Record Updated Successfully"){
-            this.alertMessage = obj.Data.ErrorMessage;;
-            this.updateAlertMessage()
-          }
-          else{
-            this.alertMessage =obj.Data.ErrorMessage;
-            this.showSuccess()
-            this.showHtml = true;
-            let messgae = obj.Data.Renew_Fresh;
-            this.Model ='';
-            this.VIN ='';
-            this.toastr.success(messgae, '' ,{
-              timeOut: 3000,
-            });
-           
-          }
-          
+  let obj = JSON.parse(JSON.stringify(this.addEditVehicleForm.value));
 
-          
+  if (this.VehicleID) {
+    obj['VehicleID'] = this.VehicleID;
+  }
+
+  this.http.addEditData(ApiUrl.addEditAllVehicle, obj)
+    .pipe(
+      timeout(60000),
+      catchError((error) => {
+
+        if (error.name === 'TimeoutError') {
+          this.errorMessage =
+            'The request timed out. Please check your internet connection.';
+        } else {
+          this.errorMessage =
+            'An unexpected error occurred. Please try again later.';
         }
-     
-        // this.messageSuccess = true
-        console.log(obj)
-        
-      }
-    
+
+        this.error();
+        this.saveOneClick = true;
+
+        return throwError(() => error);
+      })
     )
-    // this.messageSuccess = true;
-  }
+    .subscribe({
+      next: (data: any) => {
+
+        console.log('FULL API RESPONSE:', data);
+
+        // API response
+        const response = data;
+
+        this.dataResponse = response.response;
+
+        if (this.dataResponse == 0) {
+
+          this.errorMessage = response.errorMessage;
+          this.error();
+
+          this.messageSuccess = true;
+          this.saveOneClick = true;
+
+          return;
+        }
+
+        // SUCCESS
+        if (response.errorMessage === 'Existing Record Updated Successfully') {
+
+          this.alertMessage = response.errorMessage;
+          this.updateAlertMessage();
+
+        } else {
+
+          this.alertMessage = response.errorMessage;
+
+          this.showSuccess();
+          this.showHtml = true;
+
+          const message = response.renew_Fresh;
+
+          this.Model = '';
+          this.VIN = '';
+
+          this.toastr.success(message, '', {
+            timeOut: 3000
+          });
+        }
+
+        console.log('SUCCESS RESPONSE:', response);
+      },
+
+      error: (error) => {
+        console.error('API ERROR:', error);
+        this.saveOneClick = true;
+      }
+    });
+}
 
 
   conFirmSaveFunction(){

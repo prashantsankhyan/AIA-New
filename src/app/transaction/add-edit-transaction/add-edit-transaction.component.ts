@@ -101,8 +101,13 @@ export class AddEditTransactionComponent {
   AgencyDiscount =0;
   AgencyFees =0;
   OpeningBalance =0;
+  arDueDate: Date | null = null;
   
-  constructor( @Inject(MAT_DIALOG_DATA) public data:any,private fb: FormBuilder,private http:AllApiService ,private cRouter:ActivatedRoute, private datepipe: DatePipe,private router:Router,private toastr: ToastrService ,public dialog: MatDialog,public dialogRef: MatDialogRef<AddEditTransactionComponent>,) {
+  constructor( @Inject(MAT_DIALOG_DATA) public data:any,private fb: FormBuilder,private http:AllApiService ,private cRouter:ActivatedRoute, private datepipe: DatePipe,
+  private router:Router,private toastr: ToastrService ,
+  public dialog: MatDialog,
+  
+  public dialogRef: MatDialogRef<AddEditTransactionComponent>,) {
   
    }
 
@@ -124,6 +129,9 @@ export class AddEditTransactionComponent {
   this.getDataToUdateById();
 
 }
+this.addEditTransactionForm.get('GenerateInvoice')?.valueChanges.subscribe(value => {
+  this.setArDate(value);
+});
  this.addEditTransactionForm.valueChanges.subscribe(() => {
     this.getTotal();
     this.getOpeningBalance();
@@ -136,8 +144,8 @@ export class AddEditTransactionComponent {
       this.dialog.open(ViewSubmitChangeRequsestDriverAndVehicleComponent ,{
         width: '1800px',
         height:'900px',
-       data: {ChildPolicyID:data.ChildPolicyID,EndorsementID:data.EndorsementID,AccountID:data.AccountID,EffectiveDateChange:data.EffectiveDateChange,
-        IDBasedOnAMC:data.IDBasedOnAMC,LineShortName:data.LineShortName,LineName:data.LineName,EnteredBy:data.EnteredBy
+       data: {ChildPolicyID:data.childPolicyID,EndorsementID:data.endorsementID,AccountID:data.accountID,EffectiveDateChange:data.effectiveDateChange,
+        IDBasedOnAMC:data.idBasedOnAMC,LineShortName:data.lineShortName,LineName:data.lineName,EnteredBy:data.enteredBy
   
         }
       });
@@ -241,47 +249,27 @@ addAmount(){
 
 // }
 
-getTotal() {
+getTotal(): void {
 
-  const amount = Number(
-    this.addEditTransactionForm.value.Amount
-  ) || 0;
-
-  const policyFee = Number(
-    this.addEditTransactionForm.value.PolicyFee
-  ) || 0;
-
-  // These are now AMOUNTS, not percentages
-  const surplusTaxAmount = Number(
-    this.addEditTransactionForm.value.SurpluxTax
-  ) || 0;
-
-  const stampingAmount = Number(
-    this.addEditTransactionForm.value.StamingFee
-  ) || 0;
-
-  const agencyDiscount = Number(
-    this.addEditTransactionForm.value.AgencyDiscount
-  ) || 0;
-
-  const agencyFees = Number(
-    this.addEditTransactionForm.value.AgencyFees
-  ) || 0;
-
+  const amount = Number(this.addEditTransactionForm.get('Amount')?.value) || 0;
+  const policyFee = Number(this.addEditTransactionForm.get('PolicyFee')?.value) || 0;
+  const surplusTax = Number(this.addEditTransactionForm.get('SurpluxTax')?.value) || 0;
+  const stampingFee = Number(this.addEditTransactionForm.get('StamingFee')?.value) || 0;
+  const agencyDiscount = Number(this.addEditTransactionForm.get('AgencyDiscount')?.value) || 0;
+  const agencyFees = Number(this.addEditTransactionForm.get('AgencyFees')?.value) || 0;
 
   this.Total =
-      amount
-    + surplusTaxAmount
-    + stampingAmount
-    + policyFee
-    - agencyDiscount
-    + agencyFees;
+    amount +
+    surplusTax +
+    stampingFee +
+    policyFee -
+    agencyDiscount +
+    agencyFees;
 
-
-  console.log('Amount:', amount);
-  console.log('Surplus Tax Amount:', surplusTaxAmount);
-  console.log('Stamping Amount:', stampingAmount);
-  console.log('Total:', this.Total);
+  this.addEditTransactionForm.patchValue(
+    { Total: Number(this.Total.toFixed(2)) },
+    { emitEvent: false }
+  );
 }
 
 
@@ -339,14 +327,14 @@ getTotal() {
 //   }
 // }
 
-getOpeningBalance() {
+getOpeningBalance(): void {
 
   const total = Number(this.Total) || 0;
-  let companyFinanced = Number(
-    this.addEditTransactionForm.get('CompanyFinanced')?.value
-  ) || 0;
 
- 
+  let companyFinanced =
+    Number(this.addEditTransactionForm.get('CompanyFinanced')?.value) || 0;
+
+  // Company financed amount remains negative
   const negativeValue = -Math.abs(companyFinanced);
 
   if (companyFinanced !== negativeValue) {
@@ -354,13 +342,16 @@ getOpeningBalance() {
       { CompanyFinanced: negativeValue },
       { emitEvent: false }
     );
+
     companyFinanced = negativeValue;
   }
 
-
   this.OpeningBalance = total + companyFinanced;
-  
- 
+
+  this.addEditTransactionForm.patchValue(
+    { OpeningBalance: Number(this.OpeningBalance.toFixed(2)) },
+    { emitEvent: false }
+  );
 }
 
 
@@ -406,128 +397,226 @@ getOpeningBalance() {
         this.showSpiner = false
         let respone = JSON.stringify(data)
         let obj  = JSON.parse(respone)
-        this.listOfPolicy= obj.ChildPolicys ;
+        this.listOfPolicy= obj.childPolicys ;
         console.log('policy',this.listOfPolicy)
         
       }
     )
   }
+// API date ko local Date object mein convert karega
+convertToLocalDate(value: any): Date | null {
 
-  
-  getDataToUdateById(){
-    this.TransactionID = this.data.TransactionID
-    this.http.getAllDataId(ApiUrl.getTracnsagionByUpdate,this.TransactionID).subscribe(
-      data=>{
-        this.showSpiner = false
-        let respone = JSON.stringify(data)
-        let obj  = JSON.parse(respone)
-        
-        this.listForUpdateData= obj.TransactionNews ;
-       
-        console.log('listForUpdateData',this.listForUpdateData)
-       
-        this.addEditTransactionForm.controls['TransactionID'].setValue(this.listForUpdateData[0].TransactionID);
-        this.addEditTransactionForm.controls['AccountID'].setValue(this.listForUpdateData[0].AccountID);
-        this.addEditTransactionForm.controls['InvoiceID'].setValue(this.listForUpdateData[0].InvoiceID);
-        this.addEditTransactionForm.controls['MarkedPolicyID'].setValue(this.listForUpdateData[0].MarkedPolicyID);
-        this.MarkedPolicyID =this.listForUpdateData[0].MarkedPolicyID
-       
-        this.GenerateInvoice =this.listForUpdateData[0].GenerateInvoice;
-        let generateInvoicedte = new Date(this.GenerateInvoice)
-        var month = generateInvoicedte.getUTCMonth() + 1; //months from 1-12
-        var day = generateInvoicedte.getUTCDate() + 1;
-        var year = generateInvoicedte.getUTCFullYear() ;
-    
-       let generateInvoice  =month + "/" + day + "/" + year
-        // this.GenerateInvoice = new Date(this.GenerateInvoice)
-        this.addEditTransactionForm.controls['GenerateInvoice'].setValue(generateInvoice)
-        this.ARDue =this.listForUpdateData[0].ARDue;
-        let dte = new Date(this.ARDue)
-        var month = dte.getUTCMonth() + 1; //months from 1-12
-        var day = dte.getUTCDate() + 1;
-        var year = dte.getUTCFullYear() ;
-    
-       let ArDueUpdate  =month + "/" + day + "/" + year
-        // this.ARDue = new Date(this.ARDue)
-      
-        this.addEditTransactionForm.controls['ARDue'].setValue(ArDueUpdate)
-        this.AccountMonth= this.listForUpdateData[0].AccountMonth;
-        this.AccountMonth = new Date(this.AccountMonth)
-        this.addEditTransactionForm.controls['AccountMonth'].setValue(this.AccountMonth)
-        this.ProductionMonth = this.listForUpdateData[0].ProductionMonth;
-        this.ProductionMonth =new Date(this.AccountMonth) ;
-        this.addEditTransactionForm.controls['ProductionMonth'].setValue(this.ProductionMonth)
-        this.addEditTransactionForm.controls['UpdatedBy'].setValue(this.LoginUserName )
-        
-        this.addEditTransactionForm.controls['Department'].setValue(this.listForUpdateData[0].Department)
-        
-        this.addEditTransactionForm.controls['Amount'].setValue(this.listForUpdateData[0].Amount)
-        this.addEditTransactionForm.controls['TransCode'].setValue(this.listForUpdateData[0].TransCode)
-        this.addEditTransactionForm.controls['PolicyFee'].setValue(this.listForUpdateData[0].PolicyFee)
-        this.addEditTransactionForm.controls['SurpluxTax'].setValue(this.listForUpdateData[0].SurpluxTax)
-        this.addEditTransactionForm.controls['AgencyDiscount'].setValue(this.listForUpdateData[0].AgencyDiscount)
-        this.addEditTransactionForm.controls['AgencyFees'].setValue(this.listForUpdateData[0].AgencyFees)
-        this.addEditTransactionForm.controls['PaymentMode'].setValue(this.listForUpdateData[0].PaymentMode)
-        this.addEditTransactionForm.controls['State'].setValue(this.listForUpdateData[0].State)
-        this.addEditTransactionForm.controls['StamingFee'].setValue(this.listForUpdateData[0].StamingFee)
-        this.addEditTransactionForm.controls['Notes'].setValue(this.listForUpdateData[0].Notes)
-       
-        this.addEditTransactionForm.controls['CompanyFinanced'].setValue(this.listForUpdateData[0].CompanyFinanced)
-        this.addEditTransactionForm.controls['Total'].setValue(this.listForUpdateData[0].Total)
-        this.addEditTransactionForm.controls['OpeningBalance'].setValue(this.listForUpdateData[0].OpeningBalance)
-        
-        this.Policy =this.listForUpdateData[0].Policy;
-        
-        this.http.getAllDataByTwoId(ApiUrl.getAllEndrosementByPolicyId,this.MarkedPolicyID,this.Policy).subscribe(
-          data=>{
-            let respone  = JSON.stringify(data)
-            let obj = JSON.parse(respone)
-            this.listOfEndorsements = obj.Endorsements
-            // alert(JSON.stringify(this.listOfEndorsements))
-          }
-        )
-        this.Service = this.listForUpdateData[0].Service;
-        if(this.Service ==''){
-          this.EndorsementID = this.Service
-          // this.Policy = this.Policy
-        }
-        else{
-           
-        this.EndorsementID = this.Service
-        this.Policy = this.Policy
-       
-       
-    
-      
-  
-        }
-       });
-      
-      
-  
-       
-       
-    
-      
-      
-    
+  if (!value) {
+    return null;
   }
+
+  // Already Date object
+  if (value instanceof Date) {
+
+    if (isNaN(value.getTime())) {
+      return null;
+    }
+
+    return new Date(
+      value.getFullYear(),
+      value.getMonth(),
+      value.getDate()
+    );
+  }
+
+  const dateString = String(value).trim();
+
+  // API format: yyyy-MM-dd or yyyy-MM-ddTHH:mm:ss
+  if (/^\d{4}-\d{2}-\d{2}/.test(dateString)) {
+
+    const parts = dateString.substring(0, 10).split('-').map(Number);
+
+    const year = parts[0];
+    const month = parts[1];
+    const day = parts[2];
+
+    const date = new Date(year, month - 1, day);
+
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  // Slash format: MM/dd/yyyy
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateString)) {
+
+    const parts = dateString.split('/').map(Number);
+
+    const month = parts[0];
+    const day = parts[1];
+    const year = parts[2];
+
+    const date = new Date(year, month - 1, day);
+
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  const parsedDate = new Date(dateString);
+
+  if (isNaN(parsedDate.getTime())) {
+    return null;
+  }
+
+  return new Date(
+    parsedDate.getFullYear(),
+    parsedDate.getMonth(),
+    parsedDate.getDate()
+  );
+}
+
+
+// Date ko dd/MM/yyyy format mein convert karega
+formatDisplayDate(date: Date | null): string {
+
+  if (!date || isNaN(date.getTime())) {
+    return '';
+  }
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+}
+  
+
+getDataToUdateById(): void {
+
+  this.TransactionID = this.data.TransactionID;
+
+  this.http.getAllDataId(
+    ApiUrl.getTracnsagionByUpdate,
+    this.TransactionID
+  ).subscribe({
+
+    next: (data: any) => {
+
+      this.showSpiner = false;
+
+      const obj = typeof data === 'string' ? JSON.parse(data) : data;
+
+      this.listForUpdateData = obj.transactionNews || [];
+
+      if (!this.listForUpdateData.length) {
+        return;
+      }
+
+      const item = this.listForUpdateData[0];
+
+      console.log('listForUpdateData', this.listForUpdateData);
+
+      this.MarkedPolicyID = item.markedPolicyID;
+
+      // Generate Invoice in MM/dd/yyyy format
+      this.GenerateInvoice = this.formatDateMMDDYYYY(item.generateInvoice);
+
+      this.ARDue = item.arDue;
+
+      this.Policy = item.policy;
+      this.Service = item.service;
+      this.EndorsementID = this.Service;
+
+      this.addEditTransactionForm.patchValue({
+
+        TransactionID: item.transactionID,
+        AccountID: item.accountID,
+        InvoiceID: item.invoiceID,
+        MarkedPolicyID: item.markedPolicyID,
+
+        // MM/dd/yyyy
+        GenerateInvoice: this.GenerateInvoice,
+
+        // dd/MM/yyyy
+        ARDue: this.formatDateDDMMYYYY(item.arDue),
+        AccountMonth: this.formatDateDDMMYYYY(item.accountMonth),
+        ProductionMonth: this.formatDateDDMMYYYY(item.productionMonth),
+        Policy: item.policy,
+        Service: item.service,
+        UpdatedBy: this.LoginUserName,
+        Department: item.department,
+
+        Amount: item.amount,
+        TransCode: item.transCode,
+        PolicyFee: item.policyFee,
+        SurpluxTax: item.surpluxTax,
+        AgencyDiscount: item.agencyDiscount,
+        AgencyFees: item.agencyFees,
+        PaymentMode: item.paymentMode,
+        State: item.state,
+        StamingFee: item.stamingFee,
+        Notes: item.notes,
+
+        CompanyFinanced: item.companyFinanced,
+        Total: item.total,
+        OpeningBalance: item.openingBalance
+
+      }, { emitEvent: false });
+
+
+      // Get endorsements
+      this.http.getAllDataByTwoId(
+        ApiUrl.getAllEndrosementByPolicyId,
+        this.MarkedPolicyID,
+        this.Policy
+      ).subscribe({
+
+        next: (endorsementData: any) => {
+
+          const endorsementObj =
+            typeof endorsementData === 'string'
+              ? JSON.parse(endorsementData)
+              : endorsementData;
+
+          this.listOfEndorsements = endorsementObj.endorsements || [];
+
+        },
+
+        error: (error: any) => {
+          console.error('Error loading endorsements:', error);
+        }
+
+      });
+
+    },
+
+    error: (error: any) => {
+
+      this.showSpiner = false;
+      console.error('Error loading transaction:', error);
+
+    }
+
+  });
+
+}
+
  
 
  showSpinnerOnLoadEndroesement  = false
-  getServiceId(data:any){
+getServiceId(data: any): void {
 
-    this.MarkedPolicyID  = data.MarkedPolicyID
-    this.Policy = data.ChildPolicyID;
-   
-    this.showSpinnerOnLoadEndroesement = true;
-    this.getAllEndrosementByMarkedPolicyById()
- 
-  }
+  this.MarkedPolicyID = data.markedPolicyID;
+  this.Policy = data.childPolicyID;
 
+  this.addEditTransactionForm.patchValue({
+    MarkedPolicyID: this.MarkedPolicyID,
+    Policy: this.Policy,
+    Service: null
+  });
+
+  this.Service = null;
+  this.EndorsementID = null;
+
+  this.showSpinnerOnLoadEndroesement = true;
+
+  this.getAllEndrosementByMarkedPolicyById();
+}
   getIdFromData(data:any){
-    this.EndorsementID = data.EndorsementID
-    this.Service = data.EndorsementID;
+    this.EndorsementID = data.endorsementID
+    this.Service = data.endorsementID;
 
      this.addEditTransactionForm.patchValue({
     Service: this.Service
@@ -562,7 +651,7 @@ getOpeningBalance() {
         this.showSpinnerOnLoadEndroesement = false
         let respone  = JSON.stringify(data)
         let obj = JSON.parse(respone)
-        this.listOfEndorsements = obj.Endorsements
+        this.listOfEndorsements = obj.endorsements
         // alert(JSON.stringify(this.listOfEndorsements))
       }
     )
@@ -570,20 +659,33 @@ getOpeningBalance() {
  
 
 
-  setArDate(){
-    this.GenerateInvoice
-    let dte = new Date(this.GenerateInvoice)
-    let newdate  = dte.setDate(dte.getDate() +7) 
-    let arDate= new Date(newdate )
-   
-    this.ARDue = this.formatDate(arDate)
-    
-    
-    
-   
-     
+setArDate(value: any): void {
+
+  if (!value) {
+    this.addEditTransactionForm.patchValue(
+      { ARDue: '' },
+      { emitEvent: false }
+    );
+    return;
   }
 
+  const date = this.convertToLocalDate(value);
+
+  if (!date) return;
+
+  date.setDate(date.getDate() + 7);
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  const formattedDate = `${day}/${month}/${year}`;
+
+  this.addEditTransactionForm.patchValue(
+    { ARDue: formattedDate },
+    { emitEvent: false }
+  );
+}
   formatDate(date: Date): string {
     const month = date.getMonth() + 1; // Months are zero-indexed
     const day = date.getDate();
@@ -597,7 +699,20 @@ getOpeningBalance() {
   }
  
 
+formatDateDDMMYYYY(value: any): string {
 
+  if (!value) return '';
+
+  const date = this.convertToLocalDate(value);
+
+  if (!date) return '';
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+}
 
 
   // rowClicked:any
@@ -726,7 +841,7 @@ onStateChange(state: string) {
       this.showSpiner = false
       let response = JSON.stringify(data);
       let obj  = JSON.parse(response);
-      this.listTransationCode = obj.Transaction_Codes
+      this.listTransationCode = obj.transaction_Codes
     })
   }
 
@@ -736,13 +851,13 @@ onStateChange(state: string) {
  
   clickOnCommodity(data?:any){
 
-   this.Flag = data.Description ;
-   this.Id = data.CommodityID;
-   let date =this.datepipe.transform(data.Effective, 'yyy-MM-dd')
-   this.Description = data.Action + data.Description + data.Stage + date;
-   this.CompFin_Description = data.Description
+   this.Flag = data.description ;
+   this.Id = data.commodityID;
+   let date =this.datepipe.transform(data.effective, 'yyy-MM-dd')
+   this.Description = data.action + data.description + data.stage + date;
+   this.CompFin_Description = data.description
    
-   this.Date1 = new Date(data.Effective)  
+   this.Date1 = new Date(data.effective)  
    let latest_date =this.datepipe.transform(this.Date1,'yyy-MM-dd')
    this.Date2 = latest_date;
    this.BillingEffective = latest_date;
@@ -754,13 +869,13 @@ onStateChange(state: string) {
 
   }
   clickOnVehicle(data?:any){
-    this.Flag = data.Description
+    this.Flag = data.description
     
-    this.Id = data.VehicleID;
-    let date =this.datepipe.transform(data.Effective, 'yyyy-MM-dd')
-   this.Description = data.Action + data.Description + data.Stage + date;
-   this.CompFin_Description = data.Description
-   this.Date1 = new Date(data.Effective)  ;
+    this.Id = data.vehicleID;
+    let date =this.datepipe.transform(data.effective, 'yyyy-MM-dd')
+   this.Description = data.action + data.description + data.stage + date;
+   this.CompFin_Description = data.description
+   this.Date1 = new Date(data.effective)  ;
    
    let latest_date =this.datepipe.transform(this.Date1,'yyyy-MM-dd')
    this.Date2 = latest_date;
@@ -768,12 +883,12 @@ onStateChange(state: string) {
    this.CompFin_EffectiveDate =latest_date
    }
    clickOnDriver(data?:any){
-    this.Flag = data.Description
-    this.Id = data.DriverID;
-    let date =this.datepipe.transform(data.Effective, 'yyy-MM-dd')
-   this.Description = data.Action+data.Description + data.Stage + date;
-   this.CompFin_Description = data.Description
-   this.Date1 = new Date(data.Effective)  
+    this.Flag = data.description
+    this.Id = data.driverID;
+    let date =this.datepipe.transform(data.effective, 'yyy-MM-dd')
+   this.Description = data.action+data.description + data.stage + date;
+   this.CompFin_Description = data.sescription
+   this.Date1 = new Date(data.effective)  
    let latest_date =this.datepipe.transform(this.Date1,'yyyy-MM-dd')
    this.Date2 = latest_date;
    this.BillingEffective = latest_date;
@@ -781,14 +896,17 @@ onStateChange(state: string) {
 
    }
 
+
+
+
   makeForm(){
    
     this.addEditTransactionForm = this.fb.group({
       TransactionID:['0'],
       MarkedPolicyID:[this.MarkedPolicyID],
       AccountID:[this.AccountID],
-      InvoiceID:[''],
-      GenerateInvoice:[''],
+      InvoiceID:['0'],
+      GenerateInvoice: [this.formatDate(new Date())],
       AccountMonth:[this.AccountMonth],
       ARDue:[''],
       BillingEffective:[''],
@@ -815,48 +933,348 @@ onStateChange(state: string) {
     });
   }
 
+private toApiNumber(value: any): number | null {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return null;
+  }
 
+  const numberValue = Number(String(value).trim().replace(/,/g, ''));
 
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.addEditTransactionForm.valid){
-      this.messageSuccess = true
-      
-      return
+  return Number.isFinite(numberValue) ? numberValue : null;
+}
+
+private toApiInteger(value: any): number | null {
+  if (value === null || value === undefined || String(value).trim() === '') {
+    return null;
+  }
+
+  const numberValue = Number(value);
+
+  return Number.isInteger(numberValue) ? numberValue : null;
+}
+
+private toApiDate(value: any): string | null {
+  if (!value) {
+    return null;
+  }
+
+  let year: number;
+  let month: number;
+  let day: number;
+
+  if (value instanceof Date) {
+    if (isNaN(value.getTime())) return null;
+
+    year = value.getFullYear();
+    month = value.getMonth() + 1;
+    day = value.getDate();
+  }
+  else if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    // Avoid timezone shifting for API ISO dates
+    const parts = value.substring(0, 10).split('-').map(Number);
+    [year, month, day] = parts;
+  }
+  else if (typeof value === 'string' && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(value)) {
+    const parts = value.split('/').map(Number);
+    [month, day, year] = parts;
+  }
+  else {
+    return null;
+  }
+
+  const date = new Date(year, month - 1, day);
+
+  if (
+    isNaN(date.getTime()) ||
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T00:00:00`;
+}
+toApiDateDMY(value: any): string | null {
+
+  if (!value) {
+    return null;
+  }
+
+  const parts = String(value).split('/');
+
+  if (parts.length === 3) {
+
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
     }
-   
 
-   let obj = JSON.parse(JSON.stringify(this.addEditTransactionForm.value))
-
-   if(this.TransactionID){
-    obj['TransactionID'] = this.TransactionID
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T00:00:00`;
   }
 
-    this.http.addEditData(ApiUrl.addEditNewTransaction,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-        
-       
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-          this.error()
-        
-        }
-        else{
-          this.alertMessage = obj.Data.ErrorMessage
-          this.showSuccess()
-        }
-     
-        this.onNoClick1()
-        console.log(obj)
-        
+  return this.toApiDate(value);
+}
+formatDateMMDDYYYY(value: any): string {
+
+  if (!value) return '';
+
+  const date = this.convertToLocalDate(value);
+
+  if (!date) return '';
+
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${month}/${day}/${year}`;
+}
+onSubmit(): void {
+
+  this.submit = true;
+  this.messageSuccess = false;
+
+  // 1. Form validation
+  if (this.addEditTransactionForm.invalid) {
+    this.messageSuccess = true;
+    this.addEditTransactionForm.markAllAsTouched();
+    return;
+  }
+
+  const formValue = this.addEditTransactionForm.getRawValue();
+
+  // 2. Helper: Get valid ChildPolicyID
+  let childPolicyId = this.toApiInteger(formValue.Policy);
+
+  if (childPolicyId === null || childPolicyId <= 0) {
+    childPolicyId = this.toApiInteger(this.Policy);
+  }
+
+  if (childPolicyId === null || childPolicyId <= 0) {
+    this.toastr.error('Please select a valid Policy first.');
+    this.messageSuccess = true;
+    return;
+  }
+
+  // 3. Convert Transaction ID
+  const transactionId =
+    this.toApiInteger(formValue.TransactionID) ??
+    this.toApiInteger(this.TransactionID) ??
+    0;
+
+  // 4. Prepare payload
+  const obj: any = {
+    ...formValue,
+
+    TransactionID: transactionId,
+
+    // Child policy mapping
+    ChildPolicyID: childPolicyId,
+
+    // Date fields
+    GenerateInvoice: this.toApiDate(formValue.GenerateInvoice),
+    ARDue: this.toApiDateDMY(formValue.ARDue),
+    EffectiveDate: this.toApiDate(formValue.EffectiveDate),
+    BillingEffective: this.toApiDate(formValue.BillingEffective),
+    AccountMonth: this.toApiDate(formValue.AccountMonth),
+    ProductionMonth: this.toApiDate(formValue.ProductionMonth)
+  };
+
+  // 5. Decimal fields
+  const decimalFields = [
+    'Amount',
+    'PolicyFee',
+    'SurpluxTax',
+    'StamingFee',
+    'AgencyFees',
+    'AgencyDiscount',
+    'OpeningBalance'
+  ];
+
+  decimalFields.forEach(field => {
+    obj[field] = this.toApiNumber(formValue[field]);
+  });
+
+  // 6. Integer fields
+  const integerFields = [
+    'Service',
+    'Policy',
+    'MarkedPolicyID',
+    'AccountID',
+    'InvoiceID'
+  ];
+
+  integerFields.forEach(field => {
+
+    if (field === 'Policy') {
+      obj[field] = childPolicyId;
+    } else {
+      obj[field] = this.toApiInteger(formValue[field]);
+    }
+
+  });
+
+  // 7. Total: API expects Nullable<Int32>
+  const totalValue = this.toApiNumber(formValue.Total);
+
+  obj.Total = totalValue === null
+    ? null
+    : Math.round(totalValue);
+
+  // 8. CompanyFinanced
+  // Keep string only if your .NET model defines it as string.
+  obj.CompanyFinanced =
+    formValue.CompanyFinanced === null ||
+    formValue.CompanyFinanced === undefined ||
+    String(formValue.CompanyFinanced).trim() === '' ||
+    String(formValue.CompanyFinanced).trim().toLowerCase() === 'null'
+      ? null
+      : String(formValue.CompanyFinanced).trim();
+
+  // 9. String fields
+  const stringFields = [
+    'Department',
+    'EnteredBy',
+    'UpdatedBy',
+    'TransCode',
+    'PaymentMode',
+    'State',
+    'Notes'
+  ];
+
+  stringFields.forEach(field => {
+
+    const value = formValue[field];
+
+    obj[field] =
+      value === null ||
+      value === undefined ||
+      String(value).trim().toLowerCase() === 'null'
+        ? null
+        : String(value);
+
+  });
+
+  // 10. Final validation
+  if (
+    obj.ChildPolicyID === null ||
+    !Number.isInteger(obj.ChildPolicyID) ||
+    obj.ChildPolicyID <= 0
+  ) {
+    this.toastr.error('ChildPolicyID is missing or invalid.');
+    this.messageSuccess = true;
+    return;
+  }
+
+  if (
+    obj.Total !== null &&
+    !Number.isInteger(obj.Total)
+  ) {
+    this.toastr.error('Total must be a valid integer.');
+    this.messageSuccess = true;
+    return;
+  }
+
+  // 11. Debug payload
+  console.log('Final API Payload:', obj);
+  console.log('Total:', obj.Total, typeof obj.Total);
+  console.log('ChildPolicyID:', obj.ChildPolicyID, typeof obj.ChildPolicyID);
+
+  // 12. API call
+  this.http.addEditData(
+    ApiUrl.addEditNewTransaction,
+    obj
+  ).subscribe({
+
+    next: (data: any) => {
+
+      console.log('API Response:', data);
+
+      const response = data?.Data ?? data?.data ?? data;
+
+      if (
+        response?.Response == 0 ||
+        response?.response == 0
+      ) {
+
+        this.errorMessage =
+          response?.ErrorMessage ||
+          response?.errorMessage ||
+          'Unable to save transaction.';
+
+        this.toastr.error(this.errorMessage);
+        this.messageSuccess = true;
+
+      } else {
+
+        this.alertMessage =
+          response?.ErrorMessage ||
+          response?.errorMessage ||
+          'Transaction saved successfully.';
+
+        this.showSuccess();
+        this.onNoClick1();
+
       }
-    
-    )
-  }
+
+    },
+
+    error: (error: any) => {
+
+      console.error('Transaction API Error:', error);
+
+      const validationErrors = error?.error?.errors;
+
+      if (validationErrors) {
+
+        const messages = Object.keys(validationErrors).map(key => {
+
+          const message = validationErrors[key];
+
+          return `${key}: ${
+            Array.isArray(message)
+              ? message.join(', ')
+              : message
+          }`;
+
+        });
+
+        this.toastr.error(messages.join(' | '));
+
+        console.error('Validation Details:', validationErrors);
+
+      } else {
+
+        this.toastr.error(
+          error?.error?.title ||
+          error?.message ||
+          'Unable to save transaction.'
+        );
+
+      }
+
+      this.messageSuccess = true;
+
+    }
+
+  });
+
+}
+
+
+
+
+
+
 
   showSuccess() {
     this.toastr.success(this.alertMessage, '' ,{

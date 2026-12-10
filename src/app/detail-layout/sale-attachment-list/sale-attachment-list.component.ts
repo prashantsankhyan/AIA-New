@@ -59,7 +59,7 @@ export class SaleAttachmentListComponent {
     this.http.getAllDataId(ApiUrl.getAllFatchData, this.accountId).subscribe(data => {
       this.showSpiner = false;
       const obj = JSON.parse(JSON.stringify(data));
-      this.listOfAllFatchData = obj.AttachmentDetail || [];
+      this.listOfAllFatchData = obj.attachmentDetail || [];
     });
   }
 

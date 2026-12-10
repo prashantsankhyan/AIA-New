@@ -120,14 +120,14 @@ export class ListOfClaimsComponent {
       this.showSpiner = false
       let response = JSON.stringify(data)
       var obj  = JSON.parse(response)
-      let length = obj.ChildPolicys.length
+      let length = obj.childPolicys.length
       if(length == '0'){
         this.listOfEmpity = ' No data Found'
         this.showTaleIfempity = true;
        
       }else{
         this.showTableIfDataHave = true
-        this.listOfPolicy = obj.ChildPolicys ;
+        this.listOfPolicy = obj.childPolicys ;
        
       }
 
@@ -139,7 +139,7 @@ viewRemkarsByChiledPolciy(data:any){
   this.dialog.open(ViewRemkarsPolicyIdComponent ,{
     width: '880px',
     height:'700px',
-   data: {ChildPolicyID:data.ChildPolicyID,}
+   data: {ChildPolicyID:data.childPolicyID,}
   });
   
 }
@@ -150,7 +150,7 @@ viewRemkarsByChiledPolciy(data:any){
         this.showSpiner = false
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.allList = obj.Claims
+        this.allList = obj.claims
 
       }
     )
@@ -162,7 +162,7 @@ viewRemkarsByChiledPolciy(data:any){
         this.showSpiner = false
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.allList = obj.Claims
+        this.allList = obj.claims
 
       }
     )
@@ -172,7 +172,7 @@ viewRemkarsByChiledPolciy(data:any){
    
     this.dialog.open(AddEditNoteComponent ,{
     
-       data:{ClaimID:data.ClaimID}
+       data:{ClaimID:data.claimID}
     });
     
   }
@@ -181,7 +181,7 @@ viewRemkarsByChiledPolciy(data:any){
    
     this.dialog.open(ListOfNoteComponent ,{
     
-       data:{ClaimID:data.ClaimID}
+       data:{ClaimID:data.claimID}
     });
     
   }
@@ -192,7 +192,7 @@ viewRemkarsByChiledPolciy(data:any){
  
  
   // moveToClaima(data:any) {
-  //   this.id = data.ClaimID;
+  //   this.id = data.claimID;
   //   this.dialog.open(MoveClaimComponent ,{
   //     width: '450px',
   //     height:'300px',
@@ -209,7 +209,7 @@ viewRemkarsByChiledPolciy(data:any){
     this.dialog.open(AddEditClaimsComponent ,{
       
     
-      data: {ClaimID:data.ClaimID }
+      data: {ClaimID:data.claimID }
 
     });
     if(!!data){
@@ -221,14 +221,14 @@ viewRemkarsByChiledPolciy(data:any){
   
    viewTruckAndDriver(data?:any) {
    
-    this.MarkedPolicyID = data.MarkedPolicyID
+    this.MarkedPolicyID = data.markedPolicyID
 
     this.dialog.open(ListViewOfDriverAndTruckComponent ,{
       
     width: '1400px',
     height: '700px',
       
-      data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.ChildPolicyID},
+      data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.childPolicyID},
 
     });
     if(!!data){
@@ -242,7 +242,7 @@ viewRemkarsByChiledPolciy(data:any){
       
     height:'50px',
       
-      data: {ClaimID:data.ClaimID }
+      data: {ClaimID:data.claimID }
 
     });
     if(!!data){
@@ -255,7 +255,7 @@ viewRemkarsByChiledPolciy(data:any){
   
 
   confirmClaim(data:any) {
-    this.id = data.ClaimID;
+    this.id = data.claimID;
     this.dialog.open(ConfirmClaimComponent ,{
      
     
@@ -265,7 +265,7 @@ viewRemkarsByChiledPolciy(data:any){
   }
   
   getListOfAdjustors(data:any){
-    this.ClaimID = data.ClaimID
+    this.ClaimID = data.claimID
     this.cRouter.navigate(['/claims/adjustorsList',this.ClaimID])
   }
 
@@ -273,7 +273,7 @@ viewRemkarsByChiledPolciy(data:any){
  
  
   doneIt(data:any) {
-    this.id = data.ClaimID;
+    this.id = data.claimID;
     this.dialog.open(DoneItComponent ,{
      
     

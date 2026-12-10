@@ -40,7 +40,7 @@ export class LogoutService {
           return throwError(() => error);
         })
       ).subscribe(data => {
-        if (data?.Data?.Response === 1) {
+        if (data.response === 1) {
          
           this.clearLocalStorage();
           this.toastr.success('Logout successfully', '', { timeOut: 3000 });

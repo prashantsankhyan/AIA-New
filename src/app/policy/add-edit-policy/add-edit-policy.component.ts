@@ -85,7 +85,7 @@ export class AddEditPolicyComponent {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfMarkedPolicy = obj.MarkedPolicy ;
+        this.listOfMarkedPolicy = obj.markedPolicy ;
       
       }
     )   
@@ -96,7 +96,7 @@ export class AddEditPolicyComponent {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfBroker = obj.Brokers ;
+        this.listOfBroker = obj.brokers ;
       
       }
     )   
@@ -110,11 +110,15 @@ export class AddEditPolicyComponent {
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response);
      
-      this.listOfMarkedPolicyById = obj.MarkedPolicy; 
-       this.Effective =this.listOfMarkedPolicyById[0].Effective;
-      this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Effective), 'MM/dd/yyyy')
+      this.listOfMarkedPolicyById = obj.markedPolicy; 
+       this.Effective =this.listOfMarkedPolicyById[0].effective;
+      // this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].effective), 'MM/dd/yyyy')
+      this.Effective = this.datepipe.transform(
+  new Date(this.listOfMarkedPolicyById[0].effective),
+  'MM/dd/yyyy'
+);
       this.addEditPolicyForm.controls['Effective'].patchValue(this.Effective);
-      this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Expiration), 'MM/dd/yyyy')
+      this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].expiration), 'MM/dd/yyyy')
       
       this.addEditPolicyForm.controls['Expiration'].setValue(this.Expiration)
 
@@ -123,6 +127,7 @@ export class AddEditPolicyComponent {
       
     })
   }
+
   load(){
     this.data
     this.ChildPolicyID = this.data.ChildPolicyID
@@ -139,57 +144,57 @@ export class AddEditPolicyComponent {
     this.http.getAllDataId(ApiUrl.getPolicyByChildPolcyId,this.ChildPolicyID).subscribe(data=>{
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response);
-      this.listOfMarkedPolicyById = obj.ChildPolicys;  
-      this.PremiumPayableID = obj.ChildPolicys.PremiumPayableID;
-      this.addEditPolicyForm.controls['ChildPolicyID'].setValue(this.listOfMarkedPolicyById[0].ChildPolicyID);
-      this.addEditPolicyForm.controls['AccountID'].setValue(this.listOfMarkedPolicyById[0].AccountID)
-      this.MarkedPolicyID =this.listOfMarkedPolicyById[0].MarkedPolicyID
+      this.listOfMarkedPolicyById = obj.childPolicys;  
+      this.PremiumPayableID = obj.childPolicys.premiumPayableID;
+      this.addEditPolicyForm.controls['ChildPolicyID'].setValue(this.listOfMarkedPolicyById[0].childPolicyID);
+      this.addEditPolicyForm.controls['AccountID'].setValue(this.listOfMarkedPolicyById[0].accountID)
+      this.MarkedPolicyID =this.listOfMarkedPolicyById[0].markedPolicyID
      
      
-      this.Effective =this.listOfMarkedPolicyById[0].Effective;
-      this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Effective), 'MM/dd/yyyy')
+      this.Effective =this.listOfMarkedPolicyById[0].effective;
+      this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].effective), 'MM/dd/yyyy')
       this.addEditPolicyForm.controls['Effective'].patchValue(this.Effective);
-      this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Expiration), 'MM/dd/yyyy')
+      this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].expiration), 'MM/dd/yyyy')
       
       this.addEditPolicyForm.controls['Expiration'].setValue(this.Expiration)
 
       
       
-      this.addEditPolicyForm.controls['CarrierSubmissionID'].setValue(this.listOfMarkedPolicyById[0].CarrierSubmissionID)
+      this.addEditPolicyForm.controls['CarrierSubmissionID'].setValue(this.listOfMarkedPolicyById[0].carrierSubmissionID)
      
    
     
-      this.addEditPolicyForm.controls['SubPolicy'].setValue(this.listOfMarkedPolicyById[0].SubPolicy)
+      this.addEditPolicyForm.controls['SubPolicy'].setValue(this.listOfMarkedPolicyById[0].subPolicy)
      
-      this.addEditPolicyForm.controls['Type'].setValue(this.listOfMarkedPolicyById[0].Type)
-      this.addEditPolicyForm.controls['LineID'].setValue(this.listOfMarkedPolicyById[0].LineID)
+      this.addEditPolicyForm.controls['Type'].setValue(this.listOfMarkedPolicyById[0].type)
+      this.addEditPolicyForm.controls['LineID'].setValue(this.listOfMarkedPolicyById[0].lineID)
      
       
-      this.addEditPolicyForm.controls['Description'].setValue(this.listOfMarkedPolicyById[0].Description)
+      this.addEditPolicyForm.controls['Description'].setValue(this.listOfMarkedPolicyById[0].description)
       console.log('des',
   this.addEditPolicyForm.get('Description')?.value
 );
-      this.addEditPolicyForm.controls['ChildPolicyName'].setValue(this.listOfMarkedPolicyById[0].ChildPolicyName)
+      this.addEditPolicyForm.controls['ChildPolicyName'].setValue(this.listOfMarkedPolicyById[0].childPolicyName)
       // this.addEditPolicyForm.controls['Description'].setValue(this.listOfMarkedPolicyById[0].Description)
-      this.addEditPolicyForm.controls['Source'].setValue(this.listOfMarkedPolicyById[0].Source)
-     this.PremiumPayableID= this.listOfMarkedPolicyById[0].PremiumPayableID
+      this.addEditPolicyForm.controls['Source'].setValue(this.listOfMarkedPolicyById[0].source)
+     this.PremiumPayableID= this.listOfMarkedPolicyById[0].premiumPayableID
       
       this.addEditPolicyForm.controls['PremiumPayableID'].setValue( this.PremiumPayableID)
-      let SelectPayableID = this.listOfMarkedPolicyById[0].SelectPayableID
+      let SelectPayableID = this.listOfMarkedPolicyById[0].selectPayableID
       this.getAllDataByPremiumPayableId()
 
       
-      this.addEditPolicyForm.controls['BrokerID'].setValue(this.listOfMarkedPolicyById[0].BrokerID)
+      this.addEditPolicyForm.controls['BrokerID'].setValue(this.listOfMarkedPolicyById[0].brokerID)
       
       this.addEditPolicyForm.controls['SelectPayableID'].setValue(SelectPayableID)
       
       let IsDeleted = false;
       this.addEditPolicyForm.controls['IsDeleted'].setValue(IsDeleted)
       
-     let IssuingCompany = this.listOfMarkedPolicyById[0].IssuingCompany
+     let IssuingCompany = this.listOfMarkedPolicyById[0].issuingCompany
      this.addEditPolicyForm.controls['IssuingCompany'].setValue(IssuingCompany)
-     this.addEditPolicyForm.controls['Policy_Status'].setValue(this.listOfMarkedPolicyById[0].Policy_Status)
-     this.addEditPolicyForm.controls['BillType'].setValue(this.listOfMarkedPolicyById[0].BillType)
+     this.addEditPolicyForm.controls['Policy_Status'].setValue(this.listOfMarkedPolicyById[0].policy_Status)
+     this.addEditPolicyForm.controls['BillType'].setValue(this.listOfMarkedPolicyById[0].billType)
     //  this.addEditPolicyForm.controls['StageType'].setValue(this.listOfMarkedPolicyById[0].StageType)
      this.addEditPolicyForm.controls['UpdatedBy'].setValue(this.LoginUserName)
      
@@ -208,7 +213,7 @@ export class AddEditPolicyComponent {
     this.addEditPolicyForm = this.fb.group({
       ChildPolicyID:['0'],
       AccountID:[this.AccountID],
-      CarrierSubmissionID:[''],
+      CarrierSubmissionID:['0'],
       MarkedPolicyID:['',[Validators.required,]],
       PremiumPayableID:['4'],
       SelectPayableID:['4',],
@@ -221,14 +226,14 @@ export class AddEditPolicyComponent {
       SubmitType:['Pro'],
       Policy_Status:['New'],
       Type:[''],
-      LineID:[''],
+      LineID:['0'],
       SubPolicy:['CA'],
       BrokerID:[''],
 
       BillType:['',[Validators.required]],
       StageType:['In-Process',],
       EnteredBy:[this.LoginUserName],
-      IsDeleted:[''],
+      IsDeleted:[false],
       UpdatedBy:[''],
       
       
@@ -241,7 +246,7 @@ export class AddEditPolicyComponent {
       data=>{
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.getAllPremiumPaybale = obj.PremiumPaybles ;
+        this.getAllPremiumPaybale = obj.premiumPaybles ;
        
       }
     )
@@ -253,7 +258,7 @@ export class AddEditPolicyComponent {
       data=>{
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.selectDetailOfData = obj.SelectedPayable ;
+        this.selectDetailOfData = obj.selectedPayable ;
        
       }
     )
@@ -265,7 +270,7 @@ export class AddEditPolicyComponent {
       data=>{
         let respone  = JSON.stringify(data)
         let obj  = JSON.parse(respone);
-        this.listOfAllCarrier = obj.Carrier
+        this.listOfAllCarrier = obj.carrier
 
       }
     )
@@ -273,44 +278,75 @@ export class AddEditPolicyComponent {
 
 
 
-  onSubmit() {
-    this.submit = true ; 
-   this.messageSuccess = false;
-    if(!this.addEditPolicyForm.valid){
-      this.messageSuccess= true
-      
-      return
+ 
+
+onSubmit() {
+
+  this.submit = true;
+  this.messageSuccess = false;
+
+  if (!this.addEditPolicyForm.valid) {
+    this.messageSuccess = true;
+    return;
+  }
+
+  let obj = this.addEditPolicyForm.getRawValue();
+
+  if (this.ChildPolicyID) {
+    obj['ChildPolicyID'] = this.ChildPolicyID;
+  }
+
+  obj['Effective'] = this.formatDateForApi(obj['Effective']);
+  obj['Expiration'] = this.formatDateForApi(obj['Expiration']);
+
+  obj['IsDeleted'] = obj['IsDeleted'] === true;
+
+  console.log('API Request Payload:', obj);
+
+  this.http.addEditData(ApiUrl.addEditPolicy, obj).subscribe({
+
+    next: (data: any) => {
+
+      console.log('API Response:', data);
+
+      if (data.response === 1) {
+
+        this.alertMessage = data.errorMessage;
+        this.showSuccess();
+
+      } else {
+
+        this.toastr.error(data.errorMessage || 'Something went wrong');
+
+      }
+
+    },
+
+    error: (error) => {
+
+      console.log('API Error:', error);
+      console.log('Validation Errors:', error.error?.errors);
+
+      this.toastr.error('Unable to save policy');
+
     }
 
+  });
 
-   
-   let obj = JSON.parse(JSON.stringify(this.addEditPolicyForm.value))
-
-   if(this.ChildPolicyID){
-    obj['ChildPolicyID'] = this.ChildPolicyID
-  }
-
-    this.http.addEditData(ApiUrl.addEditPolicy,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-
-        if(obj.Data.Response =='1'){
-          this.alertMessage =obj.Data.ErrorMessage;
-          this.showSuccess()
-
-        }
+}
 
 
-        
-       
-       
-       
-        
-      }
-    
-    )
-  }
+formatDateForApi(date: any): string | null {
+
+  if (!date) return null;
+
+  const d = new Date(date);
+
+  if (isNaN(d.getTime())) return null;
+
+  return d.toISOString();
+}
+
 
   showSuccess() {
     this.toastr.success(this.alertMessage, '' ,{

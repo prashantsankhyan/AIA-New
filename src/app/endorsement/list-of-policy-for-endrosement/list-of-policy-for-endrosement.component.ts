@@ -99,7 +99,7 @@ getPolicyByAccountId() {
       this.showSpiner = false;
 
       const obj = JSON.parse(JSON.stringify(data));
-      const policies = obj.ChildPolicys || [];
+      const policies = obj.childPolicys || [];
 
       if (policies.length === 0) {
         this.showPolicyTableEmpty = true;
@@ -110,8 +110,8 @@ getPolicyByAccountId() {
 
         // Issue policies first, then all other policies
         this.filteredPolicies = [...policies].sort((a: any, b: any) => {
-          const aIssue = a?.StageType === 'Issue' ? 0 : 1;
-          const bIssue = b?.StageType === 'Issue' ? 0 : 1;
+          const aIssue = a?.stageType === 'Issue' ? 0 : 1;
+          const bIssue = b?.stageType === 'Issue' ? 0 : 1;
 
           return aIssue - bIssue;
         });
@@ -130,7 +130,7 @@ getPolicyByAccountId() {
     this.http.getAllDataId(ApiUrl.getAllExpirePolicyByAccountId, this.AccountID).subscribe(data => {
       this.showSpiner = false;
       const obj = JSON.parse(JSON.stringify(data));
-      const policies = obj.ChildPolicys || [];
+      const policies = obj.childPolicys || [];
 
       if (policies.length === 0) {
         this.showExpireTableEmpty = true;
@@ -148,7 +148,7 @@ getPolicyByAccountId() {
   
 getRepoting(data: any): void {
 
-  const childPolicyID = data?.ChildPolicyID;
+  const childPolicyID = data?.childPolicyID;
 
   if (!childPolicyID) {
     return;
@@ -174,12 +174,12 @@ getRepoting(data: any): void {
         obj
       );
 
-      if (obj?.Reposting?.length > 0) {
+      if (obj?.reposting?.length > 0) {
 
-        const repostingData = obj.Reposting[0];
+        const repostingData = obj.reposting[0];
 
         this.repostingTypeMap[childPolicyID] =
-          repostingData.RepostingType || '';
+          repostingData.repostingType || '';
 
         console.log(
           'ChildPolicyID:',
@@ -200,8 +200,8 @@ getRepoting(data: any): void {
 }
 
   editPolicy(data: any) {
-    this.ChildPolicyID = data.ChildPolicyID;
-    this.MarkedPolicyID = data.MarkedPolicyID;
+    this.ChildPolicyID = data.childPolicyID;
+    this.MarkedPolicyID = data.markedPolicyID;
 
     this.dialog.open(AddEditPolicyComponent, {
       width: '1400px',
@@ -217,7 +217,7 @@ getRepoting(data: any): void {
     this.dialog.open(ListOfAllDriverTruckAndAnotherComponent, {
     width: '1900px',
     height: '700px',
-      data: { ChildPolicyID: data.ChildPolicyID, MarkedPolicyID: data.MarkedPolicyID }
+      data: { ChildPolicyID: data.childPolicyID, MarkedPolicyID: data.markedPolicyID }
     });
   }
 
@@ -228,7 +228,7 @@ getRepoting(data: any): void {
     this.dialog.open(ListOfDriverAnVehilceOnBindTimeComponent, {
     width: '1900px',
     height: '700px',
-      data: { ChildPolicyID: data.ChildPolicyID, MarkedPolicyID: data.MarkedPolicyID }
+      data: { ChildPolicyID: data.childPolicyID, MarkedPolicyID: data.markedPolicyID }
     });
   }
 
@@ -238,13 +238,13 @@ getRepoting(data: any): void {
     this.dialog.open(ListOfEndrosementBaseAddEditDeleteDataComponent, {
     width: '1900px',
     height: '700px',
-      data: { ChildPolicyID: data.ChildPolicyID, MarkedPolicyID: data.MarkedPolicyID }
+      data: { ChildPolicyID: data.childPolicyID, MarkedPolicyID: data.markedPolicyID }
     });
   }
   deletePolicy(data: any) {
     this.dialog.open(DeletePolicyComponent, {
       width: '400px',
-      data: { ChildPolicyID: data.ChildPolicyID }
+      data: { ChildPolicyID: data.childPolicyID }
     });
   }
 
@@ -252,7 +252,7 @@ getRepoting(data: any): void {
     this.dialog.open(ListOfRemarksForEndrosementComponent, {
       width: '500px',
       
-      data: { ChildPolicyID: data.ChildPolicyID }
+      data: { ChildPolicyID: data.childPolicyID }
     });
   }
 
@@ -277,17 +277,17 @@ getRepoting(data: any): void {
   goToEndrosement(data: any) {
 
   // Only Issue policies are clickable
-  if (data?.StageType !== 'Issue') {
+  if (data?.stageType !== 'Issue') {
     return;
   }
 
   this.clearLocalStorage();
 
-  localStorage.setItem('MarkedPolicyID', data.MarkedPolicyID);
-  localStorage.setItem('ChildPolicyID', data.ChildPolicyID);
+  localStorage.setItem('MarkedPolicyID', data.markedPolicyID);
+  localStorage.setItem('ChildPolicyID', data.childPolicyID);
   localStorage.setItem('accountId', this.AccountID);
 
-  localStorage.setItem('Description', data.Description);
+  localStorage.setItem('Description', data.description);
 
   this.router.navigate(['./endorsement/endrosementDetail']);
 }
@@ -301,7 +301,7 @@ getRepoting(data: any): void {
   }
 
   shouldHighlight(data: any): boolean {
-  return data?.IsTemporaryDelete == true && data?.Ischildpolicyexist == true;
+  return data?.isTemporaryDelete == true && data?.ischildpolicyexist == true;
 }
   goToDashboard() {
     this.router.navigate(['/dashboard/_dashboard']);

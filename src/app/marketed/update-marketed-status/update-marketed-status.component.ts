@@ -31,45 +31,61 @@ export class UpdateMarketedStatusComponent {
    
    
   }
-  upDateData(){
-    this.showConfirmButton = false;
-    this.http.upDateByPassParameter(ApiUrl.updateMarketedSatus,this.MarkedPolicyID,this.responseType).pipe().subscribe(
-      data=>{
+upDateData() {
+  this.showConfirmButton = false;
+
+  this.http.upDateByPassParameterNew(
+    ApiUrl.updateMarketedSatus,
+    this.MarkedPolicyID,
+    this.responseType
+  ).subscribe({
+    next: (data) => {
+      console.log('API RESPONSE:', data);
+
+        this.showSuccess();
+    },
+   
+  });
+}
+  // upDateData(){
+  //   this.showConfirmButton = false;
+  //   this.http.upDateByPassParameter(ApiUrl.updateMarketedSatus,this.MarkedPolicyID,this.responseType).pipe().subscribe(
+  //     data=>{
        
-        let respone = JSON.stringify(data)
-        let obj  = JSON.parse(respone)
+  //       let respone = JSON.stringify(data)
+  //       let obj  = JSON.parse(respone)
       
        
-        if(obj.Data.Response == '0'){
-          this.showConfirmButton = false;
-          this.toastr.success('Confirm', 'All Data Fill By Team' ,{
-            timeOut: 1000,
-          });
+  //       if(obj.Data.Response == '0'){
+  //         this.showConfirmButton = false;
+  //         this.toastr.success('Confirm', 'All Data Fill By Team' ,{
+  //           timeOut: 1000,
+  //         });
         
           
          
-          this.onNoClick()
-          this.changeLocation()
+  //         this.onNoClick()
+  //         this.changeLocation()
          
         
-        }
+  //       }
        
-        else{
+  //       else{
            
-          this.alertMessage = obj.Data.ErrorMessage
-          this.showSuccess()
+  //         this.alertMessage = obj.Data.ErrorMessage
+  //         this.showSuccess()
           
          
-        }
+  //       }
 
 
-      }
-    )
-  }
+  //     }
+  //   )
+  // }
 
 
   showSuccess() {
-    this.toastr.error(this.alertMessage, '' ,{
+    this.toastr.success(this.alertMessage, '' ,{
       timeOut: 1000,
     });
    

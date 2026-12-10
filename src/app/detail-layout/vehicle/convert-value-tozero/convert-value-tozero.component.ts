@@ -28,23 +28,62 @@ export class ConvertValueTozeroComponent {
 
     ngOnInit(): void {
      this.AccountID = this.data.AccountID
+    
      this.MarkedPolicyID = this.data.MarkedPolicyID
      }
 
 
-     getCovertValueToZero(){
-      this.messageSuccess = false;
-      this.http.getAllDataByTwoId(ApiUrl.valueToZeroInAl,this.AccountID,this.MarkedPolicyID).subscribe(
-        data=>{
-         
-          let response  = JSON.stringify(data)
-          let obj = JSON.parse(response)
-          this.showSuccess()
-        
-    
+    getCovertValueToZero() {
+
+  this.messageSuccess = false;
+
+  this.http
+    .getAllDataByTwoId(
+      ApiUrl.valueToZeroInAl,
+      this.AccountID,
+      this.MarkedPolicyID
+    )
+    .subscribe({
+      next: (data: any) => {
+
+        console.log('Convert To Zero API Response:', data);
+
+        if (data?.response === 0) {
+
+          console.log('Success:', data.errorMessage);
+
+          this.showSuccess();
+
+        } else {
+
+          this.messageSuccess = true;
+
+          this.toastr.error(
+            data?.errorMessage || 'Unable to convert value to zero',
+            'Error',
+            {
+              timeOut: 4000
+            }
+          );
         }
-      )
-    }
+      },
+
+      error: (error) => {
+
+        console.error('Convert To Zero API Error:', error);
+
+        this.messageSuccess = true;
+
+        this.toastr.error(
+          'Something went wrong while converting value to zero',
+          'Error',
+          {
+            timeOut: 4000
+          }
+        );
+      }
+    });
+}
     showSuccess() {
       this.toastr.success('Convert To  Zero', '' ,{
         timeOut: 3000,

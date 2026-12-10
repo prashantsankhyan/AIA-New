@@ -52,54 +52,63 @@ options = [
     this.ClaimID = this.data.ClaimID;
     
     this.deleteForm = this.fb.group({
-      ClaimID:[this.ClaimID],
-      UserName:[this.LoginUserName],
-      Reason:['',[Validators.required,]],
+      claimID:[this.ClaimID],
+      userName:[this.LoginUserName],
+      reason:['',[Validators.required,]],
      
     });
   }
 
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.deleteForm.valid){
-      this.messageSuccess = true
-      
-      return
-    }
-   
 
-   let obj = JSON.parse(JSON.stringify(this.deleteForm.value))
+onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
 
-   if(this.ClaimID){
-    obj['ClaimID'] = this.ClaimID
+  if (this.deleteForm.invalid) {
+    this.messageSuccess = true;
+    return;
   }
 
-    this.http.deleteAddQuery(ApiUrl.moveToConfirem,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-       
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-         
-        
-        }
-        else{
-          this.alertMessage = obj.Data.ErrorMessage
-          this.showSuccess();
-          this.changeLocation();
-          this.closeComponent()
-        }
-     
-       
-        console.log(obj)
-        
+  const payload: any = {
+    ...this.deleteForm.getRawValue()
+  };
+
+  if (this.ClaimID) {
+    payload.ClaimID = this.ClaimID;
+  }
+
+  this.http.deleteAddQuery(ApiUrl.moveToConfirem, payload).subscribe({
+    next: (data: any) => {
+      console.log('API RESPONSE:', data);
+
+      this.dataResponse = data.response;
+
+      if (Number(this.dataResponse) === 0) {
+        this.errorMessage = data.errorMessage;
+        this.error();
+      } else if (Number(this.dataResponse) === 1) {
+        this.alertMessage = data.errorMessage;
+        this.showSuccess();
+        this.changeLocation();
+        this.closeComponent();
+      } else {
+        this.errorMessage = data.errorMessage || 'Something went wrong.';
+        this.error();
       }
-    
-    )
-  }
+    },
+    error: (err: any) => {
+      console.error('API ERROR:', err);
+      this.errorMessage = 'Unable to process your request.';
+      this.error();
+    }
+  });
+}
+error() {
+  this.toastr.error(this.errorMessage, '' ,{
+    timeOut: 3000,
+  });
+  this.changeLocation()
+}
   
 
 

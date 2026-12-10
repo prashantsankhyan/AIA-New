@@ -1,1 +1,87 @@
 @import url(../../../css/sb-admin-2.css);
+:host {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+#wrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+#content-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+#content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.topbar {
+  min-height: 70px;
+  width: 100%;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.info-badge {
+  background: #1397d5;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.img-profile {
+  width: 35px;
+  height: 35px;
+  margin-left: 5px;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    overflow-x: auto;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .main-content {
+    overflow-x: auto;
+  }
+}

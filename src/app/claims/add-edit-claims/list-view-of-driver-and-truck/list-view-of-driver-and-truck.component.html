@@ -144,7 +144,7 @@
                 <span class="text-muted">
                   -
                   {{
-                    driver.EndorsementID === 0
+                    driver.endorsementID === 0
                       ? 'By Policy'
                       : 'By Endorsement'
                   }}
@@ -155,7 +155,7 @@
 
               <!-- NAME -->
               <td>
-                {{ driver.DriverName || '-' }}
+                {{ driver.driverName || '-' }}
               </td>
 
 
@@ -163,8 +163,8 @@
               <td>
 
                 {{
-                  driver.YearofLicenceIssued
-                    ? (driver.YearofLicenceIssued | date:'MM/dd/yyyy')
+                  driver.yearofLicenceIssued
+                    ? (driver.yearofLicenceIssued | date:'MM/dd/yyyy')
                     : '-'
                 }}
 
@@ -175,8 +175,8 @@
               <td>
 
                 {{
-                  driver.DateofBirth
-                    ? (driver.DateofBirth | date:'MM/dd/yyyy')
+                  driver.dateofBirth
+                    ? (driver.dateofBirth | date:'MM/dd/yyyy')
                     : '-'
                 }}
 
@@ -185,20 +185,20 @@
 
               <!-- STATE -->
               <td>
-                {{ driver.StateLicenced || '-' }}
+                {{ driver.stateLicenced || '-' }}
               </td>
 
 
               <!-- LICENCE NO -->
               <td>
-                {{ driver.DriverLicenceNo || '-' }}
+                {{ driver.driverLicenceNo || '-' }}
               </td>
 
 
               <!-- DATE ADDED -->
             <td>
-  <span *ngIf="driver.EnteredBy; else noEnteredDate">
-    {{ driver.EnteredBy.split('\n')[1] || '-' }}
+  <span *ngIf="driver.enteredBy; else noEnteredDate">
+    {{ driver.enteredBy.split('\n')[1] || '-' }}
   </span>
 
   <ng-template #noEnteredDate>
@@ -206,8 +206,8 @@
   </ng-template>
 </td>
 <td>
-  <span *ngIf="driver.UpdatedBy; else noUpdatedDate">
-    {{ driver.UpdatedBy.split('\n')[1] || '-' }}
+  <span *ngIf="driver.updatedBy; else noUpdatedDate">
+    {{ driver.updatedBy.split('\n')[1] || '-' }}
   </span>
 
   <ng-template #noUpdatedDate>
@@ -295,7 +295,7 @@
                 <span class="text-muted">
                   -
                   {{
-                    vehicle.EndorsementID === 0
+                    vehicle.endorsementID === 0
                       ? 'By Policy'
                       : 'By Endorsement'
                   }}
@@ -306,31 +306,31 @@
 
               <!-- TYPE -->
               <td>
-                {{ vehicle.VehicleType || '-' }}
+                {{ vehicle.vehicleType || '-' }}
               </td>
 
 
               <!-- YEAR -->
               <td>
-                {{ vehicle.Year || '-' }}
+                {{ vehicle.year || '-' }}
               </td>
 
 
               <!-- MAKE -->
               <td>
-                {{ vehicle.Make || '-' }}
+                {{ vehicle.make || '-' }}
               </td>
 
 
               <!-- MODEL -->
               <td>
-                {{ vehicle.Model || '-' }}
+                {{ vehicle.model || '-' }}
               </td>
 
 
               <!-- VIN -->
               <td>
-                {{ vehicle.VIN || vehicle.VehicleVIN || '-' }}
+                {{ vehicle.vin || vehicle.vehicleVIN || '-' }}
               </td>
 
 
@@ -338,8 +338,8 @@
               <td>
 
                 {{
-                  vehicle.Value != null
-                    ? (vehicle.Value | currency)
+                  vehicle.value != null
+                    ? (vehicle.value | currency)
                     : '-'
                 }}
 
@@ -347,14 +347,14 @@
                 <!-- ENTERED DATE -->
   <td>
     {{
-      vehicle.EnteredBy?.split('\n')[1] || '-'
+      vehicle.enteredBy?.split('\n')[1] || '-'
     }}
   </td>
 
   <!-- UPDATED DATE -->
   <td>
     {{
-      vehicle.UpdatedBy?.split('\n')[1] || '-'
+      vehicle.updatedBy?.split('\n')[1] || '-'
     }}
   </td>
 
@@ -389,7 +389,7 @@
 
     <div
       class="card mb-3"
-      *ngIf="listOfAllData?.Remarks?.length">
+      *ngIf="listOfAllData?.remarks?.length">
 
       <div class="card-header">
 
@@ -405,9 +405,9 @@
         <ul class="mb-0">
 
           <li
-            *ngFor="let remark of listOfAllData.Remarks">
+            *ngFor="let remark of listOfAllData.remarks">
 
-            {{ remark.Remarks || '-' }}
+            {{ remark.remarks || '-' }}
 
           </li>
 

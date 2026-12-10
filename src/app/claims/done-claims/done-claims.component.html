@@ -1,126 +1,229 @@
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
+
+<!-- Loading -->
+<div *ngIf="showSpiner">
+  <app-spinner></app-spinner>
 </div>
 
-<div *ngIf ="!showSpiner">
- <div class="container-fluid page-background" >
-  
-  <div class=" py-3"  style="border-top: 1px solid rgba(0, 0, 0, 0.085);">
-    
-    <div class ="row p-1">
-    <div class="col-sm-1">
-      <a href="javascript:void(0)" (click)="backToClaims()" >
- <img src="assets/back.png" width="50px" /></a>
-    </div>
+<div *ngIf="!showSpiner" class="claims-page">
 
-           <div class="col-sm-4">
-        <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.ClaimNumber" (ngModelChange)="onClaimNumberChange($event)"  />
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By Claim No</button>
-	     </div>
-        
-       </div>
-       <div class="col-sm-3">
-         <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.LineShortName" (ngModelChange)="onLineShortNameChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By Policy</button>
-	     </div>
+  <!-- Header -->
+  <div class="claims-header">
+    <div class="header-left">
+      <button class="back-btn" (click)="backToClaims()" title="Back to Claims">
+        <img src="assets/back.png" alt="Back">
+      </button>
+
+      <div>
+        <h2>Claims Management</h2>
+        <p>Manage, search and review your claims</p>
       </div>
-      <!-- <div class="col-sm-4">
-           <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.ReportedTo" (ngModelChange)="onReportedToChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By Repoted</button>
-	     </div>
-        
-      </div> -->
-      
+    </div>
+
+    <div class="header-badge">
+      <span class="status-dot"></span>
+      Claims Overview
+    </div>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-card">
+
+   
+
+    <div class="row g-1">
+
+      <!-- Claim Number -->
+      <div class="col-lg-5 col-md-6">
+        <label class="search-label">Claim Number</label>
+
+        <div class="search-input-group">
+          <span class="input-icon">🔍</span>
+
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Enter claim number..."
+            [(ngModel)]="searchCriteria.ClaimNumber"
+            (ngModelChange)="onClaimNumberChange($event)">
+        </div>
+      </div>
+
+      <!-- Policy -->
+      <div class="col-lg-5 col-md-6">
+        <label class="search-label">Policy</label>
+
+        <div class="search-input-group">
+          <span class="input-icon">📋</span>
+
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Enter policy name..."
+            [(ngModel)]="searchCriteria.LineShortName"
+            (ngModelChange)="onLineShortNameChange($event)">
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-12 d-flex align-items-end">
+        <button class="reset-btn"
+          type="button"
+          (click)="searchCriteria.ClaimNumber = ''; searchCriteria.LineShortName = ''">
+          ↻ Clear Search
+        </button>
+      </div>
 
     </div>
-  
+  </div>
 
-  
+  <!-- Table Section -->
+  <div class="claims-table-card">
 
-</div>
-  
-     <div class="scrolling mt-2" > 
-     
-       <table  class="table table-bordered" style="margin:0 auto;" >
-           <thead >
-             <tr>
-              <th>  Policy Type </th>
-              <th>Reported To</th>
-              <th>Claim Type</th>
-              <th>Driver</th>
-              <th>Truck</th>
-              <th>Trailer </th>
-              <th>Info Received</th>
-              <th> ClaimNumber</th>  
-              <th>Date of Loss</th>
-              <th >EnteredDate</th>
-              <th >EnteredBy </th>
-              <th > </th>
-              <th > </th>
-               
-               </tr>
-           </thead>
-           <tbody>
-             <tr *ngFor ="let data of listOfMoveClaim |claims:searchCriteria" (dblclick) ="getListOfAdjustors(data)">
-              <td >{{data.LineName}} /{{data.LineShortName}} </td>
-    
-      <td>{{data.ReportedTo}}</td>
-      <td>{{data.ClaimType}}</td>
-     <!-- Driver Column -->
-<td [ngStyle]="{
-  color: data.DriverName == null && data.Driver ? '#e93423' : 'rgba(15, 15, 15, 0.7)'
-}">
-  {{ data.DriverName ?? data.Driver ?? '' }}
- 
-</td>
+    <div class="table-heading">
+      <div>
+        <h4>Claims Records</h4>
+        <p>Double-click a claim to view its adjustors</p>
+      </div>
 
-<!-- Truck Column -->
-<td [ngStyle]="{
-  color: data.Truck_VIN == null && data.Truck ? '#e93423' : 'rgba(15, 15, 15, 0.7)'
-}">
-  {{ data.Truck_VIN ?? data.Truck ?? '' }}
+      <div class="records-label">
+        <span class="records-dot"></span>
+        All Records
+      </div>
+    </div>
 
-</td>
+    <div class="table-responsive">
 
-<!-- Trailer Column -->
-<td [ngStyle]="{
-  color: data.Trailer_VIN == null && data.Trailer ? '#e93423' : 'rgba(15, 15, 15, 0.7)'
-}">
-  {{ data.Trailer_VIN ?? data.Trailer ?? '' }}
- 
-</td>
+      <table class="table claims-table">
 
-      <td>{{data.InformationReceivedBy}}</td>
-      <td>{{data.ClaimNumber}}</td>
-      <td>{{data.DateofLoss |date:'MM/dd/yyyy'}}</td>
-     <td>{{data.EnteredDateTime|date:'MM/dd/yyyy'}}</td>
-     <td>{{data.EnteredBy}} </td>
-              <td   (click)="viewOfNote(data)"><a href="javascript:void(0)">{{data.DeleteReason}}</a></td>
-              <td>
-                <a  href="javascript:void(0)"  (click)="reverseClaim(data)"><img src="../../../assets/reverse.png" width="40px" height="40px"></a>
-               
-             </td>
-             
-           
-             
-            </tr>
-            
-            
-     
-          
-            
-          
-             
-           
-           
-            
-           </tbody>
-         </table>
-   </div>
-   
- 
-</div>
+        <thead>
+          <tr>
+            <th>CLAIM DETAILS</th>
+            <th>POLICY</th>
+            <th>Policy Stats</th>
+            <th>REPORTED TO</th>
+            <th>DATE OF LOSS</th>
+            <th>DRIVER</th>
+            <th>TRUCK</th>
+            <th>TRAILER</th>
+             <th>Claim Close</th>
+            <th class="text-center">NOTE</th>
+            <th class="text-center">ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let data of listOfMoveClaim | claims:searchCriteria"
+            (dblclick)="getListOfAdjustors(data)">
+
+            <!-- Claim Details -->
+            <td>
+              <div class="claim-info">
+                <span class="claim-number">{{data.claimNumber}}</span>
+                <span class="">
+                  {{data.informationReceivedBy || 'N/A'}}
+                 
+                   
+                   <br/>
+                   {{data.enteredDateTime | date: 'MM/dd/yyyy'}} - {{data.enteredBy || 'N/A'}}
+                  
+
+                  
+                </span>
+              </div>
+            </td>
+
+            <!-- Policy -->
+            <td>
+              <div class="policy-info">
+                <span class="policy-name">{{ data.lineName === 'PHYD' ? 'APD' : data.lineName }}</span>
+                <span class="">{{data.lineShortName}}</span>
+              </div>
+            </td>
+
+            <!-- Claim Type -->
+            <td>
+              <span class="claim-type">{{data.claimType || 'N/A'}}</span>
+            </td>
+
+            <!-- Reported To -->
+            <td>{{data.reportedTo || 'N/A'}}</td>
+
+            <!-- Date -->
+            <td>
+              <span class="date-text">
+                {{data.dateofLoss | date:'MM/dd/yyyy'}}
+              </span>
+            </td>
+
+            <!-- Driver -->
+            <td>
+              <span
+                [class.missing-value]="data.driverName == null && data.driver">
+                {{data.driverName || data.driver || 'N/A'}}
+              </span>
+            </td>
+
+            <!-- Truck -->
+            <td>
+              <span
+                [class.missing-value]="data.truck_VIN == null && data.truck">
+                {{data.truck_VIN || data.truck || 'N/A'}}
+              </span>
+            </td>
+
+            <!-- Trailer -->
+            <td>
+              <span
+                [class.missing-value]="data.trailer_VIN == null && data.trailer">
+                {{data.trailer_VIN || data.trailer || 'N/A'}}
+              </span>
+            </td>
+            <td>
+               {{data.deletedTimeStamp | date:'MM/dd/yyyy'}}<br/>
+               <span style="text-align: center;">{{data.updatedBy}}</span>
+            </td>
+
+            <!-- Note -->
+            <td class="text-center">
+              <button
+                type="button"
+                class="action-btn note-btn"
+                (click)="viewOfNote(data); $event.stopPropagation()"
+                title="View Note">
+                <span>📝</span>
+                Note
+              </button>
+            </td>
+
+            <!-- Reverse -->
+            <td class="text-center">
+              <button
+                type="button"
+                class="action-btn reverse-btn"
+                (click)="reverseClaim(data); $event.stopPropagation()"
+                title="Reverse Claim">
+                <img src="../../../assets/reverse.png" alt="Reverse">
+              </button>
+            </td>
+
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="(listOfMoveClaim | claims:searchCriteria)?.length === 0">
+            <td colspan="10">
+              <div class="empty-state">
+                <div class="empty-icon">📂</div>
+                <h5>No Claims Found</h5>
+                <p>There are no claims matching your search.</p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
 </div>

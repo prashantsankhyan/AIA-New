@@ -31,33 +31,47 @@ export class DeleteMarketedComponent {
    
    
   }
-  deleteData(){
-    this.http.deleteById(ApiUrl.deleteMarkedPolicy,this.MarkedPolicyID).pipe().subscribe(
-      data=>{
-        let respone = JSON.stringify(data)
-        let obj  = JSON.parse(respone)
-      
-       
-        if(obj.Data.Response == '0'){
-          this.showError()
-        }
-       
-        else{
-          this.hideSaveButton = !this.hideSaveButton;
-        
-         
-          this.alertMessage = obj.Data.ErrorMessage;
-         
-        
-          this.showSuccess()
-           window.location.reload();
-         
-        }
+ 
+deleteData() {
 
+  this.http.deleteById(
+    ApiUrl.deleteMarkedPolicy,
+    this.MarkedPolicyID
+  ).subscribe({
+
+    next: (data: any) => {
+
+      console.log('DELETE API RESPONSE:', data);
+
+      if (data.response === 0 || data.response === '0') {
+
+        this.showError();
+        this.alertMessage = data.errorMessage;
+
+      } else {
+
+        this.hideSaveButton = !this.hideSaveButton;
+
+        this.alertMessage = data.errorMessage;
+
+        this.showSuccess();
+
+        window.location.reload();
 
       }
-    )
-  }
+
+    },
+
+    error: (err: any) => {
+
+      console.error('DELETE API ERROR:', err);
+
+    }
+
+  });
+
+}
+
 
 
   showSuccess() {

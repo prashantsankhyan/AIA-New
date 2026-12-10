@@ -1,98 +1,140 @@
-<div class="container-fluid">
-  
- <div class="card mt-2">
-  <div  class="card-header" style="background-color: #17a0bc; color: white;">
-      <a href="javascript:void(0)" style=" color: white;text-decoration: dashed;" > Add Endorsement </a>  
+<div class="container-fluid endorsement-dialog">
+
+  <!-- Header -->
+  <div class="card mt-2 mb-3">
+    <div class="card-header endorsement-header">
+      {{ ID == undefined ? 'Add' : 'Update' }} Endorsement
     </div>
-</div>
-
-<mat-dialog-content class="mat-typography">
-  <form [formGroup]="addEndorsementForm">
-
-    <div class="row">
-        <div class="col-sm-12">
-         <div class="form-floating mb-2">
-           <input type="text" class="form-control mt-1"id="floatingEffectiveDateChange" placeholder="EffectiveDateChange" formControlName ='EffectiveDateChange' bsDatepicker  [ngClass]= "{ 'is-invalid': submit && f['EffectiveDateChange'].errors }">
-           <div *ngIf ="submit && f['EffectiveDateChange'].errors" class="invalid-feedback">
-               <div *ngIf ="f['EffectiveDateChange'].errors">EffectiveDateChange  is required</div>
-               </div>  
-               <label for ="floatingEffectiveDateChange">Effective date Change</label>
-         </div>
-           
-           
-        </div>
-        <div class="col-sm-12">
-         <div class="form-floating mb-2">
-           <select class="form-select formControl "id="floatingEndorsementType" aria-label="Default select example" formControlName ='EndorsementType'  [ngClass]= "{ 'is-invalid': submit && f['EndorsementType'].errors }" >
-             <option hidden value="" disabled selected  > Select Type </option>
-             <option  value="Driver">Driver</option>
-             <option  value="Truck">Truck</option>
-             <option  value="Trailer">Trailer</option>
-             <option  value="Other">Other</option>
-             
-             
-           </select>
-           <div *ngIf ="submit && f['EndorsementType'].errors" class="invalid-feedback">
-             <div *ngIf ="f['EndorsementType'].errors">Select Tyoe  is required</div>
-             </div>  
-             <label for="floatingEndorsementType">Select Type</label> 
-         </div>
-          
-           
-        </div>
-             <div class="col-sm-12 ">
-               <div class="form-floating mb-2">
-               
-                 <textarea class="form-control"id="floatingDescription" style="height: 120px"formControlName ='Description' placeholder="Description" [ngClass]= "{ 'is-invalid': submit && f['Description'].errors }" rows="3"></textarea>
-               
-                 <div *ngIf ="submit && f['Description'].errors" class="invalid-feedback">
-                    <div *ngIf ="f['Description'].errors">Description  is required</div>
-                    </div> 
-                    <label for ="floatingDescription">Description</label>
-               </div>
-                  
-                </div>
-             <div class="col-sm-12">
-               <div class="form-floating mb-2">
-                 <select class="form-select formControl mt-1" id="floatingCode"  aria-label="Default select example" formControlName ='Code'  [ngClass]= "{ 'is-invalid': submit && f['Code'].errors }" >
-                   <option hidden value="" disabled selected  > Select Code </option>
-                   <option  value="CHGE">CHGE</option>
-                   
-                   
-                 </select>
-                 <div *ngIf ="submit && f['Code'].errors" class="invalid-feedback">
-                   <div *ngIf ="f['Code'].errors">Code  is required</div>
-                   </div> 
-                   <label for="floatingCode">Code</label>
-               </div>
-                
-                   
-             </div>
-            
-             
-    </div>
-        
-
-
-
-   </form>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-
-  <div style="text-align: right;" class="mt-2">
-    <div  *ngIf ="messageSuccess">
-     <div  *ngIf ="messageSuccess">
-       <a href="javascript:void(0)"  (click)="onSubmit();" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm me-2"><i class="fas fa-check fa-sm text-white-50"></i>{{ID == undefined? ' Add':'Edit'}} Endrosement</a>
-       <a href="javascript:void(0)"  class="d-none d-sm-inline-block btn btn-sm btn-danger shadow-sm"  mat-dialog-close><i class="fas fa-times fa-sm text-white-50"></i> Cancel</a>
-     
-     </div>
-      </div>
   </div>
-</mat-dialog-actions>
 
-   
- 
+  <mat-dialog-content class="mat-typography">
+    <form [formGroup]="addEndorsementForm">
+
+      <div class="row">
+
+        <!-- Effective Date -->
+        <div class="col-sm-12">
+          <div class="form-floating mb-3">
+            <input
+              type="text"
+              class="form-control"
+              id="floatingEffectiveDateChange"
+              placeholder="Effective Date Change"
+              formControlName="EffectiveDateChange"
+              bsDatepicker
+              [ngClass]="{
+                'is-invalid': submit && f['EffectiveDateChange'].errors
+              }">
+
+            <label for="floatingEffectiveDateChange">
+              Effective Date Change
+            </label>
+
+            <div *ngIf="submit && f['EffectiveDateChange'].errors"
+                 class="invalid-feedback">
+              Effective date is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Endorsement Type -->
+        <div class="col-sm-12">
+          <div class="form-floating mb-3">
+            <select
+              class="form-select"
+              id="floatingEndorsementType"
+              formControlName="EndorsementType"
+              [ngClass]="{
+                'is-invalid': submit && f['EndorsementType'].errors
+              }">
+
+              <option value="" disabled>Select Type</option>
+              <option value="Driver">Driver</option>
+              <option value="Truck">Truck</option>
+              <option value="Trailer">Trailer</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="floatingEndorsementType">Endorsement Type</label>
+
+            <div *ngIf="submit && f['EndorsementType'].errors"
+                 class="invalid-feedback">
+              Please select endorsement type
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="col-sm-12">
+          <div class="form-floating mb-3">
+            <textarea
+              class="form-control"
+              id="floatingDescription"
+              style="height: 110px"
+              formControlName="Description"
+              placeholder="Description"
+              [ngClass]="{
+                'is-invalid': submit && f['Description'].errors
+              }">
+            </textarea>
+
+            <label for="floatingDescription">Description</label>
+
+            <div *ngIf="submit && f['Description'].errors"
+                 class="invalid-feedback">
+              Description is required
+            </div>
+          </div>
+        </div>
+
+        <!-- Code -->
+        <div class="col-sm-12">
+          <div class="form-floating mb-2">
+            <select
+              class="form-select"
+              id="floatingCode"
+              formControlName="Code"
+              [ngClass]="{
+                'is-invalid': submit && f['Code'].errors
+              }">
+
+              <option value="" disabled>Select Code</option>
+              <option value="CHGE">CHGE</option>
+            </select>
+
+            <label for="floatingCode">Code</label>
+
+            <div *ngIf="submit && f['Code'].errors"
+                 class="invalid-feedback">
+              Code is required
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <!-- Footer Buttons -->
+  <mat-dialog-actions align="end" class="endorsement-actions">
+
+    <button
+  *ngIf="messageSuccess"
+  type="button"
+  class="btn btn-sm save-btn"
+  (click)="onSubmit()">
+  <i class="fa fa-check me-1"></i>
+  {{ ID == undefined ? 'Add Endorsement' : 'Update Endorsement' }}
+</button>
+
+    <button
+      type="button"
+      class="btn btn-light btn-sm cancel-btn"
+      mat-dialog-close>
+      <i class="fa fa-times me-1"></i>
+      Cancel
+    </button>
+
+  </mat-dialog-actions>
 
 </div>
-
-

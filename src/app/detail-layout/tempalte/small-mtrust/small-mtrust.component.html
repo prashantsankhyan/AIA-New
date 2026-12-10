@@ -8,7 +8,7 @@
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
         <label *ngFor="let driver of driverDetails; let i = index" style="white-space: nowrap;">
          <input type="checkbox" [(ngModel)]="driver.selected" />
-         {{ i + 1 }} {{ driver.DriverName }} - {{driver.AuthType}}
+         {{ i + 1 }} {{ driver.driverName }} - {{driver.authType}}
          </label>
      </div>
       <div style="margin-top: 10px;">
@@ -19,10 +19,10 @@
 
     </div>
 
-    <a>Garaging Address  - <span style="background-color: blue;color: white;">{{listOfData?.GaragingAddress}}</span></a>
-<a>Garaging City -<span style="background-color: blue;color: white;">{{listOfData?.GaragingCity}}</span></a>
-<a>Garaging Stae -<span style="background-color: blue;color: white;">{{listOfData?.GaragingState}}</span></a>
-<a>Garaging Pin Code <span style="background-color: blue;color: white;">{{listOfData?.GaragingPinCode}}</span></a>
+    <a>Garaging Address  - <span style="background-color: blue;color: white;">{{listOfData?.garagingAddress}}</span></a>
+<a>Garaging City -<span style="background-color: blue;color: white;">{{listOfData?.garagingCity}}</span></a>
+<a>Garaging Stae -<span style="background-color: blue;color: white;">{{listOfData?.garagingState}}</span></a>
+<a>Garaging Pin Code <span style="background-color: blue;color: white;">{{listOfData?.garagingPinCode}}</span></a>
     </div>
   
 
@@ -57,7 +57,7 @@
          </div>
          <div class="col-sm-8" style="text-align: right;">
           <p style="margin-left: 40px;"class="textColor">Desired effective date:<span>  
-           <input type="text" style="border: none; border-bottom: 1px solid #000; text-align: center;width: 100px;"[value]="listOfData.EffectiveDate"></span></p>
+           <input type="text" style="border: none; border-bottom: 1px solid #000; text-align: center;width: 100px;"[value]="listOfData.effectiveDate"></span></p>
          </div>
        
         </div>
@@ -121,45 +121,45 @@
            
             <div class="col-sm-7">
              <p class="textColor"> Insured  Name: <span>  
-              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;font-size: 12px;text-align: center;" [value]="listOfData?.AccountName"></span></p>
+              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;font-size: 12px;text-align: center;" [value]="listOfData?.accountName"></span></p>
             </div>
            
             <div class="col-sm-5" >
              <p class="textColor">Garage Location:<span>  
-              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 220px;font-size: 12px;text-align: center;"[value]="listOfData?.Description"></span></p>
+              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 220px;font-size: 12px;text-align: center;"[value]="listOfData?.description"></span></p>
             </div>
             
          
           
             <div class="col-sm-6">
              <p  class="textColor"> City: <span>  
-              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;text-align: center;"[value]="listOfData?.City"></span></p>
+              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;text-align: center;"[value]="listOfData?.city"></span></p>
             </div>
             <div class="col-sm-3" >
              <p class="textColor">State: <span>  
-              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 100px;text-align: center;"[value]="listOfData?.State"></span></p>
+              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 100px;text-align: center;"[value]="listOfData?.state"></span></p>
             </div>
             <div class="col-sm-3" >
              <p class="textColor">Zip Code: <span>  
-              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 90px;text-align: center;"[value]="listOfData?.ZIP"></span></p>
+              <input type="text" style="border: none; border-bottom: 1px solid #000;width: 90px;text-align: center;"[value]="listOfData?.zip"></span></p>
             </div>
            
            <div class="col-sm-7">
             <p  class="textColor"> Phone: <span>  
-             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;text-align: center;"[value]="listOfData?.PhoneNumber"></span></p>
+             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 300px;text-align: center;"[value]="listOfData?.phoneNumber"></span></p>
            </div>
            <div class="col-sm-5">
             <p  class="textColor"> Insured FEIN or SSN: <span>  
-             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 100px;text-align: center;" [value]="listOfData?.AccountIdentificationDetail?.[0]?.IdentificationNumber"></span></p>
+             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 100px;text-align: center;" [value]="listOfData?.accountIdentificationDetail?.[0]?.identificationNumber"></span></p>
            </div>
          
            <div class="col-sm-6">
             <p  class="textColor">ICC#/MC#: <span>  
-             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 200px;text-align: center;" [value] = "listOfData?.MC"></span></p>
+             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 200px;text-align: center;" [value] = "listOfData?.mc"></span></p>
            </div>
            <div class="col-sm-6">
             <p  class="textColor">US DOT #: <span>  
-             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 200px;text-align: center;"[value]="listOfData?.LookUpCode"></span></p>
+             <input type="text" style="border: none; border-bottom: 1px solid #000;width: 200px;text-align: center;"[value]="listOfData?.lookUpCode"></span></p>
            </div>
            
          
@@ -361,12 +361,12 @@
             <div class="col-sm-3">
               <p  ><span style='font-size:
                 8.5pt;color:black'>Dry van: </span>   <input type="text" style="border: none; border-bottom: 1px solid #000;width: 80px;font-size:
-                8.5pt;text-align: center;" value="{{ listOfData?.OperationType === 'Dry' ? '100' : '' }}">%</p>
+                8.5pt;text-align: center;" value="{{ listOfData?.operationType === 'Dry' ? '100' : '' }}">%</p>
             </div>
             <div class="col-sm-3">
               <p  ><span style='font-size:
                 8.5pt;color:black'>Refrigerated: </span>    <input type="text" style="border: none; border-bottom: 1px solid #000;width: 80px;font-size:
-                8.5pt;text-align: center;" value="{{ listOfData?.OperationType === 'Reefer' ? '100' : '0' }}">   %</p>
+                8.5pt;text-align: center;" value="{{ listOfData?.operationType === 'Reefer' ? '100' : '0' }}">   %</p>
             </div>
             <div class="col-sm-3">
               <p  ><span style='font-size:
@@ -430,13 +430,13 @@
              </thead>
              <tbody>
                <tr *ngFor="let data of visibleVehicleRows; let i = index" (dblclick)="hideRowByData(data)">
-                 <td style="font-size: small;">{{data.Year}}</td>
-                 <td style="font-size: small;">{{data.Make}}</td>
+                 <td style="font-size: small;">{{data.year}}</td>
+                 <td style="font-size: small;">{{data.make}}</td>
                  <td style="font-size: small;">☐ Yes ☐ No</td>
-                 <td style="font-size:small;">{{data.BodyType}}</td>
-                 <td style="font-size: small;">{{data.VIN}}</td>
+                 <td style="font-size:small;">{{data.bodyType}}</td>
+                 <td style="font-size: small;">{{data.vin}}</td>
                  <td style="font-size: small;">
-                  {{data.Value | currency:'USD':'symbol'}}
+                  {{data.value | currency:'USD':'symbol'}}
                
                  </td>
                  
@@ -471,12 +471,12 @@
              </thead>
              <tbody>
                <tr *ngFor ="let data of fixedDriverRows">
-                 <td style="font-size: small;">{{data.DriverName}}</td>
-                 <td style="font-size: small;">{{data.StateLicenced}}</td>
-                 <td style="font-size: small;">{{data.DateofBirth | date:'MM/dd/yyyy'}}</td>
-                 <td style="font-size: small;">{{data.Experience}}</td>
-                 <td style="font-size: small;">{{data.DriverLicenceNo}}</td>
-                 <td style="font-size: small;">{{data.DriverType}}</td>
+                 <td style="font-size: small;">{{data.driverName}}</td>
+                 <td style="font-size: small;">{{data.stateLicenced}}</td>
+                 <td style="font-size: small;">{{data.dateofBirth | date:'MM/dd/yyyy'}}</td>
+                 <td style="font-size: small;">{{data.experience}}</td>
+                 <td style="font-size: small;">{{data.driverLicenceNo}}</td>
+                 <td style="font-size: small;">{{data.driverType}}</td>
                </tr>
              
              </tbody>
@@ -579,15 +579,15 @@
                </thead>
                <tbody >
                  <ng-container *ngFor="let data of listOfCommodity">
-                   <tr *ngIf="data.Type || data.Total || data.MaxValue || data.AvgValue">
-                     <td style="width: 30%;font-size: small;">{{ data.Type }}</td>
+                   <tr *ngIf="data.type || data.total || data.maxValue || data.avgValue">
+                     <td style="width: 30%;font-size: small;">{{ data.type }}</td>
                      <td style="width: 20%;font-size: small;">
 
                       {{
-                        data?.Total
-                          ? (data.Total.toString().includes('$')
-                              ? data.Total
-                              :data.Total + '%'  )
+                        data?.total
+                          ? (data.total.toString().includes('$')
+                              ? data.total
+                              :data.total + '%'  )
                           : ''
                       }}
                      </td>
@@ -595,10 +595,10 @@
                       
                       <!-- {{ data.MaxValue | currency:'USD':'symbol':'1.0-0' }} -->
                       {{ 
-                        data?.MaxValue 
-                          ? (data.MaxValue.toString().includes('$') 
-                              ? data.MaxValue 
-                              : '$' + (+data.MaxValue).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) 
+                        data?.maxValue 
+                          ? (data.maxValue.toString().includes('$') 
+                              ? data.maxValue 
+                              : '$' + (+data.maxValue).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) 
                           : '' 
                       }}
                      
@@ -607,10 +607,10 @@
                       <!-- {{ data.AvgValue | currency:'USD':'symbol':'1.0-0' }} -->
 
                       {{ 
-                        data?.AvgValue 
-                          ? (data.AvgValue.toString().includes('$') 
-                              ? data.AvgValue 
-                              : '$' + (+data.AvgValue).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) 
+                        data?.avgValue 
+                          ? (data.avgValue.toString().includes('$') 
+                              ? data.avgValue 
+                              : '$' + (+data.avgValue).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) 
                           : '' 
                       }}
                      </td>

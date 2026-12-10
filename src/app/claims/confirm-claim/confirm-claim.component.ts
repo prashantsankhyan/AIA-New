@@ -42,55 +42,65 @@ export class ConfirmClaimComponent {
     this.data;
     this.ClaimID = this.data.ClaimID;
     this.confirmForm = this.fb.group({
-      ClaimID:[this.ClaimID],
-      UserName:[this.userPermission],
+      claimID:[this.ClaimID],
+      userName:[this.userPermission],
      
      
     });
   }
 
   onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.confirmForm.valid){
-      this.messageSuccess = true
-      
-      return
-    }
-   
+  this.submit = true;
+  this.messageSuccess = false;
 
-   let obj = JSON.parse(JSON.stringify(this.confirmForm.value))
-
-   if(this.ClaimID){
-    obj['ClaimID'] = this.ClaimID
+  if (this.confirmForm.invalid) {
+    this.messageSuccess = true;
+    return;
   }
 
-    this.http.addEditData(ApiUrl.confirmClaim,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-       
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-         
-        
-        }
-        else{
-          this.alertMessage = obj.Data.ErrorMessage;
-          
-          this.showSuccess();
-          this.changeLocation();
-          this.closeComponent()
-        }
-     
-       
-        console.log(obj)
-        
+  const payload: any = {
+    ...this.confirmForm.getRawValue()
+  };
+
+  if (this.ClaimID) {
+    payload.ClaimID = this.ClaimID;
+  }
+
+  this.http.addEditData(ApiUrl.confirmClaim, payload).subscribe({
+    next: (data: any) => {
+      console.log('CONFIRM CLAIM API RESPONSE:', data);
+
+      this.dataResponse = data.response;
+
+      if (Number(this.dataResponse) === 0) {
+        this.errorMessage = data.errorMessage;
+        this.showSuccess();
+        return;
       }
-    
-    )
-  }
+
+      if (Number(this.dataResponse) === 1) {
+        this.alertMessage = data.errorMessage;
+        this.showSuccess();
+        this.changeLocation();
+        this.closeComponent();
+        return;
+      }
+
+      this.errorMessage = data.errorMessage || 'Something went wrong.';
+      this.showSuccess();
+    },
+
+    error: (err: any) => {
+      console.error('CONFIRM CLAIM API ERROR:', err);
+
+      this.errorMessage =
+        err?.error?.errorMessage ||
+        'Unable to confirm claim.';
+
+      this.showSuccess();
+    }
+  });
+}
 
  
 

@@ -13,7 +13,7 @@ import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { AllApiService } from '../../../_service/all-api.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../../../_core/apiUrl';
-
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-replace-all-vehicle',
@@ -32,6 +32,7 @@ export class ReplaceAllVehicleComponent {
   EndorsementID:any;
   ChildPolicyID:any;
   IsChildPolicyExist:any;
+myFile: File[] = [];
   alertMessage =''
   FileDisplay!: string | ArrayBuffer;
   files: any;
@@ -42,7 +43,7 @@ export class ReplaceAllVehicleComponent {
    userPermission:any;
    name =''
    detail =''
-   myFile:string [] =[]
+   
    userName:any;
   constructor(@Inject(MAT_DIALOG_DATA) public data:any ,private fb: FormBuilder,private http:AllApiService ,private cRouter:ActivatedRoute, private router:Router,private toastr: ToastrService,public dialogRef: MatDialogRef<ReplaceAllVehicleComponent>) { }
 
@@ -127,48 +128,71 @@ export class ReplaceAllVehicleComponent {
 
 
 
-    private _addProduct(productData: FormData): void {
-     
-      
-      
-       this.http.addEditFormData(ApiUrl.addVechileReplace,productData).pipe().subscribe(
-        data => {
-          this.showFiv = false
-          this.changeLocation()
-        
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-    
-         this.showSuccess();
-         this.onNoClick1()
-      
+ private _addProduct(productData: FormData): void {
+
+  this.http
+    .addEditFormDataTextNew(ApiUrl.addVechileReplace, productData)
+    .subscribe({
+      next: (data: string) => {
+
+        console.log('Replace Vehicle API Response:', data);
+
+        this.showFiv = false;
+
+        this.showSuccess();
+
+        this.onNoClick1();
+
+        this.changeLocation();
       },
-       
-      );
-  }
+
+      error: (error: any) =>  {
+
+        console.error('Replace Vehicle API Error:', error);
+
+        this.showFiv = true;
+
+        this.toastr.error(
+          error?.error || 'Excel upload failed',
+          'Upload Error',
+          {
+            timeOut: 4000
+          }
+        );
+      }
+    });
+}
 
   
-  onFileUpload(event:any): void {
-    this.showFiv = true
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
-    }
-    // if (this.files) {
-    //   this.addEditAttachmentForm.patchValue({ abc: this.files });
-    //   this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    //   const fileReader = new FileReader();
-    //   fileReader.onload = () => {
-    //     this.FileDisplay =fileReader.result!;
-    //   };
-    //   fileReader.readAsDataURL(this.files);
-    // }
-    console.log("filer", this.myFile)
+ onFileUpload(event: any): void {
 
-    this.detail  = this.files.name
-  }
+  this.showFiv = true;
+
+  const selectedFiles = Array.from(event.target.files) as File[];
+
+  selectedFiles.forEach(file => {
+
+    const exists = this.myFile.some(
+      existingFile => existingFile.name === file.name &&
+      existingFile.size === file.size
+    );
+
+    if (!exists) {
+      this.myFile.push(file);
+    }
+
+  });
+
+  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+
+  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+
+  this.detail = this.myFile.map(file => file.name).join(', ');
+
+  console.log('Selected Files:', this.myFile);
+
+  event.target.value = '';
+}
 
 
   
@@ -183,7 +207,16 @@ export class ReplaceAllVehicleComponent {
   } 
 
 
+removeFile(index: number): void {
 
+  this.myFile.splice(index, 1);
+
+  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+
+  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+
+  this.detail = this.myFile.map(file => file.name).join(', ');
+}
 
   get f() {
     return this.addExcelForm.controls; }

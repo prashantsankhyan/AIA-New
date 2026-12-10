@@ -1,234 +1,883 @@
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
+<!-- <div class="container-fluid">
+<div *ngIf="showSpiner">
+  <app-spinner></app-spinner>
 </div>
-<div *ngIf ="!showSpiner">
- <div class="container-fluid page-background" >
+</div>
+
+
+<div *ngIf="!showSpiner" >
+
+
  
-  <div class ="row mt-2" >
-       <div class="col-sm-4">
-        <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.ClaimNumber" (ngModelChange)="onClaimNumberChange($event)"  />
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍Claim No</button>
-	     </div>
-        
-       </div>
-       <div class="col-sm-4">
-         <div class="container__item">
-			  <input
-      type="text"
-      class="form__field"
-      [(ngModel)]="searchCriteria.ChildPolicyName"
-      (ngModelChange)="onChildPolicyDescriptionChange($event)" />
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By Policy</button>
-	     </div>
-      </div>
-      <div class="col-sm-4">
-           <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.Truck_VIN" (ngModelChange)="onChildPolicyTrcukVin($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By Vin</button>
-	     </div>
-        
-      </div>
+
+  <div class="dashboard-content">
+
+  
+
+   
+
+ 
+    <div class="dashboard-grid">
+
      
-    
-         <div class="col-sm-8 mt-2" >
-        <div class="row">
-  <div class="col-sm-3 mb-3" *ngFor="let data of listOfPolicy" >
-    <div class="policy-card">
-      <div class="policy-header" (click) ="viewRemkarsByChiledPolciy(data)">
-        {{ data.LineName }}/{{ data.LineShortName }}
-      </div>
+      <div class="main-panel">
 
-      <div class="policy-body" (click)="viewTruckAndDriver(data)">
-        <div class="policy-name">
-          {{ data.ChildPolicyName }}
+     
+        <div class="section-card search-card">
+
+         
+
+          <div class="search-grid">
+
+            <div class="search-field">
+              <label>Claim Number</label>
+              <div class="search-input">
+                <span>⌕</span>
+                <input
+                  type="text"
+                  placeholder="Enter claim number"
+                  [(ngModel)]="searchCriteria.ClaimNumber"
+                  (ngModelChange)="onClaimNumberChange($event)">
+              </div>
+            </div>
+
+            <div class="search-field">
+              <label>Policy Name</label>
+              <div class="search-input">
+                <span>▤</span>
+                <input
+                  type="text"
+                  placeholder="Search policy"
+                  [(ngModel)]="searchCriteria.ChildPolicyName"
+                  (ngModelChange)="onChildPolicyDescriptionChange($event)">
+              </div>
+            </div>
+
+            <div class="search-field">
+              <label>Truck VIN</label>
+              <div class="search-input">
+                <span>⌕</span>
+                <input
+                  type="text"
+                  placeholder="Enter VIN"
+                  [(ngModel)]="searchCriteria.Truck_VIN"
+                  (ngModelChange)="onChildPolicyTrcukVin($event)">
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <div class="policy-date">
-          <i class="fas fa-calendar-alt"></i>
-          {{ data.Effective | date:'MM/dd/yyyy' }}
-          -
-          {{ data.Expiration | date:'MM/dd/yyyy' }}
-        </div>
-         <div class="policy-date">
+      
 
-            <i>CR</i>
-          
-          {{data.IssuingCompanyName}} <br/>
-           <i>BR</i>
-          {{data.BrokerName}}
-        </div>
-      </div>
+       
+        <div class="section-card claims-section">
+
+          <div class="section-heading claims-heading">
+            <div>
+              <h3>Recent Claims</h3>
+              <p>View  {{ (allList | claims:searchCriteria)?.length || 0 }} Records</p>
+            </div>
+
+            <div class="table-actions">
+              <button class="light-button"
+                      (click)="getListOfDoneClaims()">
+                ✓ Closed Claims
+              </button>
+
+              <button class="light-button"
+                      (click)="goForListOfAttachemtn()">
+                ↥ Attachments
+              </button>
+
+              <button class="primary-small"
+                      (click)="addEditClaims($event)">
+                ＋ Add Claim
+              </button>
+            </div>
+          </div>
+
+         
+
+
+ 
+
+  <div class="claims-table-scroll">
+
+    <table class="claims-table">
+
+      <thead>
+        <tr>
+          <th>Claim Number</th>
+          <th>Policy</th>
+          <th>Claim Type</th>
+          <th>Reported To</th>
+          <th>Date Of Loss</th>
+          <th>Driver</th>
+          <th>Truck</th>
+           <th>Trailer</th>
+         
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr
+          *ngFor="let data of allList | claims:searchCriteria"
+          class="claim-row"
+          (dblclick)="getListOfAdjustors(data)"
+          [matTooltip]="data.DeleteReason || ''"
+          matTooltipPosition="above"
+          [matTooltipDisabled]="!data.DeleteReason"
+          [class.qa-pending-row]="data.IsQADone === false">
+
+        
+<td>
+  <div >
+
+    <div>
+      <span
+        class="claim-number"
+        [matMenuTriggerFor]="menu"  [class.qa-done]="!data.IsQADone">
+        {{ data.ClaimNumber?.trim() || 'Missing' }}
+      </span>
+
+      <small>{{ data.InformationReceivedBy }}</small>
+       <small>{{ data.EnteredBy }}</small>
     </div>
+
+    <mat-menu #menu="matMenu" class="claim-action-menu">
+
+      <button mat-menu-item *ngIf="data.IsQADone === false" (click)="addEditClaims(data)">
+        <img src="assets/edit1.png" class="menu-icon">
+        Edit Claim
+      </button>
+
+      <button mat-menu-item *ngIf="data.IsQADone === false" (click)="confirmClaim(data)">
+        <img src="assets/confirm.png" class="menu-icon">
+        Confirm Claim
+      </button>
+
+      <button mat-menu-item (click)="addEditNote(data)">
+        <img src="assets/note.png" class="menu-icon">
+        Add Note
+      </button>
+
+      <button mat-menu-item (click)="viewOfNote(data)">
+        <img src="assets/viewNote.png" class="menu-icon">
+        View Notes
+      </button>
+
+      <button mat-menu-item (click)="doneIt(data)">
+        <img src="assets/done.png" class="menu-icon">
+        Claim Close
+      </button>
+
+      <button mat-menu-item (click)="lossNoticeClaim(data)">
+        📄 Loss Notice
+      </button>
+
+    </mat-menu>
+
   </div>
-</div>
-        
-        
+</td>
+
+
        
+          <td>
+            <strong>{{ data.LineName }} / {{ data.LineShortName }}</strong>
+            <small>{{ data.ChildPolicyDescription }}</small>
+          </td>
+
+      
+          <td>
+            <span class="claim-type">
+              {{ data.ClaimType || 'N/A' }}
+            </span>
+          </td>
+
          
+          <td>{{ data.ReportedTo || 'N/A' }}</td>
+
+     
+          <td>{{ data.DateofLoss | date:'MM/dd/yyyy' }}</td>
+
+          <td>
+            <span [class.missing-value]="data.DriverName == null && data.Driver">
+              {{ data.DriverName || data.Driver || 'N/A' }}
+            </span>
+          </td>
+
        
-      
-        </div>
-        <div class="col-sm-4 mt-2 " style="text-align: right;">
-           <button type="button" class="btn btn--primary  uppercase"(click)="getListOfDoneClaims()" style="margin-right: 2px;background-color: #dc3545;color: white">📌 List of Closed Claims  </button>
-                <button type="button" class="btn btn--primary  uppercase" style="margin-right: 2px;background-color: #fd7e14;"(click) ="goForListOfAttachemtn()">📎 Add Attachment </button>
-                <button type="button" class="btn btn--primary  uppercase" (click)="addEditClaims($event)"  style="background-color: #198754;color: white;">🧾 Add Claims </button>
-      
+          <td>
+            <span [class.missing-value]="data.Truck_VIN == null && data.Truck">
+              {{ data.Truck_VIN || data.Truck || 'N/A' }}
+            </span>
+          </td>
+           <td>
+            <span [class.missing-value]="data.Trailer_VIN == null && data.Trailer">
+              {{ data.Trailer_VIN || data.Trailer || 'N/A' }}
+            </span>
+          </td>
           
-            
+
+          
+
+      
+          <td class="hover-details-cell">
+
+            <div class="claim-hover-card">
+
+              <div class="hover-card-header">
+                <div>
+                  <strong>Claim Details</strong>
+                  <small>{{ data.ClaimNumber || 'Missing Claim Number' }}</small>
+                </div>
+
+                <span class="hover-status"
+                      [class.qa-pending]="!data.IsQADone">
+                  {{ data.IsQADone ? 'QA Completed' : 'QA Pending' }}
+                </span>
+              </div>
+
+              <div class="hover-details-grid">
+
+                <div>
+                  <label>Policy Name</label>
+                  <strong>{{ data.ChildPolicyName || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Policy Type</label>
+                  <strong>{{ data.LineName }} / {{ data.LineShortName }}</strong>
+                </div>
+
+                <div>
+                  <label>Effective Date</label>
+                  <strong>{{ data.Effective | date:'MM/dd/yyyy' }}</strong>
+                </div>
+
+                <div>
+                  <label>Expiration Date</label>
+                  <strong>{{ data.Expiration | date:'MM/dd/yyyy' }}</strong>
+                </div>
+
+                <div>
+                  <label>Driver</label>
+                  <strong>{{ data.DriverName || data.Driver || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Truck VIN</label>
+                  <strong>{{ data.Truck_VIN || data.Truck || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Trailer VIN</label>
+                  <strong>{{ data.Trailer_VIN || data.Trailer || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Reported To</label>
+                  <strong>{{ data.ReportedTo || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Issuing Company</label>
+                  <strong>{{ data.IssuingCompanyName || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Broker</label>
+                  <strong>{{ data.BrokerName || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Entered By</label>
+                  <strong>{{ data.EnteredBy || 'N/A' }}</strong>
+                </div>
+
+                <div>
+                  <label>Entered Date</label>
+                  <strong>{{ data.EnteredDateTime | date:'MM/dd/yyyy' }}</strong>
+                </div>
+
+                <div>
+                  <label>Information Received By</label>
+                  <strong>{{ data.InformationReceivedBy || 'N/A' }}</strong>
+                </div>
+
+              </div>
+
+              <div class="hover-delete-reason" *ngIf="data.DeleteReason">
+                <strong>Delete Reason:</strong>
+                {{ data.DeleteReason }}
+              </div>
+
+              <div class="hover-footer">
+                Double-click this row to view adjustors
+              </div>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="(allList | claims:searchCriteria)?.length === 0">
+          <td colspan="8" class="no-records">
+            No claims found
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
 
         </div>
-     
-     
-       
-    
+
       </div>
- 
- 
 
-<div  class="scrolling mt-2"  >
-  <table  class="table table-bordered  finger"  >
+   
+      <div class="right-panel">
 
-    <thead>
-      <tr>
-          <th> Claim Number</th>  
-          <th>  Policy Type </th>
+      
+        <div class="section-card quick-panel">
+
+          <div class="section-heading">
+            <h3>Policies Info</h3>
+
+          </div>
+                      <div class="info-row">
+            <span>Available Policies</span>
+            <strong>{{ listOfPolicy?.length || 0 }}</strong>
+          </div>
+
+
+
+          <div *ngFor="let data of listOfPolicy">
+            <button class="quick-action"
+                 >
          
-           <th>Reported To</th>
-           <th>Policy  Type</th>
-           <th>Driver</th>
-           <th>Truck</th>
-           <th>Trailer </th>
-           
-          
-           <th >Date Of Loss</th>
-           <th >Entered  By </th>
-           <th > </th>
+            <span>
+              <strong (click)="viewRemkarsByChiledPolciy(data)"> {{ data.LineName }} / {{ data.LineShortName }}</strong>
+              <small> {{ data.Effective | date:'MM/dd/yyyy' }}
+                  - {{ data.Expiration | date:'MM/dd/yyyy' }}</small>
+                   <small  > <span>CR</span> - {{ data.IssuingCompanyName }}</small>
+                    <small> <span>BR</span> - {{ data.BrokerName }}</small>
+            </span>
+            <span (click)="viewTruckAndDriver(data)" class="quick-arrow">›</span>
+          </button>
+          </div>
+
         
-      
-       
+
         
-      </tr>
-    </thead>
-    <tbody >
-     <tr *ngFor ="let data of allList|claims:searchCriteria" (dblclick)="getListOfAdjustors(data)"  [matTooltip]="data.DeleteReason || ''"
-  matTooltipPosition="above"
-  [matTooltipDisabled]="!data.DeleteReason">
-       <td>   
-       <span *ngIf="data.ClaimNumber && data.ClaimNumber.trim() !== ''" class="claim-highlight">
-    {{ data.ClaimNumber }}
-  </span>
-  <span *ngIf="!data.ClaimNumber || data.ClaimNumber.trim() === ''">
-    Missing
-  </span>
-        <br/>
-        {{data.InformationReceivedBy}}
-      </td>
-    <td>
-  {{ data.LineName }} / {{ data.LineShortName }} <br/>
 
-  <span *ngIf="data.LineName === 'CPKG'">
-   
-    {{ data.ChildPolicyDescription }}
-  </span>
+        </div>
 
-  {{ data.Effective | date: 'MM/dd/yyyy' }} ↔️ {{ data.Expiration | date: 'MM/dd/yyyy' }}
-</td>
-    
-      <td>{{data.ReportedTo}}</td>
-      <td>{{data.ClaimType}} 
-       
-          
-         
-      </td>
-     <td [ngStyle]="{
-      'color': data.DriverName == null && data.Driver ? '#e93423' : 'rgba(15, 15, 15, 0.542)',
-     
-    }">
-  {{ data.DriverName == null ? (data.Driver ? data.Driver : '') : data.DriverName }}
-</td>
-      <td [ngStyle]="{
-  'color': data.Truck_VIN == null && data.Truck ? '#e93423' : 'rgba(15, 15, 15, 0.542)',
-
-}">
-  {{ data.Truck_VIN == null ? (data.Truck ? data.Truck : '') : data.Truck_VIN }}
-</td>
-    <!-- Trailer Column -->
-<td [ngStyle]="{
-  'color': data.Trailer_VIN == null && data.Trailer ? '#e93423' : 'rgba(15, 15, 15, 0.542)',
- 
-}">
-  {{ data.Trailer_VIN == null ? (data.Trailer ? data.Trailer : '') : data.Trailer_VIN }}
-</td>
       
-     
-     <td>{{data.DateofLoss|date:'MM/dd/yyyy'}}</td>
-     <td>{{data.EnteredDateTime |date:'MM/dd/yyyy'}}-{{data.EnteredBy}} </td>
-     
+
+      </div>
+
+    </div>
+
     
-   
-   <td>
-  <button
-    mat-button
-    [matMenuTriggerFor]="menu"
-    [ngStyle]="{ 'background-color': !data.IsQADone ? '#1987547a' : '', 'color': !data.IsQADone ? 'white' : '' }"
-  >
-    <a><img src="assets/32.png" width="20px" height="20px"></a>
-  </button>
-
-<mat-menu #menu="matMenu" class="claim-action-menu">
-
-  <!-- Edit -->
-  <button mat-menu-item (click)="addEditClaims(data)">
-    <img src="assets/edit1.png" class="menu-icon edit-icon">
-    <span>Edit Claim</span>
-  </button>
-
-  <!-- Confirm -->
-  <button mat-menu-item (click)="confirmClaim(data)">
-    <img src="assets/confirm.png" class="menu-icon">
-    <span>Confirm Claim</span>
-  </button>
-
-  <!-- Add Note -->
-  <button mat-menu-item (click)="addEditNote(data)">
-    <img src="assets/note.png" class="menu-icon">
-    <span>Add Note</span>
-  </button>
-
-  <!-- View Note -->
-  <button mat-menu-item (click)="viewOfNote(data)">
-    <img src="assets/viewNote.png" class="menu-icon">
-    <span>View Notes</span>
-  </button>
-
-  <!-- Done -->
-  <button mat-menu-item (click)="doneIt(data)" class="done-item">
-    <img src="assets/done.png" class="menu-icon done-icon">
-    <span>Claim Close</span>
-  </button>
-
-  <!-- Loss Notice -->
-  <button mat-menu-item (click)="lossNoticeClaim(data)">
-    <span class="loss-icon">📄</span>
-    <span>Loss Notice</span>
-  </button>
-
-</mat-menu>
-</td>
-
-   </tr>
-     
-      
-      
-     
-    
-    </tbody>
-   
-  </table>
- </div>
+  </div>
+</div> -->
 
 
+<div class="container-fluid">
+  <div *ngIf="showSpiner">
+    <app-spinner></app-spinner>
   </div>
 </div>
 
+<div *ngIf="!showSpiner">
+
+  <div class="dashboard-content">
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="dashboard-grid">
+
+      <!-- =====================================
+           LEFT PANEL - POLICIES INFO
+      ====================================== -->
+      <aside class="left-panel">
+
+        <div class="section-card quick-panel">
+
+          <div class="section-heading">
+            <h3>Policy Info</h3>
+          </div>
+
+          <div class="info-row">
+            <span>Available Policy</span>
+            <strong>{{ listOfPolicy?.length || 0 }}</strong>
+          </div>
+
+          <div *ngFor="let data of listOfPolicy">
+
+            <button
+              type="button"
+              class="quick-action"
+              (click)="viewTruckAndDriver(data)">
+
+              <span class="policy-info-content">
+
+                <strong (click)="$event.stopPropagation(); viewRemkarsByChiledPolciy(data)">
+                 {{ data.lineName === 'PHYD' ? 'APD' : data.lineName }} / {{ data.lineShortName }}
+                 <br/> {{data.childPolicyName}} - ({{ data.description }})
+                </strong>
+
+                <small>
+                  {{ data.effective | date:'MM/dd/yyyy' }}
+                  - {{ data.expiration | date:'MM/dd/yyyy' }}
+                </small>
+
+                <small>
+                  <span>CR</span> - {{ data.issuingCompanyName || 'N/A' }}
+                </small>
+
+                <small>
+                  <span>BR</span> - {{ data.brokerName || 'N/A' }}
+                </small>
+
+              </span>
+
+              <span class="quick-arrow">›</span>
+
+            </button>
+
+          </div>
+
+          <div *ngIf="!listOfPolicy?.length" class="empty-policy">
+            No policies available
+          </div>
+
+        </div>
+
+      </aside>
+
+
+      <!-- =====================================
+           RIGHT PANEL - SEARCH + CLAIMS
+      ====================================== -->
+      <main class="main-panel">
+
+        <!-- SEARCH PANEL -->
+        <div class="section-card search-card">
+
+          <div class="search-grid">
+
+            <!-- CLAIM NUMBER -->
+            <div class="search-field">
+              <label>Claim Number</label>
+
+              <div class="search-input">
+                <span>⌕</span>
+
+                <input
+                  type="text"
+                  placeholder="Enter claim number"
+                  [(ngModel)]="searchCriteria.ClaimNumber"
+                  (ngModelChange)="onClaimNumberChange($event)">
+              </div>
+            </div>
+
+            <!-- POLICY NAME -->
+            <div class="search-field">
+              <label>Policy Name</label>
+
+              <div class="search-input">
+                <span>▤</span>
+
+                <input
+                  type="text"
+                  placeholder="Search policy"
+                  [(ngModel)]="searchCriteria.ChildPolicyName"
+                  (ngModelChange)="onChildPolicyDescriptionChange($event)">
+              </div>
+            </div>
+
+            <!-- TRUCK VIN -->
+            <div class="search-field">
+              <label>Truck VIN</label>
+
+              <div class="search-input">
+                <span>⌕</span>
+
+                <input
+                  type="text"
+                  placeholder="Enter VIN"
+                  [(ngModel)]="searchCriteria.Truck_VIN"
+                  (ngModelChange)="onChildPolicyTrcukVin($event)">
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================
+             RECENT CLAIMS TABLE
+        ====================================== -->
+        <div class="section-card claims-section">
+
+          <!-- TABLE HEADING -->
+          <div class="section-heading claims-heading">
+
+            <div>
+              <h3>Recent Claims</h3>
+
+              <p>
+                View {{ (allList | claims:searchCriteria)?.length || 0 }}
+                Records
+              </p>
+            </div>
+
+            <div class="table-actions">
+
+              <button
+                type="button"
+                class="light-button"
+                (click)="getListOfDoneClaims()">
+                ✓ Closed Claims
+              </button>
+
+              <button
+                type="button"
+                class="light-button"
+                (click)="goForListOfAttachemtn()">
+                ↥ Attachments
+              </button>
+
+              <button
+                type="button"
+                class="primary-small"
+                (click)="addEditClaims($event)">
+                ＋ Add Claim
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABLE SCROLL -->
+          <div class="claims-table-scroll">
+
+            <table class="claims-table">
+
+              <thead>
+                <tr>
+                  <th>Claim Number</th>
+                  <th>Policy</th>
+                  <th>Claim Type</th>
+                  <th>Policy Status</th>
+                  <th>Date Of Loss</th>
+                  <th>Driver</th>
+                  <th>Truck</th>
+                  <th>Trailer</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <!-- CLAIM ROWS -->
+                <tr
+                  *ngFor="let data of allList | claims:searchCriteria"
+                  class="claim-row"
+                  (dblclick)="getListOfAdjustors(data)"
+                  [matTooltip]="data.deleteReason || ''"
+                  matTooltipPosition="above"
+                  [matTooltipDisabled]="!data.deleteReason"
+                  [class.qa-pending-row]="data.isQADone === false">
+
+                  <!-- CLAIM NUMBER -->
+                  <td>
+
+                    <div>
+                      <span
+                        class="claim-number"
+                        [matMenuTriggerFor]="menu"
+                        [class.qa-done]="!data.isQADone">
+
+                        {{ data.claimNumber?.trim() || 'Missing' }}
+
+                      </span>
+
+                      <small>{{ data.informationReceivedBy }}</small>
+                      <small>{{data.enteredDateTime | date:'MM/dd/yyyy'}} - {{ data.enteredBy }}</small>
+                    </div>
+
+                    <!-- CLAIM ACTION MENU -->
+                    <mat-menu #menu="matMenu" class="claim-action-menu">
+
+                      <button
+                        mat-menu-item
+                        *ngIf="data.isQADone === false"
+                        (click)="addEditClaims(data)">
+
+                        <img src="assets/edit1.png" class="menu-icon">
+                        Edit Claim
+                      </button>
+
+                      <button
+                        mat-menu-item
+                        *ngIf="data.isQADone === false"
+                        (click)="confirmClaim(data)">
+
+                        <img src="assets/confirm.png" class="menu-icon">
+                        Confirm Claim
+                      </button>
+
+                      <button mat-menu-item (click)="addEditNote(data)">
+                        <img src="assets/note.png" class="menu-icon">
+                        Add Note
+                      </button>
+
+                      <button mat-menu-item (click)="viewOfNote(data)">
+                        <img src="assets/viewNote.png" class="menu-icon">
+                        View Notes
+                      </button>
+
+                      <button mat-menu-item (click)="doneIt(data)">
+                        <img src="assets/done.png" class="menu-icon">
+                        Claim Close
+                      </button>
+
+                      <button mat-menu-item (click)="lossNoticeClaim(data)">
+                        📄 Loss Notice
+                      </button>
+
+                    </mat-menu>
+
+                  </td>
+
+
+                  <!-- POLICY -->
+                  <td>
+                    
+                    <strong>
+                      {{ data.lineName === 'PHYD' ? 'APD' : data.lineName }} / {{ data.lineShortName }}
+                    </strong>
+
+                    <small>{{ data.childPolicyDescription }}</small>
+                    <small >{{data.childPolicyName}}</small>
+                  </td>
+
+
+                  <!-- CLAIM TYPE -->
+                  <td>
+                    <span class="claim-type">
+                      {{ data.claimType || 'N/A' }}
+                    </span>
+                  </td>
+
+
+                  <!-- REPORTED TO -->
+                  <td>{{ data.reportedTo || 'N/A' }}</td>
+
+
+                  <!-- DATE OF LOSS -->
+                  <td>
+                    {{ data.dateofLoss | date:'MM/dd/yyyy' }}
+                  </td>
+
+
+                  <!-- DRIVER -->
+                  <td>
+                    <span
+                      [class.missing-value]="data.driverName == null && data.driver">
+
+                      {{ data.driverName || data.driver || 'N/A' }}
+
+                    </span>
+                  </td>
+
+
+                  <!-- TRUCK -->
+                  <td>
+                    <span
+                      [class.missing-value]="data.truck_VIN == null && data.truck">
+
+                      {{ data.truck_VIN || data.truck || 'N/A' }}
+
+                    </span>
+                  </td>
+
+
+                  <!-- TRAILER -->
+                  <td>
+                    <span
+                      [class.missing-value]="data.trailer_VIN == null && data.trailer">
+
+                      {{ data.trailer_VIN || data.trailer || 'N/A' }}
+
+                    </span>
+                  </td>
+
+
+                  <!-- HOVER DETAILS -->
+                  <td class="hover-details-cell">
+
+                    <div class="claim-hover-card">
+
+                      <div class="hover-card-header">
+
+                        <div>
+                          <strong>Claim Details</strong>
+                          <small>
+                            {{ data.claimNumber || 'Missing Claim Number' }}
+                          </small>
+                        </div>
+
+                        <span
+                          class="hover-status"
+                          [class.qa-pending]="!data.isQADone">
+
+                          {{ data.isQADone ? 'QA Completed' : 'QA Pending' }}
+
+                        </span>
+
+                      </div>
+
+
+                      <div class="hover-details-grid">
+
+                        <div>
+                          <label>Policy Name</label>
+                          <strong>{{ data.childPolicyName || 'N/A' }}</strong>
+                        </div>
+
+                        <div>
+                          <label>Policy Type</label>
+                          <strong>
+                            {{ data.lineName }} / {{ data.lineShortName }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Effective Date</label>
+                          <strong>
+                            {{ data.effective | date:'MM/dd/yyyy' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Expiration Date</label>
+                          <strong>
+                            {{ data.expiration | date:'MM/dd/yyyy' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Driver</label>
+                          <strong>
+                            {{ data.driverName || data.driver || 'N/A' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Truck VIN</label>
+                          <strong>
+                            {{ data.truck_VIN || data.truck || 'N/A' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Trailer VIN</label>
+                          <strong>
+                            {{ data.trailer_VIN || data.trailer || 'N/A' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Reported To</label>
+                          <strong>{{ data.reportedTo || 'N/A' }}</strong>
+                        </div>
+
+                        <div>
+                          <label>Issuing Company</label>
+                          <strong>
+                            {{ data.issuingCompanyName || 'N/A' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Broker</label>
+                          <strong>{{ data.brokerName || 'N/A' }}</strong>
+                        </div>
+
+                        <div>
+                          <label>Entered By</label>
+                          <strong>{{ data.enteredBy || 'N/A' }}</strong>
+                        </div>
+
+                        <div>
+                          <label>Entered Date</label>
+                          <strong>
+                            {{ data.enteredDateTime | date:'MM/dd/yyyy' }}
+                          </strong>
+                        </div>
+
+                        <div>
+                          <label>Information Received By</label>
+                          <strong>
+                            {{ data.informationReceivedBy || 'N/A' }}
+                          </strong>
+                        </div>
+
+                      </div>
+
+
+                      <div
+                        class="hover-delete-reason"
+                        *ngIf="data.DeleteReason">
+
+                        <strong>Delete Reason:</strong>
+                        {{ data.deleteReason }}
+
+                      </div>
+
+                      <div class="hover-footer">
+                        Double-click this row to view adjustors
+                      </div>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+
+                <!-- EMPTY RECORDS -->
+                <tr *ngIf="(allList | claims:searchCriteria)?.length === 0">
+
+                  <td colspan="8" class="no-records">
+                    No claims found
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+</div>

@@ -144,39 +144,39 @@ if (this.userName === null || this.userName === undefined || this.userName === '
         let response  = JSON.stringify(data)
         let obj = JSON.parse(response);
         this.showSpiner =false
-        this.listOfMarkedPolicyById = obj.MarkedPolicy;  
-        this.MarkedPolicyID =  this.listOfMarkedPolicyById[0].MarkedPolicyID
+        this.listOfMarkedPolicyById = obj.markedPolicy;  
+        this.MarkedPolicyID =  this.listOfMarkedPolicyById[0].markedPolicyID
        
         this.addEditMarkedForm.controls['MarkedPolicyID'].setValue(this.MarkedPolicyID);
-        this.addEditMarkedForm.controls['AccountID'].setValue(this.listOfMarkedPolicyById[0].AccountID)
-        this.addEditMarkedForm.controls['Name'].setValue(this.listOfMarkedPolicyById[0].Name)
-        this.Effective =this.listOfMarkedPolicyById[0].Effective;
-        this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Effective), 'MM/dd/yyyy')
+        this.addEditMarkedForm.controls['AccountID'].setValue(this.listOfMarkedPolicyById[0].accountID)
+        this.addEditMarkedForm.controls['Name'].setValue(this.listOfMarkedPolicyById[0].name)
+        this.Effective =this.listOfMarkedPolicyById[0].effective;
+        this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].effective), 'MM/dd/yyyy')
      
         this.addEditMarkedForm.controls['Effective'].setValue(this.Effective)
-        this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].Expiration), 'MM/dd/yyyy')
+        this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].expiration), 'MM/dd/yyyy')
       
-        this.addEditMarkedForm.controls['Cargo_Limit'].setValue(this.listOfMarkedPolicyById[0].Cargo_Limit)
-        this.addEditMarkedForm.controls['Physical_Damage_Deductible'].setValue(this.listOfMarkedPolicyById[0].Physical_Damage_Deductible)
-        this.addEditMarkedForm.controls['Physical_Damage_Combined_Deductible'].setValue(this.listOfMarkedPolicyById[0].Physical_Damage_Combined_Deductible)
-        this.addEditMarkedForm.controls['Cargo_Deductible'].setValue(this.listOfMarkedPolicyById[0].Cargo_Deductible)
-        this.addEditMarkedForm.controls['Cargo_Type'].setValue(this.listOfMarkedPolicyById[0].Cargo_Type)
-        this.addEditMarkedForm.controls['AL_Deductible'].setValue(this.listOfMarkedPolicyById[0].AL_Deductible)
+        this.addEditMarkedForm.controls['Cargo_Limit'].setValue(this.listOfMarkedPolicyById[0].cargo_Limit)
+        this.addEditMarkedForm.controls['Physical_Damage_Deductible'].setValue(this.listOfMarkedPolicyById[0].physical_Damage_Deductible)
+        this.addEditMarkedForm.controls['Physical_Damage_Combined_Deductible'].setValue(this.listOfMarkedPolicyById[0].physical_Damage_Combined_Deductible)
+        this.addEditMarkedForm.controls['Cargo_Deductible'].setValue(this.listOfMarkedPolicyById[0].cargo_Deductible)
+        this.addEditMarkedForm.controls['Cargo_Type'].setValue(this.listOfMarkedPolicyById[0].cargo_Type)
+        this.addEditMarkedForm.controls['AL_Deductible'].setValue(this.listOfMarkedPolicyById[0].aL_Deductible)
 
 
 
 
         this.addEditMarkedForm.controls['Expiration'].setValue(this.Expiration)
-        this.addEditMarkedForm.controls['Source'].setValue(this.listOfMarkedPolicyById[0].Source)
-        this.addEditMarkedForm.controls['Department'].setValue(this.listOfMarkedPolicyById[0].Department)
-        this.addEditMarkedForm.controls['Type'].setValue(this.listOfMarkedPolicyById[0].Type)
+        this.addEditMarkedForm.controls['Source'].setValue(this.listOfMarkedPolicyById[0].source)
+        this.addEditMarkedForm.controls['Department'].setValue(this.listOfMarkedPolicyById[0].department)
+        this.addEditMarkedForm.controls['Type'].setValue(this.listOfMarkedPolicyById[0].type)
         
         this.addEditMarkedForm.controls['EnteredBy'].setValue(this.editTime)
         
       
-        this.MarkedPolicyDetail = obj.MarkedPolicyDetail;
+        this.MarkedPolicyDetail = obj.markedPolicyDetail;
         this.MarkedPolicyDetail.forEach((element:any) => {
-          this.LineNameID = element.LineNameID;
+          this.LineNameID = element.lineNameID;
           console.log("Account ID:", this.LineNameID);
           this.loadNewLine();
           this.MarkedPolicyDetail.length = 0;
@@ -263,10 +263,10 @@ if (this.userName === null || this.userName === undefined || this.userName === '
     const control = <FormArray>this.addEditMarkedForm.get('MarkedPolicyDetail');
     for ( this.newLineList of this.MarkedPolicyDetail) {
       const grp = this.fb.group({
-        LineNameID: [this.newLineList.LineNameID],
-        LineCodeID: [this.newLineList.LineCodeID],
-        ProfileCenterID: [this.newLineList.ProfileCenterID],
-        LocationID: [this.newLineList.LocationID],
+        LineNameID: [this.newLineList.lineNameID],
+        LineCodeID: [this.newLineList.lineCodeID],
+        ProfileCenterID: [this.newLineList.profileCenterID],
+        LocationID: [this.newLineList.locationID],
 
       
       });
@@ -294,49 +294,134 @@ if (this.userName === null || this.userName === undefined || this.userName === '
     }
      
   }
+
+isSaving = false;
 onSubmit() {
   this.submit = true;
   this.messageSuccess = false;
 
+  // 1. Form validation
   if (!this.addEditMarkedForm.valid) {
+    this.addEditMarkedForm.markAllAsTouched();
     this.messageSuccess = true;
     return;
   }
 
+  // 2. Get form data
   const obj = { ...this.addEditMarkedForm.value };
 
-  // ❌ If EnteredBy is null / empty / blank / 'null' → DO NOT SAVE
+  // 3. EnteredBy validation
   if (
     obj.EnteredBy === null ||
     obj.EnteredBy === undefined ||
-    (typeof obj.EnteredBy === 'string' &&
-      (obj.EnteredBy.trim() === '' ||
-       obj.EnteredBy.trim().toLowerCase() === 'null'))
+    String(obj.EnteredBy).trim() === '' ||
+    String(obj.EnteredBy).trim().toLowerCase() === 'null'
   ) {
-    // optional message
     this.alertMessage = 'Entered By is required';
-    this.closeModel()
-    return; // ⛔ stop here — API NOT called
+    this.addEditMarkedForm.get('EnteredBy')?.markAsTouched();
+    return;
   }
 
-  // ✅ Call API only when EnteredBy is valid
-  this.http.addEditData(ApiUrl.addEditMarkedPolicy, obj).subscribe({
-    next: (res: any) => {
-      this.listOfData = res.Data.MarkedPolicy;
-      this.alertMessage = res.Data.ErrorMessage;
+  // 4. Date conversion
+  const convertDate = (value: any): string | null => {
 
-      this.MarkedPolicyID = this.listOfData[0].MarkedPolicyID;
-      this.IsChildPolicyExist = this.listOfData[0].IsChildPolicyExist;
-
-      this.showSuccess();
-      this.closeModel();
-      
-    },
-    error: (err) => {
-      console.error(err);
+    if (
+      value === null ||
+      value === undefined ||
+      String(value).trim() === '' ||
+      String(value).trim().toLowerCase() === 'null'
+    ) {
+      return null;
     }
+
+    const dateString = String(value).trim();
+    const parts = dateString.split('/');
+
+    let date: Date;
+
+    if (parts.length === 3) {
+      const month = Number(parts[0]);
+      const day = Number(parts[1]);
+      const year = Number(parts[2]);
+
+      date = new Date(year, month - 1, day);
+
+      if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+      ) {
+        this.alertMessage = 'Invalid date format';
+        return null;
+      }
+    } else {
+      date = new Date(value);
+
+      if (isNaN(date.getTime())) {
+        this.alertMessage = 'Invalid date format';
+        return null;
+      }
+    }
+
+    return date.toISOString();
+  };
+
+  // 5. Convert dates
+  obj.Effective = convertDate(obj.Effective);
+  obj.Expiration = convertDate(obj.Expiration);
+
+  // 6. Debug
+  console.log('FINAL API OBJECT:', obj);
+
+  // 7. API call
+  this.http.addEditData(ApiUrl.addEditMarkedPolicy, obj).subscribe({
+
+    next: (res: any) => {
+
+      console.log('API RESPONSE:', res);
+
+      // IMPORTANT: Correct response property names
+      if (res.response === 1) {
+
+        this.listOfData = res.markedPolicy || [];
+
+        this.alertMessage = res.errorMessage;
+
+        this.MarkedPolicyID =
+          this.listOfData[0]?.markedPolicyID ?? 0;
+
+        // API response does not currently contain IsChildPolicyExist
+        this.IsChildPolicyExist =
+          res.markedPolicyDetail?.length > 0;
+
+        console.log('Marked Policy:', this.listOfData);
+        console.log('Marked Policy ID:', this.MarkedPolicyID);
+
+        this.showSuccess();
+        this.closeModel();
+
+      } else {
+
+        this.alertMessage = res.errorMessage || 'Something went wrong';
+
+      }
+
+    },
+
+    error: (err) => {
+
+      console.error('API ERROR:', err);
+
+      if (err.error?.errors) {
+        console.error('VALIDATION ERRORS:', err.error.errors);
+      }
+
+    }
+
   });
 }
+
+
 
 
   getAllProfileCenter(){
@@ -344,7 +429,7 @@ onSubmit() {
       data=>{
         let response  = JSON.stringify(data);
         let obj  = JSON.parse(response)
-        this.getAllProfleName = obj.ProfileCenters
+        this.getAllProfleName = obj.profileCenters
       }
     )
   }
@@ -354,7 +439,7 @@ onSubmit() {
       data=>{
         let response  = JSON.stringify(data);
         let obj  = JSON.parse(response)
-        this.getAllLineName = obj.LineNames
+        this.getAllLineName = obj.lineNames
       }
     )
   }
@@ -363,7 +448,7 @@ onSubmit() {
       data=>{
         let response  = JSON.stringify(data);
         let obj  = JSON.parse(response)
-        this.getAllLineCode = obj.LineCodes
+        this.getAllLineCode = obj.lineCodes
       }
     )
   }
@@ -372,7 +457,7 @@ onSubmit() {
       data=>{
         let response  = JSON.stringify(data);
         let obj  = JSON.parse(response)
-        this.getAllLineLocation = obj.IssuingLocations
+        this.getAllLineLocation = obj.issuingLocations
       }
     )
   }

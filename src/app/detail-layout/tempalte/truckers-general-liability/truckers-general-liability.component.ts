@@ -155,10 +155,10 @@ export class TruckersGeneralLiabilityComponent {
         
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.Commodity = obj.Commodity;
+        this.Commodity = obj.commodity;
         console.log(this.Commodity)
         const types = this.Commodity
-    ?.map((c:any) => c.Type?.trim())
+    ?.map((c:any) => c.type?.trim())
     ?.filter((type:any) => type); // remove empty or null
 
   this.formattedTypes = types?.join(', ') || ''
@@ -177,7 +177,7 @@ export class TruckersGeneralLiabilityComponent {
         let obj  = JSON.parse(response)
         this.listOfData = obj;
          
-        const name = this.listOfData?.AccountName?.toLowerCase().trim() || '';
+        const name = this.listOfData?.accountName?.toLowerCase().trim() || '';
        
 
        
@@ -187,13 +187,13 @@ export class TruckersGeneralLiabilityComponent {
         
         this.isChecked3 = name.endsWith('partnership'); // Partnership
         this.isChecked = !this.isChecked1 && !this.isChecked2 && !this.isChecked3;  // or however you determine it
-        this.vehicleDetails = obj.Vehicles;
+        this.vehicleDetails = obj.vehicles;
         // this.driverDetails = obj.Drivers;
-        this.driverDetails = obj.Drivers.map((driver: any) => ({
+        this.driverDetails = obj.drivers.map((driver: any) => ({
           ...driver,
-          Experience: this.getDriverExperience(driver.YearofLicenceIssued) // Calculate experience dynamically
+          Experience: this.getDriverExperience(driver.yearofLicenceIssued) // Calculate experience dynamically
         }));
-        this.ClientSummary =obj.ClientSummary
+        this.ClientSummary =obj.clientSummary
       
   
         console.log("Vehicle Details:", this.vehicleDetails);

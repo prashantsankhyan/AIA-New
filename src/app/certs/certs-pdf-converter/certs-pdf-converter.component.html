@@ -1,14 +1,13 @@
  
  <div class="container">
   
-<div class="card p-3 shadow-sm sticky-top-panel">
+<div class="card p-3 ">
   <div class="row mb-3" *ngIf ="!showEndrosement">
     <div
       class="col-sm-2 mb-2"
-      *ngFor="let data of listOfPolicy"
-    >
+      *ngFor="let data of listOfPolicy">
       <div
-  *ngIf="data.StageType !== 'In-Process'&& !data.IsTemporaryDelete"
+  *ngIf="data.stageType !== 'In-Process'&& !data.isTemporaryDelete"
   (click)="togglePolicySelection(data)"
   [ngClass]="{
     'policy-tile': true,
@@ -18,8 +17,8 @@
   class="text-center p-2 rounded border"
   style="cursor: pointer;"
 >
-  <strong>{{ data.LineName }}</strong><br />
-  <small>{{ data.LineShortName }}</small>
+  <strong>{{ data.lineName }}</strong><br />
+  <small>{{ data.lineShortName }}</small>
 </div>
     </div>
 
@@ -168,7 +167,7 @@
     <div class="col-sm-3">
         <div *ngFor="let data of accountNotes"
        style="white-space: pre-line;">
-    {{ data.Description }}
+    {{ data.description }}
   </div>
 
     </div>
@@ -247,15 +246,15 @@
     cols="50"
     rows="5"
     [value]="
-  (ListOfChildPolicy[0]?.AccountName || '') +
-  (ListOfChildPolicy[0]?.BDA ? ' - ' + ListOfChildPolicy[0]?.BDA : '') +
+  (ListOfChildPolicy[0]?.accountName || '') +
+  (ListOfChildPolicy[0]?.bda ? ' - ' + ListOfChildPolicy[0]?.bda : '') +
   '\n' +
-  (ListOfChildPolicy[0]?.Description || '') +
+  (ListOfChildPolicy[0]?.description || '') +
   '\n' +
-  (ListOfChildPolicy[0]?.City || '') +
-  (ListOfChildPolicy[0]?.City && ListOfChildPolicy[0]?.State ? ', ' : '') +
-  (ListOfChildPolicy[0]?.State || '') +
-  (ListOfChildPolicy[0]?.ZIP ? ' ' + ListOfChildPolicy[0]?.ZIP : '')
+  (ListOfChildPolicy[0]?.city || '') +
+  (ListOfChildPolicy[0]?.city && ListOfChildPolicy[0]?.state ? ', ' : '') +
+  (ListOfChildPolicy[0]?.state || '') +
+  (ListOfChildPolicy[0]?.zip ? ' ' + ListOfChildPolicy[0]?.zip : '')
 ">
   </textarea>
 
@@ -266,7 +265,7 @@
       right:10px;
       font-size:12px;
       font-weight:500;">
-    {{ ListOfChildPolicy[0]?.LookUpCode }}
+    {{ ListOfChildPolicy[0]?.lookUpCode }}
      
   </span>
 
@@ -537,21 +536,21 @@
          
         </td>
         <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 8px;"><input type="text"  style="width:20px;margin-top: 5px;"></span>  </td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="glPolicy[0]?.ChildPolicies?.ChildPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
-        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="glPolicy[0]?.ChildPolicies?.Effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="glPolicy[0]?.ChildPolicies?.Expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="glPolicy[0]?.child_Policy?.childPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
+        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="glPolicy[0]?.child_Policy?.effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="glPolicy[0]?.child_Policy?.expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
         <td class="small_textsec bordrb bordrr" vlalgin="top">
             <table width="100%"  style="margin-top: -5px;" >
                 <tr style="margin-top: 5px;" >
                     <td class="bordrb bordrr small_textfour" width="50%" style="padding: 0; margin: 0;font-size: 9px;" ><span style=" margin-left: 2px;">EACH OCCURRENCE</span></td>
                     <td class="small_textfour bordrb " style="font-size: 12px; margin-left: 2px;"> <span style=" margin-left: 2px;"></span> 
-                      <!-- <input name="" type="text" [value]="glPolicy[0]?.ClientSummData[0]?.GLC_occurence" style="width:85%; height: 12px;"/> -->
+                      <!-- <input name="" type="text" [value]="glPolicy[0]?.clientSummData[0]?.GLC_occurence" style="width:85%; height: 12px;"/> -->
                        <input
   type="text"
   style="width:85%; height:12px;"
-  [value]="glPolicy[0]?.ClientSummData[0]?.GLC_occurence"
-  (input)="glPolicy[0].ClientSummData[0].GLC_occurence = $any($event.target).value"
-  [style.fontSize.px]="(glPolicy[0]?.ClientSummData[0]?.GLC_occurence?.length || 0) > 14 ? 9 : 11">
+  [value]="glPolicy[0]?.clientSummData?.[0]?.glC_occurence"
+  (input)="glPolicy[0].clientSummData[0].glC_occurence = $any($event.target).value"
+  [style.fontSize.px]="(glPolicy[0]?.clientSummData[0]?.glC_occurence?.length || 0) > 14 ? 9 : 11">
                     </td>
                 </tr>
                 <tr>
@@ -561,50 +560,50 @@
                       </span>
                    </td>
                     <td class="small_textfour bordrb" style="font-size: 12px; margin-left: 2px;">$<span style=" margin-left: 2px;"></span>
-                       <!-- <input name="" type="text"[value]="glPolicy[0]?.ClientSummData[0]?.GLC_DamageToRented|numberFormat"  style="width:85%; height: 12px;margin-top: 10px;"/> -->
+                       <!-- <input name="" type="text"[value]="glPolicy[0]?.clientSummData[0]?.GLC_DamageToRented|numberFormat"  style="width:85%; height: 12px;margin-top: 10px;"/> -->
                         <input
   type="text"
   style="width:85%; height:12px; margin-top:10px;"
-  [value]="glPolicy[0]?.ClientSummData[0]?.GLC_DamageToRented | numberFormat"
-  (input)="glPolicy[0].ClientSummData[0].GLC_DamageToRented = $any($event.target).value"
-  [style.fontSize.px]="(($any(glPolicy[0]?.ClientSummData[0]?.GLC_DamageToRented)?.toString().length) || 0) > 13 ? 9 : 12">
+  [value]="glPolicy[0]?.clientSummData[0]?.glC_DamageToRented | numberFormat"
+  (input)="glPolicy[0].clientSummData[0].glC_DamageToRented = $any($event.target).value"
+  [style.fontSize.px]="(($any(glPolicy[0]?.clientSummData[0]?.glC_DamageToRented)?.toString().length) || 0) > 13 ? 9 : 12">
                       </td>
                 </tr>
                 <tr>
                     <td class="bordrb bordrr "><span style=" margin-left: 2px; font-size: 9px;">MED EXP (Any one person)</span> </td>
                     <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;">$<span style=" margin-left: 2px;"></span> 
-                      <!-- <input name="" type="text" [value]="glPolicy[0]?.ClientSummData[0]?.GLC_MedExp|numberFormat" style="width:85%; height: 12px;margin-top: 5px;"/> -->
+                      <!-- <input name="" type="text" [value]="glPolicy[0]?.clientSummData[0]?.GLC_MedExp|numberFormat" style="width:85%; height: 12px;margin-top: 5px;"/> -->
                        <input
   type="text"
-  [value]="glPolicy[0]?.ClientSummData[0]?.GLC_MedExp | numberFormat"
-  (input)="glPolicy[0].ClientSummData[0].GLC_MedExp = $any($event.target).value"
-  [style.fontSize.px]="((glPolicy[0]?.ClientSummData[0]?.GLC_MedExp?.toString().length) || 0) > 13 ? 9 : 12"
+  [value]="glPolicy[0]?.clientSummData[0]?.glC_MedExp | numberFormat"
+  (input)="glPolicy[0].clientSummData[0].glC_MedExp = $any($event.target).value"
+  [style.fontSize.px]="((glPolicy[0]?.clientSummData[0]?.glC_MedExp?.toString().length) || 0) > 13 ? 9 : 12"
   style="width:85%; height:12px; margin-top:5px;" />
                     </td>
                 </tr>
                 <tr>
                     <td class="bordrb bordrr"><span style=" margin-left: 2px; font-size: 9px;">PERSONAL & ADV INJURY</span></td>
-                    <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span>  <input name="" type="text"[value]="glPolicy[0]?.ClientSummData[0]?.GLC_PersonalAdv|numberFormat"  style="width:85%;  height: 12px;margin-top: 5px;"/></td>
+                    <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span>  <input name="" type="text"[value]="glPolicy[0]?.clientSummData[0]?.glC_PersonalAdv|numberFormat"  style="width:85%;  height: 12px;margin-top: 5px;"/></td>
                 </tr>
                 <tr>
                     <td class="bordrb bordrr"><span style=" margin-left: 2px; font-size: 9px;">GENERAL AGGREGATE</span></td>
-                    <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span><input name="" type="text"[value]="glPolicy[0]?.ClientSummData[0]?.GLC_GeneralAgg|numberFormat"  style="width:85%;  height: 12px;margin-top: 8px;"/></td>
+                    <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span><input name="" type="text"[value]="glPolicy[0]?.clientSummData[0]?.glC_GeneralAgg|numberFormat"  style="width:85%;  height: 12px;margin-top: 8px;"/></td>
                 </tr>
                 <tr>
                     <td class="bordrb bordrr"><span style=" margin-left: 2px; font-size: 9px;margin-top: 6px;margin-bottom: 6px;">PRODUCTS-COMP/OP AGG</span></td>
                     <td class="small_textfour bordrb "style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span> 
-                      <!-- <input name="" type="text"[value]="glPolicy[0]?.ClientSummData[0]?.GLC_Productcomp|numberFormat"  style="width:85%; height: 12px;margin-top: 5px;"/> -->
+                      <!-- <input name="" type="text"[value]="glPolicy[0]?.clientSummData[0]?.GLC_Productcomp|numberFormat"  style="width:85%; height: 12px;margin-top: 5px;"/> -->
                        <input
   type="text"
-  [value]="glPolicy[0]?.ClientSummData[0]?.GLC_Productcomp | numberFormat"
-  (input)="glPolicy[0].ClientSummData[0].GLC_Productcomp = $any($event.target).value"
-  [style.fontSize.px]="((glPolicy[0]?.ClientSummData[0]?.GLC_Productcomp?.toString().length) || 0) > 13 ? 9 : 12"
+  [value]="glPolicy[0]?.clientSummData[0]?.glC_Productcomp | numberFormat"
+  (input)="glPolicy[0].clientSummData[0].glC_Productcomp = $any($event.target).value"
+  [style.fontSize.px]="((glPolicy[0]?.clientSummData[0]?.glC_Productcomp?.toString().length) || 0) > 13 ? 9 : 12"
   style="width:85%; height:12px; margin-top:5px;" />
                     </td>
                 </tr>
                 <tr>
                     <td class="small_textfour bordrr"></td>
-                    <td class="small_textfour"style=" margin-left: 2px;font-size: 12px;"><span style=" margin-left: 2px;">$</span> <input name="" type="text"[value]="glPolicy[0]?.ClientSummData[0]?.GLC_Others|numberFormat"  style="width:85%; height: 12px;margin-top: 5px;"/></td>
+                    <td class="small_textfour"style=" margin-left: 2px;font-size: 12px;"><span style=" margin-left: 2px;">$</span> <input name="" type="text"[value]="glPolicy[0]?.clientSummData[0]?.glC_Others|numberFormat"  style="width:85%; height: 12px;margin-top: 5px;"/></td>
                 </tr>
 
             </table>
@@ -680,14 +679,14 @@
         </td>
         <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 4px;"><input type="text"  style="width:28px;margin-top: 5px;"></span> </td>
         <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 4px;"><input type="text"  style="width:28px;margin-top: 5px;"></span> </td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="alPolicies[0]?.ChildPolicies?.ChildPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="alPolicies[0]?.ChildPolicies?.Effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="alPolicies[0]?.ChildPolicies?.Expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="alPolicies[0]?.child_Policy?.childPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="alPolicies[0]?.child_Policy?.effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="alPolicies[0]?.child_Policy?.expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
         <td class="small_textsec bordrb bordrr"  style="vertical-align: top;">
             <table width="100%" cellspacing="0" cellpadding="0" >
                 <tr >
                     <td class="small_textfour bordrb bordrr" width="50%" ><span style=" margin-left: 2px; font-size: 9px;">COMBINED SINGLE LIMIT</span></td>
-                    <td class="small_textfour bordrb " style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span> <input name="" type="text" [value]="alPolicies[0]?.ClientSummData[0]?.AutoLiability | numberFormat" style="width:85%;height: 17px; margin-bottom: 2px;margin-top: 2px; "/></td>
+                    <td class="small_textfour bordrb " style="font-size: 12px; margin-left: 2px;"><span style=" margin-left: 2px;">$</span> <input name="" type="text" [value]="alPolicies[0]?.clientSummData[0]?.autoLiability | numberFormat" style="width:85%;height: 17px; margin-bottom: 2px;margin-top: 2px; "/></td>
                 </tr>
                 <tr>
                     <td class="small_textfour bordrb bordrr" style=" padding: 0; margin: 0; line-height: 1;font-size: 9px;margin-top: 5px;">  <span style="margin-left: 2px; line-height: 1;">
@@ -731,14 +730,14 @@
           
             <table cellspacing="0" cellpadding="0" width="100%" style="margin-top: 0px;">
                 <tr>
-                    <td><input class="form-check-input " type="checkbox" [checked]="Umbrella[0]?.ChildPolicies?.Description === 'UMBRELLA'" style="margin-top: -1px;"></td>
+                    <td><input class="form-check-input " type="checkbox" [checked]="Umbrella[0]?.child_Policy?.description === 'UMBRELLA'" style="margin-top: -1px;"></td>
                     <td style="font-size: 11px; font-weight: 500px; margin-left: 20px;">UMBRELLA LIAB</td>
                     <td><input class="form-check-input " type="checkbox" value=""style="margin-top: -1px;"></td>
                     <td style="font-size: 11px; font-weight: 500px;">OCCUR</td>
                    
                 </tr>
                 <tr>
-                    <td><input class="form-check-input" type="checkbox" [checked]="XS[0]?.ChildPolicies?.Description === 'XS'"style="margin-top: -1px;height:24px;"></td>
+                    <td><input class="form-check-input" type="checkbox" [checked]="XS[0]?.child_Policy?.description === 'XS'"style="margin-top: -1px;height:24px;"></td>
                     <td style="font-size: 11px; font-weight: 500px; margin-left: 20px;">EXCESS LIAB</td>
                     <td><input class="form-check-input " type="checkbox" value=""style="margin-top: -1px;height:23px;"></td>
                     <td style="font-size: 11px; font-weight: 500px;">CLAIMS-MADE</td>
@@ -790,14 +789,14 @@
         </td>
         <td class="small_textsec bordrb bordrr"style="vertical-align: top;"> <span style="margin-left: 4px;"><input type="text"  style="width:28px;margin-top: 5px;"></span>  </td>
         <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 4px;"><input type="text"  style="width:28px;margin-top: 5px;"></span> </td>
-        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="Umbrella[0]?.ChildPolicies?.ChildPolicyName || XS[0]?.ChildPolicies?.ChildPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
-        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="Umbrella[0]?.ChildPolicies?.Effective || XS[0]?.ChildPolicies?.Effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
-        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="Umbrella[0]?.ChildPolicies?.Expiration || XS[0]?.ChildPolicies?.Expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr"style="vertical-align: top;font-size: 13px;"><input type="text"[value]="Umbrella[0]?.child_Policy?.ChildPolicyName || XS[0]?.child_Policy?.childPolicyName" style="text-align: center;margin-top: 1px;margin-left: 1px;margin-right: 1px;width: 160px;"></td>
+        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="Umbrella[0]?.child_Policy?.effective || XS[0]?.child_Policy?.effective|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
+        <td class="small_textsec bordrb bordrr" style="vertical-align: top;"><span style="margin-left: 2px;margin-right: 2px;margin-top: 2px;font-size: 13px;"> <input type ="text" [value]="Umbrella[0]?.child_Policy?.expiration || XS[0]?.child_Policy?.expiration|date:'MM/dd/yyyy'" style="width: 80px;"></span></td>
         <td class="small_textsec bordrb bordrr" style="vertical-align: top;">
             <table width="100%" cellspacing="0" cellpadding="0" style="vertical-align: top;" >
                 <tr>
                     <td class="small_textfour bordrb bordrr" width="50%"><span style=" margin-left: 2px; font-size: 9px;">EACH OCCURRENCE</span></td>
-                    <td class="small_textfour bordrb" style="font-size: 12px; margin-left: 2px;"> <span style="font-size: 12px; margin-left: 2px;">$</span> <input name="" type="text" width="100%" [value]="Umbrella[0]?.ClientSummData[0]?.Umbrella_Limit ||XS[0]?.ClientSummData[0]?.ExcessLiability_Limit | numberFormat" style="width:85%;height: 17px; margin-bottom: 2px;margin-top: 2px; "/></td>
+                    <td class="small_textfour bordrb" style="font-size: 12px; margin-left: 2px;"> <span style="font-size: 12px; margin-left: 2px;">$</span> <input name="" type="text" width="100%" [value]="Umbrella[0]?.clientSummData[0]?.umbrella_Limit ||XS[0]?.clientSummData[0]?.excessLiability_Limit | numberFormat" style="width:85%;height: 17px; margin-bottom: 2px;margin-top: 2px; "/></td>
                 </tr>
                 <tr>
                     <td class="small_textfour bordrb bordrr "><span style=" margin-left: 2px; font-size: 9px;margin-top: 5px; margin-bottom: 5px;">AGGREGATE<br> </span></td>
@@ -1187,12 +1186,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.MTC || ''">
+                   [value]="policy?.clientSummData[0]?.MTC || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%;font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.MTC_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.MTC_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1206,12 +1205,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%;font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.PhysicalDamage || ''">
+                   [value]="policy?.clientSummData[0]?.PhysicalDamage || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.PhyDamage_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.PhyDamage_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1225,12 +1224,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%;font-size: 13px; " 
-                   [value]="policy?.ClientSummData[0]?.Contingent_CargoLimit || ''">
+                   [value]="policy?.clientSummData[0]?.Contingent_CargoLimit || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%;font-size: 13px; " 
-                   [value]="policy?.ClientSummData[0]?.Contingent_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.Contingent_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1245,12 +1244,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%;font-size: 13px; " 
-                   [value]="policy?.ClientSummData[0]?.ContingentLiability_Limit || ''">
+                   [value]="policy?.clientSummData[0]?.ContingentLiability_Limit || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%;font-size: 13px; " 
-                   [value]="policy?.ClientSummData[0]?.ContingentLiability_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.ContingentLiability_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1265,12 +1264,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.Contingent_XS_Limit || ''">
+                   [value]="policy?.clientSummData[0]?.Contingent_XS_Limit || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.Contingent_XS_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.Contingent_XS_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1284,12 +1283,12 @@
           <td class="bordrr">
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.NonTrucking_Limit || ''">
+                   [value]="policy?.clientSummData[0]?.NonTrucking_Limit || ''">
           </td>
           <td>
             <input type="text" 
                    style="width: 95%; font-size: 13px;" 
-                   [value]="policy?.ClientSummData[0]?.NonTrucking_Deductible || ''">
+                   [value]="policy?.clientSummData[0]?.NonTrucking_Deductible || ''">
           </td>
         </tr>
       </ng-container>
@@ -1600,13 +1599,13 @@ CONTACT NAME: <br/>
     style="cursor: pointer"
   >
     {{ i * 50 + vehicleIndex + 1 }}
-    ({{ vehicle.Year || 'N/A' }}) -
-    {{ vehicle.Make || '' }} -
-    {{ vehicle.Model || '' }} -
-    VIN: {{ vehicle.VIN || '' }}
+    ({{ vehicle.year || 'N/A' }}) -
+    {{ vehicle.make || '' }} -
+    {{ vehicle.model || '' }} -
+    VIN: {{ vehicle.vin || '' }}
 
-    <span *ngIf="showVehicleValue && vehicle.Value">
-      -${{ vehicle.Value | number:'1.2-2' }}
+    <span *ngIf="showVehicleValue && vehicle.value">
+      -${{ vehicle.value | number:'1.2-2' }}
     </span>
   </div>
 </div>

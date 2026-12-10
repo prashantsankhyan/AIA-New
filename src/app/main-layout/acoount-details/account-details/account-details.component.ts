@@ -106,7 +106,7 @@ searchCriteria = {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfAllAcount = obj.Accounts
+        this.listOfAllAcount = obj.accounts
        
        
         
@@ -129,7 +129,7 @@ searchCriteria = {
   }
 
   addEditAccount(data:any) {
-    this.AccountId = data.AccountID
+    this.AccountId = data.accountID
     
    
     const dialogRef = this.dialog.open(AddEditAccountComponent, {
@@ -141,7 +141,7 @@ searchCriteria = {
     
   }
   updateAccountType(data:any) {
-    this.AccountId = data.AccountID
+    this.AccountId = data.accountID
     const dialogRef = this.dialog.open(UpdateAccoutTypeComponent, {
       width: '350px',
       height: '120px',
@@ -153,7 +153,7 @@ searchCriteria = {
   }
 
   deleteAccountType(data:any) {
-    this.AccountId = data.AccountID
+    this.AccountId = data.accountID
     const dialogRef = this.dialog.open(DeleteAccountTypeComponent, {
       width: '350px',
       height: '250px',
@@ -163,22 +163,22 @@ searchCriteria = {
 
   }
   addNoteForYourSelf(data:any) {
-    this.AccountId = data.AccountID
+    this.AccountId = data.accountID
    
     const dialogRef = this.dialog.open(AddNoteComponent, {
       width: '620px',
       height: '530px',
-      data: {AccountId:this.AccountId,nameOfAccount:data.AccountName},
+      data: {AccountId:this.AccountId,nameOfAccount:data.accountName},
       
     });
   }
 
   openMarketd(data:any) {
-    this.accountId = data.AccountID
-    this.accountName = data.AccountName
-    this.lookUpCode = data.LookUpCode;
-    this.emailID = data.EmailID;
-    this.phoneNumber = data.PhoneNumber
+    this.accountId = data.accountID
+    this.accountName = data.accountName
+    this.lookUpCode = data.lookUpCode;
+    this.emailID = data.emailID;
+    this.phoneNumber = data.phoneNumber
     let MarkedPolicyID = '0'
     localStorage.setItem("accountId" ,this.accountId)
     localStorage.setItem("accountName" ,this.accountName)
@@ -196,12 +196,12 @@ searchCriteria = {
   }
 
    goToAttachmentFile(data:any){
-    this.accountId = data.AccountID
-    this.accountName = data.AccountName
+    this.accountId = data.accountID
+    this.accountName = data.accountName
     // alert(this.accountName)
-    this.lookUpCode = data.LookUpCode;
-    this.emailID = data.EmailID;
-    this.phoneNumber = data.PhoneNumber
+    this.lookUpCode = data.lookUpCode;
+    this.emailID = data.emailID;
+    this.phoneNumber = data.phoneNumber
    
     localStorage.setItem("accountId" ,this.accountId)
     localStorage.setItem("accountName" ,this.accountName)
@@ -228,7 +228,7 @@ searchCriteria = {
   }
   editId:any
   moveToMarkedValue(data:any) {
-    this.editId = data.AccountName;
+    this.editId = data.accountName;
     // alert(this.editId)
   }
 

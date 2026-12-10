@@ -114,39 +114,39 @@
             <tbody>    
                <tr  *ngFor ="let data of listOfAllDriver|searchDriver:searchCriteria  ;let i = index">
                  <td>{{i + 1}}</td>
-                 <td>{{data?.DriverName}}</td>
+                 <td>{{data?.driverName}}</td>
                 
                
-                 <td>{{data?.DateofBirth |date: 'MM/dd/yyyy'}}</td>
-                 <td>{{data?.YearofLicenceIssued |date: 'MM/dd/yyyy'}}</td>
-                 <td>{{data?.StateLicenced}}</td>
-                 <td>{{data?.DriverLicenceNo}}</td>
-                 <td>{{data?.Age}}</td>
-                 <td>{{data?.Experience}}</td>
+                 <td>{{data?.dateofBirth |date: 'MM/dd/yyyy'}}</td>
+                 <td>{{data?.yearofLicenceIssued |date: 'MM/dd/yyyy'}}</td>
+                 <td>{{data?.stateLicenced}}</td>
+                 <td>{{data?.driverLicenceNo}}</td>
+                 <td>{{data?.age}}</td>
+                 <td>{{data?.experience}}</td>
                  
                  <td> {{
-                  isRealDate(data?.DriverStage)
-                    ? (data?.DriverStage | date: 'MM/dd/yyyy')
-                    : data?.DriverStage
+                  isRealDate(data?.driverStage)
+                    ? (data?.driverStage | date: 'MM/dd/yyyy')
+                    : data?.driverStage
                 }}</td>
-                <td [ngClass]="isAuthorized(data?.AuthType) ? 'force-green' : 'force-yellow'"> {{ capitalizeFirstLetter(data?.AuthType) }}</td>
-   <td> {{ data?.EnteredDateTime | date:'MM/dd/yyyy' }}</td>
+                <td [ngClass]="isAuthorized(data?.authType) ? 'force-green' : 'force-yellow'"> {{ capitalizeFirstLetter(data?.authType) }}</td>
+   <td> {{ data?.enteredDateTime | date:'MM/dd/yyyy' }}</td>
                 <td>
-  <ng-container *ngIf="data?.EnteredBy || data?.UpdatedBy">
+  <ng-container *ngIf="data?.enteredBy || data?.updatedBy">
 
     <!-- ================= UPDATED INFORMATION ================= -->
-    <div *ngIf="data?.UpdatedBy">
+    <div *ngIf="data?.updatedBy">
 
-      <div *ngIf="data.UpdatedBy.split('\n')[1]?.trim()">
+      <div *ngIf="data.updatedBy.split('\n')[1]?.trim()">
         <strong>DateOfUpdated:</strong>
         <span class="date-highlight">
-          {{ data.UpdatedBy.split('\n')[1].trim() }}
+          {{ data.updatedBy.split('\n')[1].trim() }}
         </span>
       </div>
 
-      <div *ngIf="data.UpdatedBy.split('\n')[0]?.trim()">
+      <div *ngIf="data.updatedBy.split('\n')[0]?.trim()">
         <strong>Updated By:</strong>
-        {{ data.UpdatedBy.split('\n')[0].trim() }}
+        {{ data.updatedBy.split('\n')[0].trim() }}
       </div>
 
       <br>
@@ -155,18 +155,18 @@
 
 
     <!-- ================= ENTERED INFORMATION ================= -->
-    <div *ngIf="data?.EnteredBy">
+    <div *ngIf="data?.enteredBy">
 
-      <div *ngIf="data.EnteredBy.split('\n')[1]?.trim()">
+      <div *ngIf="data.enteredBy.split('\n')[1]?.trim()">
         <strong>DateOnEntered:</strong>
         <span class="date-highlight">
-          {{ data.EnteredBy.split('\n')[1].trim() }}
+          {{ data.enteredBy.split('\n')[1].trim() }}
         </span>
       </div>
 
-      <div *ngIf="data.EnteredBy.split('\n')[0]?.trim()">
+      <div *ngIf="data.enteredBy.split('\n')[0]?.trim()">
         <strong>Entered By:</strong>
-        {{ data.EnteredBy.split('\n')[0].trim() }}
+        {{ data.enteredBy.split('\n')[0].trim() }}
       </div>
 
     </div>
@@ -174,15 +174,35 @@
   </ng-container>
 </td>        
      
-                 <td>{{data.RenewalStatus =="Fresh" ?'NEW':'RENEW'}}</td>
+                 <td>{{data.renewalStatus =="Fresh" ?'NEW':'RENEW'}}</td>
 
-                 <td *ngIf="showSaveButtion"><i class="material-icons"  [matMenuTriggerFor]="menu"  style="color: #0397d6;">&#xE8B8;</i>
+                 <!-- <td *ngIf="showSaveButtion"><i class="material-icons"  [matMenuTriggerFor]="menu"  style="color: #0397d6;">&#xE8B8;</i>
                   <mat-menu #menu="matMenu">
                   
                     <button (click)="addEditDriver(data)" mat-menu-item >Edit Driver</button>
                     <button (click)="delete(data)" mat-menu-item  style="color: red;">Delete Driver</button>
                   </mat-menu>
-                </td>
+                </td> -->
+                <td *ngIf="showSaveButtion">
+  <i
+    class="material-icons"
+    [matMenuTriggerFor]="menu"
+    #menuTrigger="matMenuTrigger"
+    (mouseenter)="menuTrigger.openMenu()"
+    style="color: #0397d6; cursor: pointer;">
+    &#xE8B8;
+  </i>
+
+  <mat-menu #menu="matMenu">
+    <button (click)="addEditDriver(data)" mat-menu-item>
+      Edit Driver
+    </button>
+
+    <button (click)="delete(data)" mat-menu-item style="color: red;">
+      Delete Driver
+    </button>
+  </mat-menu>
+</td>
                </tr>
              
            
@@ -218,16 +238,16 @@
           
             <tr  *ngFor ="let data of allDeleteDriverList" >
                  
-              <td>{{data.DriverName}}</td>
-              <td>{{data.YearofLicenceIssued|date: 'MM/dd/yyyy'}}</td>
+              <td>{{data.driverName}}</td>
+              <td>{{data.yearofLicenceIssued|date: 'MM/dd/yyyy'}}</td>
              
-              <td>{{data.DateofBirth |date: 'MM/dd/yyyy'}}</td>
-              <td>{{data.StateLicenced}}</td>
-              <td>{{data.DateofAdded |date: 'MM/dd/yyyy'}}</td>
-              <td>{{data.Age}}</td>
-              <td>{{data.Experience}}</td>
-              <td>{{data.DeleteReason }}</td>
-              <td>{{data.DeletedTimeStamp| date:'MM/dd/yyyy'}}</td>
+              <td>{{data.dateofBirth |date: 'MM/dd/yyyy'}}</td>
+              <td>{{data.stateLicenced}}</td>
+              <td>{{data.dateofAdded |date: 'MM/dd/yyyy'}}</td>
+              <td>{{data.age}}</td>
+              <td>{{data.experience}}</td>
+              <td>{{data.deleteReason }}</td>
+              <td>{{data.deletedTimeStamp| date:'MM/dd/yyyy'}}</td>
              
             
              </tr>

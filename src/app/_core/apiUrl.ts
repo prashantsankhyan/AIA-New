@@ -41,7 +41,7 @@ export const ApiUrl ={
  deleteExistLoginByLogout:'Login/DeleteUserFromCurrentTray',
  getAllLoginList:'Login/GetAllLoginByUserName',
 //Dirver//
-isExistVehicle:'Driver/CheckVehicleExistInAnyAccount',
+isExistVehicle:'vehicle/CheckVehicleExistInAnyAccount',
 isExistDriver:'Driver/CheckDriverExistInAnyAccount',
 addDriverExcel:'Driver/ReadDriverExcelFile',
 addDriverReplace:'Driver/ReplaceDriverExcelFile',
@@ -264,7 +264,10 @@ loginStartDate:'Login/StartLoginSession',
   listOfDriverDetailEndrosemtTime:'Driver/GetDriverLogByMarkChild',
   listOdDriverDetailsEndrosemtTimeByEndrosemetId:'Driver/GetDriverLogByMarkChildEnd',
   listOfVehilceEndrosementTime:'Vehicle/GetVehicleLogByMarkChild',
-  listOfVehicleEndrosemetTimeByEndrsementId:'Vehicle/GetVehicleLogByMarkChildEnd'
+  listOfVehicleEndrosemetTimeByEndrsementId:'Vehicle/GetVehicleLogByMarkChildEnd',
+
+  endrosementDriverLogApi:'Driver/GetDeletedLogDriverByChildPolicyIDMarkedIDEndrosementID',
+  endrosementVehicleLogApi:'Vehicle/GetDeletedLogDriverByChildPolicyIDMarkedIDEndrosementID'
 
 
 

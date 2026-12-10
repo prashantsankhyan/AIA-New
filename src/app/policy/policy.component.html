@@ -144,31 +144,31 @@
       
         <th style="text-align: center;">Stage</th>
         <th style="text-align: center;">Status</th>
-        <th style="text-align: center;">Highlight</th>
+      
         <th style="text-align: center;">Enter By</th>
         <th style="text-align: center;">Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let data of listOfPolicy" [ngStyle]="getRowStyles(data)" >
-        <td (click)="goDoDetailPage(data)" >{{ data.LineName }}/{{ data.LineShortName }}</td>
-        <td style="text-align: center;">{{ data.Description }}</td>
-        <td style="text-align: center;">{{ data.ChildPolicyName }}</td>
-        <td style="text-align: center;">{{ data.Effective | date:'MM/dd/yyyy' }} - {{ data.Expiration | date:'MM/dd/yyyy' }}</td>
-        <td style="text-align: center;">{{ data.BrokerName }}</td>
-        <td style="text-align: center;">{{ data.IssuingCompanyName }}</td>
+        <td (click)="goDoDetailPage(data)" >{{ data.lineName }}/{{ data.lineShortName }}</td>
+        <td style="text-align: center;">{{ data.description }}</td>
+        <td style="text-align: center;">{{ data.childPolicyName }}</td>
+        <td style="text-align: center;">{{ data.effective | date:'MM/dd/yyyy' }} - {{ data.expiration | date:'MM/dd/yyyy' }}</td>
+        <td style="text-align: center;">{{ data.brokerName }}</td>
+        <td style="text-align: center;">{{ data.issuingCompanyName }}</td>
         
-        <td style="text-align: center;">{{ data.StageType }}</td>
+        <td style="text-align: center;">{{ data.stageType }}</td>
         <td [ngStyle]="{'color': data.DeleteReason ? 'red' : 'inherit'}" style="text-align: center;">
-  {{ data.DeleteReason ? data.DeleteReason : data.Policy_Status }}
+  {{ data.DeleteReason ? data.deleteReason : data.policy_Status }}
 </td>
-        <td>
+        <!-- <td>
           <span *ngIf="data.HighLightPolicy" class="highlight-expiry">
             Going To expire
           </span>
-        </td>
-        <td>{{data.EnteredBy}} <br/>
-         {{data.UpdatedBy}}</td>
+        </td> -->
+        <td>{{data.enteredBy}} <br/>
+         {{data.updatedBy}}</td>
         <td>
           <a href="javascript:void(0)" [matMenuTriggerFor]="menu">
             
@@ -183,10 +183,10 @@
                <mat-icon>fact_check</mat-icon>
               <span> Policy Type</span>
             </button>
-            <button mat-menu-item (click)="renewPolicy(data)">
+            <!-- <button mat-menu-item (click)="renewPolicy(data)">
               <mat-icon>autorenew</mat-icon>
               <span>Renew</span>
-            </button>
+            </button> -->
             <button mat-menu-item (click)="listOfAllData(data)">
               <mat-icon>add_circle</mat-icon>
               <span>List Of All Data</span>

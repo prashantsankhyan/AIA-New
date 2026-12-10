@@ -15,8 +15,8 @@
           <div class="row p-1 mt-1">
             <div class="col-sm-3">
              <div class="form-floating mb-3">
-              <input type ="text" class="form-control" [(ngModel)]= "MarkedPolicyId" formControlName ='MarkedPolicyID' style="display: none;">
-              <input type ="text" class="form-control"  formControlName ='DateofLoss'  aria-label="Default select example" bsDatepicker  [ngClass]= "{ 'is-invalid': submit && f['DateofLoss'].errors }">
+              <input type ="text" class="form-control" [(ngModel)]= "markedPolicyId" formControlName ='markedPolicyID' style="display: none;">
+              <input type ="text" class="form-control"  formControlName ='dateofLoss'  aria-label="Default select example" bsDatepicker  [ngClass]= "{ 'is-invalid': submit && f['dateofLoss'].errors }">
               <label>Date Of Loss </label>
              </div> 
             
@@ -24,7 +24,7 @@
             </div>
             <div class="col-sm-3">
              <div class="form-floating mb-3">
-              <input type ="text" class="form-control"[(ngModel)]= "DateReported" formControlName ='DateReported' >
+              <input type ="text" class="form-control"[(ngModel)]= "DateReported" formControlName ='dateReported' >
               <label>Date Reported </label>
              </div>
              
@@ -33,7 +33,7 @@
          
             <div class="col-sm-3">
              <div class="form-floating mb-3"> 
-              <select class="form-select formControl mt-1"  formControlName ='ReportedBy'  aria-label="Default select example" style="margin-top: 28px;" >
+              <select class="form-select formControl mt-1"  formControlName ='reportedBy'  aria-label="Default select example" style="margin-top: 28px;" >
                <option hidden value="" disabled selected  > Select Reported  Type</option>
                <option  value="Insured">Insured</option>
                <option  value="Other Party">Other Party</option>
@@ -45,7 +45,7 @@
  
             <div class="col-sm-3  mt-1">
              <div class="form-floating mb-3">
-              <input type ="text" class="form-control" [(ngModel)]= "ReportedTo" formControlName ='ReportedTo' >
+              <input type ="text" class="form-control" [(ngModel)]= "ReportedTo" formControlName ='reportedTo' >
               <label>Reported To</label>
              </div>
              
@@ -55,7 +55,7 @@
             
             <div class="col-sm-3 mt-1">
              <div class="form-floating mb-3">
-              <input type ="text" class="form-control" formControlName ='ClaimNumber'>
+              <input type ="text" class="form-control" formControlName ='claimNumber'>
               <label>Claim Number</label>
              </div>
               
@@ -67,7 +67,7 @@
             </div> -->
             <div class="col-sm-3 mt-1">
              <div class="form-floating mb-3">
-              <input type ="text" class="form-control" formControlName ='EstimateAmount'>
+              <input type ="text" class="form-control" formControlName ='estimateAmount'>
               <label>Estimate Amount</label>
              </div>
              
@@ -76,7 +76,7 @@
     
             <div class="col-sm-3 mt-1">
              <div class="form-floating mb-3">
-              <select class="form-select formControl"[(ngModel)]="ClaimType"  formControlName ='ClaimType' (change)="changePolicyType()"  >
+              <select class="form-select formControl"[(ngModel)]="ClaimType"  formControlName ='claimType' (change)="changePolicyType()"  >
                <option hidden value="" disabled selected  > Select Policy  Type</option>
                <option value="Running">🚗 Running Policy</option>
                 <option value="Expire Policy">⏳ Expire Policy</option>
@@ -91,7 +91,7 @@
  
              <div class="col-sm-3 ">
                <div class="form-floating mb-3">  
-                 <textarea class="form-control" formControlName ='ClaimDescription' style="height: 100px"></textarea>
+                 <textarea class="form-control" formControlName ='claimDescription' style="height: 100px"></textarea>
                  
                
                <label>Description</label>
@@ -114,7 +114,7 @@
             </div>
             <div *ngIf ="!showSpiner">
            <div class="scrolling">
-  <input type="text" class="form-control" [(ngModel)]="ChildPolicyID" formControlName="ChildPolicyID" style="display: none;">
+  <input type="text" class="form-control" [(ngModel)]="childPolicyID" formControlName="childPolicyID" style="display: none;">
 
   <!-- No Data Message -->
   <div *ngIf="!listOfPolicy || listOfPolicy.length === 0" style="text-align: center; border-radius: 1rem;
@@ -146,16 +146,16 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of listOfPolicy"
-           [ngClass]="{'selected-row': data.MarkedPolicyID == MarkedPolicyId && data.ChildPolicyID == ChildPolicyID}"
+           [ngClass]="{'selected-row': data.markedPolicyID == markedPolicyId && data.childPolicyID == childPolicyID}"
             (click)="getMarkedPolicyId(data)">
-          <td *ngIf="data.StageType !== 'In-Process'"  [matTooltip]="data.BrokerName"
-    matTooltipPosition="above">{{data.LineName}} - {{data.LineShortName}}</td>
-          <td *ngIf="data.StageType !== 'In-Process'">{{data.ChildPolicyName}}</td>
-          <td *ngIf="data.StageType !== 'In-Process'">{{data.Effective | date:'MM/dd/yyyy'}}</td>
-          <td *ngIf="data.StageType !== 'In-Process'">{{data.Expiration | date:'MM/dd/yyyy'}}</td>
-          <td *ngIf="data.StageType !== 'In-Process'">{{data.EnteredBy}}</td>
-          <td *ngIf="data.StageType !== 'In-Process'">{{data.UpdatedBy}}</td>
-           <td *ngIf="data.StageType !== 'In-Process'"
+          <td *ngIf="data.stageType !== 'In-Process'"  [matTooltip]="data.brokerName"
+    matTooltipPosition="above">{{data.lineName}} - {{data.lineShortName}}</td>
+          <td *ngIf="data.stageType !== 'In-Process'">{{data.childPolicyName}}</td>
+          <td *ngIf="data.stageType !== 'In-Process'">{{data.effective | date:'MM/dd/yyyy'}}</td>
+          <td *ngIf="data.stageType !== 'In-Process'">{{data.expiration | date:'MM/dd/yyyy'}}</td>
+          <td *ngIf="data.stageType !== 'In-Process'">{{data.enteredBy}}</td>
+          <td *ngIf="data.stageType !== 'In-Process'">{{data.updatedBy}}</td>
+           <td *ngIf="data.stageType !== 'In-Process'"
       (click)="viewRemkarsByChiledPolciy($event, data)">
     View
   </td>
@@ -196,7 +196,7 @@
 
   <mat-select
     #driverSelect
-    formControlName="DriverID"
+    formControlName="driverID"
      panelWidth="500px"
      placeholder="Select Driver"
     (selectionChange)="onDriverChange($event)"
@@ -221,34 +221,34 @@
     <!-- DRIVER LIST -->
 <mat-option
   *ngFor="let Ddata of filteredDrivers"
-  [value]="Ddata.DriverID"
+  [value]="Ddata.driverID"
 >
-  👤 {{ Ddata.DriverName }}
-  | 🪪 {{ Ddata.DriverLicenceNo }}
-  | 📅 {{ Ddata.EnteredDateTime | date:'MM/dd/yyyy' }}
+  👤 {{ Ddata.driverName }}
+  | 🪪 {{ Ddata.driverLicenceNo }}
+  | 📅 {{ Ddata.enteredDateTime | date:'MM/dd/yyyy' }}
   <ng-container
-  *ngIf="Ddata.EnteredBy?.split('\n')[1]?.trim() || Ddata.BindTime"
+  *ngIf="Ddata.enteredBy?.split('\n')[1]?.trim() || Ddata.bindTime"
 >
   <span class="date-info">
     🕒Enter
     {{
-      Ddata.EnteredBy?.split('\n')[1]?.trim()
-        || (Ddata.BindTime | date:'MM/dd/yyyy')
+      Ddata.enteredBy?.split('\n')[1]?.trim()
+        || (Ddata.bindTime | date:'MM/dd/yyyy')
     }}
   </span>
 </ng-container>
 
 <!-- Update Date -->
-<ng-container *ngIf="Ddata.UpdatedBy?.split('\n')[1]?.trim()">
+<ng-container *ngIf="Ddata.updatedBy?.split('\n')[1]?.trim()">
   <span
     class="date-separator"
-    *ngIf="Ddata.EnteredBy?.split('\n')[1]?.trim() || Ddata.BindTime"
+    *ngIf="Ddata.enteredBy?.split('\n')[1]?.trim() || Ddata.bindTime"
   >
     |
   </span>
 
   <span class="date-info">
-   🕒Updated {{ Ddata.UpdatedBy.split('\n')[1].trim() }}
+   🕒Updated {{ Ddata.updatedBy.split('\n')[1].trim() }}
   </span>
 </ng-container>
 </mat-option>
@@ -268,7 +268,7 @@
             </div>
             <div class="col-sm-3 ">
              <div class="form-floating "> 
-              <input type ="text" class="form-control" formControlName ='Driver' [readonly]="isDriverReadOnly">
+              <input type ="text" class="form-control" formControlName ='driver' [readonly]="isDriverReadOnly">
               <label>Driver Unreported</label>
              </div>
    
@@ -294,7 +294,7 @@
 
   <mat-select
     #truckSelect
-    formControlName="TruckID"
+    formControlName="truckID"
     panelWidth="650px"
      placeholder="Select Truck"
       class="truck-select"
@@ -318,43 +318,43 @@
     <!-- TRUCKS -->
     <mat-option
       *ngFor="let data of filteredTrucks"
-      [value]="data.VehicleID"
+      [value]="data.vehicleID"
      [hidden]="
-  data.BodyType === 'Trailer' ||
-  data.BodyType === 'Dry trailer' ||
-  data.BodyType === 'Reefer trailer'
+  data.bodyType === 'Trailer' ||
+  data.bodyType === 'Dry trailer' ||
+  data.bodyType === 'Reefer trailer'
 "
     >
 
-       ({{ data.VIN }})
-      | 🚘 Type - {{ data.VehicleType }}
-      | 📅 Year - {{ data.Year }}
-      | 🏭 Make - {{ data.Make }}
+       ({{ data.vin }})
+      | 🚘 Type - {{ data.vehicleType }}
+      | 📅 Year - {{ data.year }}
+      | 🏭 Make - {{ data.make }}
 
     <!-- Enter Date -->
 <ng-container
-  *ngIf="data.EnteredBy?.split('\n')[1]?.trim() || data.BindTime"
+  *ngIf="data.enteredBy?.split('\n')[1]?.trim() || data.BindTime"
 >
   <span class="date-info">
     🕒Enter
     {{
-      data.EnteredBy?.split('\n')[1]?.trim()
-        || (data.BindTime | date:'MM/dd/yyyy')
+      data.enteredBy?.split('\n')[1]?.trim()
+        || (data.bindTime | date:'MM/dd/yyyy')
     }}
   </span>
 </ng-container>
 
 <!-- Update Date -->
-<ng-container *ngIf="data.UpdatedBy?.split('\n')[1]?.trim()">
+<ng-container *ngIf="data.updatedBy?.split('\n')[1]?.trim()">
   <span
     class="date-separator"
-    *ngIf="data.EnteredBy?.split('\n')[1]?.trim() || data.BindTime"
+    *ngIf="data.enteredBy?.split('\n')[1]?.trim() || data.bindTime"
   >
     |
   </span>
 
   <span class="date-info">
-   🕒Updated {{ data.UpdatedBy.split('\n')[1].trim() }}
+   🕒Updated {{ data.updatedBy.split('\n')[1].trim() }}
   </span>
 </ng-container>
     </mat-option>
@@ -378,7 +378,7 @@
             </div>
             <div class="col-sm-3 ">
              <div class="form-floating ">  
-              <input type ="text" formControlName ='Truck' class="form-control" [readonly]="isTruckReadOnly">
+              <input type ="text" formControlName ='truck' class="form-control" [readonly]="isTruckReadOnly">
              <label>Truck Unreported</label>
    
              </div>
@@ -407,7 +407,7 @@
 
       <mat-select
         #trailerSelect
-        formControlName="TrailerID"
+        formControlName="trailerID"
          panelWidth="650px"
         placeholder="Select Trailer"
         (selectionChange)="onTrailerChange($event)"
@@ -430,35 +430,35 @@
         <!-- TRAILERS -->
         <mat-option
           *ngFor="let Vdata of filteredTrailers"
-          [value]="Vdata.VehicleID"
+          [value]="Vdata.vehicleID"
         >
-          ({{ Vdata.VIN }})
-          | 🛠️ Model - ({{ Vdata.Model }})
-          | 🚙 Body Type - ({{ Vdata.BodyType }})
+          ({{ Vdata.vin }})
+          | 🛠️ Model - ({{ Vdata.model }})
+          | 🚙 Body Type - ({{ Vdata.bodyType }})
             <!-- Enter Date -->
 <ng-container
-  *ngIf="Vdata.EnteredBy?.split('\n')[1]?.trim() || Vdata.BindTime"
+  *ngIf="Vdata.enteredBy?.split('\n')[1]?.trim() || Vdata.bindTime"
 >
   <span class="date-info">
     🕒Enter
     {{
-      Vdata.EnteredBy?.split('\n')[1]?.trim()
-        || (Vdata.BindTime | date:'MM/dd/yyyy')
+      Vdata.enteredBy?.split('\n')[1]?.trim()
+        || (Vdata.bindTime | date:'MM/dd/yyyy')
     }}
   </span>
 </ng-container>
 
 <!-- Update Date -->
-<ng-container *ngIf="Vdata.UpdatedBy?.split('\n')[1]?.trim()">
+<ng-container *ngIf="Vdata.updatedBy?.split('\n')[1]?.trim()">
   <span
     class="date-separator"
-    *ngIf="Vdata.EnteredBy?.split('\n')[1]?.trim() || Vdata.BindTime"
+    *ngIf="Vdata.enteredBy?.split('\n')[1]?.trim() || Vdata.bindTime"
   >
     |
   </span>
 
   <span class="date-info">
-   🕒Updated {{ Vdata.UpdatedBy.split('\n')[1].trim() }}
+   🕒Updated {{ Vdata.updatedBy.split('\n')[1].trim() }}
   </span>
 </ng-container>
         </mat-option>
@@ -482,7 +482,7 @@
 
     <input
       type="text"
-      formControlName="Trailer"
+      formControlName="trailer"
       class="form-control"
       [readonly]="isTrailerReadOnly"
     >
@@ -496,7 +496,7 @@
           
             <div class="col-sm-3 ">
              <div class="form-floating">
-              <select class="form-select formControl "  formControlName ='InformationReceivedBy'>
+              <select class="form-select formControl "  formControlName ='informationReceivedBy'>
                <option hidden value="" disabled selected  > Select Received  Type</option>
                <option  value="By Email">By Email</option>
                <option  value="By Call">By Call</option>

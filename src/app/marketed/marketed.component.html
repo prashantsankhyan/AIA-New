@@ -137,22 +137,22 @@
       </ng-container>
       <tr *ngFor="let data of listOfMarkedPolicy | marketed:searchCriteria" 
       
-      [ngClass]="{'bg-orange text-white': data?.DeletedChildPolicy === 'ChildPolicy_Deleted'}">
+      [ngClass]="{'bg-orange text-white': data?.deletedChildPolicy === 'childPolicy_Deleted'}">
       
-      <ng-container *ngIf="data.IsDeleted !== true">
-          <td (click)="!data?.IsChildPolicyExist && completeNextStep(data)"
-  [class.disabled-cell]="data?.IsChildPolicyExist"> {{ data?.LineShortName === 'AL' ? 'Auto Liability' : data?.LineShortName }}</td>
-          <td>{{data?.LineName === 'Auto Liability'?'AL':data?.LineName}}</td>
-          <td>{{data?.Source}}</td>
-          <td>{{data?.Effective | date:'MM/dd/yyyy'}}</td>
-          <td>{{data?.Expiration | date:'MM/dd/yyyy'}}</td>
+      <ng-container *ngIf="data.isDeleted !== true">
+          <td (click)="!data?.isChildPolicyExist && completeNextStep(data)"
+  [class.disabled-cell]="data?.isChildPolicyExist"> {{ data?.lineShortName === 'AL' ? 'Auto Liability' : data?.lineShortName }}</td>
+          <td>{{data?.lineName === 'Auto Liability'?'AL':data?.lineName}}</td>
+          <td>{{data?.source}}</td>
+          <td>{{data?.effective | date:'MM/dd/yyyy'}}</td>
+          <td>{{data?.expiration | date:'MM/dd/yyyy'}}</td>
   
           <!-- Show red icon if fields are not filled -->
           <td> 
-              <mat-icon style="color: red; font-size: small;" *ngIf="!(data?.AllFieldsFill)">
+              <mat-icon style="color: red; font-size: small;" *ngIf="!(data?.allFieldsFill)">
                   error
               </mat-icon>
-              <mat-icon style="color: green; font-size: small;" *ngIf="data?.AllFieldsFill">
+              <mat-icon style="color: green; font-size: small;" *ngIf="data?.allFieldsFill">
                   check_circle
               </mat-icon>
           </td>
@@ -161,7 +161,7 @@
 
   <!-- 🔹 Case 1: IsChildPolicyExist = false AND EnteredBy has value -->
   <ng-container
-    *ngIf="!data?.IsChildPolicyExist && data?.EnteredBy !== null; else checkDeleteOnly">
+    *ngIf="!data?.isChildPolicyExist && data?.enteredBy !== null; else checkDeleteOnly">
 
     <a href="javascript:void(0)"
        [matMenuTriggerFor]="menuFull"
@@ -185,7 +185,7 @@
 
   <!-- 🔹 Case 2: IsChildPolicyExist = false AND EnteredBy = null -->
   <ng-template #checkDeleteOnly>
-    <ng-container *ngIf="!data?.IsChildPolicyExist && data?.EnteredBy === null">
+    <ng-container *ngIf="!data?.isChildPolicyExist && data?.enteredBy === null">
 
       <a href="javascript:void(0)"
          [matMenuTriggerFor]="menuDeleteOnly"

@@ -68,29 +68,29 @@
       <tbody>
         <tr *ngFor="let data of filteredPolicies"
              (mouseenter)="getRepoting(data)"
-              [class.non-issue-policy]="data?.StageType !== 'Issue'"
+              [class.non-issue-policy]="data?.stageType !== 'Issue'"
            
             >
             
-          <td (click)="goToEndrosement(data)"  >{{ data.LineName }}/{{ data.LineShortName }}</td>
-          <td >{{ data.ChildPolicyName }}</td>
-          <td>{{ data.Effective | date: 'MM/dd/yyyy' }} - {{ data.Expiration | date: 'MM/dd/yyyy' }}</td>
-          <td>{{ data.BrokerName }}
+          <td (click)="goToEndrosement(data)"  >{{ data.lineName }}/{{ data.lineShortName }}</td>
+          <td >{{ data.childPolicyName }}</td>
+          <td>{{ data.effective | date: 'MM/dd/yyyy' }} - {{ data.expiration | date: 'MM/dd/yyyy' }}</td>
+          <td>{{ data.brokerName }}
 
             
           </td>
-          <td>{{ data.IssuingCompanyName }}</td>
-          <td> <span [ngStyle]="data?.IsTemporaryDelete ? { color: 'red' } : {}">{{ data.Description }} <br/>
+          <td>{{ data.issuingCompanyName }}</td>
+          <td> <span [ngStyle]="data?.isTemporaryDelete ? { color: 'red' } : {}">{{ data.description }} <br/>
 
-            <span  *ngIf="data?.IsTemporaryDelete">    {{ data.DeletedTimeStamp | date: 'MM/dd/yyyy' }} <br />
-    {{ data.DeleteReason }}  -{{data.DeletedBy}}       </span>
+            <span  *ngIf="data?.isTemporaryDelete">    {{ data.deletedTimeStamp | date: 'MM/dd/yyyy' }} <br />
+    {{ data.deleteReason }}  -{{data.deletedBy}}       </span>
           </span> 
 
           </td>
         
           <td>
               <div
-      [matTooltip]="repostingTypeMap[data.ChildPolicyID] || ''"
+      [matTooltip]="repostingTypeMap[data.childPolicyID] || ''"
       matTooltipPosition="above"
       class="policy-tooltip"
     >
@@ -100,8 +100,8 @@
               </div>
          
             <mat-menu #menu="matMenu">
-              <button mat-menu-item  [disabled]="data?.StageType !== 'Issue'" (click)="editPolicy(data)">Edit Policy</button>
-              <button mat-menu-item  [disabled]="data?.StageType !== 'Issue'" (click)="deletePolicy(data)" style="color: red;">Delete Policy</button>
+              <button mat-menu-item  [disabled]="data?.stageType !== 'Issue'" (click)="editPolicy(data)">Edit Policy</button>
+              <button mat-menu-item  [disabled]="data?.stageType !== 'Issue'" (click)="deletePolicy(data)" style="color: red;">Delete Policy</button>
               <button mat-menu-item (click)="remarksViews(data)" >View Remarks</button>
                <button mat-menu-item (click)="viewAllData(data)" >View All Data</button>
                 <button mat-menu-item (click)="remarksViews(data)">View Remarks</button>
@@ -139,13 +139,13 @@
       </thead>
       <tbody>
         <tr *ngFor="let data of expiredPolicies"   (click)="goToEndrosement(data)">
-          <td >{{ data.LineName }}/{{ data.LineShortName }}</td>
-          <td>{{ data.ChildPolicyName }}</td>
-          <td>{{ data.Effective | date: 'MM/dd/yyyy' }} - {{ data.Expiration | date: 'MM/dd/yyyy' }}</td>
-          <td>{{ data.BrokerName }}</td>
-          <td>{{ data.IssuingCompanyName }}</td>
-          <td>{{ data.Description }}</td>
-          <td>{{data.DeleteReason}}</td>
+          <td >{{ data.lineName }}/{{ data.lineShortName }}</td>
+          <td>{{ data.childPolicyName }}</td>
+          <td>{{ data.effective | date: 'MM/dd/yyyy' }} - {{ data.expiration | date: 'MM/dd/yyyy' }}</td>
+          <td>{{ data.brokerName }}</td>
+          <td>{{ data.issuingCompanyName }}</td>
+          <td>{{ data.description }}</td>
+          <td>{{data.deleteReason}}</td>
         </tr>
       </tbody>
     </table>

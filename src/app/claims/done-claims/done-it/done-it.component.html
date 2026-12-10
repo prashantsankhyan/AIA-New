@@ -2,7 +2,7 @@
   <form [formGroup]="deleteForm">
     <mat-form-field appearance="outline" class="small-mat-input full-width">
       <mat-label>Select Option</mat-label>
-      <mat-select formControlName="Reason" [(value)]="selectedOption">
+      <mat-select formControlName="reason" [(value)]="selectedOption">
         <mat-option *ngFor="let option of options" [value]="option.value">
           {{ option.label }}
         </mat-option>

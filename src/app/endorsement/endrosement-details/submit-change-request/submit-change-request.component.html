@@ -328,11 +328,11 @@ class="font">TENANT</span><br/>
         <td width="30%"><h4 style="font-weight: 600;margin-left: 2px;font-family: Arial," >AUTO-VEHICLE DESCRIPTION / LIMITS    </h4></td>
         <td> <input class="form-check-input " type="checkbox" value=""  style ="border-bottom-left-radius: 0px solid black;"><br/></td>
         <td class="small_textsec fontText" style="font-size: 12px;" width="25%">POLICY LIMIT(S) CHANGED</td>
-        <td> <input class="form-check-input " type="checkbox"  [checked]="ListOfAllVehicle[0]?.Status === 'ADD'" style ="border-bottom: 0px solid black;"><br/></td>
+        <td> <input class="form-check-input " type="checkbox"  [checked]="ListOfAllVehicle[0]?.status === 'ADD'" style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">ADD</td>
-        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[0]?.Status === 'Change'" style ="border-bottom: 0px solid black;"><br/></td>
+        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[0]?.status === 'Change'" style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">CHANGE</td>
-        <td><input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[0]?.Status === 'Permanent_Delete'"  style ="border-bottom: 0px solid black;"><br/></td>
+        <td><input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[0]?.status === 'Permanent_Delete'"  style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">DELETE</td>
        
       </tr>
@@ -343,9 +343,9 @@ class="font">TENANT</span><br/>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">VEH #</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">YEAR</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrb small_textsec fontText">MAKE</td>
-    <td style="text-align: center; font-size: 16px;  width: 15%;" class="bordrr bordrb fontText">{{ListOfAllVehicle[0]?.Make}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 15%;" class="bordrr bordrb fontText">{{ListOfAllVehicle[0]?.make}}</td>
     <td style="text-align: center; width: 5%;" class="bordrb small_textsec fontText"><span style="margin-left: 2px;font-size: 12px;font-size: 11px;">BODY TYPE:</span></td>
-    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.BodyType}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.bodyType}}</td>
     <td style="text-align: center; font-size: 12px; width: 15%;" class="bordrr small_textsec fontText">VEHICLE TYPE</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">SYM/ AGE</td>
     <td style="font-size: 11px; width: 5%;text-align: center;" class="bordrr small_textsec fontText">COMP /<br/> OTC SYM</td>
@@ -354,11 +354,11 @@ class="font">TENANT</span><br/>
 
   <tr>
     <td style="text-align: center; font-size: 17px; width: 5%;" class="bordrb bordrr">&nbsp;</td>
-    <td style="text-align: center;  width: 5%;" class="bordrb bordrr"><span style="font-size: 16px;text-align: center;">{{ListOfAllVehicle[0]?.Year}}</span></td>
+    <td style="text-align: center;  width: 5%;" class="bordrb bordrr"><span style="font-size: 16px;text-align: center;">{{ListOfAllVehicle[0]?.year}}</span></td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrb small_textsec fontText">MODEL:</td>
-    <td style="text-align: center; font-size: 16px;  width: 10%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.Model}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 10%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.model}}</td>
     <td style="font-size: 12px; width: 5%;text-align: center;" class="bordrb small_textsec fontText">V.I.N.:</td>
-    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.VIN}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[0]?.vin}}</td>
 
     <!-- VEHICLE TYPE CHECKBOXES -->
     <td style="text-align: center; font-size: 17px; width: 15%;" class="bordrb bordrr">
@@ -409,8 +409,8 @@ class="font">TENANT</span><br/>
         <td class="bordrr bordrb small_textsec fontText" valign="top"  style="font-size: 12px;text-align: center;width: 5%;">SEAT CP <br/><br/></td>
         <td class="bordrr bordrb small_textsec fontText" valign="top"  style="font-size: 12px;text-align: center;width: 5%;">RADIUS <br/><br/></td>
         <td class="bordrr bordrb small_textsec fontText"valign="top"   style="font-size: 12px;text-align: center;width: 15%;">FARTHEST TERMINAL <br/><br/></td>
-        <td class="bordrb small_textsec fontText" valign="top"   style="font-size: 12px;text-align: center;width: 10%;">COST NEW <br/><span *ngIf="ListOfAllVehicle[0]?.LineName === 'PHYD'">
-  ${{ ListOfAllVehicle[0]?.Value }}
+        <td class="bordrb small_textsec fontText" valign="top"   style="font-size: 12px;text-align: center;width: 10%;">COST NEW <br/><span *ngIf="ListOfAllVehicle[0]?.lineName === 'PHYD'">
+  ${{ ListOfAllVehicle[0]?.value }}
 </span> </td>
        
       </tr>
@@ -773,11 +773,11 @@ class="font">TENANT</span><br/>
         <td width="30%"><h4 style="font-weight: 600;margin-left: 2px;font-family: Arial," >AUTO-VEHICLE DESCRIPTION / LIMITS    </h4></td>
         <td> <input class="form-check-input " type="checkbox" value=""  style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText" style="font-size: 12px;" width="25%">POLICY LIMIT(S) CHANGED</td>
-        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.Status === 'ADD'"style ="border-bottom: 0px solid black;"><br/></td>
+        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.status === 'ADD'"style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">ADD</td>
-        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.Status === 'Change'" style ="border-bottom: 0px solid black;"><br/></td>
+        <td> <input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.status === 'Change'" style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">CHANGE</td>
-        <td><input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.Status === 'Permanent_Delete'" style ="border-bottom: 0px solid black;"><br/></td>
+        <td><input class="form-check-input " type="checkbox" [checked]="ListOfAllVehicle[1]?.status === 'Permanent_Delete'" style ="border-bottom: 0px solid black;"><br/></td>
         <td class="small_textsec fontText"style="font-size: 12px;">DELETE</td>
        
       </tr>
@@ -788,9 +788,9 @@ class="font">TENANT</span><br/>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">VEH #</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">YEAR</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrb small_textsec fontText">MAKE</td>
-    <td style="text-align: center; font-size: 16px;  width: 15%;" class="bordrr bordrb fontText">{{ListOfAllVehicle[1]?.Make}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 15%;" class="bordrr bordrb fontText">{{ListOfAllVehicle[1]?.make}}</td>
     <td style="text-align: center; width: 5%;" class="bordrb small_textsec fontText"><span style="margin-left: 2px;font-size: 12px;font-size: 11px;">BODY TYPE:</span></td>
-    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.BodyType}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.bodyType}}</td>
     <td style="text-align: center; font-size: 12px; width: 15%;" class="bordrr small_textsec fontText">VEHICLE TYPE</td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrr small_textsec fontText">SYM/ AGE</td>
     <td style="font-size: 11px; width: 5%;text-align: center;" class="bordrr small_textsec fontText">COMP /<br/> OTC SYM</td>
@@ -799,11 +799,11 @@ class="font">TENANT</span><br/>
 
   <tr>
     <td style="text-align: center; font-size: 17px; width: 5%;" class="bordrb bordrr">&nbsp;</td>
-    <td style="text-align: center;  width: 5%;" class="bordrb bordrr"><span style="font-size: 16px;text-align: center;">{{ListOfAllVehicle[1]?.Year}}</span></td>
+    <td style="text-align: center;  width: 5%;" class="bordrb bordrr"><span style="font-size: 16px;text-align: center;">{{ListOfAllVehicle[1]?.year}}</span></td>
     <td style="text-align: center; font-size: 12px; width: 5%;" class="bordrb small_textsec fontText">MODEL:</td>
-    <td style="text-align: center; font-size: 16px;  width: 10%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.Model}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 10%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.model}}</td>
     <td style="font-size: 12px; width: 5%;text-align: center;" class="bordrb small_textsec fontText">V.I.N.:</td>
-    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.VIN}}</td>
+    <td style="text-align: center; font-size: 16px;  width: 20%;" class="bordrb bordrr fontText">{{ListOfAllVehicle[1]?.vin}}</td>
 
     <!-- VEHICLE TYPE CHECKBOXES -->
     <td style="text-align: center; font-size: 17px; width: 15%;" class="bordrb bordrr">
@@ -854,8 +854,8 @@ class="font">TENANT</span><br/>
         <td class="bordrr bordrb small_textsec fontText" valign="top"  style="font-size: 12px;text-align: center;width: 5%;">SEAT CP <br/><br/></td>
         <td class="bordrr bordrb small_textsec fontText" valign="top"  style="font-size: 12px;text-align: center;width: 5%;">RADIUS <br/><br/></td>
         <td class="bordrr bordrb small_textsec fontText"valign="top"   style="font-size: 12px;text-align: center;width: 15%;">FARTHEST TERMINAL <br/><br/></td>
-        <td class="bordrb small_textsec fontText" valign="top"   style="font-size: 12px;text-align: center;width: 10%;">COST NEW <br/> <span *ngIf="ListOfAllVehicle[0]?.LineName === 'PHYD'">
-  ${{ListOfAllVehicle[0]?.Value}}
+        <td class="bordrb small_textsec fontText" valign="top"   style="font-size: 12px;text-align: center;width: 10%;">COST NEW <br/> <span *ngIf="ListOfAllVehicle[0]?.lineName === 'PHYD'">
+  ${{ListOfAllVehicle[0]?.value}}
 </span> </td>
        
       </tr>
@@ -1263,15 +1263,15 @@ class="font">TENANT</span><br/>
       </tr>
       <tr>
         <td class="bordrr"  align="center"><input name="" type="text" width="100%"  style="width:95%;  padding: 0px;text-align: center;margin-top: 1px; margin-bottom: 1px;"/></td>
-        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.DriverName" style="width:95%;  padding: 0px;text-align: center;font-size: 16px; margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
-        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.Gender === ''? 'M':''"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
-        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.Gender === ''? 'M':''"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
-        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.DateofBirth | date:'MM/dd/yyyy'"   style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.driverName" style="width:95%;  padding: 0px;text-align: center;font-size: 16px; margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.gender === ''? 'M':''"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.gender === ''? 'M':''"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.dateofBirth | date:'MM/dd/yyyy'"   style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
         <td class="bordrr"  align="center"><input name="" type="text" width="100%" style="width:95%;  padding: 0px;"/></td>
         <td class="bordrr"  align="center"><input name="" type="text" width="100%" style="width:95%;  padding: 0px;"/></td>
-        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.DriverLicenceNo"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/> </td>
-        <td class="bordrr "  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.StateLicenced" style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
-        <td class="bordrr "  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.DriverStage"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr"  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.driverLicenceNo"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/> </td>
+        <td class="bordrr "  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.stateLicenced" style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
+        <td class="bordrr "  align="center"><input name="" type="text" width="100%" [value] ="ListOfAllDriver[0]?.driverStage"  style="width:95%;  padding: 0px;text-align: center;font-size: 16px;margin-left: 1px;margin-right:1px;margin-top: 1px; margin-bottom: 1px;"/></td>
         <td class="bordrr "  align="center"><input name="" type="text" width="100%" style="width:95%;  padding: 0px;"/></td>
         <td class="bordrr "  align="center"><input name="" type="text" width="100%" style="width:95%;  padding: 0px;"/></td>
         <td class="bordrr "  align="center"><input name="" type="text" width="100%" style="width:95%;  padding: 0px;"/></td>

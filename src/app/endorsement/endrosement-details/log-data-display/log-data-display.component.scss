@@ -1,0 +1,263 @@
+
+.driver-vehicle-modal {
+  background: #f5f7fb;
+  padding: 16px;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.modal-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid #e6eaf0;
+}
+
+.modal-page-header h5 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #25344a;
+  margin: 0 0 5px;
+}
+
+.modal-page-header p {
+  font-size: 12px;
+  color: #8793a5;
+  margin: 0;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: #fff0f0;
+  color: #e34c4c;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background: #e34c4c;
+  color: #fff;
+}
+
+/* Cards */
+.info-card {
+  background: #fff;
+  border: 1px solid #e7ebf1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+}
+
+.vehicle-card {
+  margin-top: 20px;
+}
+
+.info-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 17px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.heading-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.heading-left h6 {
+  margin: 0;
+  color: #263449;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.heading-left small {
+  font-size: 11px;
+  color: #909bad;
+}
+
+.heading-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.driver-color {
+  background: #eaf2ff;
+  color: #2878df;
+}
+
+.vehicle-color {
+  background: #e8f7f0;
+  color: #21966a;
+}
+
+.total-badge {
+  padding: 5px 11px;
+  background: #edf4ff;
+  color: #2878df;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vehicle-badge {
+  background: #e8f7f0;
+  color: #21966a;
+}
+
+/* Search */
+.search-area {
+  padding: 13px 17px;
+  background: #fafbfd;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.custom-search {
+  position: relative;
+}
+
+.custom-search i {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #98a4b5;
+  font-size: 12px;
+  z-index: 2;
+}
+
+.custom-search input {
+  height: 36px;
+  padding-left: 31px;
+  border: 1px solid #e0e6ee;
+  border-radius: 6px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.custom-search input:focus {
+  border-color: #4c91e8;
+  box-shadow: 0 0 0 3px rgba(76, 145, 232, 0.10);
+}
+
+/* Scrollable Tables */
+.table-scroll {
+  width: 100%;
+  overflow: auto;
+}
+
+.driver-table-scroll {
+  max-height: 300px;
+}
+
+.vehicle-table-scroll {
+  max-height: 280px;
+}
+
+.table-scroll table {
+  min-width: 1100px;
+  font-size: 12px;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f5f7fb;
+  color: #647187;
+  padding: 12px 11px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.table-scroll tbody td {
+  padding: 11px;
+  color: #455267;
+  white-space: nowrap;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.table-scroll tbody tr:hover {
+  background: #f7faff;
+}
+
+/* Status */
+.status-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.new-status {
+  background: #e6f7ed;
+  color: #218653;
+}
+
+.renew-status {
+  background: #fff3e5;
+  color: #bd7926;
+}
+
+.updated-label {
+  display: block;
+  color: #d99739;
+  font-size: 10px;
+}
+
+/* Empty Records */
+.no-records {
+  text-align: center;
+  padding: 30px !important;
+  color: #929eaf !important;
+}
+
+.no-records i {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+@media(max-width: 767px) {
+  .driver-vehicle-modal {
+    padding: 10px;
+  }
+
+  .info-card-header {
+    padding: 12px;
+  }
+
+  .search-area {
+    padding: 12px;
+  }
+
+  .modal-page-header h5 {
+    font-size: 16px;
+  }
+
+  .driver-table-scroll {
+    max-height: 250px;
+  }
+
+  .vehicle-table-scroll {
+    max-height: 250px;
+  }
+}

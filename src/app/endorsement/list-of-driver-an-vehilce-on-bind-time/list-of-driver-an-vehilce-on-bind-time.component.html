@@ -3,233 +3,182 @@
 
   <!-- HEADER -->
   <div class="top-header">
-    <h3>Driver & Vehicle Details</h3>
+    <div>
+      <h3>Driver & Vehicle Details</h3>
+      <small>View and search driver and vehicle information</small>
+    </div>
 
     <button
       type="button"
       class="close-btn"
       (click)="showEndrosementList = true">
-      ×
+      &times;
     </button>
   </div>
-
 
   <!-- SEARCH -->
   <div class="search-section">
 
-    <input
-      type="text"
-      [(ngModel)]="searchText"
-      (input)="onSearchChange()"
-      placeholder="Search driver, licence, state, vehicle, VIN..."
-      autocomplete="off"
-    />
+    <div class="search-input-wrapper">
+      <i class="fas fa-search"></i>
 
-    <button
-      *ngIf="searchText"
-      type="button"
-      (click)="searchText = ''; onSearchChange()">
-      Clear
-    </button>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="onSearchChange()"
+        placeholder="Search driver, licence, state, vehicle, VIN..."
+        autocomplete="off"
+      />
+
+      <button
+        *ngIf="searchText"
+        type="button"
+        class="clear-btn"
+        (click)="searchText = ''; onSearchChange()">
+        Clear
+      </button>
+    </div>
 
   </div>
 
+  <!-- MAIN CONTENT -->
+  <div class="dialog-content">
 
-  <!-- =========================
-       DRIVERS
-  ========================== -->
+    <!-- DRIVERS -->
+    <div class="section">
 
-  <div class="section">
-
-    <div class="section-header">
-      <h4>
-        Drivers ({{ filteredDrivers.length || 0 }})
-      </h4>
-    </div>
-
-
-    <div
-      class="table-container"
-      *ngIf="filteredDrivers.length; else noDrivers">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Driver Name</th>
-            <th>Licence No.</th>
-            <th>State</th>
-            <th>Driver Type</th>
-            <th>Stage</th>
-            <th>Renewal</th>
-            <th>Entered By</th>
-            <th>Updated By</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr
-            *ngFor="
-              let driver of filteredDrivers;
-              let i = index
-            ">
-
-            <td>{{ i + 1 }}</td>
-
-            <td>
-              {{ driver.DriverName || '-' }}
-            </td>
-
-            <td>
-              {{ driver.DriverLicenceNo || '-' }}
-            </td>
-
-            <td>
-              {{ driver.StateLicenced || '-' }}
-            </td>
-
-            <td>
-              {{ driver.DriverType || '-' }}
-            </td>
-
-            <td>
-              {{ driver.DriverStage || '-' }}
-            </td>
-
-            <td>
-              {{ driver.RenewalStatus || '-' }}
-            </td>
-
-            <td>
-              <div>
-                {{ driver.EnteredBy || '-' }}
-              </div>
-
-              <small *ngIf="driver.EnteredDateTime">
-                {{ driver.EnteredDateTime | date:'MM/dd/yyyy hh:mm a' }}
-              </small>
-            </td>
-
-            <td>
-              <div>
-                {{ driver.UpdatedBy || '-' }}
-              </div>
-
-              <small *ngIf="driver.UpdatedDateTime">
-                {{ driver.UpdatedDateTime | date:'MM/dd/yyyy hh:mm a' }}
-              </small>
-            </td>
-
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-
-    <ng-template #noDrivers>
-
-      <div class="no-data">
-        No drivers found.
+      <div class="section-header">
+        <div>
+          <h4>Drivers -{{ filteredDrivers.length || 0 }} Records</h4>
+         
+        </div>
       </div>
 
-    </ng-template>
+      <div class="table-container"
+           *ngIf="filteredDrivers.length; else noDrivers">
 
-  </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Driver Name</th>
+              <th>Licence No.</th>
+              <th>State</th>
+              <th>Driver Type</th>
+              <th>Stage</th>
+              <th>Renewal</th>
+              <th>Entered By</th>
+              <th>Updated By</th>
+            </tr>
+          </thead>
 
+          <tbody>
+            <tr *ngFor="let driver of filteredDrivers; let i = index">
 
-  <!-- =========================
-       VEHICLES
-  ========================== -->
+              <td>{{ i + 1 }}</td>
 
-  <div class="section">
+              <td class="primary-text">
+                {{ driver.driverName || '-' }}
+              </td>
 
-    <div class="section-header">
-      <h4>
-        Vehicles ({{ filteredVehicles.length || 0 }})
-      </h4>
-    </div>
+              <td>{{ driver.driverLicenceNo || '-' }}</td>
 
+              <td>{{ driver.stateLicenced || '-' }}</td>
 
-    <div
-      class="table-container"
-      *ngIf="filteredVehicles.length; else noVehicles">
+              <td>{{ driver.driverType || '-' }}</td>
 
-      <table>
+              <td>{{ driver.driverStage || '-' }}</td>
 
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Vehicle Type</th>
-            <th>Year</th>
-            <th>Make</th>
-            <th>Model</th>
-            <th>VIN</th>
-            <th>Plate No.</th>
-            <th>State</th>
-          </tr>
-        </thead>
+              <td>{{ driver.renewalStatus || '-' }}</td>
 
-        <tbody>
+              <td>
+                <div>{{ driver.enteredBy || '-' }}</div>
+                <!-- <small *ngIf="driver.enteredDateTime">
+                  {{ driver.enteredDateTime | date:'MM/dd/yyyy hh:mm a' }}
+                </small> -->
+              </td>
 
-          <tr
-            *ngFor="
-              let vehicle of filteredVehicles;
-              let i = index
-            ">
+              <td>
+                <div>{{ driver.updatedBy || '-' }}</div>
+                <!-- <small *ngIf="driver.updatedDateTime">
+                  {{ driver.updatedDateTime | date:'MM/dd/yyyy hh:mm a' }}
+                </small> -->
+              </td>
 
-            <td>{{ i + 1 }}</td>
+            </tr>
+          </tbody>
+        </table>
 
-            <td>
-              {{ vehicle.VehicleType || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.Year || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.Make || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.Model || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.VIN || vehicle.VehicleVIN || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.PlateNo || vehicle.LicensePlate || '-' }}
-            </td>
-
-            <td>
-              {{ vehicle.State || '-' }}
-            </td>
-
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-
-    <ng-template #noVehicles>
-
-      <div class="no-data">
-        No vehicles found.
       </div>
 
-    </ng-template>
+      <ng-template #noDrivers>
+        <div class="no-data">
+          <i class="fas fa-users"></i>
+          <p>No drivers found.</p>
+        </div>
+      </ng-template>
+
+    </div>
+
+
+    <!-- VEHICLES -->
+    <div class="section">
+
+      <div class="section-header">
+        <div>
+          <h4>Vehicles - {{ filteredVehicles.length || 0 }} Records</h4>
+        
+        </div>
+      </div>
+
+      <div class="table-container"
+           *ngIf="filteredVehicles.length; else noVehicles">
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Vehicle Type</th>
+              <th>Year</th>
+              <th>Make</th>
+              <th>Model</th>
+              <th>VIN</th>
+              <th>State</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let vehicle of filteredVehicles; let i = index">
+
+              <td>{{ i + 1 }}</td>
+
+              <td>{{ vehicle.vehicleType || '-' }}</td>
+
+              <td>{{ vehicle.year || '-' }}</td>
+
+              <td>{{ vehicle.make || '-' }}</td>
+
+              <td>{{ vehicle.model || '-' }}</td>
+
+              <td class="vin-text">{{ vehicle.vin || '-' }}</td>
+
+              <td>{{ vehicle.state || '-' }}</td>
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <ng-template #noVehicles>
+        <div class="no-data">
+          <i class="fas fa-truck"></i>
+          <p>No vehicles found.</p>
+        </div>
+      </ng-template>
+
+    </div>
 
   </div>
 
 </div>
-

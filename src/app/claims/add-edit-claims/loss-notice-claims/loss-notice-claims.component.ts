@@ -48,27 +48,60 @@ isDataLoaded = false;
     
   }
 
-    getLossNoticeData() {
+//     getLossNoticeData() {
 
-  this.http.getAllDataId(ApiUrl.getLossNoticeClaimId,this.ClaimID).subscribe(data => {
-    const obj: any = data;
-    this.allList = obj.Claims;
+//   this.http.getAllDataId(ApiUrl.getLossNoticeClaimId,this.ClaimID).subscribe(data => {
+//     const obj: any = data;
+//     this.allList = obj.claims;
 
-    if (this.allList.length > 0) {
-      const claim = this.allList[0];
-     this.EnteredBy = claim.EnteredBy;
-     this.ClaimDescription = claim.ClaimDescription;
+//     if (this.allList.length > 0) {
+//       const claim = this.allList[0];
+//      this.EnteredBy = claim.enteredBy;
+//      this.ClaimDescription = claim.claimDescription;
      
-      this.account = claim.AccountDetail?.[0];
-      this.ffNumber =claim.AccountIdentificationDetail?.[0];
+//       this.account = claim.accountDetail?.[0];
+//       this.ffNumber =claim.accountIdentificationDetail?.[0];
      
-      this.childPolicy = claim.ChildPolicyDetail?.[0];
-      this.carrier = claim.CarrierDetail?.[0];
-    }
-     this.isDataLoaded = true;
-  });
-} 
+//       this.childPolicy = claim.childPolicyDetail?.[0];
+//       this.carrier = claim.carrierDetail?.[0];
+//     }
+//      this.isDataLoaded = true;
+//   });
+// } 
 
+
+getLossNoticeData() {
+  this.http.getAllDataId(ApiUrl.getLossNoticeClaimId, this.ClaimID)
+    .subscribe(data => {
+
+      const obj: any = data;
+
+      console.log('FULL API RESPONSE:', obj);
+      console.log('FULL CLAIM OBJECT:', obj?.claims?.[0]);
+      console.log('ALL DATE/TIME FIELDS:',
+        Object.entries(obj?.claims?.[0] ?? {})
+          .filter(([key, value]) =>
+            key.toLowerCase().includes('date') ||
+            key.toLowerCase().includes('time')
+          )
+      );
+
+      this.allList = obj?.claims ?? [];
+
+      if (this.allList.length > 0) {
+        const claim = this.allList[0];
+
+        this.EnteredBy = claim.enteredBy;
+        this.ClaimDescription = claim.claimDescription;
+        this.account = claim.accountDetail?.[0];
+        this.ffNumber = claim.accountIdentificationDetail?.[0];
+        this.childPolicy = claim.childPolicyDetail?.[0];
+        this.carrier = claim.carrierDetail?.[0];
+      }
+
+      this.isDataLoaded = true;
+    });
+}
 async fillPdf() {
 
   // const existingPdfBytes = await fetch('assets/Loss Notice Claim.pdf')
@@ -129,8 +162,28 @@ page.drawText(this.currentTime ?? '', {
   height: 9,
   color: rgb(1, 1, 1) // White
 });
-const dateTime = this.allList[0].DateofLoss;
-const date = dateTime.split(',')[0];
+let dateTime = this.allList?.[0]?.dateofLoss ?? '';
+
+if (dateTime.includes('12:00:00 AM')) {
+  dateTime = dateTime.replace(', 12:00:00 AM', '');
+}
+
+console.log('Date of Loss:', dateTime);
+
+const [date = '', timePart = ''] = dateTime.split(',');
+
+const timeMatch = timePart.trim().match(
+  /^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)$/i
+);
+
+const time = timeMatch
+  ? `${timeMatch[1].padStart(2, '0')}:${timeMatch[2]}`
+  : '';
+
+const isAM = timeMatch?.[3]?.toUpperCase() === 'AM';
+const isPM = timeMatch?.[3]?.toUpperCase() === 'PM';
+
+// Draw date
 page.drawText(date, {
   x: 460,
   y: 715,
@@ -139,19 +192,8 @@ page.drawText(date, {
   color: rgb(0, 0, 0)
 });
 
-
-
-  page.drawRectangle({
-  x: 530,
-  y: 714,
-  width: 30,
-  height: 9,
-  color: rgb(1, 1, 1) // White
-});
-const time = dateTime.split(',')[1].trim().substring(0, 5);
-console.log('tim',time)
-if (time =='12:00'){
-  page.drawText('', {
+// Draw time
+page.drawText(time, {
   x: 530,
   y: 715,
   size: 9,
@@ -159,95 +201,27 @@ if (time =='12:00'){
   color: rgb(0, 0, 0)
 });
 
-
-}
-else{
-   page.drawText(time, {
-  x: 530,
-  y: 715,
-  size: 9,
-  font: boldFont,
-  color: rgb(0, 0, 0)
-});
-}
-
-
-
-
-
-  page.drawRectangle({
-  x: 566,
-  y: 714,
-  width: 10,
-  height: 9,
-  color: rgb(1, 1, 1) // White
-});
-
-if (time =='12:00'){
-  
-  const dateOfLoss = this.allList[0].DateofLoss;
-console.log(dateOfLoss); // 07/16/2026, 06:15:30 AM
-
-const isAM = dateOfLoss.trim().toUpperCase().endsWith('AM');
-console.log(isAM); // Should be true
+// Mark AM
 if (isAM) {
-  // AM Box
-  page.drawText('', {
-    x: 568,
-    y: 725,
-    size: 10,
-    font: boldFont,
-    color: rgb(0, 0, 0)
-  });
-} else {
-  // PM Box
-  page.drawText('', {
-    x: 568,
-    y: 714, // Change this Y value to match your PM box
-    size: 10,
-    font: boldFont,
-    color: rgb(0, 0, 0)
-  });
-}
-}else{
-  const dateOfLoss = this.allList[0].DateofLoss;
-console.log(dateOfLoss); // 07/16/2026, 06:15:30 AM
-
-const isAM = dateOfLoss.trim().toUpperCase().endsWith('AM');
-console.log(isAM); // Should be true
-
-if (isAM) {
-  // AM Box
   page.drawText('X', {
     x: 568,
     y: 725,
     size: 10,
-    font: boldFont,
-    color: rgb(0, 0, 0)
+    font: boldFont
   });
-} else {
-  // PM Box
+}
+
+// Mark PM
+if (isPM) {
   page.drawText('X', {
     x: 568,
-    y: 714, // Change this Y value to match your PM box
+    y: 714,
     size: 10,
-    font: boldFont,
-    color: rgb(0, 0, 0)
+    font: boldFont
   });
 }
 
-
-}
-
-page.drawRectangle({
-  x: 308,
-  y: 690,
-  width: 220,
-  height: 9,
-  color: rgb(1, 1, 1) // White
-});
-
-page.drawText(this.carrier?.CarrierName ?? '', {
+page.drawText(this.carrier?.carrierName ?? '', {
   x: 308,
   y: 690,
   size: 9,
@@ -263,7 +237,7 @@ page.drawRectangle({
   height: 10,
   color: rgb(1, 1, 1) // White
 });
-page.drawText(this.childPolicy.ChildPolicyName ?? '', {
+page.drawText(this.childPolicy.childPolicyName ?? '', {
   x: 308,
   y: 667,
   size: 9,
@@ -280,7 +254,7 @@ page.drawRectangle({
   color: rgb(1, 1, 1),
 });
 
-page.drawText( this.carrier.NAIC ?? '', {
+page.drawText( this.carrier.naic ?? '', {
   x: 550,      // Inside the rectangle
   y: 690,
   size: 9,
@@ -295,7 +269,7 @@ page.drawRectangle({
   height: 25,
   color: rgb(1, 1, 1) // White
 });
-page.drawText( this.account.Description ?? '', {
+page.drawText( this.account.description ?? '', {
   x: 307,
   y: 564,
   size: 9,
@@ -303,7 +277,7 @@ page.drawText( this.account.Description ?? '', {
   color: rgb(0, 0, 0),
 });
 
-page.drawText(`${this.account?.City ?? ''} ${this.account?.State ?? ''} ${this.account?.ZIP ?? ''}`, {
+page.drawText(`${this.account?.city ?? ''} ${this.account?.state ?? ''} ${this.account?.zip ?? ''}`, {
   x: 307,
   y: 555, 
   size: 9,
@@ -320,7 +294,7 @@ page.drawRectangle({
   color: rgb(1, 1, 1) // White
 });
 
-page.drawText(this.account?.EmailID ?? '', {
+page.drawText(this.account?.emailID ?? '', {
   x: 393,
   y: 533, 
   size: 9,
@@ -337,7 +311,7 @@ page.drawRectangle({
   color: rgb(1, 1, 1) // White
 });
 
-page.drawText(this.account?.AccountName ?? '', {
+page.drawText(this.account?.accountName ?? '', {
   x: 20,
   y: 570, 
   size: 9,
@@ -352,7 +326,7 @@ page.drawRectangle({
   height: 9,
   color: rgb(1, 1, 1) // White
 });
-page.drawText(this.account?.LookUpCode ?? '', {
+page.drawText(this.account?.lookUpCode ?? '', {
   x: 92,
   y: 605, 
   size: 9,
@@ -368,7 +342,7 @@ page.drawRectangle({
   height: 10,
   color: rgb(1, 1, 1) // White
 });
-page.drawText(this.ffNumber?.IdentificationNumber ?? '', {
+page.drawText(this.ffNumber?.identificationNumber ?? '', {
   x: 102,
   y: 545, 
   size: 9,
@@ -384,7 +358,7 @@ page.drawRectangle({
   height: 9,
   color: rgb(1, 1, 1) // White
 });
-page.drawText(this.account?.PhoneNumber ?? '', {
+page.drawText(this.account?.phoneNumber ?? '', {
   x: 20,
   y: 524, 
   size: 9,
@@ -568,7 +542,7 @@ x: 543,
   color: rgb(1, 1, 1) // White
 });
 
-page1.drawText(this.account?.LookUpCode ?? '', {
+page1.drawText(this.account?.lookUpCode ?? '', {
   x: 412,
   y: 750,
   size: 9,
@@ -584,7 +558,7 @@ page1.drawText(this.account?.LookUpCode ?? '', {
   color: rgb(1, 1, 1) // White
 });
 
-page1.drawText(this.account?.AccountName ?? '', {
+page1.drawText(this.account?.accountName ?? '', {
 x: 20,
   y: 30,
   size: 9,
@@ -641,7 +615,7 @@ x: 543,
   color: rgb(1, 1, 1) // White
 });
 
-page2.drawText(this.account?.LookUpCode ?? '', {
+page2.drawText(this.account?.lookUpCode ?? '', {
   x: 412,
   y: 750,
   size: 9,
@@ -657,7 +631,7 @@ page2.drawText(this.account?.LookUpCode ?? '', {
   color: rgb(1, 1, 1) // White
 });
 
-page3.drawText(this.account?.LookUpCode ?? '', {
+page3.drawText(this.account?.lookUpCode ?? '', {
   x: 412,
   y: 750,
   size: 9,

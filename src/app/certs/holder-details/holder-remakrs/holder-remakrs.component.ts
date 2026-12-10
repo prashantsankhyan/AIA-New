@@ -61,40 +61,50 @@ export class HolderRemakrsComponent {
    
     this.holderRemarksForm = this.fb.group({
       
-      AccountID: [this.AccountID, Validators.required],
-      Description: ['', Validators.required],
+      accountID: [this.AccountID, Validators.required],
+      description: ['', Validators.required],
      
-      EnteredBy: [this.LoginUserName]
+      enteredBy: [this.LoginUserName]
     });
   }
 
 
 
-  onSubmit() {
+onSubmit() {
 
-    this.submit = true;
+  this.submit = true;
 
-    if (this.holderRemarksForm.invalid) {
-      return;
-    }
-
-    const obj = { ...this.holderRemarksForm.value };
-
-    this.http.addEditData(ApiUrl.addHolderRemakrs, obj)
-      .subscribe((data: any) => {
-
-        this.dataResponse = data.Data.Response;
-
-        if (this.dataResponse === '0') {
-          this.toastr.error(data.Data.ErrorMessage);
-        } else {
-          this.toastr.success(data.Data.ErrorMessage);
-          this.dialogRef.close(true);
-        }
-
-      });
+  if (this.holderRemarksForm.invalid) {
+    return;
   }
 
+  const obj = { ...this.holderRemarksForm.value };
+
+  this.http.addEditData(ApiUrl.addHolderRemakrs, obj)
+    .subscribe({
+      next: (data: any) => {
+
+        console.log('API RESPONSE:', data);
+
+        if (data?.response === 1) {
+
+          this.toastr.success(data.errorMessage || 'Notes updated successfully.');
+
+          this.dialogRef.close(true);
+
+        } else {
+
+          this.toastr.error(data?.errorMessage || 'Something went wrong.');
+
+        }
+
+      },
+      error: (error: any) => {
+        console.error('API ERROR:', error);
+        this.toastr.error('Something went wrong. Please try again.');
+      }
+    });
+}
   get f() {
     return this.holderRemarksForm.controls;
   }

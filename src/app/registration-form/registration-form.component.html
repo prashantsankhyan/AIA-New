@@ -138,13 +138,13 @@
                 let data of listOfAllLoginDetail
                 | searchFilter: searchCriteria
               "
-              [class.selected-row]="selectedLoginID === data.LoginID"
+              [class.selected-row]="selectedLoginID === data.loginID"
             >
 
               <!-- Team -->
               <td>
 
-                {{ data.Team }}
+                {{ data.team }}
 
               </td>
 
@@ -152,7 +152,7 @@
               <!-- User Name -->
               <td>
 
-                {{ data.UserName }}
+                {{ data.userName }}
 
               </td>
 
@@ -165,7 +165,7 @@
 
   <!-- Hidden -->
   <span
-    *ngIf="selectedLoginID !== data.LoginID"
+    *ngIf="selectedLoginID !== data.loginID"
     class="password-text"
   >
     ••••••••
@@ -173,10 +173,10 @@
 
   <!-- Visible -->
   <span
-    *ngIf="selectedLoginID === data.LoginID"
+    *ngIf="selectedLoginID === data.loginID"
     class="password-visible"
   >
-    {{ data.Password }}
+    {{ data.password }}
   </span>
 
 </td>
@@ -185,7 +185,7 @@
               <!-- Email -->
               <td>
 
-                {{ data.EmailID }}
+                {{ data.emailID }}
 
               </td>
 

@@ -77,34 +77,86 @@ export class MTrustComponent {
 
     return `${month}/${day}/${year}`;
   }
-  getListOfData(){
-    this.http.getAllDataByThreId(ApiUrl.getDataForAttachSmallAccountFile,this.accountId,this.MarkedPolicyId,this.ChildPolicyID).subscribe(data =>{
-      this.showSpiner = false
-      let response = JSON.stringify(data)
-      let obj  = JSON.parse(response)
-      this.listOfData = obj
+  // getListOfData(){
+  //   this.http.getAllDataByThreId(ApiUrl.getDataForAttachSmallAccountFile,this.accountId,this.MarkedPolicyId,this.ChildPolicyID).subscribe(data =>{
+  //     this.showSpiner = false
+  //     let response = JSON.stringify(data)
+  //     let obj  = JSON.parse(response)
+  //     this.listOfData = obj
       
-      console.log(this.listOfData)
+  //     console.log(this.listOfData)
       
-    })
-    this.getCommodity()
-  }
+  //   })
+  //   this.getCommodity()
+  // }
 
+getListOfData() {
+  this.http.getAllDataByThreId(
+    ApiUrl.getDataForAttachSmallAccountFile,
+    this.accountId,
+    this.MarkedPolicyId,
+    this.ChildPolicyID
+  ).subscribe({
+    next: (data: any) => {
 
+      // Complete bulk API response
+      this.listOfData = data ?? {};
 
-  getCommodity(){
-    this.http.getAllDataByTwoId(ApiUrl.GetAllCommodityByChildandMarkedPolicyID,this.MarkedPolicyId,this.ChildPolicyID).subscribe(
-      (data) => {
-        this.listOfCommodity = data.Commodity;
-        console.log('this.listOfCommodity',this.listOfCommodity)
-      
-      
-  
-      
-      },
-     
-    );
-  }
+      // Bulk arrays
+      this.listOfData.lossRunSummaray ??= [];
+      this.listOfData.autoLiability ??= [];
+      this.listOfData.autoPhysicalDamage ??= [];
+      this.listOfData.moterTruckCargo ??= [];
+      this.listOfData.clientSummary ??= [];
+
+      // Client summary nested bulk arrays
+      this.listOfData.clientSummary.forEach((item: any) => {
+        item.commodity ??= [];
+        item.coverage ??= [];
+        item.liabilities ??= [];
+        item.motorTruckCargo ??= [];
+        item.personnel ??= [];
+        item.physicalDamage ??= [];
+      });
+
+      console.log('Complete API Data:', this.listOfData);
+
+      this.showSpiner = false;
+    },
+    error: (error) => {
+      console.error(error);
+      this.showSpiner = false;
+    }
+  });
+
+  this.getCommodity();
+}
+
+getCommodity() {
+  this.http.getAllDataByTwoId(
+    ApiUrl.GetAllCommodityByChildandMarkedPolicyID,
+    this.MarkedPolicyId,
+    this.ChildPolicyID
+  ).subscribe({
+    next: (data: any) => {
+
+      console.log('Complete Commodity API Response:', data);
+      console.log('Commodity property:', data?.commodity);
+      console.log('Commodity uppercase:', data?.Commodity);
+
+      this.listOfCommodity =
+        Array.isArray(data?.commodity) ? data.commodity :
+        Array.isArray(data?.Commodity) ? data.Commodity :
+        [];
+
+      console.log('Final Commodity List:', this.listOfCommodity);
+    },
+    error: (error) => {
+      console.error('Commodity API Error:', error);
+      this.listOfCommodity = [];
+    }
+  });
+}
 getCompanySuffix(accountName: string): string {
   if (!accountName) return 'IND';
 

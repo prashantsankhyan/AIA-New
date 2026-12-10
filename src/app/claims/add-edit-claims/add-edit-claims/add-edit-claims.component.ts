@@ -150,7 +150,7 @@ dateRepoted() {
 
   this.isDriverReadOnly = !!selectedValue;
 
-  this.addEditClaimForm.controls['Driver'].setValue('');
+  this.addEditClaimForm.controls['driver'].setValue('');
 }
 //   onDriverChange(event: any) {
 
@@ -238,7 +238,7 @@ onTrailerChange(event: any) {
 
           let respone = JSON.stringify(data)
           let obj  = JSON.parse(respone)
-          this.listOfPolicy= obj.ChildPolicys ;
+          this.listOfPolicy= obj.childPolicys ;
           this.spinnerForPolicyShow = false
           console.log('policy',this.listOfPolicy)
           
@@ -253,7 +253,7 @@ onTrailerChange(event: any) {
 
           let respone = JSON.stringify(data)
           let obj  = JSON.parse(respone)
-          this.listOfPolicy= obj.ChildPolicys ;
+          this.listOfPolicy= obj.childPolicys ;
           this.spinnerForPolicyShow = false
           console.log('policy',this.listOfPolicy)
           
@@ -269,7 +269,7 @@ onTrailerChange(event: any) {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfCarrier = obj.Carrier;
+        this.listOfCarrier = obj.carrier;
         
        
        
@@ -283,12 +283,12 @@ onTrailerChange(event: any) {
 
 
 
-  ChildPolicyID =''
-  MarkedPolicyId ='';
+  childPolicyID =''
+  markedPolicyId ='';
   getMarkedPolicyId(data:any){
-    this.MarkedPolicyId = data.MarkedPolicyID;
-    this.ChildPolicyID = data.ChildPolicyID;
-    this.ReportedTo = data.IssuingCompanyName
+    this.markedPolicyId = data.markedPolicyID;
+    this.childPolicyID = data.childPolicyID;
+    this.ReportedTo = data.issuingCompanyName
     
     this.getAllDriverList()
     this.getAllTruck();
@@ -328,21 +328,21 @@ getAllDriverList() {
 
   this.http.getAllDataByTwoId(
     ApiUrl.getALLClaimDriver,
-    this.MarkedPolicyId,
-    this.ChildPolicyID
+    this.markedPolicyId,
+    this.childPolicyID
   ).subscribe(
     data => {
 
       let response = JSON.stringify(data);
       let obj = JSON.parse(response);
 
-      this.allDriverList = obj.Drivers || [];
+      this.allDriverList = obj.drivers || [];
 
       // Sort Driver Name A-Z
       this.allDriverList.sort((a: any, b: any) => {
 
-        const nameA = String(a.DriverName || '').toLowerCase();
-        const nameB = String(b.DriverName || '').toLowerCase();
+        const nameA = String(a.driverName || '').toLowerCase();
+        const nameB = String(b.driverName || '').toLowerCase();
 
         return nameA.localeCompare(nameB);
       });
@@ -374,13 +374,13 @@ filterDrivers(searchValue: string = '') {
     .filter((data: any) => {
 
       const driverName =
-        String(data.DriverName || '').toLowerCase();
+        String(data.driverName || '').toLowerCase();
 
       const licenceNo =
-        String(data.DriverLicenceNo || '').toLowerCase();
+        String(data.driverLicenceNo || '').toLowerCase();
 
       const driverID =
-        String(data.DriverID || '').toLowerCase();
+        String(data.driverID || '').toLowerCase();
 
       return (
         driverName.includes(search) ||
@@ -391,10 +391,10 @@ filterDrivers(searchValue: string = '') {
     .sort((a: any, b: any) => {
 
       const nameA =
-        String(a.DriverName || '').toLowerCase();
+        String(a.driverName || '').toLowerCase();
 
       const nameB =
-        String(b.DriverName || '').toLowerCase();
+        String(b.driverName || '').toLowerCase();
 
       // Matching name comes first
       if (nameA.startsWith(search) && !nameB.startsWith(search)) {
@@ -411,15 +411,16 @@ filterDrivers(searchValue: string = '') {
 
 getAllTruck(){
   this.trucks =[]
-  this.MarkedPolicyId
-  this.ChildPolicyID
+  this.markedPolicyId
+  this.childPolicyID
+  alert(this.markedPolicyId)
 
-  this.http.getAllDataByTwoId(ApiUrl.getAllClaimVehicle,this.MarkedPolicyId,this.ChildPolicyID).subscribe(
+  this.http.getAllDataByTwoId(ApiUrl.getAllClaimVehicle,this.markedPolicyId,this.childPolicyID).subscribe(
     data=>{
     
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.trucks = obj.Vehicles;
+     this.trucks = obj.vehicles;
      this.trucks.sort((a:any, b:any) => {
   const vinA = a.VIN?.slice(-4) || '';
   const vinB = b.VIN?.slice(-4) || '';
@@ -448,22 +449,22 @@ filterTrucks(searchValue: string = '') {
     .filter((data: any) => {
 
       const vin =
-        String(data.VIN || '').toLowerCase();
+        String(data.vin || '').toLowerCase();
 
       const vehicleName =
-        String(data.VehicleName || '').toLowerCase();
+        String(data.vehicleName || '').toLowerCase();
 
       const make =
-        String(data.Make || '').toLowerCase();
+        String(data.make || '').toLowerCase();
 
       const model =
-        String(data.Model || '').toLowerCase();
+        String(data.model || '').toLowerCase();
 
       const year =
-        String(data.Year || '').toLowerCase();
+        String(data.year || '').toLowerCase();
 
       const truckId =
-        String(data.TruckID || '').toLowerCase();
+        String(data.truckID || '').toLowerCase();
 
       return (
         vin.includes(search) ||
@@ -476,8 +477,8 @@ filterTrucks(searchValue: string = '') {
     })
     .sort((a: any, b: any) => {
 
-      const vinA = String(a.VIN || '').toLowerCase();
-      const vinB = String(b.VIN || '').toLowerCase();
+      const vinA = String(a.vin || '').toLowerCase();
+      const vinB = String(b.vin || '').toLowerCase();
 
       // Matching VIN first
       if (
@@ -611,18 +612,18 @@ getAllTrailer() {
 
   this.http.getAllDataByTwoId(
     ApiUrl.getAllClaimVehicle,
-    this.MarkedPolicyId,
-    this.ChildPolicyID
+    this.markedPolicyId,
+    this.childPolicyID
   ).subscribe(data => {
 
     const response = JSON.stringify(data);
     const obj = JSON.parse(response);
 
     // Trailer + Dry trailer + Reefer trailer
-    this.trailers = (obj.Vehicles || [])
+    this.trailers = (obj.vehicles || [])
       .filter((x: any) => {
 
-        const bodyType = String(x.BodyType || '')
+        const bodyType = String(x.bodyType || '')
           .trim()
           .toLowerCase();
 
@@ -636,8 +637,8 @@ getAllTrailer() {
     // Sort by last 4 VIN
     this.trailers.sort((a: any, b: any) => {
 
-      const vinA = String(a.VIN || '').slice(-4);
-      const vinB = String(b.VIN || '').slice(-4);
+      const vinA = String(a.vin || '').slice(-4);
+      const vinB = String(b.vin || '').slice(-4);
 
       return vinA.localeCompare(vinB);
     });
@@ -666,7 +667,7 @@ filterTrailers(searchValue: string = '') {
     .filter((data: any) => {
 
       // Trailer + Dry trailer + Reefer trailer
-      const bodyTypeCheck = String(data.BodyType || '')
+      const bodyTypeCheck = String(data.bodyType || '')
         .trim()
         .toLowerCase();
 
@@ -679,19 +680,19 @@ filterTrailers(searchValue: string = '') {
       }
 
       const vin =
-        String(data.VIN || '').toLowerCase();
+        String(data.vin || '').toLowerCase();
 
       const model =
-        String(data.Model || '').toLowerCase();
+        String(data.model || '').toLowerCase();
 
       const vehicleID =
-        String(data.VehicleID || '').toLowerCase();
+        String(data.vehicleID || '').toLowerCase();
 
       const bodyType =
-        String(data.BodyType || '').toLowerCase();
+        String(data.bodyType || '').toLowerCase();
 
       const vehicleName =
-        String(data.VehicleName || '').toLowerCase();
+        String(data.vehicleName || '').toLowerCase();
 
       return (
         vin.includes(search) ||
@@ -704,10 +705,10 @@ filterTrailers(searchValue: string = '') {
     .sort((a: any, b: any) => {
 
       const vinA =
-        String(a.VIN || '').toLowerCase();
+        String(a.vin || '').toLowerCase();
 
       const vinB =
-        String(b.VIN || '').toLowerCase();
+        String(b.vin || '').toLowerCase();
 
       // Matching VIN first
       if (
@@ -746,22 +747,22 @@ load(){
     data=>{
       let response  = JSON.stringify(data)
       let obj  = JSON.parse(response)
-     this.letListOfClaimId = obj.Claims;
+     this.letListOfClaimId = obj.claims;
 
 const claim = this.letListOfClaimId[0];
 
-this.addEditClaimForm.controls['ClaimID'].setValue(claim.ClaimID);
-this.addEditClaimForm.controls['AccountID'].setValue(claim.AccountID);
-this.addEditClaimForm.controls['ChildPolicyID'].setValue(claim.ChildPolicyID);
-this.addEditClaimForm.controls['MarkedPolicyID'].setValue(claim.MarkedPolicyID);
-      
+this.addEditClaimForm.controls['claimID'].setValue(claim.claimID);
+this.addEditClaimForm.controls['accountID'].setValue(claim.accountID);
+this.addEditClaimForm.controls['childPolicyID'].setValue(claim.childPolicyID);
+this.addEditClaimForm.controls['markedPolicyID'].setValue(claim.markedPolicyID);
+     this.addEditClaimForm.controls['estimateAmount'].setValue(claim.estimateAmount); 
       
     
 
      
-      this.addEditClaimForm.controls['ClaimDescription'].setValue(this.letListOfClaimId[0].ClaimDescription)
-      this.addEditClaimForm.controls['ClaimType'].setValue(this.letListOfClaimId[0].ClaimType)
-       let claimType =this.letListOfClaimId[0].ClaimType ;
+      this.addEditClaimForm.controls['claimDescription'].setValue(this.letListOfClaimId[0].claimDescription)
+      this.addEditClaimForm.controls['claimType'].setValue(this.letListOfClaimId[0].claimType)
+       let claimType =this.letListOfClaimId[0].claimType ;
 
       if(claimType =='Running'){
         this.showSpiner = false
@@ -770,7 +771,7 @@ this.addEditClaimForm.controls['MarkedPolicyID'].setValue(claim.MarkedPolicyID);
            
             let respone = JSON.stringify(data)
             let obj  = JSON.parse(respone)
-            this.listOfPolicy= obj.ChildPolicys ;
+            this.listOfPolicy= obj.childPolicys ;
             this.showSpiner = false
             console.log('policy',this.listOfPolicy)
             
@@ -783,7 +784,7 @@ this.addEditClaimForm.controls['MarkedPolicyID'].setValue(claim.MarkedPolicyID);
 
             let respone = JSON.stringify(data)
             let obj  = JSON.parse(respone)
-            this.listOfPolicy= obj.ChildPolicys ;
+            this.listOfPolicy= obj.childPolicys ;
             this.showSpiner = false
             console.log('policy',this.listOfPolicy)
             
@@ -792,46 +793,73 @@ this.addEditClaimForm.controls['MarkedPolicyID'].setValue(claim.MarkedPolicyID);
       }
      
       // this.ARDue = new Date(this.ARDue)
-      this.DateReported = this.letListOfClaimId[0].DateReported
+      this.DateReported = this.letListOfClaimId[0].dateReported
       
 
       
-      this.addEditClaimForm.controls['DateReported'].setValue(this.datepipe.transform(this.DateReported, 'MM/dd/yyyy'));
+      this.addEditClaimForm.controls['dateReported'].setValue(this.datepipe.transform(this.DateReported, 'MM/dd/yyyy'));
     
     
       
   
-console.log("DateofLoss",this.letListOfClaimId[0].DateofLoss);
-const date = new Date(this.letListOfClaimId[0].DateofLoss);
+// console.log("DateofLoss",this.letListOfClaimId[0].DateofLoss);
+// const date = new Date(this.letListOfClaimId[0].DateofLoss);
 
-this.addEditClaimForm.controls['DateofLoss'].setValue(
-  this.datepipe.transform(date, 'MM/dd/yyyy hh:mm a')
-);
+// this.addEditClaimForm.controls['DateofLoss'].setValue(
+//   this.datepipe.transform(date, 'MM/dd/yyyy hh:mm a')
+// );
      
+
+const dateOfLoss = this.letListOfClaimId[0].dateofLoss;
+
+if (dateOfLoss) {
+
+  const date = new Date(dateOfLoss);
+
+  if (
+    date.getHours() === 0 &&
+    date.getMinutes() === 0 &&
+    date.getSeconds() === 0
+  ) {
+
+    // Midnight: Show date only
+    this.addEditClaimForm.controls['dateofLoss'].setValue(
+      this.datepipe.transform(date, 'MM/dd/yyyy')
+    );
+
+  } else {
+
+    // Actual time: Show date and time
+    this.addEditClaimForm.controls['dateofLoss'].setValue(
+      this.datepipe.transform(date, 'MM/dd/yyyy hh:mm:ss a')
+    );
+
+  }
+}
       
       
     
-      this.addEditClaimForm.controls['ReportedBy'].setValue(this.letListOfClaimId[0].ReportedBy)
-      this.addEditClaimForm.controls['ClaimNumber'].setValue(this.letListOfClaimId[0].ClaimNumber)
+      this.addEditClaimForm.controls['reportedBy'].setValue(this.letListOfClaimId[0].reportedBy)
+      this.addEditClaimForm.controls['claimNumber'].setValue(this.letListOfClaimId[0].claimNumber)
       
-      this.addEditClaimForm.controls['InformationReceivedBy'].setValue(this.letListOfClaimId[0].InformationReceivedBy)
+      this.addEditClaimForm.controls['informationReceivedBy'].setValue(this.letListOfClaimId[0].informationReceivedBy)
      
-      this.addEditClaimForm.controls['ReportedTo'].setValue(this.letListOfClaimId[0].ReportedTo)
-      this.addEditClaimForm.controls['IDs'].setValue(this.letListOfClaimId[0].IDs)
-      this.IDs = this.letListOfClaimId[0].IDs
-      this.addEditClaimForm.controls['ServiceSummary'].setValue(this.letListOfClaimId[0].ServiceSummary)
+      this.addEditClaimForm.controls['reportedTo'].setValue(this.letListOfClaimId[0].reportedTo)
+      this.addEditClaimForm.controls['iDs'].setValue(this.letListOfClaimId[0].iDs)
+      this.IDs = this.letListOfClaimId[0].iDs
+      this.addEditClaimForm.controls['serviceSummary'].setValue(this.letListOfClaimId[0].serviceSummary)
       
      
       
       
-      let markedPolcyId =this.letListOfClaimId[0].MarkedPolicyID;
-      let ChildPolicyID =this.letListOfClaimId[0].ChildPolicyID;
+      let markedPolcyId =this.letListOfClaimId[0].markedPolicyID;
+      let ChildPolicyID =this.letListOfClaimId[0].childPolicyID;
       this.http.getAllDataByTwoId(ApiUrl.getALLClaimDriver,markedPolcyId,ChildPolicyID).subscribe(
         data=>{
           this.showSpiner  = false ;
           let response  = JSON.stringify(data)
           let obj = JSON.parse(response)
-         this.allDriverList = obj.Drivers
+         this.allDriverList = obj.drivers
     
         }
       )
@@ -840,7 +868,7 @@ this.addEditClaimForm.controls['DateofLoss'].setValue(
           this.showSpiner  = false ;
           let response  = JSON.stringify(data)
           let obj = JSON.parse(response)
-         this.trucks = obj.Vehicles
+         this.trucks = obj.vehicles
     
         }
       )
@@ -850,38 +878,40 @@ this.addEditClaimForm.controls['DateofLoss'].setValue(
           this.showSpiner  = false ;
           let response  = JSON.stringify(data)
           let obj = JSON.parse(response)
-         this.trailers = obj.Vehicles
+         this.trailers = obj.vehicles
 
         }
       )
 
 
-      if(this.letListOfClaimId[0].DriverID == null){
-        this.addEditClaimForm.controls['Driver'].setValue(this.letListOfClaimId[0].Driver)
+      if(this.letListOfClaimId[0].driverID == null){
+        this.addEditClaimForm.controls['driver'].setValue(this.letListOfClaimId[0].driver)
       }else{
-        this.addEditClaimForm.controls['DriverID'].setValue(this.letListOfClaimId[0].DriverID)
+        this.addEditClaimForm.controls['driverID'].setValue(this.letListOfClaimId[0].driverID)
       }
     
 
-this.MarkedPolicyId = claim.MarkedPolicyID;
-this.ChildPolicyID = claim.ChildPolicyID;
+this.markedPolicyId = claim.markedPolicyID;
+this.childPolicyID = claim.childPolicyID;
+
+
 
 // Load drivers first
 this.http.getAllDataByTwoId(
   ApiUrl.getALLClaimDriver,
-  this.MarkedPolicyId,
-  this.ChildPolicyID
+  this.markedPolicyId,
+  this.childPolicyID
 ).subscribe(data => {
 
   const response = JSON.stringify(data);
   const obj = JSON.parse(response);
 
-  this.allDriverList = obj.Drivers || [];
+  this.allDriverList = obj.drivers || [];
 
   // Sort
   this.allDriverList.sort((a: any, b: any) => {
-    const nameA = String(a.DriverName || '').toLowerCase();
-    const nameB = String(b.DriverName || '').toLowerCase();
+    const nameA = String(a.driverName || '').toLowerCase();
+    const nameB = String(b.driverName || '').toLowerCase();
 
     return nameA.localeCompare(nameB);
   });
@@ -893,12 +923,12 @@ this.http.getAllDataByTwoId(
   // SET EDIT DRIVER
   // =========================
 
-  if (claim.DriverID != null && claim.DriverID !== '') {
+  if (claim.driverID != null && claim.driverID !== '') {
 
     // Driver selected from dropdown
     this.addEditClaimForm.patchValue({
-      DriverID: claim.DriverID,
-      Driver: ''
+      driverID: claim.driverID,
+      driver: ''
     });
 
     this.isDriverReadOnly = true;
@@ -907,18 +937,18 @@ this.http.getAllDataByTwoId(
 
     // Manual driver
     this.addEditClaimForm.patchValue({
-      DriverID: '',
-      Driver: claim.Driver || ''
+      driverID: '',
+      driver: claim.driver || ''
     });
 
     this.isDriverReadOnly = false;
   }
 
 });
-      if(this.letListOfClaimId[0].TruckID == null){
-        this.addEditClaimForm.controls['Truck'].setValue(this.letListOfClaimId[0].Truck)
+      if(this.letListOfClaimId[0].truckID == null){
+        this.addEditClaimForm.controls['truck'].setValue(this.letListOfClaimId[0].truck)
       }else{
-        this.addEditClaimForm.controls['TruckID'].setValue(this.letListOfClaimId[0].TruckID)
+        this.addEditClaimForm.controls['truckID'].setValue(this.letListOfClaimId[0].truckID)
       }
       this.http.getAllDataByTwoId(
   ApiUrl.getAllClaimVehicle,
@@ -929,13 +959,13 @@ this.http.getAllDataByTwoId(
   const response = JSON.stringify(data);
   const obj = JSON.parse(response);
 
-  this.trucks = (obj.Vehicles || [])
-    .filter((x: any) => x.BodyType !== 'Trailer');
+  this.trucks = (obj.vehicles || [])
+    .filter((x: any) => x.bodyType !== 'Trailer');
 
   this.trucks.sort((a: any, b: any) => {
 
-    const vinA = String(a.VIN || '').slice(-4);
-    const vinB = String(b.VIN || '').slice(-4);
+    const vinA = String(a.vin || '').slice(-4);
+    const vinB = String(b.vin || '').slice(-4);
 
     return vinA.localeCompare(vinB);
   });
@@ -945,11 +975,11 @@ this.http.getAllDataByTwoId(
   // IMPORTANT: set existing Truck after list is loaded
   const claim = this.letListOfClaimId[0];
 
-  if (claim.TruckID == null || claim.TruckID === '') {
+  if (claim.truckID == null || claim.truckID === '') {
 
     this.addEditClaimForm.patchValue({
-      TruckID: null,
-      Truck: claim.Truck || ''
+      truckID: null,
+      truck: claim.truck || ''
     });
 
     this.isTruckReadOnly = true;
@@ -957,8 +987,8 @@ this.http.getAllDataByTwoId(
   } else {
 
     this.addEditClaimForm.patchValue({
-      TruckID: claim.TruckID,
-      Truck: ''
+      truckID: claim.truckID,
+      truck: ''
     });
 
     this.isTruckReadOnly = true;
@@ -968,18 +998,18 @@ this.http.getAllDataByTwoId(
   this.showSpiner = false;
 });
     
-      if(this.letListOfClaimId[0].TrailerID == null){
-        this.addEditClaimForm.controls['Trailer'].setValue(this.letListOfClaimId[0].Trailer)
+      if(this.letListOfClaimId[0].trailerID == null){
+        this.addEditClaimForm.controls['trailer'].setValue(this.letListOfClaimId[0].trailer)
       }else{
-        this.addEditClaimForm.controls['TrailerID'].setValue(this.letListOfClaimId[0].TrailerID)
+        this.addEditClaimForm.controls['trailerID'].setValue(this.letListOfClaimId[0].trailerID)
       }
     
       
 
 this.http.getAllDataByTwoId(
   ApiUrl.getAllClaimVehicle,
-  claim.MarkedPolicyID,
-  claim.ChildPolicyID
+  claim.markedPolicyID,
+  claim.childPolicyID
 ).subscribe(data => {
 
   const response = JSON.stringify(data);
@@ -1005,13 +1035,13 @@ this.http.getAllDataByTwoId(
   // =========================
 
   if (
-    claim.TrailerID != null &&
-    claim.TrailerID !== ''
+    claim.trailerID != null &&
+    claim.trailerID !== ''
   ) {
 
     // Trailer selected from dropdown
     this.addEditClaimForm.patchValue({
-      TrailerID: claim.TrailerID,
+      TrailerID: claim.trailerID,
       Trailer: ''
     });
 
@@ -1022,7 +1052,7 @@ this.http.getAllDataByTwoId(
     // Manual / unreported trailer
     this.addEditClaimForm.patchValue({
       TrailerID: null,
-      Trailer: claim.Trailer || ''
+      Trailer: claim.trailer || ''
     });
 
     this.isTrailerReadOnly = false;
@@ -1033,9 +1063,9 @@ this.http.getAllDataByTwoId(
 });
       
       
-      this.addEditClaimForm.controls['UpdatedBy'].setValue(this.LoginUserName)
-      this.MarkedPolicyId =this.letListOfClaimId[0].MarkedPolicyID;
-      this.ChildPolicyID =this.letListOfClaimId[0].ChildPolicyID;
+      this.addEditClaimForm.controls['updatedBy'].setValue(this.LoginUserName)
+      this.markedPolicyId =this.letListOfClaimId[0].markedPolicyID;
+      this.childPolicyID =this.letListOfClaimId[0].childPolicyID;
 
     }
     
@@ -1062,72 +1092,186 @@ private getUsCurrentDateTime(): string {
 makeForm(){
  
   this.addEditClaimForm = this.fb.group({
-    ClaimID:['0'],
-    AccountID:[this.AccountID ,[Validators.required,]],
-    MarkedPolicyID:['',[Validators.required,]],
-    ChildPolicyID:['',[Validators.required,]],
-    DateofLoss:[this.getUsCurrentDateTime()],
-    DateReported:[''],
-    ReportedBy:[''],
-    ReportedTo:[''],
-    ClaimType:[''],
-    ClaimNumber:[''],
-    ClaimDescription:[''],
-    EstimateAmount:[''],
-    DriverID:[''],
-    TruckID:[''],
-    TrailerID:[''],
-    Driver:[''],
-    Truck:[''],
-    Trailer:[''],
-    IDs:[''],
-    ServiceSummary:[''],
-    InformationReceivedBy:[''],
-    Risk:[''],
+    claimID:['0'],
+    accountID:[this.AccountID ,[Validators.required,]],
+    markedPolicyID:['',[Validators.required,]],
+    childPolicyID:['',[Validators.required,]],
+    dateofLoss:[this.getUsCurrentDateTime()],
+    dateReported:[''],
+    reportedBy:[''],
+    reportedTo:[''],
+    claimType:[''],
+    claimNumber:[''],
+    claimDescription:[''],
+    estimateAmount:[''],
+    driverID:[''],
+    truckID:[''],
+    trailerID:[''],
+    driver:[''],
+    truck:[''],
+    trailer:[''],
+    iDs:[''],
+    serviceSummary:[''],
+    informationReceivedBy:[''],
+    risk:[''],
     
-    EnteredBy:[this.LoginUserName],
-    UpdatedBy:['']
+    enteredBy:[this.LoginUserName],
+    updatedBy:['']
     
   });
 }
+private convertToApiDate(value: any): string | null {
 
-onSubmit() {
- 
-  this.submit = true ; 
- this.messageSuccess = false
-  if(!this.addEditClaimForm.valid){
-    this.messageSuccess = true
-    return
+  if (!value) {
+    return null;
   }
 
- let obj = JSON.parse(JSON.stringify(this.addEditClaimForm.value))
+  value = String(value).trim();
 
- if(this.ClaimID){
-  obj['ClaimID'] = this.ClaimID
-}
+  // Already in API format: yyyy-MM-ddTHH:mm:ss
+  const apiDateMatch = value.match(
+    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/
+  );
 
-  this.http.addEditData(ApiUrl.addEditClaim,obj).pipe().subscribe(
-    data => {
-      let response  = JSON.stringify(data)
-      var obj = JSON.parse(response);
-      this.dataResponse =obj.Data.Response;
-     
-      if(this.dataResponse == '0'){
-        this.errorMessage = obj.Data.ErrorMessage
-        this.error()
-      
-      }
-      else{
-        this.alertMessage = obj.Data.ErrorMessage
-        this.showSuccess()
-      }
-   
-      this.onNoClick1()
-      console.log(obj)
-      
+  if (apiDateMatch) {
+    const [, year, month, day, hour, minute, second] = apiDateMatch;
+
+    return `${year}-${month}-${day}T${hour}:${minute}:${second || '00'}`;
+  }
+
+  // MM/dd/yyyy, hh:mm:ss AM/PM
+  const dateTimeMatch = value.match(
+    /^(\d{1,2})\/(\d{1,2})\/(\d{4}),?\s+(\d{1,2}):(\d{2}):(\d{2})\s*(AM|PM)$/i
+  );
+
+  if (dateTimeMatch) {
+
+    const [, month, day, year, hour, minute, second, ampm] = dateTimeMatch;
+
+    let hours = Number(hour);
+
+    if (ampm.toUpperCase() === 'AM' && hours === 12) {
+      hours = 0;
+    } else if (ampm.toUpperCase() === 'PM' && hours !== 12) {
+      hours += 12;
     }
-  
-  )
+
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T${String(hours).padStart(2, '0')}:${minute}:${second}`;
+  }
+
+  // MM/dd/yyyy (date only)
+  const dateOnlyMatch = value.match(
+    /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/
+  );
+
+  if (dateOnlyMatch) {
+    const [, month, day, year] = dateOnlyMatch;
+
+    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T00:00:00`;
+  }
+
+  console.error('Invalid date format:', value);
+
+  return null;
+}
+onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
+
+  if (!this.addEditClaimForm.valid) {
+    this.messageSuccess = true;
+    return;
+  }
+
+  const formValue = this.addEditClaimForm.getRawValue();
+
+  const obj: any = { ...formValue };
+
+  // Convert dates to backend-compatible format
+  obj.dateofLoss = this.convertToApiDate(obj.dateofLoss);
+  obj.dateReported = this.convertToApiDate(obj.dateReported);
+if (
+  obj.iDs === '' ||
+  obj.iDs === null ||
+  obj.iDs === undefined
+) {
+  obj.iDs = null;
+} else {
+  const ids = Number(obj.iDs);
+
+  if (!Number.isInteger(ids)) {
+    this.errorMessage = 'IDs must be a valid whole number.';
+    this.error();
+    return;
+  }
+
+  obj.iDs = ids;
+}
+  // Convert Estimate Amount to nullable integer
+  if (
+    obj.estimateAmount === '' ||
+    obj.estimateAmount === null ||
+    obj.estimateAmount === undefined
+  ) {
+    obj.estimateAmount = null;
+  } else {
+    const amount = Number(
+      String(obj.estimateAmount).replace(/,/g, '').trim()
+    );
+
+    if (!Number.isInteger(amount)) {
+      this.errorMessage = 'Estimate Amount must be a valid whole number.';
+      this.error();
+      return;
+    }
+
+    obj.estimateAmount = amount;
+  }
+
+  // Convert empty IDs to null
+  obj.driverID = obj.driverID === '' ? null : obj.driverID;
+  obj.truckID = obj.truckID === '' ? null : obj.truckID;
+  obj.trailerID = obj.trailerID === '' ? null : obj.trailerID;
+
+  if (this.ClaimID) {
+    obj.claimID = this.ClaimID;
+  }
+
+  console.log('FINAL CLAIM PAYLOAD:', obj);
+console.log('FORM DATE:', this.addEditClaimForm.get('dateofLoss')?.value);
+
+obj.dateofLoss = this.convertToApiDate(obj.dateofLoss);
+
+console.log('API DATE:', obj.dateofLoss);
+console.log('FINAL PAYLOAD:', JSON.stringify(obj, null, 2));
+this.http.addEditData(ApiUrl.addEditClaim, obj).subscribe({
+  next: (data: any) => {
+    const result = typeof data === 'string' ? JSON.parse(data) : data;
+
+    console.log('API RESPONSE:', result);
+
+    this.dataResponse = result.response;
+
+    if (result.response === 1) {
+      this.alertMessage = result.errorMessage;
+      this.showSuccess();
+      this.onNoClick1();
+    } else {
+      this.errorMessage = result.errorMessage || 'Unable to save claim.';
+      this.error();
+    }
+  },
+  error: (err: any) => {
+    console.error('CLAIM API ERROR:', err);
+    console.error('ERROR DETAILS:', err.error);
+
+    this.errorMessage = err?.error?.errors
+      ? JSON.stringify(err.error.errors)
+      : 'Something went wrong while saving the claim.';
+
+    this.error();
+  }
+});
 }
 
 
@@ -1160,7 +1304,7 @@ viewRemkarsByChiledPolciy(event: MouseEvent,data:any){
   this.dialog.open(ViewRemkarsPolicyIdComponent ,{
     width: '880px',
     height:'700px',
-   data: {ChildPolicyID:data.ChildPolicyID,}
+   data: {ChildPolicyID:data.childPolicyID,}
   });
   
 }

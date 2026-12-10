@@ -145,7 +145,7 @@ getAllallVehicleList(){
       this.showSpiner  = false ;
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.listOfAllVehilce =  data?.Vehicles || [];;
+     this.listOfAllVehilce =  data?.vehicles || [];;
      this.bodyTypeCounts = this.countBodyTypes();
 
     }
@@ -156,7 +156,7 @@ countBodyTypes() {
   
   if (this.listOfAllVehilce && Array.isArray(this.listOfAllVehilce)) {
     this.listOfAllVehilce.forEach(vehicle => {
-      const bodyType = vehicle.BodyType;
+      const bodyType = vehicle.bodyType;
       if (bodyType) {
         bodyTypeCounts[bodyType] = (bodyTypeCounts[bodyType] || 0) + 1;
       }
@@ -182,7 +182,7 @@ getAllDeleteList(){
       this.showSpiner  = false ;
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.listOfAllDeleteVehicle = obj.Vehicles
+     this.listOfAllDeleteVehicle = obj.vehicles
 
     }
   )
@@ -197,21 +197,21 @@ openDialog(data:any) {
     autoFocus: true,
     width: '750px',
     // height: '530px',
-    data: {AccountID:this.accountId,VehicleID:data.VehicleID,
-      ChildPolicyID:data.ChildPolicyID,
-      EndorsementID:data.EndorsementID,
-      MarkedPolicyID:data.MarkedPolicyID,
-      Year:data.Year,
-      Make:data.Make,
-      Model:data.Model,
-      BodyType:data.BodyType,
-      VIN:data.VIN,
-      OwnerShipType:data.OwnerShipType,
-      VehicleType:data.VehicleType,
-      Value:data.Value 
-      ,EnteredBy:data.EnteredBy,
-      Camera:data.Camera,
-      TeleMatic:data.Telematic
+    data: {AccountID:this.accountId,VehicleID:data.vehicleID,
+      ChildPolicyID:data.childPolicyID,
+      EndorsementID:data.endorsementID,
+      MarkedPolicyID:data.markedPolicyID,
+      Year:data.year,
+      Make:data.make,
+      Model:data.model,
+      BodyType:data.bodyType,
+      VIN:data.vin,
+      OwnerShipType:data.ownerShipType,
+      VehicleType:data.vehicleType,
+      Value:data.value 
+      ,EnteredBy:data.enteredBy,
+      Camera:data.camera,
+      TeleMatic:data.telematic
     }
     
   });
@@ -228,7 +228,7 @@ converToZero(data:any) {
     autoFocus: true,
     width: '400px',
     // height: '530px',
-    data: {AccountID:data.AccountID,MarkedPolicyID:data.MarkedPolicyID,
+    data: {AccountID:data.accountID,MarkedPolicyID:data.markedPolicyID,
      
      
     }
@@ -245,19 +245,19 @@ addDataByExcelFile(data:any){
   const dialogRef = this.dialog.open(AddDataByExcelComponent, {
     width: '600px',
     height: '500px',
-    data: {AccountID:this.accountId,VehicleID:data.VehicleID,
-      ChildPolicyID:data.ChildPolicyID,
-      EndorsementID:data.EndorsementID,
-      MarkedPolicyID:data.MarkedPolicyID,
-      Year:data.Year,
-      Make:data.Make,
-      Model:data.Model,
-      BodyType:data.BodyType,
-      VIN:data.VIN,
-      OwnerShipType:data.OwnerShipType,
-      VehicleType:data.VehicleType,
-      Value:data.Value 
-      ,EnteredBy:data.EnteredBy }
+    data: {AccountID:this.accountId,VehicleID:data.vehicleID,
+      ChildPolicyID:data.childPolicyID,
+      EndorsementID:data.endorsementID,
+      MarkedPolicyID:data.markedPolicyID,
+      Year:data.year,
+      Make:data.make,
+      Model:data.model,
+      BodyType:data.bodyType,
+      VIN:data.vin,
+      OwnerShipType:data.ownerShipType,
+      VehicleType:data.vehicleType,
+      Value:data.value 
+      ,EnteredBy:data.enteredBy }
     
   });
   
@@ -270,19 +270,19 @@ replaceDataByExcleFile(data:any){
   const dialogRef = this.dialog.open(ReplaceAllVehicleComponent, {
     width: '600px',
     height: '500px',
-    data: {AccountID:this.accountId,VehicleID:data.VehicleID,
-      ChildPolicyID:data.ChildPolicyID,
-      EndorsementID:data.EndorsementID,
-      MarkedPolicyID:data.MarkedPolicyID,
-      Year:data.Year,
-      Make:data.Make,
-      Model:data.Model,
-      BodyType:data.BodyType,
-      VIN:data.VIN,
-      OwnerShipType:data.OwnerShipType,
-      VehicleType:data.VehicleType,
-      Value:data.Value 
-      ,EnteredBy:data.EnteredBy }
+    data: {AccountID:this.accountId,VehicleID:data.vehicleID,
+      ChildPolicyID:data.childPolicyID,
+      EndorsementID:data.endorsementID,
+      MarkedPolicyID:data.markedPolicyID,
+      Year:data.year,
+      Make:data.make,
+      Model:data.model,
+      BodyType:data.bodyType,
+      VIN:data.vin,
+      OwnerShipType:data.ownerShipType,
+      VehicleType:data.vehicleType,
+      Value:data.value 
+      ,EnteredBy:data.enteredBy }
     
   });
 
@@ -311,8 +311,8 @@ userName = '';
 
 delete(data: any) {
 
-  this.id = data.VehicleID;
-  this.userName = data.VehicleType;
+  this.id = data.vehicleID;
+  this.userName = data.vehicleType;
   this.EndorsementID;
 
   const dialogRef = this.dialog.open(DeleteVehicleComponent, {
@@ -322,8 +322,8 @@ delete(data: any) {
       VehicleID: this.id,
       VehicleType: this.userName,
       EndorsementID: this.EndorsementID,
-      ChildPolicyID: data.ChildPolicyID,
-      AccountID: data.AccountID
+      ChildPolicyID: data.childPolicyID,
+      AccountID: data.accountID
     }
   });
 
@@ -347,15 +347,15 @@ delete(data: any) {
 
     // Format data for Excel
     const formattedData = this.listOfAllVehilce.map((vehicle:any) => ({
-       'Year': vehicle.Year,
-        'Make': vehicle.Make,
-        'Model': vehicle.Model,
-        'Body Type': vehicle.BodyType,
-        'VIN': vehicle.VIN,
-        'Vehicle Type': vehicle.VehicleType,
-        'Value': vehicle.Value,
-        'OwnershipType':vehicle.OwnerShipType,
-        'Added By': vehicle.EnteredBy,
+       'Year': vehicle.year,
+        'Make': vehicle.make,
+        'Model': vehicle.model,
+        'Body Type': vehicle.bodyType,
+        'VIN': vehicle.vin,
+        'Vehicle Type': vehicle.vehicleType,
+        'Value': vehicle.value,
+        'OwnershipType':vehicle.ownerShipType,
+        'Added By': vehicle.enteredBy,
       
     }));
 

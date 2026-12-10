@@ -51,7 +51,7 @@ export class CertsViewPolicyComponent {
       this.dialog.open(ViewRemkarsPolicyIdComponent ,{
         width: '880px',
         height:'700px',
-       data: {ChildPolicyID:data.ChildPolicyID,}
+       data: {ChildPolicyID:data.childPolicyID,}
       });
       
     }
@@ -60,7 +60,7 @@ export class CertsViewPolicyComponent {
       this.dialog.open(ViewRemakrsAccoutBaseComponent ,{
         width: '880px',
         height:'700px',
-       data: {AccountID:data.AccountID,}
+       data: {AccountID:data.accountID,}
       });
       
     }
@@ -72,14 +72,14 @@ export class CertsViewPolicyComponent {
       this.showSpiner = false
       let response = JSON.stringify(data)
       var obj  = JSON.parse(response)
-      let length = obj.ChildPolicys.length
+      let length = obj.childPolicys.length
       if(length == '0'){
         this.listOfEmpity = ' No data Found'
         this.showTaleIfempity = true;
        
       }else{
         this.showTableIfDataHave = true
-        this.listOfPolicy = obj.ChildPolicys ;
+        this.listOfPolicy = obj.childPolicys ;
        
       }
 
@@ -96,7 +96,7 @@ export class CertsViewPolicyComponent {
         this.showSpiner = false
         let respone = JSON.stringify(data)
         let obj  = JSON.parse(respone)
-        this.listOfExpirePolicy= obj.ChildPolicys ;
+        this.listOfExpirePolicy= obj.childPolicys ;
         
         
       }
@@ -119,12 +119,12 @@ export class CertsViewPolicyComponent {
 
 listOfDriverTruckData(data:any) {
   
-  this.MarkedPolicyID = data.MarkedPolicyID
+  this.MarkedPolicyID = data.markedPolicyID
  
   const dialogRef = this.dialog.open(ListOfAllDriverTruckAndAnotherComponent, {
     width: '1400px',
     height: '700px',
-    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.ChildPolicyID},
+    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.childPolicyID},
     
   });
 }
@@ -133,12 +133,12 @@ listOfDriverTruckData(data:any) {
 
 cabCard(data:any) {
   
-  this.MarkedPolicyID = data.MarkedPolicyID
+  this.MarkedPolicyID = data.markedPolicyID
  
   const dialogRef = this.dialog.open(CabCardComponent, {
     width: '800px',
     height: '700px',
-    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.ChildPolicyID},
+    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.childPolicyID},
     
   });
 }

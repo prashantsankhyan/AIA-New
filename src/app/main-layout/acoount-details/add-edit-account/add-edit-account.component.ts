@@ -88,50 +88,93 @@ changeAccountype(){
 
 
 loadContactInfo(): void {
+
   this.showSpinerDataUpload = false;
+
   const lookUpCodeValue = this.accountDetailForm.get('LookUpCode')?.value;
 
   if (!lookUpCodeValue) {
     console.error('LookUpCode is not set');
+    this.showSpinerDataUpload = true;
     return;
   }
 
- 
   this.LookUpCode = lookUpCodeValue;
 
-  this.http.getAllDataId(ApiUrl.getDataByDot, this.LookUpCode).subscribe(data => {
-    this.parsedData = JSON.parse(data);  // <- this is necessary
-    this.Name = this.parsedData.CompanyRep1
-     this.PhoneNo = this.parsedData.CellPhone
-    
-      this.accountDetailForm.patchValue({
-        
-        AccountName: this.parsedData.LegalName || '',
-        MC: this.parsedData.DocketNo1?.replace(/^MC/i, '') || '',
-        EmailID: this.parsedData.EmailAddress || '',
-        PhoneNumber: this.parsedData.Phone || '',
-        BDA: this.parsedData.DbaName || '',
-        FaxNo: this.parsedData.Fax || '',
-        Description: this.parsedData.MailAddress || '',
-        State: this.parsedData.MailState || '',
-        City: this.parsedData.MailCity || '',
-        ZIP: this.parsedData.MailZip || '',
-        GaragingAddress: this.parsedData.PhyAddress || '',
-        GaragingState: this.parsedData.PhyState || '',
-        GaragingCity:this.parsedData.PhyCity || '',
-        GaragingPinCode:this.parsedData.PhyZip || '',
-      });
-      this.showSpinerDataUpload = true
-      
+  this.http.getAllDataId(ApiUrl.getDataByDot, this.LookUpCode)
+    .subscribe({
 
-      
-      // alert(this.patchValueFormLookCode)
-  })
-  
+      next: (data: any) => {
 
+        try {
 
-     
-   
+          // API already returns object
+          this.parsedData = typeof data === 'string'
+            ? JSON.parse(data)
+            : data;
+
+          if (!this.parsedData) {
+            console.error('No data received from API');
+            return;
+          }
+
+          this.Name = this.parsedData.CompanyRep1 || '';
+          this.PhoneNo = this.parsedData.CellPhone || '';
+
+          this.accountDetailForm.patchValue({
+
+            AccountName: this.parsedData.LegalName || '',
+
+            MC: this.parsedData.DocketNo1?.replace(/^MC/i, '') || '',
+
+            EmailID: this.parsedData.EmailAddress || '',
+
+            PhoneNumber: this.parsedData.Phone || '',
+
+            BDA: this.parsedData.DbaName || '',
+
+            FaxNo: this.parsedData.Fax || '',
+
+            Description: this.parsedData.MailAddress || '',
+
+            State: this.parsedData.MailState || '',
+
+            City: this.parsedData.MailCity || '',
+
+            ZIP: this.parsedData.MailZip || '',
+
+            GaragingAddress: this.parsedData.PhyAddress || '',
+
+            GaragingState: this.parsedData.PhyState || '',
+
+            GaragingCity: this.parsedData.PhyCity || '',
+
+            GaragingPinCode: this.parsedData.PhyZip || ''
+
+          });
+
+        } catch (error) {
+
+          console.error('Error parsing API response:', error);
+
+        } finally {
+
+          this.showSpinerDataUpload = true;
+
+        }
+
+      },
+
+      error: (error) => {
+
+        console.error('API Error:', error);
+
+        this.showSpinerDataUpload = true;
+
+      }
+
+    });
+
 }
 
 
@@ -141,117 +184,135 @@ loadContactInfo(): void {
 
 
 
-getDataByAccountId(){
-   
-  if(this.AccountID == '0') {
-   
+getDataByAccountId() {
+
+  if (this.AccountID == '0') {
     this.showSpiner = false;
-   console.log('no data found')
+    console.log('No data found');
+    return;
   }
-  else{
 
-    this.showSpiner = true;
-   
-  
+  this.showSpiner = true;
 
-    this.http.getAllDataId(ApiUrl.getAllAccountById,this.AccountID).subscribe(data=>{
-      let response  = JSON.stringify(data)
-      let obj = JSON.parse(response);
-    
-      this.listOfDataById = obj.Accounts;  
+  this.http.getAllDataId(ApiUrl.getAllAccountById, this.AccountID)
+    .subscribe({
 
-      this.AccountID =  this.listOfDataById[0].AccountID
-     
-      this.accountDetailForm.controls['AccountID'].setValue(this.AccountID);
-      this.accountDetailForm.controls['AccountName'].setValue(this.listOfDataById[0].AccountName)
-      this.AccountType  = this.listOfDataById[0].AccountType
-      
-      
-      this.accountDetailForm.controls['AccountType'].setValue(this.AccountType)
-      this.LookUpCode = this.listOfDataById[0].LookUpCode
+      next: (data: any) => {
 
+        try {
 
-      
-      this.accountDetailForm.controls['LookUpCode'].setValue(this.LookUpCode)
-      this.accountDetailForm.controls['BDA'].setValue(this.listOfDataById[0].BDA)
-      this.accountDetailForm.controls['AccountSource'].setValue(this.listOfDataById[0].AccountSource)
-      this.accountDetailForm.controls['BusinessType'].setValue(this.listOfDataById[0].BusinessType)
-      this.accountDetailForm.controls['PhoneNumber'].setValue(this.listOfDataById[0].PhoneNumber)
-      this.accountDetailForm.controls['EmailID'].setValue(this.listOfDataById[0].EmailID)
-      this.accountDetailForm.controls['Description'].setValue(this.listOfDataById[0].Description)
-      this.accountDetailForm.controls['FaxNo'].setValue(this.listOfDataById[0].FaxNo)
-      this.accountDetailForm.controls['Country'].setValue(this.listOfDataById[0].Country)
-      this.accountDetailForm.controls['State'].setValue(this.listOfDataById[0].State)
-      this.accountDetailForm.controls['City'].setValue(this.listOfDataById[0].City)
-      let Yard_Address = this.listOfDataById[0].Yard_Address
-   
-      this.accountDetailForm.controls['Yard_Address'].setValue(this.listOfDataById[0].Yard_Address)
-      this.accountDetailForm.controls['CA'].setValue(this.listOfDataById[0].CA)
+          const obj = typeof data === 'string' ? JSON.parse(data) : data;
 
-     
-      this.EffectiveDate = this.listOfDataById[0].EffectiveDate
-      this.accountDetailForm.controls['EffectiveDate'].setValue(this.EffectiveDate);
-      this.accountDetailForm.controls['YearInBusiness'].setValue(this.listOfDataById[0].YearInBusiness);
-      this.accountDetailForm.controls['ZIP'].setValue(this.listOfDataById[0].ZIP);
-      this.Radius =this.listOfDataById[0].Radius;
-      this.accountDetailForm.controls['Radius'].setValue(this.Radius);
-      
-      this.accountDetailForm.controls['No_of_Unit'].setValue(this.listOfDataById[0].No_of_Unit);
-      this.accountDetailForm.controls['MC'].setValue(this.listOfDataById[0].MC);
-      
-      this.accountDetailForm.controls['No_of_Driver'].setValue(this.listOfDataById[0].No_of_Driver);
-      this.accountDetailForm.controls['PolicyType'].setValue(this.listOfDataById[0].PolicyType);
-      this.accountDetailForm.controls['LastPremium'].setValue(this.listOfDataById[0].LastPremium);
-      this.accountDetailForm.controls['GaragingAddress'].setValue(this.listOfDataById[0].GaragingAddress);
-      this.accountDetailForm.controls['GaragingCity'].setValue(this.listOfDataById[0].GaragingCity);
-      this.accountDetailForm.controls['GaragingState'].setValue(this.listOfDataById[0].GaragingState);
-      this.accountDetailForm.controls['GaragingPinCode'].setValue(this.listOfDataById[0].GaragingPinCode);
-      
-      this.accountDetailForm.controls['OperationType'].setValue(this.listOfDataById[0].OperationType);
-      this.accountDetailForm.controls['EnteredBy'].setValue(this.listOfDataById[0].EnteredBy);
-     
-      this.accountDetailForm.controls['UpdatedBy'].setValue(this.userName);
+          console.log('Account API Response:', obj);
 
-      this.AccountRelationShipDetail = obj.AccountRelationShipDetail;
-     
-      obj.AccountRelationShipDetail.forEach((element:any) => {
-        this.loadRelationShipDetail();
-        this.AccountRelationShipDetail.length = 0;
-        const control = <FormArray>this.accountDetailForm.get('AccountRelationShipDetail');
-        control.removeAt(element);
-      
-     });
+          // Account details
+          this.listOfDataById = obj.accounts || [];
 
-     this.AccountIdentificationDetail = obj.AccountIdentificationDetail ;
+          if (!this.listOfDataById.length) {
+            console.log('No account found');
+            return;
+          }
 
-     obj.AccountIdentificationDetail.forEach((element:any) => {
-      this.loadIdentificationDetail();
-      this.AccountIdentificationDetail.length = 0;
-      const control = <FormArray>this.accountDetailForm.get('AccountIdentificationDetail');
-      control.removeAt(element);
-    
-   });
+          const account = this.listOfDataById[0];
 
-   this.AccountPrimaryDetail = obj.AccountPrimaryDetail ;
-   this.Name =obj.AccountPrimaryDetail[0].Name
-   this.PhoneNo =obj.AccountPrimaryDetail[0].PhoneNo
+          this.AccountID = account.accountID;
 
-   obj.AccountPrimaryDetail.forEach((element:any) => {
-    this.loadEmployeeDetails();
-    this.AccountPrimaryDetail.length = 0;
-    const control = <FormArray>this.accountDetailForm.get('AccountPrimaryDetail');
-    control.removeAt(element);
-  
- });
-      
- 
-     
-     
-  
-    })
-  }
-  
+          // Basic account fields
+          this.accountDetailForm.patchValue({
+
+            AccountID: account.accountID,
+            AccountName: account.accountName,
+            AccountType: account.accountType,
+            LookUpCode: account.lookUpCode,
+
+            BDA: account.bda,
+            AccountSource: account.accountSource,
+            BusinessType: account.businessType,
+
+            PhoneNumber: account.phoneNumber,
+            EmailID: account.emailID,
+            Description: account.description,
+
+            FaxNo: account.faxNo,
+            Country: account.country,
+            State: account.state,
+            City: account.city,
+            ZIP: account.zip,
+
+            Yard_Address: account.yard_Address,
+            CA: account.ca,
+
+            EffectiveDate: account.effectiveDate,
+            YearInBusiness: account.yearInBusiness,
+
+            Radius: account.radius,
+            No_of_Unit: account.no_of_Unit,
+            No_of_Driver: account.no_of_Driver,
+
+            MC: account.mc,
+            PolicyType: account.policyType,
+            LastPremium: account.lastPremium,
+
+            GaragingAddress: account.garagingAddress,
+            GaragingCity: account.garagingCity,
+            GaragingState: account.garagingState,
+            GaragingPinCode: account.garagingPinCode,
+
+            OperationType: account.operationType,
+            EnteredBy: account.enteredBy,
+            UpdatedBy: this.userName
+
+          });
+
+          this.AccountType = account.accountType || 'Prospective';
+          this.LookUpCode = account.lookUpCode || '';
+          this.EffectiveDate = account.effectiveDate || '';
+          this.Radius = account.radius || '';
+
+          // Relationship Details
+          this.AccountRelationShipDetail =
+            obj.accountRelationShipDetail || [];
+
+          this.loadRelationShipDetail();
+
+          // Identification Details
+          this.AccountIdentificationDetail =
+            obj.accountIdentificationDetail || [];
+
+          this.loadIdentificationDetail();
+
+          // Primary / Employee Details
+        this.AccountPrimaryDetail = obj.accountPrimaryDetail || [];
+
+      this.Name = this.AccountPrimaryDetail[0]?.name || '';
+           this.PhoneNo = this.AccountPrimaryDetail[0]?.phoneNo || '';
+
+          this.loadEmployeeDetails();
+
+        } catch (error) {
+
+          console.error('Account data parsing error:', error);
+
+        } finally {
+
+          this.showSpiner = false;
+
+        }
+
+      },
+
+      error: (error) => {
+
+        console.error('Get Account API Error:', error);
+
+        this.showSpiner = false;
+
+      }
+
+    });
+
 }
+
 
 getAllData(){
   this.http.getAllData(ApiUrl.getAllAccountDetail).subscribe(
@@ -259,7 +320,7 @@ getAllData(){
       this.showSpiner = false
       let response = JSON.stringify(data)
       var obj  = JSON.parse(response)
-      this.listOfAccount = obj.Accounts
+      this.listOfAccount = obj.accounts
      
    
     }
@@ -320,20 +381,41 @@ makeForm(){
   })
 
 }
-AccountPrimaryDetail =[];
+AccountPrimaryDetail: any[] = [];
 employeeList:any =[]
 loadEmployeeDetails() {
-  const control = <FormArray>this.accountDetailForm.get('AccountPrimaryDetail');
-  const defaultName = this.Name ||'';
-  for ( this.employeeList of this.AccountPrimaryDetail) {
-    const grp = this.fb.group({
-      Name: [this.employeeList.Name ],
-      Designation: [this.employeeList.Designation],
-      PhoneNo: [this.employeeList.PhoneNo ],
-      EmailID: [this.employeeList.EmailID ],
+
+  const control = this.accountDetailForm.get(
+    'AccountPrimaryDetail'
+  ) as FormArray;
+
+  // Remove existing empty/default rows
+  control.clear();
+
+  if (this.AccountPrimaryDetail && this.AccountPrimaryDetail.length > 0) {
+
+    this.AccountPrimaryDetail.forEach((item: any) => {
+
+      control.push(this.fb.group({
+
+        Name: [item.name || item.Name || ''],
+
+        Designation: [item.designation || item.Designation || ''],
+
+        PhoneNo: [item.phoneNo || item.PhoneNo || ''],
+
+        EmailID: [item.emailID || item.EmailID || '']
+
+      }));
+
     });
-    control.push(grp);
+
+  } else {
+
+    control.push(this.moreEmployeeDetails());
+
   }
+
 }
 
 
@@ -365,25 +447,45 @@ addEmployeeDetailsRow(): void {
 
 moreRelationships() {
   return this.fb.group({
-    RelatedAccountID:['',],
-    RelationshipType:['',],
-    Role:['',]
-  })
-
+    RelatedAccountID: [null],
+    RelationshipType: [''],
+    Role: ['']
+  });
 }
-AccountRelationShipDetail =[];
+AccountRelationShipDetail: any[] = [];
 item:any =[]
 loadRelationShipDetail() {
-  const control = <FormArray>this.accountDetailForm.get('AccountRelationShipDetail');
-  for ( this.item of this.AccountRelationShipDetail) {
-    const grp = this.fb.group({
-      RelatedAccountID: [this.item.RelatedAccountID],
-      RelationshipType: [this.item.RelationshipType],
-      Role: [this.item.Role],
-    
+
+  const control = this.accountDetailForm.get('AccountRelationShipDetail') as FormArray;
+
+  control.clear();
+
+  if (this.AccountRelationShipDetail && this.AccountRelationShipDetail.length > 0) {
+
+    this.AccountRelationShipDetail.forEach((item: any) => {
+
+      control.push(this.fb.group({
+
+        RelatedAccountID: [
+          item.RelatedAccountID != null
+            ? Number(item.RelatedAccountID)
+            : null
+        ],
+
+        RelationshipType: [item.RelationshipType || ''],
+
+        Role: [item.Role || '']
+
+      }));
+
     });
-    control.push(grp);
+
+  } else {
+
+    control.push(this.moreRelationships());
+
   }
+
 }
 
 
@@ -411,7 +513,7 @@ addRelationshipRow(): void {
 
 
 // Identification //
-AccountIdentificationDetail =[]
+AccountIdentificationDetail: any[] = [];
 moreIdentification(){
   return this.fb.group({
     IdentificationType:[''],
@@ -423,16 +525,35 @@ moreIdentification(){
 
 IdentificationDetail:any =[]
 loadIdentificationDetail() {
-  const control = <FormArray>this.accountDetailForm.get('AccountIdentificationDetail');
-  for ( this.IdentificationDetail of this.AccountIdentificationDetail) {
-    const grp = this.fb.group({
-      IdentificationType: [this.IdentificationDetail.IdentificationType],
-      Description: [this.IdentificationDetail.Description],
-      IdentificationNumber: [this.IdentificationDetail.IdentificationNumber],
-    
+
+  const control = this.accountDetailForm.get(
+    'AccountIdentificationDetail'
+  ) as FormArray;
+
+  control.clear();
+
+  if (this.AccountIdentificationDetail?.length) {
+
+    this.AccountIdentificationDetail.forEach((item: any) => {
+
+      control.push(this.fb.group({
+
+        IdentificationType: [item.identificationType ?? item.IdentificationType ?? ''],
+
+        Description: [item.description ?? item.Description ?? ''],
+
+        IdentificationNumber: [item.identificationNumber ?? item.IdentificationNumber ?? '']
+
+      }));
+
     });
-    control.push(grp);
+
+  } else {
+
+    control.push(this.moreIdentification());
+
   }
+
 }
 
 
@@ -457,64 +578,104 @@ addIdentification(): void {
    
 }
 
+
 onSubmit() {
-  this.submit = true ; 
+
+  this.submit = true;
   this.messageSuccess = false;
-  if(!this.accountDetailForm.valid){
-    this.messageSuccess = true
-    return
+
+  if (this.accountDetailForm.invalid) {
+    this.messageSuccess = true;
+    this.accountDetailForm.markAllAsTouched();
+    return;
   }
 
+  const obj: any = this.accountDetailForm.getRawValue();
 
- 
- let obj = JSON.parse(JSON.stringify(this.accountDetailForm.value))
-
-  if(this.AccountID){
-    obj['AccountID'] = this.AccountID
-    
+  if (this.AccountID) {
+    obj.AccountID = Number(this.AccountID);
   }
-   
-  
-  this.http.addEditData(ApiUrl.addAccountdetail,obj).pipe().subscribe(
-    data => {
-      let response  = JSON.stringify(data)
-      var obj = JSON.parse(response);
-     
-     
-      
-      this.alertMessage =obj.Data.ErrorMessage;
-    
-      if(obj.Data.Response == 0){
-         this.showError()
-      }
-      else{
-       
-     
-        if(this.alertMessage =='Existing Record Updated Successfully') {
-        
+
+  obj.AccountRelationShipDetail =
+    (obj.AccountRelationShipDetail || []).map((item: any) => ({
+      ...item,
+      RelatedAccountID:
+        item.RelatedAccountID === '' ||
+        item.RelatedAccountID === null ||
+        item.RelatedAccountID === undefined
+          ? null
+          : Number(item.RelatedAccountID)
+    }));
+
+  console.log('Final Payload:', obj);
+
+  this.http.addEditData(ApiUrl.addAccountdetail, obj)
+    .subscribe({
+
+      next: (data: any) => {
+
+        // Handle both response formats
+        const response = data.Data || data;
+
+        this.alertMessage =
+          response.ErrorMessage || response.errorMessage || '';
+
+        const result =
+          response.Response ?? response.response;
+
+        if (result == 0) {
+
+          this.showError();
+
+        } else {
+
           this.showSuccess();
-         
-         }
-        
-        else {
-          this.showSuccess()
-          this.AccountID = obj.Data.AccountID
-          this.accountName = obj.Data.AccountName
-          localStorage.setItem("accountId" ,this.AccountID)
-          localStorage.setItem("accountName" ,this.accountName)
-          this.pageNavigate()
-          
-       
+
+          const accountId =
+            response.AccountID ?? response.accountID;
+
+          const accountName =
+            response.AccountName ?? response.accountName;
+
+          if (accountId) {
+
+            this.AccountID = accountId;
+            this.accountName = accountName;
+
+            localStorage.setItem('accountId', String(accountId));
+            localStorage.setItem('accountName', accountName || '');
+
+            this.pageNavigate();
+
+          }
+
         }
+
+        this.messageSuccess = true;
+
+        console.log('API Response:', response);
+
+      },
+
+      error: (error) => {
+
+        console.error('API Error:', error);
+
+        this.alertMessage =
+          error.error?.errorMessage ||
+          error.error?.title ||
+          'Something went wrong. Please try again.';
+
+        this.showError();
+
+        this.messageSuccess = true;
+
       }
-   
-      this.messageSuccess = true
-      console.log(obj)
-      
-    }
-  
-  )
+
+    });
+
 }
+
 get f() {
   return this.accountDetailForm.controls;
   

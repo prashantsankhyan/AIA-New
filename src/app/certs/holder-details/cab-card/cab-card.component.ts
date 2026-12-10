@@ -70,30 +70,30 @@ export class CabCardComponent {
 
     console.log('Policy API Response:', data);
 
-    if (data?.ChildPolicys?.length > 0) {
+    if (data?.childPolicys?.length > 0) {
 
-      const policy = data.ChildPolicys[0];
-      this.cabCard = `Cab Card - ${policy.ChildPolicyName || ''}`;
+      const policy = data.childPolicys[0];
+      this.cabCard = `Cab Card - ${policy.childPolicyName || ''}`;
 
       this.policyData = {
-        BrokerID: policy.BrokerID,
-        BrokerName: policy.BrokerName,
+        BrokerID: policy.brokerID,
+        BrokerName: policy.brokerName,
 
-        ChildPolicyName: policy.ChildPolicyName,
-        Effective: policy.Effective,
-        Expiration: policy.Expiration,
+        ChildPolicyName: policy.childPolicyName,
+        Effective: policy.effective,
+        Expiration: policy.expiration,
 
-        IssuingCompany: policy.IssuingCompany,
-        IssuingCompanyName: policy.IssuingCompanyName,
+        IssuingCompany: policy.issuingCompany,
+        IssuingCompanyName: policy.issuingCompanyName,
 
-        AccountID: policy.AccountID
+        AccountID: policy.accountID
       };
 
-      console.log('Policy Data:', this.policyData);
+      console.log('Policy Data:', policy.accountID);
 
       // Call Carrier API after getting IssuingCompany
-      this.getCarrierDetial(policy.IssuingCompany);
-      this.getDataByAccountId(policy.AccountID)
+      this.getCarrierDetial(policy.issuingCompany);
+      this.getDataByAccountId(policy.accountID)
     }
   });
 }
@@ -112,7 +112,7 @@ export class CabCardComponent {
     console.log('Carrier Response:', data);
 
     // store carrier data here
-    this.carrierData = data?.Carrier?.[0] || {};
+    this.carrierData = data?.carrier?.[0] || {};
    
   });
 }
@@ -129,19 +129,42 @@ getDataByAccountId(accountName: any) {
 
     console.log('Account Response:', data);
 
-    this.listOfAccount = data?.Accounts || [];
+    this.listOfAccount = data?.accounts || [];
      this.LookUpCode =
-        this.listOfAccount[0].LookUpCode || '';
+        this.listOfAccount[0].lookUpCode || '';
 
     if (this.listOfAccount.length > 0) {
-      console.log('Account Name:', this.listOfAccount[0].AccountName);
+      console.log('Account Name:', this.listOfAccount[0].accountName);
     }
 
   });
 }
  vinSearch = '';
 
+// get visibleVehicles(): any[] {
+//   const searchedVins = this.vinSearch
+//     .split(',')
+//     .map(vin => vin.trim().toLowerCase())
+//     .filter(vin => vin !== '');
+
+//   if (searchedVins.length === 0) {
+//     return this.vehicleDetail;
+//   }
+
+//   return this.vehicleDetail.filter(vehicle => {
+//     const vehicleVin = String(
+//       vehicle.VIN ??
+//       vehicle.Vin ??
+//       vehicle.VehicleIdentificationNumber ??
+//       ''
+//     ).trim().toLowerCase();
+
+//     return searchedVins.includes(vehicleVin);
+//   });
+// }
+
 get visibleVehicles(): any[] {
+
   const searchedVins = this.vinSearch
     .split(',')
     .map(vin => vin.trim().toLowerCase())
@@ -152,17 +175,29 @@ get visibleVehicles(): any[] {
   }
 
   return this.vehicleDetail.filter(vehicle => {
+
     const vehicleVin = String(
-      vehicle.VIN ??
-      vehicle.Vin ??
-      vehicle.VehicleIdentificationNumber ??
+      vehicle.vin ??
+      vehicle.vin ??
+      vehicle.vehicleIdentificationNumber ??
       ''
     ).trim().toLowerCase();
 
-    return searchedVins.includes(vehicleVin);
+    // Full VIN OR last 4 digits search
+    return searchedVins.some(search => {
+
+      return (
+        vehicleVin === search ||
+        (
+          search.length === 4 &&
+          vehicleVin.endsWith(search)
+        )
+      );
+
+    });
+
   });
 }
-
 onVinSearchChange(event: Event): void {
   this.vinSearch = (event.target as HTMLInputElement).value;
 }
@@ -184,7 +219,7 @@ getAllVehicle() {
 
     console.log('Vehicle Response:', data);
 
-    this.vehicleDetail = data?.Vehicles || [];
+    this.vehicleDetail = data?.vehicles || [];
 
     console.log('Total Vehicles:', this.vehicleDetail.length);
     console.log('Vehicles:', this.vehicleDetail);

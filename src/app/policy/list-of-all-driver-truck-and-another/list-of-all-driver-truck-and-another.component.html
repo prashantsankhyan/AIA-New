@@ -194,11 +194,11 @@
 
                   <span
                     class="source-badge"
-                    [class.policy-badge]="driver.EndorsementID === 0"
-                    [class.endorsement-badge]="driver.EndorsementID !== 0">
+                    [class.policy-badge]="driver.endorsementID === 0"
+                    [class.endorsement-badge]="driver.endorsementID !== 0">
 
                     {{
-                      driver.EndorsementID === 0
+                      driver.endorsementID === 0
                         ? 'Policy'
                         : 'Endorsement'
                     }}
@@ -217,11 +217,11 @@
                 <div class="name-cell">
 
                   <div class="avatar driver-avatar">
-                    {{ driver.DriverName?.charAt(0) || '?' }}
+                    {{ driver.driverName?.charAt(0) || '?' }}
                   </div>
 
                   <span>
-                    {{ driver.DriverName || '-' }}
+                    {{ driver.driverName || '-' }}
                   </span>
 
                 </div>
@@ -238,8 +238,8 @@
                   <i class="fa fa-calendar-o"></i>
 
                   {{
-                    driver.YearofLicenceIssued
-                      ? (driver.YearofLicenceIssued | date:'MM/dd/yyyy')
+                    driver.yearofLicenceIssued
+                      ? (driver.yearofLicenceIssued | date:'MM/dd/yyyy')
                       : '-'
                   }}
 
@@ -257,8 +257,8 @@
                   <i class="fa fa-birthday-cake"></i>
 
                   {{
-                    driver.DateofBirth
-                      ? (driver.DateofBirth | date:'MM/dd/yyyy')
+                    driver.dateofBirth
+                      ? (driver.dateofBirth | date:'MM/dd/yyyy')
                       : '-'
                   }}
 
@@ -272,7 +272,7 @@
               <td>
 
                 <span class="state-badge">
-                  {{ driver.StateLicenced || '-' }}
+                  {{ driver.stateLicenced || '-' }}
                 </span>
 
               </td>
@@ -283,7 +283,7 @@
               <td>
 
                 <span class="license-number">
-                  {{ driver.DriverLicenceNo || '-' }}
+                  {{ driver.driverLicenceNo || '-' }}
                 </span>
 
               </td>
@@ -297,7 +297,7 @@
 
                 <div
                   class="audit-box entered-box"
-                  *ngIf="driver?.EnteredBy">
+                  *ngIf="driver?.enteredBy">
 
                  
 
@@ -308,7 +308,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(driver.EnteredBy) }}
+                      {{ getAuditName(driver.enteredBy) }}
                     </div>
 
                     <div
@@ -316,8 +316,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           driver,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'ereatedDate']
                         )
                       ">
 
@@ -326,8 +326,8 @@
                       {{
                         getAuditDateFromObject(
                           driver,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       }}
 
@@ -339,7 +339,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!driver?.EnteredBy">
+                  *ngIf="!driver?.enteredBy">
                   —
                 </span>
 
@@ -354,7 +354,7 @@
 
                 <div
                   class="audit-box updated-box"
-                  *ngIf="driver?.UpdatedBy">
+                  *ngIf="driver?.updatedBy">
 
 
                   <div class="audit-content">
@@ -364,7 +364,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(driver.UpdatedBy) }}
+                      {{ getAuditName(driver.updatedBy) }}
                     </div>
 
                     <div
@@ -372,8 +372,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           driver,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       ">
 
@@ -382,8 +382,8 @@
                       {{
                         getAuditDateFromObject(
                           driver,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       }}
 
@@ -395,7 +395,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!driver?.UpdatedBy">
+                  *ngIf="!driver?.updatedBy">
                   —
                 </span>
 
@@ -549,11 +549,11 @@
                 <div class="name-cell">
 
                   <div class="avatar deleted-avatar">
-                    {{ driver.DriverName?.charAt(0) || '?' }}
+                    {{ driver.driverName?.charAt(0) || '?' }}
                   </div>
 
                   <span>
-                    {{ driver.DriverName || '-' }}
+                    {{ driver.driverName || '-' }}
                   </span>
 
                 </div>
@@ -570,8 +570,8 @@
                   <i class="fa fa-calendar-o"></i>
 
                   {{
-                    driver.YearofLicenceIssued
-                      ? (driver.YearofLicenceIssued | date:'MM/dd/yyyy')
+                    driver.yearofLicenceIssued
+                      ? (driver.yearofLicenceIssued | date:'MM/dd/yyyy')
                       : '-'
                   }}
 
@@ -589,8 +589,8 @@
                   <i class="fa fa-birthday-cake"></i>
 
                   {{
-                    driver.DateofBirth
-                      ? (driver.DateofBirth | date:'MM/dd/yyyy')
+                    driver.dateofBirth
+                      ? (driver.dateofBirth | date:'MM/dd/yyyy')
                       : '-'
                   }}
 
@@ -604,7 +604,7 @@
               <td>
 
                 <span class="state-badge">
-                  {{ driver.StateLicenced || '-' }}
+                  {{ driver.stateLicenced || '-' }}
                 </span>
 
               </td>
@@ -615,7 +615,7 @@
               <td>
 
                 <span class="license-number">
-                  {{ driver.DriverLicenceNo || '-' }}
+                  {{ driver.driverLicenceNo || '-' }}
                 </span>
 
               </td>
@@ -630,7 +630,7 @@
                   <i class="fa fa-exclamation-circle"></i>
 
                   <span>
-                    {{ driver.DeleteReason || 'No reason provided' }}
+                    {{ driver.deleteReason || 'No reason provided' }}
                   </span>
 
                 </div>
@@ -644,7 +644,7 @@
 
                 <div
                   class="audit-box entered-box"
-                  *ngIf="driver?.EnteredBy">
+                  *ngIf="driver?.enteredBy">
 
                 
 
@@ -655,7 +655,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(driver.EnteredBy) }}
+                      {{ getAuditName(driver.enteredBy) }}
                     </div>
 
                     <div
@@ -663,8 +663,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           driver,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       ">
 
@@ -673,8 +673,8 @@
                       {{
                         getAuditDateFromObject(
                           driver,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       }}
 
@@ -686,7 +686,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!driver?.EnteredBy">
+                  *ngIf="!driver?.enteredBy">
                   —
                 </span>
 
@@ -699,7 +699,7 @@
 
                 <div
                   class="audit-box updated-box"
-                  *ngIf="driver?.UpdatedBy">
+                  *ngIf="driver?.updatedBy">
 
                
 
@@ -710,7 +710,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(driver.UpdatedBy) }}
+                      {{ getAuditName(driver.updatedBy) }}
                     </div>
 
                     <div
@@ -718,8 +718,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           driver,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       ">
 
@@ -728,8 +728,8 @@
                       {{
                         getAuditDateFromObject(
                           driver,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       }}
 
@@ -741,7 +741,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!driver?.UpdatedBy">
+                  *ngIf="!driver?.updatedBy">
                   —
                 </span>
 
@@ -754,7 +754,7 @@
 
                 <div
                   class="audit-box deleted-box"
-                  *ngIf="driver?.DeletedBy">
+                  *ngIf="driver?.deletedBy">
 
                  
 
@@ -765,7 +765,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(driver.DeletedBy) }}
+                      {{ getAuditName(driver.deletedBy) }}
                     </div>
 
                     <div
@@ -773,8 +773,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           driver,
-                          'DeletedBy',
-                          ['DeletedDate', 'DeleteDate', 'DeletedOn']
+                          'deletedBy',
+                          ['deletedDate', 'deleteDate', 'deletedOn']
                         )
                       ">
 
@@ -783,8 +783,8 @@
                       {{
                         getAuditDateFromObject(
                           driver,
-                          'DeletedBy',
-                          ['DeletedDate', 'DeleteDate', 'DeletedOn']
+                          'deletedBy',
+                          ['deletedDate', 'deleteDate', 'deletedOn']
                         )
                       }}
 
@@ -796,7 +796,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!driver?.DeletedBy">
+                  *ngIf="!driver?.deletedBy">
                   —
                 </span>
 
@@ -919,13 +919,13 @@
 
                   <span
                     class="source-badge"
-                    [class.policy-badge]="vehicle.EndorsementID === 0"
-                    [class.endorsement-badge]="vehicle.EndorsementID !== 0">
+                    [class.policy-badge]="vehicle.endorsementID === 0"
+                    [class.endorsement-badge]="vehicle.endorsementID !== 0">
 
                     {{
-                      vehicle.EndorsementID === 0
-                        ? 'Policy'
-                        : 'Endorsement'
+                      vehicle.endorsementID === 0
+                        ? 'policy'
+                        : 'endorsement'
                     }}
 
                   </span>
@@ -943,7 +943,7 @@
 
                   <i class="fa fa-car"></i>
 
-                  {{ vehicle.VehicleType || '-' }}
+                  {{ vehicle.vehicleType || '-' }}
 
                 </span>
 
@@ -955,7 +955,7 @@
               <td>
 
                 <span class="year-badge">
-                  {{ vehicle.Year || '-' }}
+                  {{ vehicle.year || '-' }}
                 </span>
 
               </td>
@@ -965,7 +965,7 @@
 
               <td>
                 <strong>
-                  {{ vehicle.Make || '-' }}
+                  {{ vehicle.make || '-' }}
                 </strong>
               </td>
 
@@ -973,7 +973,7 @@
               <!-- MODEL -->
 
               <td>
-                {{ vehicle.Model || '-' }}
+                {{ vehicle.model || '-' }}
               </td>
 
 
@@ -982,7 +982,7 @@
               <td>
 
                 <span class="vin-number">
-                  {{ vehicle.VIN || '-' }}
+                  {{ vehicle.vin || '-' }}
                 </span>
 
               </td>
@@ -995,9 +995,9 @@
                 <span class="vehicle-value">
 
                   {{
-                    vehicle.Value !== null &&
-                    vehicle.Value !== undefined
-                      ? (vehicle.Value | currency)
+                    vehicle.value !== null &&
+                    vehicle.value !== undefined
+                      ? (vehicle.value | currency)
                       : '-'
                   }}
 
@@ -1012,7 +1012,7 @@
 
                 <div
                   class="audit-box entered-box"
-                  *ngIf="vehicle?.EnteredBy">
+                  *ngIf="vehicle?.enteredBy">
 
                  
 
@@ -1023,7 +1023,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(vehicle.EnteredBy) }}
+                      {{ getAuditName(vehicle.enteredBy) }}
                     </div>
 
                     <div
@@ -1031,8 +1031,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           vehicle,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       ">
 
@@ -1041,8 +1041,8 @@
                       {{
                         getAuditDateFromObject(
                           vehicle,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       }}
 
@@ -1054,7 +1054,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!vehicle?.EnteredBy">
+                  *ngIf="!vehicle?.enteredBy">
                   —
                 </span>
 
@@ -1067,7 +1067,7 @@
 
                 <div
                   class="audit-box updated-box"
-                  *ngIf="vehicle?.UpdatedBy">
+                  *ngIf="vehicle?.updatedBy">
 
                   
 
@@ -1078,7 +1078,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(vehicle.UpdatedBy) }}
+                      {{ getAuditName(vehicle.updatedBy) }}
                     </div>
 
                     <div
@@ -1086,8 +1086,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           vehicle,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       ">
 
@@ -1096,8 +1096,8 @@
                       {{
                         getAuditDateFromObject(
                           vehicle,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       }}
 
@@ -1109,7 +1109,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!vehicle?.UpdatedBy">
+                  *ngIf="!vehicle?.updatedBy">
                   —
                 </span>
 
@@ -1283,7 +1283,7 @@
 
                   <i class="fa fa-car"></i>
 
-                  {{ vehicle.VehicleType || '-' }}
+                  {{ vehicle.vehicleType || '-' }}
 
                 </span>
 
@@ -1295,7 +1295,7 @@
               <td>
 
                 <span class="year-badge">
-                  {{ vehicle.Year || '-' }}
+                  {{ vehicle.year || '-' }}
                 </span>
 
               </td>
@@ -1306,7 +1306,7 @@
               <td>
 
                 <strong>
-                  {{ vehicle.Make || '-' }}
+                  {{ vehicle.make || '-' }}
                 </strong>
 
               </td>
@@ -1315,7 +1315,7 @@
               <!-- MODEL -->
 
               <td>
-                {{ vehicle.Model || '-' }}
+                {{ vehicle.model || '-' }}
               </td>
 
 
@@ -1324,7 +1324,7 @@
               <td>
 
                 <span class="vin-number">
-                  {{ vehicle.VIN || '-' }}
+                  {{ vehicle.vin || '-' }}
                 </span>
 
               </td>
@@ -1337,9 +1337,9 @@
                 <span class="vehicle-value">
 
                   {{
-                    vehicle.Value !== null &&
-                    vehicle.Value !== undefined
-                      ? (vehicle.Value | currency)
+                    vehicle.value !== null &&
+                    vehicle.value !== undefined
+                      ? (vehicle.value | currency)
                       : '-'
                   }}
 
@@ -1357,7 +1357,7 @@
                   <i class="fa fa-exclamation-circle"></i>
 
                   <span>
-                    {{ vehicle.DeleteReason || 'No reason provided' }}
+                    {{ vehicle.deleteReason || 'No reason provided' }}
                   </span>
 
                 </div>
@@ -1371,7 +1371,7 @@
 
                 <div
                   class="audit-box entered-box"
-                  *ngIf="vehicle?.EnteredBy">
+                  *ngIf="vehicle?.enteredBy">
 
                 
 
@@ -1382,7 +1382,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(vehicle.EnteredBy) }}
+                      {{ getAuditName(vehicle.enteredBy) }}
                     </div>
 
                     <div
@@ -1390,8 +1390,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           vehicle,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       ">
 
@@ -1400,8 +1400,8 @@
                       {{
                         getAuditDateFromObject(
                           vehicle,
-                          'EnteredBy',
-                          ['EnteredDate', 'EntryDate', 'CreatedDate']
+                          'enteredBy',
+                          ['enteredDate', 'entryDate', 'createdDate']
                         )
                       }}
 
@@ -1413,7 +1413,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!vehicle?.EnteredBy">
+                  *ngIf="!vehicle?.enteredBy">
                   —
                 </span>
 
@@ -1426,7 +1426,7 @@
 
                 <div
                   class="audit-box updated-box"
-                  *ngIf="vehicle?.UpdatedBy">
+                  *ngIf="vehicle?.updatedBy">
 
                  
 
@@ -1437,7 +1437,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(vehicle.UpdatedBy) }}
+                      {{ getAuditName(vehicle.updatedBy) }}
                     </div>
 
                     <div
@@ -1445,8 +1445,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           vehicle,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       ">
 
@@ -1455,8 +1455,8 @@
                       {{
                         getAuditDateFromObject(
                           vehicle,
-                          'UpdatedBy',
-                          ['UpdatedDate', 'UpdateDate', 'ModifiedDate']
+                          'updatedBy',
+                          ['updatedDate', 'updateDate', 'modifiedDate']
                         )
                       }}
 
@@ -1468,7 +1468,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!vehicle?.UpdatedBy">
+                  *ngIf="!vehicle?.updatedBy">
                   —
                 </span>
 
@@ -1481,7 +1481,7 @@
 
                 <div
                   class="audit-box deleted-box"
-                  *ngIf="vehicle?.DeletedBy">
+                  *ngIf="vehicle?.deletedBy">
 
                 
 
@@ -1492,7 +1492,7 @@
                     </div>
 
                     <div class="audit-user">
-                      {{ getAuditName(vehicle.DeletedBy) }}
+                      {{ getAuditName(vehicle.deletedBy) }}
                     </div>
 
                     <div
@@ -1500,8 +1500,8 @@
                       *ngIf="
                         getAuditDateFromObject(
                           vehicle,
-                          'DeletedBy',
-                          ['DeletedDate', 'DeleteDate', 'DeletedOn']
+                          'deletedBy',
+                          ['deletedDate', 'deleteDate', 'deletedOn']
                         )
                       ">
 
@@ -1510,8 +1510,8 @@
                       {{
                         getAuditDateFromObject(
                           vehicle,
-                          'DeletedBy',
-                          ['DeletedDate', 'DeleteDate', 'DeletedOn']
+                          'deletedBy',
+                          ['deletedDate', 'deleteDate', 'deletedOn']
                         )
                       }}
 
@@ -1523,7 +1523,7 @@
 
                 <span
                   class="empty-audit"
-                  *ngIf="!vehicle?.DeletedBy">
+                  *ngIf="!vehicle?.deletedBy">
                   —
                 </span>
 

@@ -104,29 +104,149 @@ export class AccountSummarayComponent {
      
   }
 
-  loadDataFromApi(){
-    this.http.getAllDataId(ApiUrl.getAccountSummary,this.accountId).subscribe(
-      (data) => {
-        this.savedData = data;
-        this.showSpiner = false;
+  // loadDataFromApi(){
+  //   this.http.getAllDataId(ApiUrl.getAccountSummary,this.accountId).subscribe(
+  //     (data) => {
+  //       this.savedData = data;
+  //       this.showSpiner = false;
 
-        if (this.savedData.Response == 0) {
-          this.accountId = JSON.parse(localStorage.getItem('disableValue') || '{}');
-          // this.ChildPolicyID = localStorage.getItem('ChildPolicyID');
-          // this.MarkedPolicyID = localStorage.getItem('MarkedPolicyID');
-        } else {
-          this.accountSummaryForm.patchValue(this.savedData);
-          this.cdr.detectChanges(); // Ensure UI updates
-          this.loadDataIntoForm(this.savedData);
-        }
-      },
-      (error) => {
-        console.error('Error loading data from API:', error);
+  //       if (this.savedData.Response == 0) {
+  //         this.accountId = JSON.parse(localStorage.getItem('disableValue') || '{}');
+  //         // this.ChildPolicyID = localStorage.getItem('ChildPolicyID');
+  //         // this.MarkedPolicyID = localStorage.getItem('MarkedPolicyID');
+  //       } else {
+  //         this.accountSummaryForm.patchValue(this.savedData);
+  //         this.cdr.detectChanges(); // Ensure UI updates
+  //         this.loadDataIntoForm(this.savedData);
+  //       }
+  //     },
+  //     (error) => {
+  //       console.error('Error loading data from API:', error);
+  //     }
+  //   );
+  // }
+
+  loadDataFromApi() {
+  this.http.getAllDataId(ApiUrl.getAccountSummary, this.accountId).subscribe({
+    next: (data: any) => {
+      console.log('Account Summary API:', data);
+
+      this.savedData = data;
+      this.showSpiner = false;
+
+      if (data.response == 0) {
+        this.accountId = JSON.parse(
+          localStorage.getItem('disableValue') || '{}'
+        );
+        return;
       }
-    );
-  }
-  
 
+      this.AccountSummaryID = data.accountSummaryID?.toString() || '';
+
+      // Main form values
+      this.accountSummaryForm.patchValue({
+        AccountSummaryID: data.accountSummaryID || 0,
+        AccountID: data.accountID || this.accountId
+      });
+
+      // Load all FormArrays
+      this.patchFormArray(
+        'LossRunSummaray',
+        data.lossRunSummaray,
+        'LossRunSummaray'
+      );
+
+      this.patchFormArray(
+        'AutoLiability',
+        data.autoLiability,
+        'AutoLiability'
+      );
+
+      this.patchFormArray(
+        'AutoPhysicalDamage',
+        data.autoPhysicalDamage,
+        'AutoPhysicalDamage'
+      );
+
+      this.patchFormArray(
+        'MoterTruckCargo',
+        data.moterTruckCargo,
+        'MoterTruckCargo'
+      );
+
+      this.cdr.detectChanges();
+    },
+
+    error: (error: any) => {
+      this.showSpiner = false;
+      console.error('Error loading Account Summary:', error);
+    }
+  });
+}
+  
+patchFormArray(
+  formArrayName: string,
+  apiData: any[],
+  type: string
+) {
+  const formArray = this.accountSummaryForm.get(formArrayName) as FormArray;
+
+  // Remove existing 8 empty rows
+  formArray.clear();
+
+  if (apiData && apiData.length > 0) {
+
+    apiData.forEach((item: any, index: number) => {
+
+      const row = this.addNewLine(type, index);
+
+      switch (type) {
+
+        case 'LossRunSummaray':
+          row.patchValue({
+            ID: item.id ?? 0,
+            AccountSummaryID: item.accountSummaryID ?? 0,
+            Term: item.term ?? '',
+            TIV: item.tiv ?? '',
+            APDDeductible: item.apdDeductible ?? '',
+            MTCDeductible: item.mtcDeductible ?? '',
+            AutoLiabilityDeductible: item.autoLiabilityDeductible ?? '',
+            GrossRevenue: item.grossRevenue ?? '',
+            MTCDeduUnitsatBindctible: item.mtcDeduUnitsatBindctible ?? '',
+            MaxNumberofUnits: item.maxNumberofUnits ?? '',
+            UnitsatRenewal: item.unitsatRenewal ?? '',
+            Mileage: item.mileage ?? ''
+          });
+          break;
+
+        case 'AutoLiability':
+        case 'AutoPhysicalDamage':
+        case 'MoterTruckCargo':
+          row.patchValue({
+            ID: item.id ?? 0,
+            AccountSummaryID: item.accountSummaryID ?? 0,
+            Carrier: item.carrier ?? '',
+            PolicyNumber: item.policyNumber ?? '',
+            PolicyInception: item.policyInception ?? '',
+            PolicyExpiration: item.policyExpiration ?? '',
+            OpenClaims: item.openClaims ?? '',
+            ClosedClaims: item.closedClaims ?? '',
+            TotalNoofClaims: item.totalNoofClaims ?? '',
+            Reserve: item.reserve ?? '',
+            Paid: item.paid ?? '',
+            TotalIncurred: item.totalIncurred ?? ''
+          });
+          break;
+      }
+
+      formArray.push(row);
+    });
+
+  } else {
+    // API returns empty array: create 8 blank rows
+    this.initializeFormArray(formArrayName, 8);
+  }
+}
   makeForm() {
     this.accountSummaryForm = this.fb.group({
       AccountSummaryID: ['0'],
@@ -363,35 +483,45 @@ export class AccountSummarayComponent {
     this.initializeFormArray('MoterTruckCargo', 8); // Re-add 8 default rows
   }
    
-  onSubmit() {
-    this.submit = true;
-    this.messageSuccess = false;
-    if (!this.accountSummaryForm.valid) {
-      this.messageSuccess = true;
-      return;
-    }
+onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
 
-    let obj = { ...this.accountSummaryForm.value };
-    if (this.AccountSummaryID) {
-      obj.AccountSummaryID = this.AccountSummaryID;
-    }
+  if (!this.accountSummaryForm.valid) {
+    this.messageSuccess = true;
+    return;
+  }
 
-    this.http.addEditData(ApiUrl.addEditAccountSummary,obj).subscribe((data) => {
-      let response = JSON.stringify(data);
-      var obj = JSON.parse(response);
-     
- 
-      this.alertMessage = obj.Data.ErrorMessage;
-      if (obj.Data.Response == 0) {
+  const obj: any = this.accountSummaryForm.getRawValue();
+
+  obj.AccountSummaryID = this.AccountSummaryID || obj.AccountSummaryID || 0;
+  obj.AccountID = this.accountId;
+
+  this.http.addEditData(ApiUrl.addEditAccountSummary, obj).subscribe({
+    next: (data: any) => {
+      console.log('Save API Response:', data);
+
+      this.alertMessage = data.errorMessage;
+
+      if (data.response == 0) {
         this.showError();
       } else {
         this.showSuccess();
-     
       }
+    },
 
-      console.log(obj);
-    });
-  }
+    error: (error: any) => {
+      console.error('Save API Error:', error);
+      this.messageSuccess = true;
+
+      this.toastr.error(
+        error?.error?.errorMessage || 'Something went wrong!',
+        '',
+        { timeOut: 3000 }
+      );
+    }
+  });
+}
   showSuccess() { 
     
     this.loadDataFromApi()

@@ -1,0 +1,67 @@
+.endorsement-dialog {
+  background: #fff;
+}
+
+.endorsement-header {
+  background: #f7f8fa;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.endorsement-dialog .form-control,
+.endorsement-dialog .form-select {
+  border: 1px solid #d8dce1;
+  border-radius: 5px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.endorsement-dialog .form-control:focus,
+.endorsement-dialog .form-select:focus {
+  border-color: #80aeb5;
+  box-shadow: 0 0 0 2px rgba(23, 160, 188, 0.08);
+}
+
+.endorsement-dialog label {
+  color: #666;
+  font-size: 13px;
+}
+
+.endorsement-actions {
+  border-top: 1px solid #eee;
+  padding: 12px 0;
+  gap: 8px;
+}
+
+.endorsement-actions .btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.cancel-btn {
+  border: 1px solid #ddd;
+  color: #444;
+  background: #fff;
+}
+
+.cancel-btn:hover {
+  background: #f3f3f3;
+}
+.save-btn {
+  background: #eef6f8;
+  color: #287985;
+  border: 1px solid #cbdfe3;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.save-btn:hover {
+  background: #e1eff1;
+  border-color: #b8d3d8;
+  color: #216873;
+}

@@ -77,73 +77,79 @@ export class AddEditRegistrationFormComponent {
   //   return !!field && field.invalid && (field.dirty || field.touched );
   // }
 
-  load(){
-    this.loginId = this.data.LoginID
-     if(this.loginId == undefined){
+load() {
 
-     }
-     else{
-      let data  = this.data;
-      let response  = JSON.stringify(data)
-      let obj  = JSON.parse(response)
-      this.addEditRegistrationForm.controls['loginId'].setValue(obj.loginId)
-      this.addEditRegistrationForm.controls['Team'].setValue(obj.Team)
-      this.addEditRegistrationForm.controls['UserName'].setValue(obj.UserName)
-      this.addEditRegistrationForm.controls['Password'].setValue(obj.Password)
-      this.addEditRegistrationForm.controls['EmailID'].setValue(obj.EmailID)
+  console.log('Dialog Data:', this.data);
 
-     }
+  if (!this.data) {
+    return;
   }
 
+  this.loginId = this.data.loginID?.toString() || '';
 
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.addEditRegistrationForm.valid){
-      this.messageSuccess = true
-      return
-    }
+  this.addEditRegistrationForm.patchValue({
+    loginId: this.data.loginID ?? 0,
+    Team: this.data.team ?? '',
+    TeamType: this.data.teamType ?? '',
+    UserName: this.data.userName ?? '',
+    Password: this.data.password ?? '',
+    EmailID: this.data.emailID ?? ''
+  });
+
+}
 
 
-   
-   let obj = JSON.parse(JSON.stringify(this.addEditRegistrationForm.value))
-    if(this.loginId){
-      obj['loginId'] = this.loginId
-     
-    }
-     
-    console.log('objID',obj)
-    this.http.addEditData(ApiUrl.addEditLogin,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
 
-        if(obj.Data.Response == '1'){
-          this.alertMessage =obj.Data.ErrorMessage;
-          this.showSuccess()
-        }
-        else{
-          this.alertMessage =obj.Data.ErrorMessage;
-          this.toastr.error(this.alertMessage, '' ,{
-            timeOut: 3000,
-          });
-          this.messageSuccess = true
-          
+  
+onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
 
-        }
-       
-       
-        
-        
+  if (this.addEditRegistrationForm.invalid) {
+    this.messageSuccess = true;
+    return;
+  }
 
-       
+  const obj = {
+    ...this.addEditRegistrationForm.value,
+    loginId: this.loginId ? Number(this.loginId) : 0
+  };
 
-       
-        
+  console.log('Submit Object:', obj);
+
+  this.http.addEditData(ApiUrl.addEditLogin, obj).subscribe({
+    next: (data: any) => {
+
+      // Handle both possible API response structures
+      const response = data.Data ?? data;
+
+      if (response.response == 1 || response.Response == 1) {
+        this.alertMessage =
+          response.errorMessage || response.ErrorMessage;
+
+        this.showSuccess();
+      } else {
+        this.alertMessage =
+          response.errorMessage || response.ErrorMessage || 'Something went wrong';
+
+        this.toastr.error(this.alertMessage, '', {
+          timeOut: 3000
+        });
+
+        this.messageSuccess = true;
       }
-    
-    )
-  }
+    },
+
+    error: (error) => {
+      console.error('API Error:', error);
+      this.toastr.error('Unable to save registration.', '', {
+        timeOut: 3000
+      });
+      this.messageSuccess = true;
+    }
+  });
+}
+
 
   showSuccess() {
     this.toastr.success(this.alertMessage, '' ,{

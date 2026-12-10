@@ -53,13 +53,13 @@
         <th>Business </th>
         
         <th>Phone</th>
-        <th>Emial</th>
+        <th>Email</th>
 
        
         <th>Fax</th>
         <th>Comment</th>
 
-        <th>EnteredBy</th>  
+        <th>Detail</th>  
         <th></th> 
        
        
@@ -82,7 +82,7 @@
        <td>{{data.Email}}</td>
        <td>{{data.Fax}}</td>
        <td>{{data.Comments}}</td>
-       <td>{{data.EnteredBy}}</td>
+       <td>{{data.EnteredDateTime | date:'MM/dd/yyyy'}}<br/>{{data.EnteredBy}}</td>
        
       
        <td> 

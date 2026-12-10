@@ -1,504 +1,228 @@
 
 <div class="policy-page">
 
-  <!-- =========================================================
-       PAGE HEADER
-       ========================================================= -->
+  <!-- Header -->
   <div class="policy-header">
-
-    <div class="header-content">
-      <h2 class="policy-title">
+    <div>
+      <h2>
         <i class="fas fa-file-contract"></i>
-        {{ ChildPolicyID == '0' ? 'ADD POLICY' : 'EDIT POLICY' }}
+        {{ ChildPolicyID == '0' ? 'Add Policy' : 'Edit Policy' }}
       </h2>
-<!-- 
-      <p class="policy-subtitle">
-        Enter Full Details
-      </p> -->
+      <p>Enter policy and billing information</p>
     </div>
-
-    <!-- <div class="policy-status">
-      <span class="status-dot"></span>
-      POLICY INFO
-    </div> -->
-
   </div>
 
+  <form [formGroup]="addEditPolicyForm">
 
-  <!-- =========================================================
-       MAIN CARD
-       ========================================================= -->
-  <section class="policy-card">
+    <!-- Policy Details -->
+    <div class="form-card">
 
-    <form [formGroup]="addEditPolicyForm">
+      <div class="form-heading">
+        <h3>Policy Information</h3>
+      </div>
 
-      <!-- =====================================================
-           POLICY DETAILS
-           ===================================================== -->
-      <div class="form-section">
+      <div class="row g-3">
 
-        <div class="section-header">
+        <!-- Marketed Policy -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Select Marketed <span>*</span></label>
 
-          <div class="section-icon">
-            <i class="fas fa-file-alt"></i>
+            <select
+              class="form-control"
+              formControlName="MarkedPolicyID"
+              [(ngModel)]="MarkedPolicyID"
+              (change)="getEffectiveDateAndExpireDateOfMarkedPolicyId()">
+
+              <option hidden value="" disabled>Select Marketed</option>
+
+              <ng-container *ngIf="listOfMarkedPolicy.length > 0; else noDataFound">
+                <option
+                  *ngFor="let data of listOfMarkedPolicy"
+                  [value]="data.markedPolicyID"
+                  [disabled]="!data.allFieldsFill ||
+                    data.deletedChildPolicy === 'childPolicy_Deleted'">
+
+                  {{ data.lineName }} - {{ data.lineShortName }}
+                  - {{ data.effective | date:'MM-dd-yyyy' }}
+                  - {{ data.expiration | date:'MM-dd-yyyy' }}
+
+                </option>
+              </ng-container>
+
+              <ng-template #noDataFound>
+                <option disabled>No data found</option>
+              </ng-template>
+
+            </select>
           </div>
-
-          <div  style="text-transform: uppercase;">
-            <h3 >Policy Details</h3>
-            <p>
-              Select the marketed policy and enter basic policy information.
-            </p>
-          </div>
-
         </div>
 
-
-        <div class="row g-3">
-
-          <!-- MARKETED POLICY -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingMarkedPolicyID" style="text-transform: uppercase;">
-                Select Marketed
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-bullhorn field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingMarkedPolicyID"
-                  formControlName="MarkedPolicyID"
-                  [(ngModel)]="MarkedPolicyID"
-                  (change)="getEffectiveDateAndExpireDateOfMarkedPolicyId()">
-
-                  <option hidden value="" disabled>
-                    Select Marketed
-                  </option>
-
-                  <ng-container
-                    *ngIf="listOfMarkedPolicy.length > 0; else noDataFound">
-
-                    <ng-container
-                      *ngFor="let dataOfLineName of listOfMarkedPolicy">
-
-                      <option
-                        [value]="dataOfLineName.MarkedPolicyID"
-                        [disabled]="
-                          !dataOfLineName.AllFieldsFill ||
-                          dataOfLineName.DeletedChildPolicy === 'ChildPolicy_Deleted'
-                        "
-                        [ngClass]="{
-                          'text-danger':
-                            !dataOfLineName.AllFieldsFill ||
-                            dataOfLineName.DeletedChildPolicy === 'ChildPolicy_Deleted'
-                        }">
-
-                        {{ dataOfLineName.LineName }}
-                        -
-                        {{ dataOfLineName.LineShortName }}
-                        -
-                        {{ dataOfLineName.Effective | date:'MM-dd-yyyy' }}
-                        -
-                        {{ dataOfLineName.Expiration | date:'MM-dd-yyyy' }}
-
-                      </option>
-
-                    </ng-container>
-
-                  </ng-container>
-
-                  <ng-template #noDataFound>
-                    <option disabled>
-                      No data found
-                    </option>
-                  </ng-template>
-
-                </select>
-
-              </div>
-
-            </div>
-
+        <!-- Effective -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Effective Date</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="Effective"
+              [(ngModel)]="Effective"
+              (ngModelChange)="changeNextDate()"
+              placeholder="MM-DD-YYYY">
           </div>
+        </div>
 
-
-          <!-- EFFECTIVE DATE -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingEffective" style="text-transform: uppercase;">
-                Effective Date
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-calendar-alt field-icon"></i>
-
-                <input
-                  type="text"
-                  class="form-control modern-input"
-                  id="floatingEffective"
-                  formControlName="Effective"
-                  [(ngModel)]="Effective"
-                  (ngModelChange)="changeNextDate()"
-                  placeholder="MM-DD-YYYY">
-
-              </div>
-
-            </div>
-
+        <!-- Expiration -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Expiration Date</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="Expiration"
+              [(ngModel)]="Expiration"
+              placeholder="MM-DD-YYYY">
           </div>
+        </div>
 
+        <!-- Description -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Description</label>
 
-          <!-- EXPIRATION DATE -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingExpiration" style="text-transform: uppercase;">
-                Expiration Date
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-calendar-check field-icon"></i>
-
-                <input
-                  type="text"
-                  class="form-control modern-input"
-                  id="floatingExpiration"
-                  formControlName="Expiration"
-                  [(ngModel)]="Expiration"
-                  placeholder="MM-DD-YYYY">
-
-              </div>
-
-            </div>
-
+            <select class="form-control" formControlName="Description">
+              <option hidden value="" disabled>Select Description</option>
+              <option value="AL">AL</option>
+              <option value="APD">APD</option>
+              <option value="MTC">MTC</option>
+              <option value="GL">GL</option>
+              <option value="Cont.Liability">Cont. Liability</option>
+              <option value="Cont.Cargo">Cont. Cargo</option>
+              <option value="XS">XS</option>
+              <option value="AL-APD-MTC-GL">AL, APD, MTC, GL</option>
+              <option value="AL-APD-MTC">AL, APD, MTC</option>
+              <option value="AL-APD">AL - APD</option>
+              <option value="AL-MTC">AL - MTC</option>
+              <option value="AL-MTC-GL">AL - MTC - GL</option>
+              <option value="APD-MTC">APD - MTC</option>
+              <option value="AL-GL">AL - GL</option>
+              <option value="NTL">NTL</option>
+              <option value="NTL-APD">NTL - APD</option>
+              <option value="MTC-GL">MTC - GL</option>
+              <option value="Cont.XS">Cont. XS</option>
+              <option value="Umbrella">Umbrella</option>
+            </select>
           </div>
+        </div>
 
-
-          <!-- DESCRIPTION -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingDescription" style="text-transform: uppercase;">
-                Description
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-tags field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingDescription"
-                  formControlName="Description">
-
-                  <option hidden value="" disabled>
-                    Select Description
-                  </option>
-
-                  <option value="AL">AL</option>
-                  <option value="APD">APD</option>
-                  <option value="MTC">MTC</option>
-                  <option value="GL">GL</option>
-                  <option value="Cont.Liability">Cont. Liability</option>
-                  <option value="Cont.Cargo">Cont. Cargo</option>
-                  <option value="XS">XS</option>
-                  <option value="AL-APD-MTC-GL">AL, APD, MTC, GL</option>
-                  <option value="AL-APD-MTC">AL, APD, MTC</option>
-                  <option value="AL-APD">AL - APD</option>
-                  <option value="AL-MTC">AL - MTC</option>
-                  <option value="AL-MTC-GL">AL - MTC - GL</option>
-                  <option value="APD-MTC">APD - MTC</option>
-                  <option value="AL-GL">AL - GL</option>
-                  <option value="NTL">NTL</option>
-                  <option value="NTL-APD">NTL - APD</option>
-                  <option value="MTC-GL">MTC - GL</option>
-                  <option value="Cont.XS">Cont. XS</option>
-                  <option value="Umbrella">Umbrella</option>
-
-                </select>
-
-              </div>
-
-            </div>
-
+        <!-- Policy -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Policy</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="ChildPolicyName"
+              placeholder="Enter Policy">
           </div>
+        </div>
 
+        <!-- Source -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Source</label>
 
-          <!-- POLICY -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingChildPolicyName" style="text-transform: uppercase;">
-                Policy
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-file-signature field-icon"></i>
-
-                <input
-                  type="text"
-                  class="form-control modern-input"
-                  id="floatingChildPolicyName"
-                  formControlName="ChildPolicyName"
-                  placeholder="Enter Policy">
-
-              </div>
-
-            </div>
-
+            <select class="form-control" formControlName="Source">
+              <option hidden value="" disabled>Select Source</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Newspaper">Newspaper</option>
+              <option value="Call In">Call In</option>
+              <option value="TV">TV</option>
+            </select>
           </div>
-
-
-          <!-- SOURCE -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingSource" style="text-transform: uppercase;">
-                Source
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-globe field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingSource"
-                  formControlName="Source">
-
-                  <option hidden value="" disabled>
-                    Select Source
-                  </option>
-
-                  <option value="Facebook">Facebook</option>
-                  <option value="Newspaper">Newspaper</option>
-                  <option value="Call In">Call In</option>
-                  <option value="TV">TV</option>
-
-                </select>
-
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
 
       </div>
+    </div>
 
+    <!-- Billing Details -->
+    <div class="form-card">
 
-      <!-- =====================================================
-           BILLING / COMPANY DETAILS
-           ===================================================== -->
-      <div class="form-section second-section">
+      <div class="form-heading">
+        <h3>Billing &amp; Company Information</h3>
+      </div>
 
-        <div class="section-header">
+      <div class="row g-3">
 
-          <div class="section-icon">
-            <i class="fas fa-building"></i>
+        <!-- Broker -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Select Broker</label>
+
+            <select class="form-control" formControlName="BrokerID">
+              <option hidden value="" disabled>Select Broker</option>
+              <option *ngFor="let data of listOfBroker"
+                [value]="data.brokerID">
+                {{ data.accountName }}
+              </option>
+            </select>
           </div>
-
-          <div style="text-transform: uppercase;">
-            <h3>Billing &amp; Company Details</h3>
-            <p>
-              Select the broker, issuing company and billing type.
-            </p>
-          </div>
-
         </div>
 
+        <!-- Issuing Company -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Issuing Company</label>
 
-        <div class="row g-3">
-
-          <!-- BROKER -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingBrokerID" style="text-transform: uppercase;">
-                Select Broker
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-user-tie field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingBrokerID"
-                  formControlName="BrokerID">
-
-                  <option hidden value="" disabled>
-                    Select Broker
-                  </option>
-
-                  <option
-                    *ngFor="let data of listOfBroker"
-                    [value]="data.BrokerID">
-
-                    {{ data.AccountName }}
-
-                  </option>
-
-                </select>
-
-              </div>
-
-            </div>
-
+            <select class="form-control" formControlName="IssuingCompany">
+              <option hidden value="" disabled>Select Company</option>
+              <ng-container *ngFor="let data of listOfAllCarrier">
+                <option *ngIf="!data.isDeleted" [value]="data.id">
+                  {{ data.carrierName }}
+                </option>
+              </ng-container>
+            </select>
           </div>
+        </div>
 
+        <!-- Bill Type -->
+        <div class="col-lg-4 col-md-6">
+          <div class="form-group">
+            <label>Bill Type</label>
 
-          <!-- ISSUING COMPANY -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingIssuingCompany" style="text-transform: uppercase;">
-                Issuing Company
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-building field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingIssuingCompany"
-                  formControlName="IssuingCompany">
-
-                  <option hidden value="" disabled>
-                    Select Issuing Company
-                  </option>
-
-                  <ng-container
-                    *ngFor="let data of listOfAllCarrier">
-
-                    <option
-                      *ngIf="!data.IsDeleted"
-                      [value]="data.ID">
-
-                      {{ data.CarrierName }}
-
-                    </option>
-
-                  </ng-container>
-
-                </select>
-
-              </div>
-
-            </div>
-
+            <select class="form-control" formControlName="BillType">
+              <option hidden value="" disabled>Select Bill Type</option>
+              <option value="Direct Bill">Direct Bill</option>
+              <option value="Agency Bill">Agency Bill</option>
+            </select>
           </div>
-
-
-          <!-- BILL TYPE -->
-          <div class="col-xl-4 col-lg-6 col-md-6">
-
-            <div class="modern-field">
-
-              <label for="floatingBillType" style="text-transform: uppercase;">
-                Bill Type
-              </label>
-
-              <div class="input-wrapper">
-
-                <i class="fas fa-receipt field-icon"></i>
-
-                <select
-                  class="form-select modern-select"
-                  id="floatingBillType"
-                  formControlName="BillType">
-
-                  <option hidden value="" disabled>
-                    Select Bill Type
-                  </option>
-
-                  <option value="Direct Bill">
-                    Direct Bill
-                  </option>
-
-                  <option value="Agency Bill">
-                    Agency Bill
-                  </option>
-
-                </select>
-
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
 
       </div>
+    </div>
 
+    <!-- Footer -->
+    <div class="form-footer">
 
-      <!-- =====================================================
-           ACTION BAR
-           ===================================================== -->
-      <div class="policy-actions">
+      <div class="footer-message" *ngIf="messageSuccess">
+        <i class="fas fa-check-circle"></i>
+        Ready to save
+      </div>
 
-        <div class="action-message">
+      <div class="footer-buttons" *ngIf="messageSuccess">
 
-          <span *ngIf="messageSuccess">
-            <i class="fas fa-check-circle"></i>
-            All information is ready to save.
-          </span>
+        <button type="button" class="btn-save" (click)="onSubmit()">
+          <i class="fas fa-check"></i>
+          {{ ChildPolicyID == '0' ? 'Save Policy' : 'Update Policy' }}
+        </button>
 
-        </div>
-
-
-        <div
-          class="action-buttons" 
-          *ngIf="messageSuccess" style="text-transform: uppercase;">
-
-          <button
-            type="button"
-            class="btn-save"
-            (click)="onSubmit()" style="text-transform: uppercase;">
-
-            <i class="fas fa-check"></i>
-
-            {{ ChildPolicyID == '0' ? 'Add Policy' : 'Update Policy' }}
-
-          </button>
-
-
-          <button
-            type="button"
-            class="btn-cancel" style="text-transform: uppercase;"
-            mat-dialog-close>
-
-            <i class="fas fa-times"></i>
-
-            Cancel
-
-          </button>
-
-        </div>
+        <button type="button" class="btn-cancel" mat-dialog-close>
+          Cancel
+        </button>
 
       </div>
 
-    </form>
+    </div>
 
-  </section>
-
+  </form>
 </div>
-

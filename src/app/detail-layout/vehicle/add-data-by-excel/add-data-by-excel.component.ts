@@ -124,25 +124,41 @@ export class AddDataByExcelComponent {
 
 
 
-    private _addProduct(productData: FormData): void {
-     
-      
-      
-       this.http.addEditFormData(ApiUrl.addVehicleByExcelFile,productData).pipe().subscribe(
-        data => {
-          this.showFiv = false
-          this.changeLocation()
-        
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-    
-         this.showSuccess();
-         this.onNoClick1()
-      
-      },
-       
+  private _addProduct(productData: FormData): void {
+
+  this.http.addEditFormDataNew(
+    ApiUrl.addVehicleByExcelFile,
+    productData
+  ).subscribe({
+    next: (data) => {
+
+      console.log('Excel Upload Response:', data);
+
+      this.showFiv = false;
+
+      this.showSuccess();
+
+      this.onNoClick1();
+
+      this.changeLocation();
+    },
+
+    error: (error) => {
+
+      console.error('Excel Upload Error:', error);
+
+      this.showFiv = true;
+
+      this.toastr.error(
+        error?.error || 'Excel upload failed',
+        'Upload Error',
+        {
+          timeOut: 4000
+        }
       );
-  }
+    }
+  });
+}
 
   
   onFileUpload(event:any): void {

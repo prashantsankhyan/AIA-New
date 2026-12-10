@@ -70,48 +70,60 @@ export class ReverseClaimComponent {
  makeForm(){
   
    this.addEditNoteForm = this.fb.group({
-     ClaimID:[this.ClaimID],
-     Reason:['',[Validators.required,]],
-     UserName:[this.LoginUserName],  
+     claimID:[this.ClaimID],
+     reason:['',[Validators.required,]],
+     userName:[this.LoginUserName],  
    });
  }
  
- onSubmit() {
-  
-   this.submit = true ; 
-   this.showButton = false
-  this.messageSuccess = false
-   if(!this.addEditNoteForm.valid){
-     this.messageSuccess = true;
-     this.showButton = true
-     return
-   }
- 
-  let obj = JSON.parse(JSON.stringify(this.addEditNoteForm.value))
- 
-  if(this.ClaimID){
-   obj['ClaimID'] = this.ClaimID
- }
- 
-   this.http.addEditData(ApiUrl.reverseClaim,obj).pipe().subscribe(
-     data => {
-       let response  = JSON.stringify(data)
-       var obj = JSON.parse(response);
-      
-      
-      
-       
-         this.alertMessage = obj.Data.ErrorMessage
-         this.showSuccess()
-      
-    
-       this.onNoClick1()
-       console.log(obj)
-       
-     }
-   
-   )
- }
+
+onSubmit() {
+  this.submit = true;
+  this.showButton = false;
+  this.messageSuccess = false;
+
+  if (this.addEditNoteForm.invalid) {
+    this.messageSuccess = true;
+    this.showButton = true;
+    return;
+  }
+
+  const payload: any = {
+    ...this.addEditNoteForm.getRawValue()
+  };
+
+  if (this.ClaimID) {
+    payload.ClaimID = this.ClaimID;
+  }
+
+  this.http.addEditData(ApiUrl.reverseClaim, payload).subscribe({
+    next: (data: any) => {
+      console.log('REVERSE CLAIM API RESPONSE:', data);
+
+      if (Number(data.response) === 1) {
+        this.alertMessage = data.errorMessage;
+        this.showSuccess();
+        this.onNoClick1();
+      } else {
+        this.errorMessage =
+          data.errorMessage || 'Unable to reverse claim.';
+        this.showSuccess();
+        this.showButton = true;
+      }
+    },
+
+    error: (err: any) => {
+      console.error('REVERSE CLAIM API ERROR:', err);
+
+      this.errorMessage =
+        err?.error?.errorMessage ||
+        'Something went wrong while reversing the claim.';
+
+      this.showSuccess();
+      this.showButton = true;
+    }
+  });
+}
  
  
  

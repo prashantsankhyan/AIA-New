@@ -184,11 +184,82 @@ export class ClientSummarayComponent {
     return this.clinetSummaryForm.get(formArrayName) as FormArray;
   }
 
-  loadDataIntoForm(savedData: any) {
-    if (savedData) {
-      this.clinetSummaryForm.patchValue(savedData);
-    }
-  }
+  // loadDataIntoForm(savedData: any) {
+  //   if (savedData) {
+  //     this.clinetSummaryForm.patchValue(savedData);
+  //   }
+  // }
+
+loadDataIntoForm(savedData: any) {
+  if (!savedData) return;
+
+  // Main Client Summary ID
+  this.ClientSummaryID = savedData.clientSummaryID ?? savedData.ClientSummaryID ?? 0;
+
+  // Main fields
+  this.clinetSummaryForm.patchValue({
+    ClientSummaryID: this.ClientSummaryID,
+    AccountID: savedData.accountID ?? savedData.AccountID,
+    NeededStateFillings: savedData.neededStateFillings ?? '',
+    ApplicableStates: savedData.applicableStates ?? '',
+    TerminalLocation: savedData.terminalLocation ?? '',
+    Radius0To50Miles: savedData.radius0To50Miles ?? '',
+    Radius51to200Miles: savedData.radius51to200Miles ?? '',
+    Radius201to500Miles: savedData.radius201to500Miles ?? '',
+    Radius501PlusMiles: savedData.radius501PlusMiles ?? '',
+    TrailerInterchange: savedData.trailerInterchange ?? '',
+    LimitRequested: savedData.limitRequested ?? '',
+    Deductible: savedData.deductible ?? '',
+    CurrentCarrier: savedData.currentCarrier ?? '',
+    ExpiringPremium: savedData.expiringPremium ?? ''
+  });
+
+  // FormArray data mapping
+  const arrayMappings: any = {
+    Personnel: savedData.personnel,
+    Commodity: savedData.commodity,
+    Coverage: savedData.coverage,
+    PhysicalDamage: savedData.physicalDamage,
+    MotorTruckCargo: savedData.motorTruckCargo,
+    Liabilities: savedData.liabilities,
+
+    ClientSummaryXS: savedData.clientSummaryXS,
+    ClientSummaryContCargo: savedData.clientSummaryContCargo,
+    ClientSummaryContLiability: savedData.clientSummaryContLiability,
+    ClientSummaryContXS: savedData.clientSummaryContXS,
+    ClientSummaryNTL: savedData.clientSummaryNTL,
+    ClientSummaryUmbrella: savedData.clientSummaryUmbrella
+  };
+
+  Object.keys(arrayMappings).forEach(formArrayName => {
+    const formArray = this.clinetSummaryForm.get(formArrayName) as FormArray;
+    const apiRows = arrayMappings[formArrayName] ?? [];
+
+    apiRows.forEach((row: any, index: number) => {
+
+      if (!formArray.at(index)) {
+        formArray.push(this.addNewLine(formArrayName, index));
+      }
+
+      const mappedRow: any = {};
+
+      Object.keys(row).forEach(key => {
+        const formKey = key === 'ownerShip'
+  ? 'ownerShip'
+  : key.charAt(0).toUpperCase() + key.slice(1);
+
+        if (formArray.at(index).get(formKey)) {
+          mappedRow[formKey] = row[key];
+        }
+      });
+
+      formArray.at(index).patchValue(mappedRow);
+    });
+  });
+
+  this.cdr.detectChanges();
+}
+
 
   addNewLine(formArrayName: string ,rowIndex: number) {
     let additionalControls: any = {};
@@ -498,69 +569,123 @@ case 'ClientSummaryXS':
   }
 
 
-  onSubmit() {
-    this.submit = true;
-    this.messageSuccess = false;
-    // Validate the form
-    if (!this.clinetSummaryForm.valid) {
-      this.messageSuccess = true;
-     
-      return;
-    }
-  
-    // Prepare the data for submission
-    const formData = { ...this.clinetSummaryForm.value };
-  
-    // Set the NeededStateFillings value in the formData
-    formData.NeededStateFillings = this.getNeededStateFillingsValue();
-    formData.ApplicableStates = this.getApplicableStatesValue();
+ 
+// onSubmit() {
+//   this.submit = true;
+//   this.messageSuccess = false;
 
-    formData.TerminalLocation = this.getTerminalLocationValue();
-    formData.Radius0To50Miles = this.getRadius0To50MilesValue();
-    formData.Radius51to200Miles = this.getRadius51to200MilesValue();
-    formData.Radius201to500Miles = this.getRadius201to500MilesValue();
-    formData.Radius501PlusMiles = this.getRadius501PlusMilesValue();
-    formData.TrailerInterchange = this.getTrailerInterchangeValue();
-    formData.LimitRequested = this.getLimitRequestedValue();
-    formData.Deductible = this.getDeductibleValue();
+//   if (this.clinetSummaryForm.invalid) {
+//     this.messageSuccess = true;
+//     return;
+//   }
 
-    formData.CurrentCarrier = this.getCurrentCarrierValue();
-    formData.ExpiringPremium = this.getExpiringPremiumValue();
-    formData.Commodity = this.getCommodityValue();
-    
+//   const formData = {
+//     ...this.clinetSummaryForm.value,
+//     AccountID: this.AccountID,
+//     ChildPolicyID: this.ChildPolicyID
+//   };
 
-  
-    // If there is a ClientSummaryID, add it to the formData
-    if (this.ClientSummaryID) {
-      formData.ClientSummaryID = this.ClientSummaryID;
-    }
-  
-    console.log('Form Data:', formData); // Log the formData for debugging
-  
-    // Make the HTTP request to add/edit client summary data
-    this.http.addEditData(ApiUrl.addEditClientSummary, formData).subscribe(
-      (data) => {
-        // Process the response
-        console.log('Response:', data); // Log the response for debugging
-  
-        const response = JSON.stringify(data);
-        const obj = JSON.parse(response);
-  
-        this.alertMessage = obj.Data.ErrorMessage;
-  
-        // Show success or error message based on the response
-        if (obj.Data.Response === 0) {
-          this.showError();
-        } else {
-          this.showSuccess();
-        }
-      },
-      (error) => {
-        // Handle errors from the HTTP request
-        console.error('Error submitting data:', error);
-      }
-    );
+//   if (this.ClientSummaryID) {
+//     formData.ClientSummaryID = this.ClientSummaryID;
+//   }
+
+//   console.log('Form Data:', formData);
+
+//   this.showSpiner = true;
+
+//   this.http.addEditData(ApiUrl.addEditClientSummary, formData).subscribe({
+//     next: (res: any) => {
+
+//       console.log('API Response:', res);
+
+//       // Direct API response
+//       const response = res?.Data ?? res;
+
+//       this.alertMessage = response?.errorMessage
+//         ?? response?.ErrorMessage
+//         ?? 'Something went wrong';
+
+//       if (response?.response === 1 || response?.Response === 1) {
+//         this.showSuccess();
+//       } else {
+//         this.showError();
+//       }
+
+//       this.showSpiner = false;
+//       this.messageSuccess = true;
+//     },
+
+//     error: (error) => {
+//       console.error('Error submitting data:', error);
+//       this.showSpiner = false;
+//       this.messageSuccess = true;
+//       this.toastr.error('Error saving Client Summary', 'Error');
+//     }
+//   });
+// }
+
+onSubmit() {
+  this.submit = true;
+  this.messageSuccess = false;
+
+  if (this.clinetSummaryForm.invalid) {
+    this.messageSuccess = true;
+    return;
   }
+
+  const formData = {
+    ...this.clinetSummaryForm.value,
+    AccountID: this.AccountID,
+    ClientSummaryID: this.ClientSummaryID || 0,
+    ChildPolicyID: this.ChildPolicyID
+  };
+
+  console.log('Form Data:', formData);
+
+  this.showSpiner = true;
+
+  this.http.addEditData(ApiUrl.addEditClientSummary, formData).subscribe({
+    next: (res: any) => {
+      const response = res?.Data ?? res;
+
+      this.alertMessage =
+        response?.errorMessage ??
+        response?.ErrorMessage ??
+        'Something went wrong';
+
+      if (response?.response === 1 || response?.Response === 1) {
+
+        // Save returned ID for subsequent updates
+        this.ClientSummaryID =
+          response?.clientSummaryID ??
+          response?.ClientSummaryID ??
+          this.ClientSummaryID;
+
+        this.toastr.success(this.alertMessage, 'Success', {
+          timeOut: 3000
+        });
+
+        this.router.navigate(['/detailLayout/template']);
+
+      } else {
+        this.toastr.error(this.alertMessage, 'Error', {
+          timeOut: 3000
+        });
+      }
+
+      this.showSpiner = false;
+      this.messageSuccess = true;
+    },
+
+    error: (error) => {
+      console.error('Error submitting data:', error);
+      this.showSpiner = false;
+      this.messageSuccess = true;
+      this.toastr.error('Error saving Client Summary', 'Error');
+    }
+  });
+}
+
   showSuccess() {
     // this.changeLocation()
     this.router.navigate(['/detailLayout/template'])

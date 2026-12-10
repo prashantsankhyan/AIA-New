@@ -50,7 +50,7 @@ export class ListOfNoteComponent {
         this.showSpiner = false
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.allNote = obj.ClaimNotes
+        this.allNote = obj.claimNotes
 
       }
     )

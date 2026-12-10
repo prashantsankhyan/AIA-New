@@ -61,13 +61,13 @@ getListOfAllData(): void {
       this.listOfAllData = data || {};
 
       this.filteredDrivers =
-        Array.isArray(data?.Drivers)
-          ? data.Drivers
+        Array.isArray(data?.drivers)
+          ? data.drivers
           : [];
 
       this.filteredVehicles =
-        Array.isArray(data?.Vehicles)
-          ? data.Vehicles
+        Array.isArray(data?.vehicles)
+          ? data.vehicles
           : [];
 
       console.log('Drivers:', this.filteredDrivers);

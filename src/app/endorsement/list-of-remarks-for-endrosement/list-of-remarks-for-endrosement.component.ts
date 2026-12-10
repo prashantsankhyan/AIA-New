@@ -42,7 +42,7 @@ listOfRemarksFormatted: { key: string, value: string }[][] = []; // add this to 
   this.http.getAllDataId(ApiUrl.getRemarksById, this.accountId).subscribe({
     next: (res: any) => {
       this.showSpinner = false;
-      const rawRemarks = res?.Brokers || [];
+      const rawRemarks = res?.brokers || [];
       this.listOfRemarks = rawRemarks;
 
       if (this.listOfRemarks.length > 0) {

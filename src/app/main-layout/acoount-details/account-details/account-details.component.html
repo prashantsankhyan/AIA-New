@@ -111,16 +111,16 @@
                    <tbody>
                    
                       <tr  *ngFor ="let data of listOfAllAcount | searchFilter: searchCriteria; index as i" >
-                        <td (click)="goToAttachmentFile(data)" class="account-name-td">{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-                        <td>{{data.LookUpCode}}</td>
-                        <td>{{data.PhoneNumber}}</td>
-                        <td>{{data.EmailID}}</td>
-                        <td>{{data.ZIP}}</td>
-                        <td>{{data.City}}-{{data.State}}-{{data.Country}}</td>
-                        <td>{{data.EffectiveDate }}</td>
+                        <td (click)="goToAttachmentFile(data)" class="account-name-td">{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+                        <td>{{data.lookUpCode}}</td>
+                        <td>{{data.phoneNumber}}</td>
+                        <td>{{data.emailID}}</td>
+                        <td>{{data.zip}}</td>
+                        <td>{{data.city}}-{{data.state}}-{{data.country}}</td>
+                        <td>{{data.effectiveDate }}</td>
                         <td >
-                         <mat-icon style="color: red; font-size: small;" *ngIf="data.AccountType === 'Prospective'">error</mat-icon>
-                         <mat-icon style="color: green; font-size: small;" *ngIf="data.AccountType !== 'Prospective'">check_circle</mat-icon>
+                         <mat-icon style="color: red; font-size: small;" *ngIf="data.accountType === 'Prospective'">error</mat-icon>
+                         <mat-icon style="color: green; font-size: small;" *ngIf="data.accountType !== 'Prospective'">check_circle</mat-icon>
                        
                        </td>
                         

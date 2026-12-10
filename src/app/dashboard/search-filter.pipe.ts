@@ -15,13 +15,13 @@ export class SearchFilterPipe implements PipeTransform {
     console.log('Filtering with criteria:', criteria);
 
     return items.filter(item => {
-      const itemName = item.AccountName ? item.AccountName.toLowerCase() : '';
-      const EmailID = item.EmailID ? item.EmailID.toLowerCase() : '';
-      const itemLookUpCode = item.LookUpCode ? item.LookUpCode.toLowerCase() : '';
-      const itemCity = item.City ? item.City.toLowerCase() : '';
-      const itemState = item.State ? item.State.toLowerCase() : '';
-      const itemZip = item.ZIP ? item.ZIP.toLowerCase() : '';
-      const itemAccountType = item.AccountType ? item.AccountType.toLowerCase() : '';
+      const itemName = item.accountName ? item.accountName.toLowerCase() : '';
+      const EmailID = item.emailID ? item.emailID.toLowerCase() : '';
+      const itemLookUpCode = item.lookUpCode ? item.lookUpCode.toLowerCase() : '';
+      const itemCity = item.city ? item.city.toLowerCase() : '';
+      const itemState = item.state ? item.state.toLowerCase() : '';
+      const itemZip = item.zip ? item.zip.toLowerCase() : '';
+      const itemAccountType = item.accountType ? item.accountType.toLowerCase() : '';
 const matchesChildPolicy = childPolicyName
   ? item.ChildPolicyNames?.some((policy: string) =>
       policy.toLowerCase().includes(childPolicyName.toLowerCase())
@@ -35,12 +35,12 @@ const matchesChildPolicy = childPolicyName
       const matchesState = state ? itemState.includes(state.toLowerCase()) : true;
       const matchesZip = zip ? itemZip.includes(zip.toLowerCase()) : true;
       const matchesAccountType = accountType ? itemAccountType.includes(accountType.toLowerCase()) : true;
-      const matchesClaimNumber = claimNumber ? item.AccountClaims.some((claim:any) => 
-        claim.ClaimNumber && claim.ClaimNumber.includes(claimNumber)
+      const matchesClaimNumber = claimNumber ? item.accountClaims.some((claim:any) => 
+        claim.claimNumber && claim.claimNumber.includes(claimNumber)
       ) : true;
       const result = matchesName && matchesEmailID && matchesLookUpCode && matchesCity && matchesState && matchesZip && matchesAccountType && matchesClaimNumber && matchesChildPolicy;
 
-      console.log(`Item: ${item.AccountName} matches: ${result}`);
+      console.log(`Item: ${item.accountName} matches: ${result}`);
       return result;
     });
   }

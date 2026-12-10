@@ -60,7 +60,7 @@
                   </div>
                   <div class="col-sm-8">
                     <p class=MsoNoSpacing><u><span style='font-size:12.0pt'><a name=Text1></a></span></u>
-                      <input type="text" value ={{listOfData?.EffectiveDate}}  style ="width:190px">
+                      <input type="text" value ={{listOfData?.effectiveDate}}  style ="width:190px">
                   </div>
   
                   <div class="col-sm-4">
@@ -95,26 +95,26 @@
                     <p class=MsoNoSpacing><span style='font-size:11.0pt'>Named Insured</span></p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text6></a></u><input type="text" value="{{listOfData.AccountName}}"    placeholder ="_" style ="width:190px"></p>
+                    <p class=MsoNoSpacing><u><a name=Text6></a></u><input type="text" value="{{listOfData.accountName}}"    placeholder ="_" style ="width:190px"></p>
                   </div>
   
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing><span style='font-size:11.0pt'>Street Address</span></p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text8></a></u><input type="text" value="{{listOfData.Description}}"  placeholder ="_" style ="width:190px"></p>
+                    <p class=MsoNoSpacing><u><a name=Text8></a></u><input type="text" value="{{listOfData.description}}"  placeholder ="_" style ="width:190px"></p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing><span style='font-size:11.0pt'>State</span></p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text10></a></u><input type="text" value="{{listOfData.State}}"    placeholder ="_" ></p>
+                    <p class=MsoNoSpacing><u><a name=Text10></a></u><input type="text" value="{{listOfData.state}}"    placeholder ="_" ></p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing><span style='font-size:11.0pt'>Phone</span></p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a ></a></u><input type="text" value="{{listOfData.PhoneNumber}}"  placeholder ="_" >  </p>
+                    <p class=MsoNoSpacing><u><a ></a></u><input type="text" value="{{listOfData.phoneNumber}}"  placeholder ="_" >  </p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing><span style='font-size:11.0pt'>Additional Named Insureds</span></p>
@@ -132,21 +132,21 @@
                     <p class=MsoNoSpacing>DBA</p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text7></a><input type="text" value="{{listOfData.BDA}}"  placeholder ="_" ></u></p>
+                    <p class=MsoNoSpacing><u><a name=Text7></a><input type="text" value="{{listOfData.bda}}"  placeholder ="_" ></u></p>
                   </div>
   
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing>City</p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text9></a></u><input type="text" value="{{listOfData.City}}"  placeholder ="_"></p>
+                    <p class=MsoNoSpacing><u><a name=Text9></a></u><input type="text" value="{{listOfData.city}}"  placeholder ="_"></p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing>Zip</p>
                   </div>
                   <div class="col-sm-8">
                     <td width=190 valign=top >
-                      <p class=MsoNoSpacing><u><a name=Text11></a></u><input type="text" value="{{listOfData.ZIP}}"  placeholder ="_" ></p>
+                      <p class=MsoNoSpacing><u><a name=Text11></a></u><input type="text" value="{{listOfData.zip}}"  placeholder ="_" ></p>
                       </td>
                   </div>
                   <div class="col-sm-4">
@@ -154,7 +154,7 @@
                   </div>
                   <div class="col-sm-8">
                     <td width=190 valign=top style='width:142.2pt;padding:0in 5.4pt 0in 5.4pt'>
-                      <p class=MsoNoSpacing><u><a name=Text13></a><input type="text" value="{{listOfData.FaxNo}}"  placeholder ="_" ></u></p>
+                      <p class=MsoNoSpacing><u><a name=Text13></a><input type="text" value="{{listOfData.faxNo}}"  placeholder ="_" ></u></p>
                       </td>
                   </div>
                   <div class="col-sm-4">
@@ -190,11 +190,11 @@
               </thead>
               <!-- Table Body -->
               <tbody>
-                <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-                  <tr style="border: 1px solid black;" *ngFor="let personnel of clientSummary.Personnel">
-                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center;">{{personnel.Position}}</td>
-                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center">{{ personnel.Name }}</td>
-                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center">{{ personnel.Years }}</td>
+                <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+                  <tr style="border: 1px solid black;" *ngFor="let personnel of clientSummary.personnel">
+                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center;">{{personnel.position}}</td>
+                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center">{{ personnel.name }}</td>
+                    <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center">{{ personnel.years }}</td>
                     <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center"> 
                       {{
                         personnel.ownerShip
@@ -234,29 +234,29 @@
                     <p class=MsoNoSpacing>FEIN #</p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text15></a><input type="text"   style ="height:15px" [value]="listOfData?.AccountIdentificationDetail?.[0]?.IdentificationNumber"></u></p>
+                    <p class=MsoNoSpacing><u><a name=Text15></a><input type="text"   style ="height:15px" [value]="listOfData?.accountIdentificationDetail?.[0]?.identificationNumber"></u></p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing>MC  #</p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text17></a></u><input type="text"  style ="height:15px" [value]="listOfData?.MC"></p>
+                    <p class=MsoNoSpacing><u><a name=Text17></a></u><input type="text"  style ="height:15px" [value]="listOfData?.mc"></p>
                   </div>
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing>DOT #</p>
                   </div>
                   <div class="col-sm-8">
-                    <p class=MsoNoSpacing><u><a name=Text19></a></u><input type="text"value="{{listOfData.LookUpCode}}"  style ="height:15px"></p>
+                    <p class=MsoNoSpacing><u><a name=Text19></a></u><input type="text"value="{{listOfData.lookUpCode}}"  style ="height:15px"></p>
                   </div>  
                   <div class="col-sm-4">
                     <p class=MsoNoSpacing>Years in Business</p>
                   </div>
                   <div class="col-sm-8">
-              <ng-container *ngFor="let clientSummary of listOfData.ClientSummary">
-  <ng-container *ngFor="let personnel of clientSummary.Personnel; let i = index">
+              <ng-container *ngFor="let clientSummary of listOfData.clientSummary">
+  <ng-container *ngFor="let personnel of clientSummary.personnel; let i = index">
     <p class="MsoNoSpacing" *ngIf="i === 0">
       <u><a name="Text16"></a></u>
-      <input type="text" [value]="personnel.Years" style="height:15px;">
+      <input type="text" [value]="personnel.years" style="height:15px;">
     </p>
   </ng-container>
 </ng-container>
@@ -396,9 +396,9 @@
             <p class=MsoNoSpacing><input class="form-check-input checkbox mt-1" type="checkbox" value="BMC91X" > BMC91X <input class="form-check-input checkbox mt-1"  type="checkbox" value="FormE" >  Form E <input class="form-check-input checkbox mt-1"  type="checkbox" value="OS32" >  OS32  <input class="form-check-input checkbox mt-1"  type="checkbox" value="UIIA" > UIIA  </p>
             
          
-            <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-              <p class=MsoNoSpacing>All Needed State Filings:    <a name=Text83></a>{{clientSummary.NeededStateFillings}}</p>
-              <p class=MsoNoSpacing>Applicable states:  {{clientSummary.ApplicableStates}}</p>
+            <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+              <p class=MsoNoSpacing>All Needed State Filings:    <a name=Text83></a>{{clientSummary.neededStateFillings}}</p>
+              <p class=MsoNoSpacing>Applicable states:  {{clientSummary.applicableStates}}</p>
             </ng-container>
             
           
@@ -449,8 +449,8 @@
               <td width=349 valign=top style='width:261.4pt;border-top:none;border-left:
               none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
               padding:0in 5.4pt 0in 5.4pt;height:13.15pt'>
-              <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-                <p class=MsoNoSpacing><a name=Text38></a><input type="text" value ={{clientSummary.TerminalLocation}}   placeholder ="_" style ="width: 214px;
+              <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+                <p class=MsoNoSpacing><a name=Text38></a><input type="text" value ={{clientSummary.terminalLocation}}   placeholder ="_" style ="width: 214px;
                   height: 17px;
                   font-size: x-small;
                   font-weight: 600;" ></p>
@@ -459,17 +459,17 @@
               <td width=113 valign=top style='width:85.1pt;border-top:none;border-left:
               none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
               padding:0in 5.4pt 0in 5.4pt;height:13.15pt'>
-              <p class=MsoNoSpacing><input type="text" value ={{listOfData.Detail?.TotalDrivers}}   placeholder ="_"  ></p>
+              <p class=MsoNoSpacing><input type="text" value ={{listOfData.detail?.totalDrivers}}   placeholder ="_"  ></p>
               </td>
               <td width=86 valign=top style='width:64.7pt;border-top:none;border-left:none;
               border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;padding:0in 5.4pt 0in 5.4pt;
               height:13.15pt'>
-              <p class=MsoNoSpacing><a name=Text43></a><input type="text" value ={{listOfData.Detail?.TotalVehiclesTractor}}   placeholder ="_"  ></p>
+              <p class=MsoNoSpacing><a name=Text43></a><input type="text" value ={{listOfData.detail?.totalVehiclesTractor}}   placeholder ="_"  ></p>
               </td>
               <td width=120 valign=top style='width:89.9pt;border-top:none;border-left:
               none;border-bottom:solid black 1.0pt;border-right:solid black 1.0pt;
               padding:0in 5.4pt 0in 5.4pt;height:13.15pt'>
-              <p class=MsoNoSpacing><a name=Text48></a><input type="text"  [value]="((listOfData.Detail?.TotalVehiclesTractorValue ?? 0) + (listOfData.Detail?.TotalVehiclesTrailerValue ?? 0)) | currency:'USD':'symbol':'1.2-2'" placeholder ="_"  ></p>
+              <p class=MsoNoSpacing><a name=Text48></a><input type="text"  [value]="((listOfData.detail?.totalVehiclesTractorValue ?? 0) + (listOfData.detail?.totalVehiclesTrailerValue ?? 0)) | currency:'USD':'symbol':'1.2-2'" placeholder ="_"  ></p>
               </td>
              </tr>
              <tr style='height:13.95pt'>
@@ -654,7 +654,7 @@
             <p class=MsoNoSpacing><b><span style='font-size:4.0pt'>&nbsp;</span></b></p>
             
             <p class=MsoNoSpacing><b><span style='font-size:13.0pt'>Projected and Historical Exposures</span></b></p>
-            <ng-container *ngFor="let clientSummary of listOfData.ClientSummary">
+            <ng-container *ngFor="let clientSummary of listOfData.clientSummary">
               <table class=MsoNormalTable  cellspacing=0 cellpadding=0 width=691
               style='width:7.2in;border-collapse:collapse;border:none'>
               <tr>
@@ -684,7 +684,7 @@
                <td width=66 valign=top style='width:49.5pt;border-top:none;border-left:none;
                border-bottom:solid black 1.0pt;border-right:solid windowtext 1.0pt;
                padding:0in 5.4pt 0in 5.4pt;'>
-              <input type="text" value ={{clientSummary.Radius0To50Miles}} style ="height:15px ; width:45px;margin-top:2px">
+              <input type="text" value ={{clientSummary.radius0To50Miles}} style ="height:15px ; width:45px;margin-top:2px">
                </td>
                <td >
                <p style="font-size: 11pt;font-family: Calibri, sans-serif;margin-left: 5px;"> What is your average length of haul?<u><a name=Text97></a></u> <input type="text"  style ="height:15px ; width:40px"  placeholder="__"></p>
@@ -703,7 +703,7 @@
                <td width=66 valign=top  style='width:49.5pt;border-top:none;border-left:none;
                border-bottom:solid black 1.0pt;border-right:solid windowtext 1.0pt;
                padding:0in 5.4pt 0in 5.4pt'>
-               <p class=MsoNoSpacing  style='text-align:center;'><a name=Text91></a><input type="text" value ={{clientSummary.Radius51to200Miles}}  style ="height:15px ; width:45px"  placeholder="__"></p>
+               <p class=MsoNoSpacing  style='text-align:center;'><a name=Text91></a><input type="text" value ={{clientSummary.radius51to200Miles}}  style ="height:15px ; width:45px"  placeholder="__"></p>
                </td>
                <td >
                <p style="font-size: 11pt;font-family: Calibri, sans-serif;margin-left: 5px;">What is your maximum length of haul? <u><a name=Text98></a></u><input type="text"  style ="height:15px ; width:40px"  placeholder="__"></p>
@@ -743,7 +743,7 @@
                <td width=66 valign=top style='width:49.5pt;border-top:none;border-left:none;
                border-bottom:solid black 1.0pt;border-right:solid windowtext 1.0pt;
                padding:0in 5.4pt 0in 5.4pt'>
-               <p class=MsoNoSpacing  style='text-align:center;margin-top: 2px;'><a name=Text93></a><input type="text" value ={{clientSummary.Radius501PlusMiles}}   style ="height:15px ; width:40px"  placeholder="__"></p>
+               <p class=MsoNoSpacing  style='text-align:center;margin-top: 2px;'><a name=Text93></a><input type="text" value ={{clientSummary.radius501PlusMiles}}   style ="height:15px ; width:40px"  placeholder="__"></p>
                </td>
                <td width=294 valign=top style='width:220.5pt;border:none;padding:0in 5.4pt 0in 5.4pt'>
                <p class=MsoNoSpacing>Major cities entered:  <u><a name=Text96></a><input type="text"   style ="height:15px ; width:40px"  placeholder="__"></u></p>
@@ -776,31 +776,31 @@
             </thead>
             <!-- Table Body -->
             <tbody>
-              <ng-container *ngFor="let LossRunSummaray of listOfData.LossRunSummaray.slice().reverse()">
+              <ng-container *ngFor="let LossRunSummaray of listOfData.lossRunSummaray.slice().reverse()">
                 <tr
-                  *ngIf="LossRunSummaray.Term || LossRunSummaray.GrossRevenue || LossRunSummaray.UnitsatRenewal || LossRunSummaray.Mileage"
+                  *ngIf="LossRunSummaray.term || LossRunSummaray.grossRevenue || LossRunSummaray.unitsatRenewal || LossRunSummaray.mileage"
                   style="border: 1px solid black;"
                 >
                   <td style="border: 1px solid black; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
-                    {{ LossRunSummaray.Term }}
+                    {{ LossRunSummaray.term }}
                   </td>
                    <td style="border: 1px solid black; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
-                    {{ LossRunSummaray.UnitsatRenewal }}
+                    {{ LossRunSummaray.unitsatRenewal }}
                   </td>
                   <td style="border: 1px solid black; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
                    
 
                     {{ 
-                      LossRunSummaray?.GrossRevenue 
-                        ? (LossRunSummaray.GrossRevenue.toString().includes('$') 
-                            ? LossRunSummaray.GrossRevenue 
-                            : '$' + (+LossRunSummaray.GrossRevenue).toFixed(2)) 
+                      LossRunSummaray?.grossRevenue 
+                        ? (LossRunSummaray.grossRevenue.toString().includes('$') 
+                            ? LossRunSummaray.grossRevenue 
+                            : '$' + (+LossRunSummaray.grossRevenue).toFixed(2)) 
                         : '' 
                     }}
                   </td>
                  
                   <td style="border: 1px solid black; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
-                    {{ LossRunSummaray.Mileage }}
+                    {{ LossRunSummaray.mileage }}
                   </td>
                 </tr>
               </ng-container>
@@ -849,28 +849,28 @@
              </tr>
              <ng-container *ngFor="let commodityList of listOfCommodity">
               <tr
-                *ngIf="commodityList?.Type || commodityList?.MaxValue || commodityList?.AvgValue || commodityList?.Total || commodityList?.MajorShipper"
+                *ngIf="commodityList?.type || commodityList?.maxValue || commodityList?.avgValue || commodityList?.total || commodityList?.majorShipper"
                 
               >
                 <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
-                  {{ commodityList?.Type }}
+                  {{ commodityList?.type }}
                 </td>
                 <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
                 
                    {{ 
-                    commodityList?.MaxValue 
-                      ? (commodityList.MaxValue.toString().includes('$') 
-                          ? commodityList.MaxValue 
-                          : '$' + (+commodityList.MaxValue).toFixed(2)) 
+                    commodityList?.maxValue 
+                      ? (commodityList.maxValue.toString().includes('$') 
+                          ? commodityList.maxValue 
+                          : '$' + (+commodityList.maxValue).toFixed(2)) 
                       : '' 
                   }}
                 </td>
                 <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;height: 20px;">
                   {{ 
-                    commodityList?.AvgValue 
-                      ? (commodityList.AvgValue.toString().includes('$') 
-                          ? commodityList.AvgValue 
-                          : '$' + (+commodityList.AvgValue).toFixed(2)) 
+                    commodityList?.avgValue 
+                      ? (commodityList.avgValue.toString().includes('$') 
+                          ? commodityList.avgValue 
+                          : '$' + (+commodityList.avgValue).toFixed(2)) 
                       : '' 
                   }}
                 
@@ -878,17 +878,17 @@
                 <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
                  
                   {{
-                    commodityList?.Total
-                      ? (commodityList.Total.toString().includes('$')
-                          ? commodityList.Total
-                          :commodityList.Total + '%'  )
+                    commodityList?.total
+                      ? (commodityList.total.toString().includes('$')
+                          ? commodityList.total
+                          :commodityList.total + '%'  )
                       : ''
                   }}
                   
                   
                 </td>
                 <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;text-align: center;">
-                  {{ commodityList?.MajorShipper }}
+                  {{ commodityList?.majorShipper }}
                 </td>
               </tr>
             </ng-container>
@@ -1092,8 +1092,8 @@
                 
                </tr>
                <tr style="border: 1px solid black;">
-                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Tractors <span ><input type="text"  value ="{{listOfData.Detail?.TotalVehiclesTractor}}" style="text-align: center;" ></span></td>
-                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Flatbed <span><input type="text"  value ="{{listOfData.Detail?.TotalVehiclesTrailer}}" style="text-align: center;" ></span></td>
+                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Tractors <span ><input type="text"  value ="{{listOfData.detail?.totalVehiclesTractor}}" style="text-align: center;" ></span></td>
+                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Flatbed <span><input type="text"  value ="{{listOfData.detail?.totalVehiclesTrailer}}" style="text-align: center;" ></span></td>
                  <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Tractors <span><input type="text"  ></span></td>
                  <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Flatbed <span><input type="text"  ></span></td>
                 
@@ -1144,8 +1144,8 @@
                  
                </tr>
                <tr style="border: 1px solid black;">
-                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text" style="width:110px" [value]="listOfData.Detail?.TotalVehiclesTractorValue | currency:'USD':'symbol':'1.2-2'" style="text-align: center;"></span></td>
-                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text"  style="width:110px" [value]="listOfData.Detail?.TotalVehiclesTrailerValue | currency:'USD':'symbol':'1.2-2'"  style="text-align: center;"></span></td>
+                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text" style="width:110px" [value]="listOfData.detail?.totalVehiclesTractorValue | currency:'USD':'symbol':'1.2-2'" style="text-align: center;"></span></td>
+                 <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text"  style="width:110px" [value]="listOfData.detail?.totalVehiclesTrailerValue | currency:'USD':'symbol':'1.2-2'"  style="text-align: center;"></span></td>
                  <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text"  style="width:110px"></span></td>
                  <td style="border: 1px solid black;margin: 0in;font-size: 9pt;font-family: Calibri, sans-serif;">Total Value<span><input type="text"  style="width:110px"></span></td>
                  
@@ -1383,7 +1383,7 @@
               <p class=MsoNoSpacing>Employees</p> </td>
               <td width=40 valign=top style='width:40.5pt;border:none;border-right:solid windowtext 1.0pt;
               padding:0in 5.4pt 0in 5.4pt'>
-              <p class=MsoNoSpacing><u><a name=Text110></a></u><input type="text" [value]="listOfData.Detail?.TotalDrivers"    placeholder="__" style ="width:30px" /></p>
+              <p class=MsoNoSpacing><u><a name=Text110></a></u><input type="text" [value]="listOfData.detail?.totalDrivers"    placeholder="__" style ="width:30px" /></p>
               </td>
               <td width=18 valign=top style='width:13.5pt;border:none;border-right:solid windowtext 1.0pt;
               padding:0in 5.4pt 0in 5.4pt'>
@@ -1394,7 +1394,7 @@
               </td>
               <td width=54 valign=top style='width:40.5pt;border:none;border-right:solid windowtext 1.0pt;
               padding:0in 5.4pt 0in 5.4pt'>
-              <p class=MsoNoSpacing><u><a name=Text113></a></u><input type="text" [value]="listOfData.Detail?.TotalDriversWithEndorsement"    placeholder="__" style ="width:30px" /></p>
+              <p class=MsoNoSpacing><u><a name=Text113></a></u><input type="text" [value]="listOfData.detail?.totalDriversWithEndorsement"    placeholder="__" style ="width:30px" /></p>
               </td>
               <td width=18 valign=top style='width:13.5pt;border:none;border-right:solid windowtext 1.0pt;
               padding:0in 5.4pt 0in 5.4pt'>
@@ -2563,23 +2563,23 @@
                <th style="border: 1px solid black;text-align: center;font-size: small;font-weight: 700;">Current Carrier</th>
                <th style="border: 1px solid black;text-align: center;font-size: small;font-weight: 700;">Expiring Premium</th>
              </tr>
-             <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-              <tr style="border: 1px solid black;" *ngFor="let Coverage of clientSummary.Coverage">
+             <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+              <tr style="border: 1px solid black;" *ngFor="let Coverage of clientSummary.coverage">
             
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Coverage.AutoLiability}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Coverage.autoLiability}}</td>
                <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">
 
                 {{ 
-                  Coverage?.LimitRequested 
-                    ? (Coverage.LimitRequested.toString().includes('$') 
-                        ? Coverage.LimitRequested 
-                        : '$' + (+Coverage.LimitRequested).toFixed(2)) 
+                  Coverage?.limitRequested 
+                    ? (Coverage.limitRequested.toString().includes('$') 
+                        ? Coverage.limitRequested 
+                        : '$' + (+Coverage.limitRequested).toFixed(2)) 
                     : '' 
                 }}
                </td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{Coverage.Deductible}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center;">{{Coverage.CurrentCarrier}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{Coverage.ExpiringPremium}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{Coverage.deductible}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center;">{{Coverage.currentCarrier}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{Coverage.expiringPremium}}</td>
              </tr>
              </ng-container>
             
@@ -2600,36 +2600,36 @@
     <th style="border: 1px solid black; text-align: center; font-size: small; font-weight: 700;">Expiring Premium</th>
   </tr>
 
-  <ng-container *ngFor="let clientSummary of listOfData.ClientSummary">
-    <tr style="border: 1px solid black;" *ngFor="let PhysicalDamage of clientSummary.PhysicalDamage">
+  <ng-container *ngFor="let clientSummary of listOfData.clientSummary">
+    <tr style="border: 1px solid black;" *ngFor="let PhysicalDamage of clientSummary.physicalDamage">
       
       <!-- Physical Damage -->
       <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif;">
-        {{ PhysicalDamage.PhysicalDamage }}
+        {{ PhysicalDamage.physicalDamage }}
       </td>
 
       <!-- Deductible (conditionally formatted as currency) -->
       <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: top; text-align: center;">
-        <ng-container *ngIf="!PhysicalDamage.Deductible?.toString().includes('$'); else showDeductibleAsIs">
-          {{ PhysicalDamage.Deductible | currency:'USD':'symbol':'1.0-0' }}
+        <ng-container *ngIf="!PhysicalDamage.deductible?.toString().includes('$'); else showDeductibleAsIs">
+          {{ PhysicalDamage.deductible | currency:'USD':'symbol':'1.0-0' }}
         </ng-container>
         <ng-template #showDeductibleAsIs>
-          {{ PhysicalDamage.Deductible }}
+          {{ PhysicalDamage.deductible }}
         </ng-template>
       </td>
 
       <!-- Current Carrier (no formatting) -->
       <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif; text-align: center;">
-        {{ PhysicalDamage.CurrentCarrier }}
+        {{ PhysicalDamage.currentCarrier }}
       </td>
 
       <!-- Expiring Premium (conditionally formatted as currency) -->
       <td style="border: 1px solid black; margin: 0in; font-size: 11pt; font-family: Calibri, sans-serif; vertical-align: top; text-align: center;">
-        <ng-container *ngIf="!PhysicalDamage.ExpiringPremium?.toString().includes('$'); else showPremiumAsIs">
-          {{ PhysicalDamage.ExpiringPremium | currency:'USD':'symbol':'1.0-0' }}
+        <ng-container *ngIf="!PhysicalDamage.expiringPremium?.toString().includes('$'); else showPremiumAsIs">
+          {{ PhysicalDamage.expiringPremium | currency:'USD':'symbol':'1.0-0' }}
         </ng-container>
         <ng-template #showPremiumAsIs>
-          {{ PhysicalDamage.ExpiringPremium }}
+          {{ PhysicalDamage.expiringPremium }}
         </ng-template>
       </td>
 
@@ -2657,31 +2657,31 @@
                <th style="border: 1px solid black;text-align: center;font-size: small;font-weight: 700;">Expiring Premium</th>
         
              </tr>
-             <tr style="border: 1px solid black;" *ngFor="let clientSummary of listOfData.ClientSummary;">
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;"><input class="form-check-input checkbox mt-1" type="checkbox"  [checked]="clientSummary.TrailerInterchange === 'Yes'" value="true"> Yes <input class="form-check-input checkbox mt-1" type="checkbox"  [checked]="clientSummary.TrailerInterchange === 'No'" value="false"> No</td>
+             <tr style="border: 1px solid black;" *ngFor="let clientSummary of listOfData.clientSummary;">
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;"><input class="form-check-input checkbox mt-1" type="checkbox"  [checked]="clientSummary.trailerInterchange === 'Yes'" value="true"> Yes <input class="form-check-input checkbox mt-1" type="checkbox"  [checked]="clientSummary.trailerInterchange === 'No'" value="false"> No</td>
                <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">
                 
                 <!-- {{clientSummary.LimitRequested}} -->
-                  <ng-container *ngIf="!clientSummary.LimitRequested?.toString().includes('$'); else showPremiumAsIs">
-                    {{ clientSummary.LimitRequested| currency:'USD':'symbol':'1.0-0' }}
+                  <ng-container *ngIf="!clientSummary.limitRequested?.toString().includes('$'); else showPremiumAsIs">
+                    {{ clientSummary.limitRequested| currency:'USD':'symbol':'1.0-0' }}
                   </ng-container>
                   <ng-template #showPremiumAsIs>
-                    {{ clientSummary.LimitRequested }}
+                    {{ clientSummary.limitRequested }}
                   </ng-template>
               
               </td>
                <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">
                 
 
-                 <ng-container *ngIf="!clientSummary.Deductible?.toString().includes('$'); else showPremiumAsIs">
-                    {{ clientSummary.Deductible| currency:'USD':'symbol':'1.0-0' }}
+                 <ng-container *ngIf="!clientSummary.deductible?.toString().includes('$'); else showPremiumAsIs">
+                    {{ clientSummary.deductible| currency:'USD':'symbol':'1.0-0' }}
                   </ng-container>
                   <ng-template #showPremiumAsIs>
-                    {{ clientSummary.Deductible }}
+                    {{ clientSummary.deductible }}
                   </ng-template>
                </td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{clientSummary.CurrentCarrier}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{clientSummary.ExpiringPremium}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{clientSummary.currentCarrier}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{clientSummary.expiringPremium}}</td>
              </tr>
              <tr style="border: 1px solid black;">
                <td colspan="2" style="font-size: 11pt;font-family: Calibri, sans-serif;">In the event of a loss, trailer interchange agreements will be required.</td>
@@ -2724,32 +2724,32 @@
                <th style="border: 1px solid black;text-align: center;font-size: small;font-weight: 700;">Expiring Premium</th>
         
              </tr>
-             <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-              <tr style="border: 1px solid black;" *ngFor="let MotorTruckCargo of clientSummary.MotorTruckCargo">
+             <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+              <tr style="border: 1px solid black;" *ngFor="let MotorTruckCargo of clientSummary.motorTruckCargo">
             
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{MotorTruckCargo.MotorTruckCargo}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{MotorTruckCargo.motorTruckCargo}}</td>
                <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">
                 
                 <!-- {{MotorTruckCargo.LimitRequested}} -->
-                   <ng-container *ngIf="!MotorTruckCargo.LimitRequested?.toString().includes('$'); else showPremiumAsIs">
-                    {{ MotorTruckCargo.LimitRequested| currency:'USD':'symbol':'1.0-0' }}
+                   <ng-container *ngIf="!MotorTruckCargo.limitRequested?.toString().includes('$'); else showPremiumAsIs">
+                    {{ MotorTruckCargo.limitRequested| currency:'USD':'symbol':'1.0-0' }}
                   </ng-container>
                   <ng-template #showPremiumAsIs>
-                    {{ MotorTruckCargo.LimitRequested }}
+                    {{ MotorTruckCargo.limitRequested }}
                   </ng-template>
               
               </td>
                <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;text-align: center;">
                 <!-- {{MotorTruckCargo.Deductible}} -->
-               <ng-container *ngIf="!MotorTruckCargo.Deductible?.toString().includes('$'); else showPremiumAsIs">
-                    {{ MotorTruckCargo.Deductible| currency:'USD':'symbol':'1.0-0' }}
+               <ng-container *ngIf="!MotorTruckCargo.deductible?.toString().includes('$'); else showPremiumAsIs">
+                    {{ MotorTruckCargo.deductible| currency:'USD':'symbol':'1.0-0' }}
                   </ng-container>
                   <ng-template #showPremiumAsIs>
-                    {{ MotorTruckCargo.Deductible }}
+                    {{ MotorTruckCargo.deductible }}
                   </ng-template>
               </td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{MotorTruckCargo.CurrentCarrier}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{MotorTruckCargo.ExpiringPremium}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{MotorTruckCargo.currentCarrier}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;text-align: center;">{{MotorTruckCargo.expiringPremium}}</td>
               
              </tr>
              </ng-container>
@@ -2785,14 +2785,14 @@
                <th style="border: 1px solid black;text-align: center;font-size: small;font-weight: 700;">Expiring Premium</th>
         
              </tr>
-             <ng-container *ngFor="let clientSummary of listOfData.ClientSummary;">
-              <tr style="border: 1px solid black;" *ngFor="let Liabilities of clientSummary.Liabilities">
+             <ng-container *ngFor="let clientSummary of listOfData.clientSummary;">
+              <tr style="border: 1px solid black;" *ngFor="let Liabilities of clientSummary.liabilities">
             
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{Liabilities.MotorTruckCargo}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.LimitRequested}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{Liabilities.Deductible}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.CurrentCarrier}}</td>
-               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.ExpiringPremium}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{Liabilities.motorTruckCargo}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.limitRequested}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;">{{Liabilities.deductible}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.currentCarrier}}</td>
+               <td style="border: 1px solid black;margin: 0in;font-size: 11pt;font-family: Calibri, sans-serif;vertical-align: top;">{{Liabilities.expiringPremium}}</td>
               
              </tr>
              </ng-container>

@@ -8,7 +8,7 @@
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
         <label *ngFor="let driver of driverDetails; let i = index" style="white-space: nowrap;">
          <input type="checkbox" [(ngModel)]="driver.selected" />
-         {{ i + 1 }} {{ driver.DriverName }} - {{driver.AuthType}}
+         {{ i + 1 }} {{driver.driverName }} - {{driver.authType}}
          </label>
      </div>
       <div style="margin-top: 10px;">
@@ -34,19 +34,19 @@
               <p style="text-decoration: underline;font-size:medium;">GENERAL INFORMATION</p>
            
               <label  style="font-size: 11px;">Name</label>
-             <input type="text"  class="underline-input" [value]="listOfData?.AccountName">
+             <input type="text"  class="underline-input" [value]="listOfData?.accountName">
              <div class="row mt-2">
               <div class="col-sm-4">
                <label style="font-size: 11px;">MC Number: </label>
-               <input type="text"  class="underline-input1" [value] = "listOfData?.MC">
+               <input type="text"  class="underline-input1" [value] = "listOfData?.mc">
               </div>
               <div class="col-sm-4">
                <label style="font-size: 11px;">DOT Number:   </label>
-               <input type="text"  class="underline-input1" [value]="listOfData?.LookUpCode">
+               <input type="text"  class="underline-input1" [value]="listOfData?.lookUpCode">
               </div>
               <div class="col-sm-4">
                <label style="font-size: 11px;">CA Number:</label>
-               <input type="text"  class="underline-input1" [value] = "listOfData?.CA">
+               <input type="text"  class="underline-input1" [value] = "listOfData?.ca">
                
               </div>
               
@@ -55,11 +55,11 @@
              <div class="row mt-2">
               <div class="col-sm-4">
                <label style="font-size: 11px;">Telephone Number:</label>
-               <input type="text"  class="underline-input2" [value]="listOfData?.PhoneNumber" >
+               <input type="text"  class="underline-input2" [value]="listOfData?.phoneNumber" >
               </div>
               <div class="col-sm-6">
                <label style="font-size: 11px;">Contact Name:</label>
-               <input type="text"  class="underline-input000" [value]="primacryName[0]?.Name">
+               <input type="text"  class="underline-input000" [value]="primacryName[0]?.name">
               </div>
               <div class="col-sm-2">
               
@@ -127,7 +127,7 @@
               </div>
               <div class="col-sm-4">
                <label style="font-size: 11px;">  Years in Business:</label>
-               <input type="text"  class="underline-input1"[value]="listOfData?.YearInBusiness" >
+               <input type="text"  class="underline-input1"[value]="listOfData?.yearInBusiness" >
                
               </div>
               
@@ -141,17 +141,17 @@
               <tbody>
                   <tr>
                       <td style="width: 100px;">Mailing</td>
-                      <td style="width: 500px;height: 20px;"><input type="text"  class="underline-input12" value ={{listOfData?.Description}}> </td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.City}}> </td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.State}}> </td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.ZIP}}> </td>
+                      <td style="width: 500px;height: 20px;"><input type="text"  class="underline-input12" value ={{listOfData?.description}}> </td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.city}}> </td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.state}}> </td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.zip}}> </td>
                   </tr>
                   <tr>
                       <td>Garaging</td>
-                      <td> <input type="text"  class="underline-input12" value ={{listOfData?.GaragingAddress}}></td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.GaragingCity}}></td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.GaragingState}}></td>
-                      <td><input type="text"  class="underline-input13" value ={{listOfData?.GaragingPinCode}}> </td>
+                      <td> <input type="text"  class="underline-input12" value ={{listOfData?.garagingAddress}}></td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.garagingCity}}></td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.garagingState}}></td>
+                      <td><input type="text"  class="underline-input13" value ={{listOfData?.garagingPinCode}}> </td>
                   </tr>
                   
               </tbody>
@@ -263,26 +263,26 @@
                    </thead>
                    <tbody>
                     <ng-container *ngFor="let data of listOfCommodity">
-                        <tr *ngIf="data.Type || data.Total || data.MaxValue || data.AvgValue">
-                          <td style="width: 30%;">{{ data.Type }}</td>
+                        <tr *ngIf="data.type || data.Total || data.maxValue || data.avgValue">
+                          <td style="width: 30%;">{{ data.type }}</td>
                           <td style="width: 20%;">  
                             <!-- {{ data.Total }} -->
 
                             {{
                               data?.Total
-                                ? (data.Total.toString().includes('$')
-                                    ? data.Total
-                                    :data.Total + '%'  )
+                                ? (data.total.toString().includes('$')
+                                    ? data.total
+                                    :data.total + '%'  )
                                 : ''
                             }}
                           </td>
                           <td style="width: 20%;">
                             <!-- {{ data.AvgValue | currency:'USD':'symbol':'1.0-0' }} -->
                             {{ 
-                              data?.AvgValue 
-                                ? (data.AvgValue.toString().includes('$') 
-                                    ? data.AvgValue 
-                                    : '$' + (+data.AvgValue).toFixed(2)) 
+                              data?.avgValue 
+                                ? (data.avgValue.toString().includes('$') 
+                                    ? data.avgValue 
+                                    : '$' + (+data.avgValue).toFixed(2)) 
                                 : '' 
                             }}
 
@@ -290,10 +290,10 @@
                           <td style="width: 30%;">
                             <!-- {{ data.MaxValue | currency:'USD':'symbol':'1.0-0' }} -->
                             {{ 
-                              data?.MaxValue 
-                                ? (data.MaxValue.toString().includes('$') 
-                                    ? data.MaxValue 
-                                    : '$' + (+data.MaxValue).toFixed(2)) 
+                              data?.maxValue 
+                                ? (data.maxValue.toString().includes('$') 
+                                    ? data.maxValue 
+                                    : '$' + (+data.maxValue).toFixed(2)) 
                                 : '' 
                             }}
                           </td>
@@ -355,11 +355,11 @@
            </div>
            <div class="col-sm-3 " style="margin-top: 27px;font-size: 11px;" >
             <label style="font-size: 11px;">Docket #:</label>
-            <input type="text"  class="underline-input2"style="font-size: 11px;"[value] = "listOfData?.MC">
+            <input type="text"  class="underline-input2"style="font-size: 11px;"[value] = "listOfData?.mc">
            </div>
            <div class="col-sm-3 " style="margin-top: 27px;font-size: 11px;" >
             <label style="font-size: 11px;">MCP #:  </label>
-            <input type="text"  class="underline-input2" [value]="listOfData?.LookUpCode">
+            <input type="text"  class="underline-input2" [value]="listOfData?.lookUpCode">
            </div>
            <div class="col-sm-2 " style="margin-top: 27px;font-size: 11px;">
             <label style="font-size: 11px;">Other:   </label>
@@ -586,7 +586,7 @@
                    <div class="col-sm-3"style="margin-top: -10px;" *ngIf ='TotalVehiclesTractor'>
                        
                        <label style="font-size: 11px;">Total Insured Values:</label>
-                       <input type="text"  class="underline-input8"[value]="TotalVehiclesTractor?.TotalVehicleValueVINSeventeen | currency:'USD':'symbol'">
+                       <input type="text"  class="underline-input8"[value]="TotalVehiclesTractor?.totalVehicleValueVINSeventeen | currency:'USD':'symbol'">
                    </div>
                    <div class="col-sm-3"style="margin-top: -8px;">
                     
@@ -644,23 +644,23 @@
                        </tr>
                        <tr *ngFor="let data of visibleVehicleRows; let i = index" (dblclick)="hideRowByData(data)">
                            <td style="text-align: center;">{{i+1}}</td>
-                           <td style="text-align: center;">{{data.Year}}</td>
-                           <td style="text-align: center;">{{data.Make}}</td>
-                           <td style="text-align: center;">{{data.BodyType}}</td>
+                           <td style="text-align: center;">{{data.year}}</td>
+                           <td style="text-align: center;">{{data.make}}</td>
+                           <td style="text-align: center;">{{data.bodyType}}</td>
                            <td style="text-align: center;">
                              <!-- {{data.Value | currency:'USD':'symbol'}} -->
                              {{ 
-                              data?.Value != null
-                                ? (+data.Value === 0 
+                              data?.value != null
+                                ? (+data.value === 0 
                                     ? 'N/A' 
-                                    : (data.Value.toString().includes('$') 
-                                        ? data.Value 
-                                        : '$' + (+data.Value).toFixed(2))) 
+                                    : (data.value.toString().includes('$') 
+                                        ? data.value 
+                                        : '$' + (+data.value).toFixed(2))) 
                                 : '' 
                             }}
 
                            </td>
-                           <td style="text-align: center;"> {{data.VIN}}</td>
+                           <td style="text-align: center;"> {{data.vin}}</td>
                        </tr>
                        
                    </tbody>
@@ -701,15 +701,15 @@
                            <td></td>
                            <!-- <td class="underline-input10">{{ TotalVehiclesTractor?.TotalVehiclesTractor ?? 'N/A' }}</td> -->
                             <td><input type="text" class="underline-input10"
-                              [value]="TotalVehiclesTractor?.TotalVehiclesTractor ?? 'N/A'"></td>
+                              [value]="TotalVehiclesTractor?.totalVehiclesTractor ?? 'N/A'"></td>
                            <td>  
                             <input type="text"  class="underline-input10" 
-                            [value]="'$' + (TotalVehiclesTractor.TotalVehiclesTractor * 120000 | number:'1.0-2')">
+                            [value]="'$' + (TotalVehiclesTractor.totalVehiclesTractor * 120000 | number:'1.0-2')">
                         
                         </td>
                            <td>
                             <input type="text"  class="underline-input10" 
-                            [value]="TotalVehiclesTractor.TotalVehiclesTractor * 90000 | number:'1.0-2'">
+                            [value]="TotalVehiclesTractor.totalVehiclesTractor * 90000 | number:'1.0-2'">
                         </td>
                            
                        </tr>
@@ -753,9 +753,9 @@
                        </tr>
                        <tr *ngFor ="let data of fixedDriverRows; let i = index">
                            <td style="text-align: center;">{{i+1}}</td>
-                           <td style="text-align: center;">{{data.DriverName}}</td>
-                           <td style="text-align: center;">{{data.DriverLicenceNo}}</td>
-                           <td style="text-align: center;">{{data.StateLicenced}}</td>
+                           <td style="text-align: center;">{{data.driverName}}</td>
+                           <td style="text-align: center;">{{data.driverLicenceNo}}</td>
+                           <td style="text-align: center;">{{data.stateLicenced}}</td>
                            <td style="text-align: center;">{{data.Experience}}</td>
                            
                        </tr>

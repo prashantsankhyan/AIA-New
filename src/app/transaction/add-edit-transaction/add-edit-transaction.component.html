@@ -23,21 +23,21 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor ="let data of listOfPolicy ;let idx=index; " [ngClass] = "{'selected-row' : data.MarkedPolicyID == MarkedPolicyID && data.ChildPolicyID == Policy}"   (click)="getServiceId(data);"  #firstRow tabindex="0">
-              <td   *ngIf ="data.StageType !== 'In-Process'"   >{{data.LineName}}/{{data.LineShortName}}</td>
-              <td   *ngIf ="data.StageType !== 'In-Process'">{{data.IssuingCompanyName}}</td>
-              <td   *ngIf ="data.StageType !== 'In-Process'">{{data.BrokerName}}</td>
+            <tr *ngFor ="let data of listOfPolicy ;let idx=index; " [ngClass] = "{'selected-row' : data.markedPolicyID == MarkedPolicyID && data.childPolicyID == Policy}"   (click)="getServiceId(data);"  #firstRow tabindex="0">
+              <td   *ngIf ="data.stageType !== 'In-Process'"   >{{data.lineName}}/{{data.lineShortName}}</td>
+              <td   *ngIf ="data.stageType !== 'In-Process'">{{data.issuingCompanyName}}</td>
+              <td   *ngIf ="data.stageType !== 'In-Process'">{{data.brokerName}}</td>
               
               
               
-              <td  *ngIf ="data.StageType !== 'In-Process'">{{data.Effective | date:'MM/dd/yyyy'}} - {{data.Expiration | date:'MM/dd/yyyy'}}</td>
-              <td *ngIf ="data.StageType !== 'In-Process'">{{data.ChildPolicyName}}</td>
+              <td  *ngIf ="data.stageType !== 'In-Process'">{{data.effective | date:'MM/dd/yyyy'}} - {{data.expiration | date:'MM/dd/yyyy'}}</td>
+              <td *ngIf ="data.stageType !== 'In-Process'">{{data.childPolicyName}}</td>
             </tr>
            
           </tbody>
         </table>
      
-      <input type="text" [(ngModel)]="Policy" formControlName ="Policy" class="form-control" style="display: none;">
+      <input type="text"  formControlName ="Policy" class="form-control" style="display: none;">
      </div>
      <div style="text-align: center;">
       <div *ngIf ="showSpinnerOnLoadEndroesement" class="spinner-border mb-5 mt-5"  role="status">
@@ -67,13 +67,13 @@
           <tbody>
            <ng-container *ngIf="listOfEndorsements?.length > 0; else noDataTemplate">
     <tr *ngFor="let data of listOfEndorsements; let idx = index"
-        [ngClass]="{'selected-row': data.EndorsementID == EndorsementID}"
+        [ngClass]="{'selected-row': data.endorsementID == EndorsementID}"
         (click)="getIdFromData(data); changeTableRowColor(idx)"  (dblclick)="viewSubmitChangeRequest(data)">
-      <td *ngIf="data.Stage !== null">{{data.IDBasedOnAMC == null ? data.LineName : data.IDBasedOnAMC}}</td>
-      <td *ngIf="data.Stage !== null">{{data.PolicyStatus}}</td>
-      <td *ngIf="data.Stage !== null">{{data.Stage}}</td>
-      <td *ngIf="data.Stage !== null">{{data.EffectiveDate | date:'MM/dd/yyyy'}}</td>
-      <td *ngIf="data.Stage !== null">{{data.Description}}</td>
+      <td *ngIf="data.stage !== null">{{data.idBasedOnAMC == null ? data.lineName : data.idBasedOnAMC}}</td>
+      <td *ngIf="data.stage !== null">{{data.policyStatus}}</td>
+      <td *ngIf="data.stage !== null">{{data.stage}}</td>
+      <td *ngIf="data.stage !== null">{{data.effectiveDate | date:'MM/dd/yyyy'}}</td>
+      <td *ngIf="data.stage !== null">{{data.description}}</td>
     </tr>
   </ng-container>
 
@@ -127,7 +127,9 @@
       
       <div class="col-sm-3">
         <label> Amount</label>
-        <input type="number" class="form-control"[(ngModel)]="Amount" formControlName="Amount" >
+        <input type="number"
+       class="form-control"
+       formControlName="Amount">
      
       </div>
 
@@ -197,7 +199,7 @@
      
       <div class="col-sm-3">
         <label>Policy Fee</label>
-        <input type="number" class="form-control"[(ngModel)]="PolicyFee" formControlName ="PolicyFee">
+        <input type="number" class="form-control" formControlName ="PolicyFee">
        
       </div>
       <!-- <div class="col-sm-3">
@@ -242,32 +244,58 @@
       
       </div>
       <div class="col-sm-3">
-        <label>Change Date </label>
-        <input type="text" class="form-control" [(ngModel)]="EffectiveDate"  formControlName="EffectiveDate" bsDatepicker  >
-        </div>
+  <label>Change Date</label>
+  <input
+    type="text"
+    class="form-control"
+    formControlName="EffectiveDate"
+    bsDatepicker
+    >
+</div>
         
     
       <!-- <input type="number" class="form-control mt-1"[(ngModel)]="Total" formControlName ="Total" style="display:none" > -->
-      <input type="number" class="form-control"[(ngModel)]="OpeningBalance" formControlName ="OpeningBalance" style="display:none" >
+      <input type="number" class="form-control" formControlName ="OpeningBalance" style="display:none" >
     
        
          
-        <input type="text" [(ngModel)]="MarkedPolicyID" formControlName ="MarkedPolicyID" class="form-control" style="display: none;">
-        <div class="col-sm-3">
-          <label class="">Generate Invoice</label>
-          <input type="text" class="form-control "[(ngModel)] ="GenerateInvoice" formControlName="GenerateInvoice" (ngModelChange) = "setArDate()" bsDatepicker   [ngClass]= "{ 'is-invalid': submit && f['GenerateInvoice'].errors }">
-          <div *ngIf ="submit && f['GenerateInvoice'].errors" class="invalid-feedback">
-            <div *ngIf ="f['GenerateInvoice'].errors">GenerateInvoice is required</div>
-        </div> 
-        </div>
+        <input type="text"  formControlName ="MarkedPolicyID" class="form-control" style="display: none;">
+      <div class="col-sm-3">
+  <label>Generate Invoice</label>
+  <input
+    type="text"
+    class="form-control"
+    formControlName="GenerateInvoice"
+    bsDatepicker
     
-        <div class="col-sm-3">
-          <label>A/R Due </label>
-          <input type="text" class="form-control" [(ngModel)] ="ARDue"  formControlName="ARDue" [ngClass]= "{ 'is-invalid': submit && f['ARDue'].errors }">
-          <div *ngIf ="submit && f['ARDue'].errors" class="invalid-feedback">
-            <div *ngIf ="f['ARDue'].errors">EffectiveDate is required</div>
-        </div> 
-        </div>
+    [ngClass]="{
+      'is-invalid': submit && f['GenerateInvoice'].errors
+    }">
+
+  <div *ngIf="submit && f['GenerateInvoice'].errors"
+       class="invalid-feedback">
+    Generate Invoice is required
+  </div>
+</div>
+
+<div class="col-sm-3">
+  <label>A/R Due</label>
+
+  <input
+    type="text"
+    class="form-control"
+    formControlName="ARDue"
+    placeholder="dd/MM/yyyy"
+    readonly
+    [ngClass]="{
+      'is-invalid': submit && f['ARDue'].errors
+    }">
+
+  <div *ngIf="submit && f['ARDue'].errors"
+       class="invalid-feedback">
+    A/R Due is required
+  </div>
+</div>
           <div class="col-sm-3 mb-2">
           <label>Note</label>
           <textarea class="form-control" rows="3" formControlName="Notes"></textarea>

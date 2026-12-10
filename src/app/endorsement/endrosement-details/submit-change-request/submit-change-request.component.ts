@@ -63,6 +63,7 @@ OwnerName='Parmjit Dhami'
      
       this.LineShortName= this.data.LineShortName;
       this.LineName = this.data.LineName;
+     
 
 
      
@@ -125,15 +126,16 @@ get isNTL(): boolean {
 }
 
   gePolciyDetails() {
-  this.http.getAllDataId(ApiUrl.getPolicyBuChildPolcyId, this.ChildPolicyID)
+
+  this.http.getAllDataId(ApiUrl.getPolicyBuChildPolcyId,this.ChildPolicyID)
     .subscribe((data: any) => {
 
       console.log(data);
 
-      if (data.ChildPolicys && data.ChildPolicys.length > 0) {
+      if (data.childPolicys && data.childPolicys.length > 0) {
 
-        this.issuingCompanyName = data.ChildPolicys[0].IssuingCompanyName;
-        this.childPolicyName = data.ChildPolicys[0].ChildPolicyName;
+        this.issuingCompanyName = data.childPolicys[0].issuingCompanyName;
+        this.childPolicyName = data.childPolicys[0].childPolicyName;
      
         console.log('Issuing Company Name:', this.issuingCompanyName);
         console.log('Child Policy Name:', this.childPolicyName);
@@ -146,25 +148,25 @@ get isNTL(): boolean {
     this.http.getAllDataByTwoId(ApiUrl.submitChangeRequestForDriverAndVehicle, this.AccountID,this.EndorsementID)
       .subscribe(data => {
         const obj = JSON.parse(JSON.stringify(data));
-        this.ListOfAllDriver = obj.Drivers || [];
-        this.ListOfAllVehicle = obj.Vehicles || [];
+        this.ListOfAllDriver = obj.drivers || [];
+        this.ListOfAllVehicle = obj.vehicles || [];
       });
   }
 
   get EffectiveDate(): string {
     if (this.ListOfAllDriver.length > 0) {
-      return this.formatDate(this.ListOfAllDriver[0]?.Effective);
+      return this.formatDate(this.ListOfAllDriver[0]?.effective);
     } else if (this.ListOfAllVehicle.length > 0) {
-      return this.formatDate(this.ListOfAllVehicle[0]?.Effective);
+      return this.formatDate(this.ListOfAllVehicle[0]?.effective);
     }
     return '';
   }
 
   get ExpirationDate(): string {
     if (this.ListOfAllDriver.length > 0) {
-      return this.formatDate(this.ListOfAllDriver[0]?.Expiration);
+      return this.formatDate(this.ListOfAllDriver[0]?.expiration);
     } else if (this.ListOfAllVehicle.length > 0) {
-      return this.formatDate(this.ListOfAllVehicle[0]?.Expiration);
+      return this.formatDate(this.ListOfAllVehicle[0]?.expiration);
     }
     return '';
   }

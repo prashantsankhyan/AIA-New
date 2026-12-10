@@ -17,42 +17,42 @@
   <table>
    <tr>
     <td style="font-size: small;"> Application Name:</td>
-    <td colspan="3"style="font-size: small;">{{listOfData.AccountName}} </td>
+    <td colspan="3"style="font-size: small;">{{listOfData.accountName}} </td>
    
  </tr>
    <tr>
      <td style="font-size: small;">Address:</td>
-     <td colspan="3" style="font-size: small;">{{listOfData.Description + ' ' + listOfData.City + ' ' + listOfData.State  + ' ' + listOfData.ZIP}}</td>
+     <td colspan="3" style="font-size: small;">{{listOfData.description + ' ' + listOfData.city + ' ' + listOfData.state  + ' ' + listOfData.zip}}</td>
    </tr>
    <tr *ngFor="let driver of driverDetails">
     <ng-container *ngIf="driver?.DriverType === 'Owner Operator'">
      <td style="font-size: small;">Social Security #:</td>
      <td></td>
      <td style="font-size: small;">Date of Birth:</td>
-     <td style="font-size: small;">{{ driver?.DateofBirth | date:'MM/dd/yyyy' }}</td>
+     <td style="font-size: small;">{{ driver?.dateofBirth | date:'MM/dd/yyyy' }}</td>
    </ng-container>
    </tr>
    <tr *ngFor="let driver of driverDetails">
     <ng-container *ngIf="driver?.DriverType === 'Owner Operator'">
      <td style="font-size: small;">CDl # :</td>
-     <td style="font-size: small;">{{driver?.DriverLicenceNo  }}</td>
+     <td style="font-size: small;">{{driver?.driverLicenceNo  }}</td>
      <td style="font-size: small;">Phone:</td>
-     <td style="font-size: small;">{{ listOfData?.PhoneNumber  }}</td>
+     <td style="font-size: small;">{{ listOfData?.phoneNumber  }}</td>
    </ng-container>
     
    </tr>
    <tr *ngFor="let driver of driverDetails">
-    <ng-container *ngIf="driver?.DriverType === 'Owner Operator'">
+    <ng-container *ngIf="driver?.driverType === 'Owner Operator'">
     <td style="font-size: small;">CDL States:</td>
-    <td colspan="3" style="font-size: small;">{{driver?.StateLicenced}}</td>
+    <td colspan="3" style="font-size: small;">{{driver?.stateLicenced}}</td>
    </ng-container>
   </tr>
   <tr >
   
     <td style="font-size: small;">Email Address:</td>
-    <td style="font-size: small;">{{listOfData.EmailID}}</td>
+    <td style="font-size: small;">{{listOfData.emailID}}</td>
     <td style="font-size: small;">What do you haul?</td>
-    <td style="font-size: small;">{{listOfData.OperationType}}</td>
+    <td style="font-size: small;">{{listOfData.operationType}}</td>
  
   
   </tr>
@@ -66,7 +66,7 @@
   <tr>
    <td colspan="2" style="font-size: small;">If Fleet Driver, please identify the fleet owner you drive for:</td>
   
-   <td colspan="2"style="font-size: small;">{{ listOfData?.AccountPrimaryDetail?.[0]?.Name }}</td>
+   <td colspan="2"style="font-size: small;">{{ listOfData?.accountPrimaryDetail?.[0]?.name }}</td>
   </tr>
  </table>
  <p style="font-size: small; color: black;"> Insurance services provided by TransGuard General Agency, Inc. (“TGA”); In California, doing business as TransGuard General Insurance Agency; In Utah, doing business as TransGuard General Insurance Agency, Inc. If you need coverage that is not addressed in this application, please contact TransGuard General Agency, Inc. at (800) 821-8014 for assistance.</p> 

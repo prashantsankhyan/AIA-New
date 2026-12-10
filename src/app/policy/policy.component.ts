@@ -100,14 +100,14 @@ export class PolicyComponent {
       this.showSpiner = false
       let response = JSON.stringify(data)
       var obj  = JSON.parse(response)
-      let length = obj.ChildPolicys.length
+      let length = obj.childPolicys.length
       if(length == '0'){
         this.listOfEmpity = ' No data Found'
         this.showTaleIfempity = true;
        
       }else{
         this.showTableIfDataHave = true
-        this.listOfPolicy = obj.ChildPolicys ;
+        this.listOfPolicy = obj.childPolicys ;
        
       }
 
@@ -152,8 +152,8 @@ handleTabSelection(tabLabel: string) {
 
 
 editPolicy(data:any) {
-  this.ChildPolicyID = data.ChildPolicyID
-  this.MarkedPolicyID = data.MarkedPolicyID
+  this.ChildPolicyID = data.childPolicyID
+  this.MarkedPolicyID = data.markedPolicyID
  
   const dialogRef = this.dialog.open(AddEditPolicyComponent, {
     width: '1400px',
@@ -164,24 +164,24 @@ editPolicy(data:any) {
 }
 listOfAllData(data:any) {
   
-  this.MarkedPolicyID = data.MarkedPolicyID
+  this.MarkedPolicyID = data.markedPolicyID
  
   const dialogRef = this.dialog.open(ListOfAllDriverTruckAndAnotherComponent, {
     width: '1400px',
     height: '700px',
-    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.ChildPolicyID},
+    data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.childPolicyID},
     
   });
 }
 
 goDoDetailPage(data:any){
-  this.MarkedPolicyID = data.MarkedPolicyID;
-  let ChildPolicyID = data.ChildPolicyID;
+  this.MarkedPolicyID = data.markedPolicyID;
+  let ChildPolicyID = data.childPolicyID;
  
   let EndorsementID ='0';
-  let IsChildPolicyExist = data.Ischildpolicyexist;
+  let IsChildPolicyExist = data.ischildpolicyexist;
   
-  let marketedName = data.LineShortName
+  let marketedName = data.lineShortName
   localStorage.setItem('MarkedPolicyID', this.MarkedPolicyID)
   localStorage.setItem('ChildPolicyID', ChildPolicyID)
   localStorage.setItem('EndorsementID', EndorsementID)
@@ -196,7 +196,7 @@ renewPolicy(data:any){
   this.dialog.open(RenewPolicyComponent ,{
     width: '400px',
     height:'550px',
-   data: {ChildPolicyID:data.ChildPolicyID,LineName:data.LineName,LineShortName:data.LineShortName}
+   data: {ChildPolicyID:data.childPolicyID,LineName:data.lineName,LineShortName:data.lineShortName}
   });
   
 }
@@ -206,13 +206,13 @@ viewRemkarsByChiledPolciy(data:any){
   this.dialog.open(ViewRemkarsPolicyIdComponent ,{
     width: '880px',
     height:'700px',
-   data: {ChildPolicyID:data.ChildPolicyID,}
+   data: {ChildPolicyID:data.childPolicyID,}
   });
   
 }
 
 updateStage(data:any){
-  this.ChildPolicyID = data.ChildPolicyID
+  this.ChildPolicyID = data.childPolicyID
   this.dialog.open(AddStageComponent ,{
     width: '400px',
     height:'320px',
@@ -224,20 +224,20 @@ updateStage(data:any){
   this.dialog.open(AddEditEndrosementComponent ,{
     width: '400px',
     height:'460px',
-   data: {MarkedPolicyID:data.MarkedPolicyID,AccountID:data.AccountID,ChildPolicyID:data.ChildPolicyID ,EndorsementID:data.EndorsementID,Description:data.Description,Effective:data.Effective }
+   data: {MarkedPolicyID:data.markedPolicyID,AccountID:data.accountID,ChildPolicyID:data.childPolicyID ,EndorsementID:data.endorsementID,Description:data.description,Effective:data.effective }
   });
   
 }
 getEndrosementList(data:any){
   this.showEndrosementList = true;
-  this.MarkedPolicyID = data.MarkedPolicyID;
-  this.ChildPolicyID = data.ChildPolicyID
+  this.MarkedPolicyID = data.markedPolicyID;
+  this.ChildPolicyID = data.childPolicyID
   this.showEndoresmetDiv = true
   this.getAllEndroesemnt();
   this.dialog.open(ListOfEndrosementComponent ,{
     width: '1400px',
     height: '700px',
-   data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:this.ChildPolicyID,EndorsementID:this.EndorsementID,LineShortName:data.LineShortName ,}
+   data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:this.ChildPolicyID,EndorsementID:this.EndorsementID,LineShortName:data.lineShortName ,}
   });
 }
 
@@ -247,7 +247,7 @@ getAllEndroesemnt(){
       let respone  = JSON.stringify(data)
       let obj = JSON.parse(respone)
       
-      this.listOfEndorsements = obj.Endorsements
+      this.listOfEndorsements = obj.endorsements
       this.showEndrosementList = false
       console.log(this.listOfEndorsements)
       
@@ -258,7 +258,7 @@ deletePolicy(data:any){
   this.dialog.open(DeletePolicyComponent ,{
     width: '400px',
     height:'300px',
-   data: {ChildPolicyID:data.ChildPolicyID }
+   data: {ChildPolicyID:data.childPolicyID }
   });
 }
 
@@ -270,7 +270,7 @@ addPlicyRepostingStatus(data:any){
     maxHeight: '85vh',
     panelClass: 'policy-reporting-dialog',
 
-   data: {ChildPolicyID:data.ChildPolicyID }
+   data: {ChildPolicyID:data.childPolicyID }
   });
 }
 
@@ -309,13 +309,13 @@ listOfRenewable(){
 }
 
 goToChickOrVistEndroseemtLine(data:any){
-  this.EndorsementID =data.EndorsementID;
+  this.EndorsementID =data.endorsementID;
  
-  this.ChildPolicyID = data.ChildPolicyID;
+  this.ChildPolicyID = data.childPolicyID;
   
-  this.MarkedPolicyID = data.MarkedPolicyID
+  this.MarkedPolicyID = data.markedPolicyID
  
-  this.EndorsementType = data.EndorsementType;
+  this.EndorsementType = data.endorsementType;
 
   if(this.EndorsementType =='Driver'){
           
@@ -370,26 +370,27 @@ updateEndrosement(data:any){
   this.dialog.open(AddEditEndrosementComponent ,{
     width: '400px',
     height:'550px',
-   data: {MarkedPolicyID:data.MarkedPolicyID,AccountID:data.AccountID,EndorsementType:data.EndorsementType,ChildPolicyID:data.ChildPolicyID ,EndorsementID:data.EndorsementID,Code:data.Code,Description:data.Description,EffectiveDateChange:data.EffectiveDateChange,EnteredBy:data.EnteredBy,ChangedBy:data.ChangedBy,UpdatedBy:data.UpdatedBy }
+   data: {MarkedPolicyID:data.markedPolicyID,AccountID:data.accountID,EndorsementType:data.endorsementType,ChildPolicyID:data.childPolicyID ,EndorsementID:data.endorsementID,Code:data.code,Description:data.description,EffectiveDateChange:data.effectiveDateChange,EnteredBy:data.enteredBy,ChangedBy:data.changedBy,UpdatedBy:data.updatedBy }
   });
 }
 
    EndorsementUpdateId =''
 
   addStageInEndrosement(data:any){
-    this.EndorsementUpdateId = data.EndorsementID;
+    this.EndorsementUpdateId = data.endorsementID;
    
  
     this.dialog.open(AddEndrosementStageComponent ,{
       width: '400px',
       height:'300px',
-     data: {EndorsementID:this.EndorsementUpdateId,MarkedPolicyID:data.MarkedPolicyID,ChildPolicyID:data.ChildPolicyID }
+     data: {EndorsementID:this.EndorsementUpdateId,MarkedPolicyID:data.markedPolicyID,ChildPolicyID:data.childPolicyID }
     });
     
 
   }
   getFullAddressTooltip() {
   const addr = this.fullAddress;
+  
   return `${addr.City} - ${addr.State} - ${addr.ZIP} - ${addr.Description || ''}`;
 }
 

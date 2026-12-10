@@ -85,24 +85,33 @@ onHoldingIDChange(newHoldingID: string) {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOFHolderDetails = obj.HoldingDetail;
-      this.listOFHolderDetails = obj.HoldingDetail.sort((a: any, b: any) => b.HoldingID - a.HoldingID);
+        this.listOFHolderDetails = obj.holdingDetail;
+      this.listOFHolderDetails = obj.holdingDetail.sort((a: any, b: any) => b.holdingID - a.holdingID);
         
       }
     )   
   }
 
+addEditHolder(data: any) {
 
-  addEditHolder(data:any) {
-    
-    const dialogRef = this.dialog.open(AddEditHolderDetailsComponent, {
-      data: {HoldingID:data.HoldingID,EnteredDateTime:data.EnteredDateTime,EnteredBy:data.EnteredBy,HoldingDetails:data.HoldingDetails,AccountID:data.AccountID},
-      
-    });
-  
-    
-  }
+  const dialogRef = this.dialog.open(AddEditHolderDetailsComponent, {
+    width: '450px',
+    disableClose: true, // Saving के दौरान dialog बाहर क्लिक करके बंद न हो
+    data: {
+      HoldingID: data.holdingID,
+      EnteredDateTime: data.enteredDateTime,
+      EnteredBy: data.enteredBy,
+      HoldingDetails: data.holdingDetails,
+      AccountID: data.accountID
+    }
+  });
 
+  dialogRef.afterClosed().subscribe((result) => {
+    if (result === true) {
+      this.getHolderDetails();
+    }
+  });
+}
 
  
 
@@ -112,7 +121,7 @@ onHoldingIDChange(newHoldingID: string) {
       width: '1200px',
       height:'100%',
      
-      data: {AccountId:data.AccountID,holderDetails:data.HoldingDetails,holderId:data.HoldingID},
+      data: {AccountId:data.accountID,holderDetails:data.holdingDetails,holderId:data.holdingID},
       
     });
   
@@ -125,19 +134,19 @@ onHoldingIDChange(newHoldingID: string) {
         width: '95vw',
     maxWidth: '95vw',
      
-      data: {HoldingID:data.HoldingID},
+      data: {HoldingID:data.holdingID},
     }); 
     
   }
   extraVehicleDetails(data:any) {
     const dialogRef = this.dialog.open(ExtraVehicleDetailsComponent, {
       width: '700px',
-      data: {HoldingID:data.HoldingID},
+      data: {HoldingID:data.holdingID},
     });  
   }
     extraVehicleDetailsByXecel(data:any) {
     const dialogRef = this.dialog.open(EnterVehicleDetialsByExcelComponent, {
-      data: {AccountId:data.AccountID,holderDetails:data.HoldingDetails,HoldingID:data.HoldingID},
+      data: {AccountId:data.accountID,holderDetails:data.holdingDetails,HoldingID:data.holdingID},
     });  
   }
 
@@ -148,7 +157,7 @@ onHoldingIDChange(newHoldingID: string) {
     const dialogRef = this.dialog.open(CertsAttachmentComponent, {
       width: '800px',
       height: '540px',
-      data: { HoldingID: data.HoldingID }
+      data: { HoldingID: data.holdingID }
     });
   } else {
       this.toastr.warning('An attachment already exists for this HoldingID.', 'Warning');
@@ -162,7 +171,7 @@ onHoldingIDChange(newHoldingID: string) {
     const dialogRef = this.dialog.open(NewCertsPdfConverterComponent, {
       width: '800px',
       height: '540px',
-       data: {AccountId:data.AccountID,holderDetails:data.HoldingDetails,holderId:data.HoldingID},
+       data: {AccountId:data.accountID,holderDetails:data.holdingDetails,holderId:data.holdingID},
     });
   } 
   }

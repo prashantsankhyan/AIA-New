@@ -190,7 +190,7 @@ if (this.ExpirationDate) {
     this.addEditMarkedForm.controls['DriverID'].setValue(obj.DriverID)
     this.addEditMarkedForm.controls['AccountID'].setValue(obj.AccountID)
     this.addEditMarkedForm.controls['MarkedPolicyID'].setValue(obj.MarkedPolicyID)
-    this.addEditMarkedForm.controls['ChildPolicyID'].setValue(obj.ChildPolicyID)
+    this.addEditMarkedForm.controls['ChildPolicyID'].setValue(this.ChildPolicyID)
     this.AuthType = this.normalizeForRadio(obj.AuthType);
    
     
@@ -452,7 +452,45 @@ if (this.ExpirationDate) {
   defaultDateValidator(control:any) {
     return control.value === 'MM/dd/YYYY' ? { invalidDate: true } : null;
   }
+convertDateForApi(value: any): string | null {
+  if (!value) {
+    return null;
+  }
 
+  if (value instanceof Date) {
+    if (isNaN(value.getTime())) {
+      return null;
+    }
+
+    return value.toISOString();
+  }
+
+  const str = String(value).trim();
+
+  if (!str || str === 'MM/dd/YYYY' || str === 'MM/dd/yyyy') {
+    return null;
+  }
+
+  // MM/DD/YYYY
+  const match = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+  if (match) {
+    const month = match[1].padStart(2, '0');
+    const day = match[2].padStart(2, '0');
+    const year = match[3];
+
+    return `${year}-${month}-${day}T00:00:00`;
+  }
+
+  // Already ISO date
+  const date = new Date(str);
+
+  if (!isNaN(date.getTime())) {
+    return date.toISOString();
+  }
+
+  return null;
+}
 
   
   onSubmit() {
@@ -471,7 +509,28 @@ if (this.ExpirationDate) {
     obj['DriverID'] = this.DriverID
   }
 
- 
+ // Convert dates to .NET compatible ISO format
+obj['YearofLicenceIssued'] = this.convertDateForApi(
+  this.addEditMarkedForm.get('YearofLicenceIssued')?.value
+);
+
+obj['DateofBirth'] = this.convertDateForApi(
+  this.addEditMarkedForm.get('DateofBirth')?.value
+);
+
+obj['DateofAdded'] = this.convertDateForApi(
+  this.addEditMarkedForm.get('DateofAdded')?.value
+);
+
+obj['MailReceived'] = this.convertDateForApi(
+  this.addEditMarkedForm.get('MailReceived')?.value
+);
+
+obj['EffectiveDate'] = this.convertDateForApi(
+  this.addEditMarkedForm.get('EffectiveDate')?.value
+);
+
+console.log('FINAL API OBJECT:', obj);
 
 
     this.http.addEditData(ApiUrl.addEditDriver,obj).pipe(timeout(60000), // 1 minute timeout
@@ -485,51 +544,49 @@ if (this.ExpirationDate) {
           // this.showSpinner = false; // Hide the spinner
           this.error(); // Show error message
           return throwError(error); // Propagate the error
-        })).subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-       
-       
-        if(this.dataResponse == '0'){
-          this.submitcheckRequest = true
-          this.errorMessage = obj.Data.ErrorMessage
-          this.error()
-        
-        }
-        else{
-          if(obj.Data.ErrorMessage == "Existing Record Updated Successfully"){
-            this.alertMessage = obj.Data.ErrorMessage;;
-            this.updateAlertMessage()
-            
-          }
-          else{
-            this.alertMessage =obj.Data.ErrorMessage;
-            this.showSuccess()
-            
-            let messgae = obj.Data.Renew_Fresh;
-            this.addEditMarkedForm.reset();
-            this.showHtml = true;
-            
-            this.submitcheckRequest = true
-            this.toastr.success(messgae, '' ,{
-              timeOut: 3000,
-            });
-            
-           
-          }
-          
+        }))
+     .subscribe((data: any) => {
 
-          
-        }
-     
-       
-        console.log(obj)
-        
-      }
-    
-    )
+  console.log('API RESPONSE:', data);
+
+  this.dataResponse = data.response;
+
+  if (this.dataResponse == 0) {
+
+    this.submitcheckRequest = true;
+    this.errorMessage = data.errorMessage;
+    this.error();
+
+  }
+  else {
+
+    this.alertMessage = data.errorMessage;
+
+    if (data.errorMessage === 'Existing Record Updated Successfully') {
+
+      this.updateAlertMessage();
+
+    }
+    else {
+
+      this.showSuccess();
+
+      let message = data.renew_Fresh;
+
+      this.addEditMarkedForm.reset();
+
+      this.showHtml = true;
+      this.submitcheckRequest = true;
+
+      this.toastr.success(message, '', {
+        timeOut: 3000
+      });
+
+    }
+
+  }
+
+});
   }
   cancletoSave(){
    

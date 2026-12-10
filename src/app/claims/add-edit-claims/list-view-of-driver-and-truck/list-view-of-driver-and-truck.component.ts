@@ -79,14 +79,14 @@ filteredVehicles: any[] = [];
 
       // ONLY ACTIVE DRIVERS
       this.filteredDrivers =
-        Array.isArray(this.listOfAllData?.Drivers)
-          ? this.listOfAllData.Drivers
+        Array.isArray(this.listOfAllData?.drivers)
+          ? this.listOfAllData.drivers
           : [];
 
       // ONLY ACTIVE VEHICLES
       this.filteredVehicles =
-        Array.isArray(this.listOfAllData?.Vehicles)
-          ? this.listOfAllData.Vehicles
+        Array.isArray(this.listOfAllData?.vehicles)
+          ? this.listOfAllData.vehicles
           : [];
 
       console.log('Drivers:', this.filteredDrivers);
@@ -114,12 +114,12 @@ filteredVehicles: any[] = [];
     .trim()
     .toLowerCase();
 
-  const drivers = Array.isArray(this.listOfAllData?.Drivers)
-    ? this.listOfAllData.Drivers
+  const drivers = Array.isArray(this.listOfAllData?.drivers)
+    ? this.listOfAllData.drivers
     : [];
 
-  const vehicles = Array.isArray(this.listOfAllData?.Vehicles)
-    ? this.listOfAllData.Vehicles
+  const vehicles = Array.isArray(this.listOfAllData?.vehicles)
+    ? this.listOfAllData.vehicles
     : [];
 
   // Show all active data
@@ -139,12 +139,12 @@ filteredVehicles: any[] = [];
     (driver: any) => {
 
       return [
-        driver?.DriverName,
-        driver?.DriverLicenceNo,
-        driver?.StateLicenced,
-        driver?.DriverType,
-        driver?.DriverStage,
-        driver?.RenewalStatus
+        driver?.driverName,
+        driver?.driverLicenceNo,
+        driver?.stateLicenced,
+        driver?.driverType,
+        driver?.driverStage,
+        driver?.renewalStatus
       ].some(value =>
         String(value || '')
           .toLowerCase()
@@ -163,15 +163,15 @@ filteredVehicles: any[] = [];
     (vehicle: any) => {
 
       return [
-        vehicle?.VehicleType,
-        vehicle?.Year,
-        vehicle?.Make,
-        vehicle?.Model,
-        vehicle?.VIN,
-        vehicle?.VehicleVIN,
+        vehicle?.vehicleType,
+        vehicle?.year,
+        vehicle?.make,
+        vehicle?.model,
+        vehicle?.vin,
+        vehicle?.vehicleVIN,
         vehicle?.PlateNo,
         vehicle?.LicensePlate,
-        vehicle?.State
+        vehicle?.state
       ].some(value =>
         String(value || '')
           .toLowerCase()
@@ -231,18 +231,18 @@ exportToExcel(): void {
   // =====================================================
 
   const drivers =
-    Array.isArray(this.listOfAllData?.Drivers)
-      ? this.listOfAllData.Drivers
+    Array.isArray(this.listOfAllData?.drivers)
+      ? this.listOfAllData.drivers
       : [];
 
   const vehicles =
-    Array.isArray(this.listOfAllData?.Vehicles)
-      ? this.listOfAllData.Vehicles
+    Array.isArray(this.listOfAllData?.vehicles)
+      ? this.listOfAllData.vehicles
       : [];
 
   const remarks =
-    Array.isArray(this.listOfAllData?.Remarks)
-      ? this.listOfAllData.Remarks
+    Array.isArray(this.listOfAllData?.remarks)
+      ? this.listOfAllData.remarks
       : [];
 
 
@@ -376,38 +376,38 @@ exportToExcel(): void {
 
         // S.NO
         `${index + 1} - ${
-          driver.EndorsementID === 0
+          driver.endorsementID === 0
             ? 'By Policy'
             : 'By Endorsement'
         }`,
 
         // NAME
-        driver.DriverName || '-',
+        driver.driverName || '-',
 
         // LICENCE ISSUED
         formatDate(
-          driver.YearofLicenceIssued
+          driver.yearofLicenceIssued
         ),
 
         // DOB
         formatDate(
-          driver.DateofBirth
+          driver.dateofBirth
         ),
 
         // STATE
-        driver.StateLicenced || '-',
+        driver.stateLicenced || '-',
 
         // LICENCE NO
-        driver.DriverLicenceNo || '-',
+        driver.driverLicenceNo || '-',
 
         // ENTER DATE
         getAuditDate(
-          driver.EnteredBy
+          driver.enteredBy
         ),
 
         // UPDATED DATE
         getAuditDate(
-          driver.UpdatedBy
+          driver.updatedBy
         )
 
       ];
@@ -503,39 +503,39 @@ exportToExcel(): void {
 
         // S.NO
         `${index + 1} - ${
-          vehicle.EndorsementID === 0
+          vehicle.endorsementID === 0
             ? 'By Policy'
             : 'By Endorsement'
         }`,
 
         // TYPE
-        vehicle.VehicleType || '-',
+        vehicle.vehicleType || '-',
 
         // YEAR
-        vehicle.Year || '-',
+        vehicle.year || '-',
 
         // MAKE
-        vehicle.Make || '-',
+        vehicle.make || '-',
 
         // MODEL
-        vehicle.Model || '-',
+        vehicle.model || '-',
 
         // VIN
-        vehicle.VIN ||
-        vehicle.VehicleVIN ||
+        vehicle.vin ||
+        vehicle.vehicleVIN ||
         '-',
 
         // VALUE
-        Number(vehicle.Value || 0),
+        Number(vehicle.value || 0),
 
         // ENTERED DATE
         getAuditDate(
-          vehicle.EnteredBy
+          vehicle.enteredBy
         ),
 
         // UPDATED DATE
         getAuditDate(
-          vehicle.UpdatedBy
+          vehicle.updatedBy
         )
 
       ];
@@ -597,7 +597,7 @@ exportToExcel(): void {
         worksheet.getCell(
           `A${remarkRow}`
         ).value =
-          remark.Remarks || '-';
+          remark.remarks || '-';
 
         remarkRow++;
       }

@@ -103,31 +103,31 @@
             
                <tr  *ngFor ="let data of listOfAllVehilce|searchVehicle:searchCriteria;let i = index">
                 <td>{{i + 1}}</td>
-                 <td>{{data?.Year}}</td>
-                 <td>{{data?.Make}}</td>
-                 <td>{{data?.Model}}</td>
-                 <td>{{data?.VIN}}</td>
-                 <td>{{data?.OwnerShipType}}</td>
-                 <td>{{data?.VehicleType}}</td>
-                 <td>{{data?.BodyType}}</td>
-                 <td>{{data?.Value | currency:'USD':'symbol'}}</td>
-               <td>{{ data?.EnteredDateTime | date:'MM/dd/yyyy' }}</td>
+                 <td>{{data?.year}}</td>
+                 <td>{{data?.make}}</td>
+                 <td>{{data?.model}}</td>
+                 <td>{{data?.vin}}</td>
+                 <td>{{data?.ownerShipType}}</td>
+                 <td>{{data?.vehicleType}}</td>
+                 <td>{{data?.bodyType}}</td>
+                 <td>{{data?.value | currency:'USD':'symbol'}}</td>
+               <td>{{ data?.enteredDateTime | date:'MM/dd/yyyy' }}</td>
 <td>
-  <ng-container *ngIf="data?.EnteredBy || data?.UpdatedBy">
+  <ng-container *ngIf="data?.enteredBy || data?.updatedBy">
 
     <!-- ================= UPDATED INFORMATION ================= -->
-    <div *ngIf="data?.UpdatedBy">
+    <div *ngIf="data?.updatedBy">
 
-      <div *ngIf="data.UpdatedBy.split('\n')[1]?.trim()">
+      <div *ngIf="data.updatedBy.split('\n')[1]?.trim()">
         <strong>DateOfUpdated:</strong>
         <span class="date-highlight">
-          {{ data.UpdatedBy.split('\n')[1].trim() }}
+          {{ data.updatedBy.split('\n')[1].trim() }}
         </span>
       </div>
 
-      <div *ngIf="data.UpdatedBy.split('\n')[0]?.trim()">
+      <div *ngIf="data.updatedBy.split('\n')[0]?.trim()">
         <strong>Updated By:</strong>
-        {{ data.UpdatedBy.split('\n')[0].trim() }}
+        {{ data.updatedBy.split('\n')[0].trim() }}
       </div>
 
       <br>
@@ -136,18 +136,18 @@
 
 
     <!-- ================= ENTERED INFORMATION ================= -->
-    <div *ngIf="data?.EnteredBy">
+    <div *ngIf="data?.enteredBy">
 
-      <div *ngIf="data.EnteredBy.split('\n')[1]?.trim()">
+      <div *ngIf="data.enteredBy.split('\n')[1]?.trim()">
         <strong>DateOnEntered:</strong>
         <span class="date-highlight">
-          {{ data.EnteredBy.split('\n')[1].trim() }}
+          {{ data.enteredBy.split('\n')[1].trim() }}
         </span>
       </div>
 
-      <div *ngIf="data.EnteredBy.split('\n')[0]?.trim()">
+      <div *ngIf="data.enteredBy.split('\n')[0]?.trim()">
         <strong>Entered By:</strong>
-        {{ data.EnteredBy.split('\n')[0].trim() }}
+        {{ data.enteredBy.split('\n')[0].trim() }}
       </div>
 
     </div>

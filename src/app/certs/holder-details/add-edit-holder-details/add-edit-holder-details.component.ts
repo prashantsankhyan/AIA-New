@@ -61,88 +61,235 @@ export class AddEditHolderDetailsComponent {
 
 
 
-load(){
-  let data = this.data ;
-  this.HoldingID = data.HoldingID ;
+// load(){
+//   let data = this.data ;
+//   this.HoldingID = data.HoldingID ;
+//   this.AccountID = data.AccountID;
+//   this.EnteredBy = data.EnteredBy;
+//   this.HoldingDetails = data.HoldingDetails;
+//   this.EnteredDateTime = data.EnteredDateTime;
+ 
+
+  
+
+  
+
+//   if(this.HoldingID === undefined) {
+
+//   }
+//  else {
+//   this.showSpiner = false
+  
+//     this.addEditHolderForm.controls['HoldingID'].setValue(this.HoldingID)
+//     this.addEditHolderForm.controls['AccountID'].setValue(this.AccountID)
+//     this.addEditHolderForm.controls['HoldingDetails'].setValue(this.HoldingDetails)
+//     this.addEditHolderForm.controls['EnteredDateTime'].setValue(this.EnteredDateTime)
+//     this.addEditHolderForm.controls['EnteredBy'].setValue(this.EnteredBy)
+    
+ 
+//  }
+ 
+// }
+
+load() {
+  let data = this.data;
+
+  this.HoldingID = data.HoldingID;
   this.AccountID = data.AccountID;
   this.EnteredBy = data.EnteredBy;
   this.HoldingDetails = data.HoldingDetails;
   this.EnteredDateTime = data.EnteredDateTime;
- 
 
-  
+  if (this.HoldingID !== undefined) {
+    this.showSpiner = false;
 
-  
-
-  if(this.HoldingID === undefined) {
-
+    this.addEditHolderForm.controls['holdingID'].setValue(this.HoldingID);
+    this.addEditHolderForm.controls['accountID'].setValue(this.AccountID);
+    this.addEditHolderForm.controls['holdingDetails'].setValue(this.HoldingDetails);
+    this.addEditHolderForm.controls['enteredDateTime'].setValue(
+      this.formatDateTimeForInput(this.EnteredDateTime)
+    );
+    this.addEditHolderForm.controls['enteredBy'].setValue(this.EnteredBy);
   }
- else {
-  this.showSpiner = false
-  
-    this.addEditHolderForm.controls['HoldingID'].setValue(this.HoldingID)
-    this.addEditHolderForm.controls['AccountID'].setValue(this.AccountID)
-    this.addEditHolderForm.controls['HoldingDetails'].setValue(this.HoldingDetails)
-    this.addEditHolderForm.controls['EnteredDateTime'].setValue(this.EnteredDateTime)
-    this.addEditHolderForm.controls['EnteredBy'].setValue(this.EnteredBy)
-    
- 
- }
- 
 }
+formatDateTimeForInput(value: any): string {
+  if (!value) {
+    return '';
+  }
 
+  const date = new Date(value);
+
+  return date.getFullYear() + '-' +
+    String(date.getMonth() + 1).padStart(2, '0') + '-' +
+    String(date.getDate()).padStart(2, '0') + 'T' +
+    String(date.getHours()).padStart(2, '0') + ':' +
+    String(date.getMinutes()).padStart(2, '0') + ':' +
+    String(date.getSeconds()).padStart(2, '0');
+}
+getUSACurrentDateTime(): string {
+  const now = new Date();
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  }).formatToParts(now);
+
+  const get = (type: string) =>
+    parts.find(p => p.type === type)?.value || '';
+
+  return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}:${get('second')}`;
+}
 makeForm(){
-  const currentDate = formatDate(new Date(), 'MM/dd/yyyy', 'en-US'); // format the current date
+const currentDateTime = this.getUSACurrentDateTime();
+
   this.addEditHolderForm = this.fb.group({
-    HoldingID:['0'],
-    AccountID:[this.AccountID ,[Validators.required,]],
-    HoldingDetails:['',[Validators.required,]],
-    EnteredDateTime:[currentDate], 
-    EnteredBy:[this.LoginUserName],  
+    holdingID:['0'],
+    accountID:[this.AccountID ,[Validators.required,]],
+    holdingDetails:['',[Validators.required,]],
+    enteredDateTime:[currentDateTime], 
+    enteredBy:[this.LoginUserName],  
   });
 }
 
+// onSubmit() {
+//   this.submit = true;
+//   this.showButton = false;
+//   this.messageSuccess = false;
+
+//   if (!this.addEditHolderForm.valid) {
+//     this.showButton = true;
+//     this.messageSuccess = true;
+//     return;
+//   }
+
+//   const obj: any = { ...this.addEditHolderForm.value };
+
+//   if (this.HoldingID) {
+//     obj.HoldingID = this.HoldingID;
+//   }
+
+//   console.log('Request:', obj);
+
+//   this.http.addEditData(ApiUrl.addEditHolder, obj).subscribe({
+//     next: (res: any) => {
+
+//       console.log('API Response:', res);
+
+//       // If API response is directly:
+//       // { response: 1, errorMessage: "New Record Added Successfully" }
+
+//       const responseData = res?.Data ?? res;
+
+//       this.dataResponse = responseData?.response;
+//       this.alertMessage = responseData?.errorMessage || '';
+//       this.errorMessage = responseData?.errorMessage || '';
+
+//       if (this.dataResponse == 1) {
+//         this.showSuccess();
+//       } else {
+//         this.error();
+//       }
+
+//       this.onNoClick1();
+//     },
+
+//     error: (err: any) => {
+//       console.error('API Error:', err);
+
+//       this.showButton = true;
+//       this.messageSuccess = true;
+
+//       this.errorMessage =
+//         err?.error?.errorMessage ||
+//         err?.error?.message ||
+//         'Something went wrong';
+
+//       this.toastr.error(this.errorMessage, '', {
+//         timeOut: 3000
+//       });
+//     }
+//   });
+// }
+isSaving = false;
 onSubmit() {
- 
-  this.submit = true ; 
-  this.showButton = false;
- this.messageSuccess = false
-  if(!this.addEditHolderForm.valid){
-    this.showButton = true;
-    this.messageSuccess = true
-    return
+  // Prevent multiple API requests
+  if (this.isSaving) {
+    return;
   }
 
- let obj = JSON.parse(JSON.stringify(this.addEditHolderForm.value))
+  this.submit = true;
 
- if(this.HoldingID){
-  obj['HoldingID'] = this.HoldingID
-}
+  if (this.addEditHolderForm.invalid) {
+    this.addEditHolderForm.markAllAsTouched();
+    return;
+  }
 
-  this.http.addEditData(ApiUrl.addEditHolder,obj).pipe().subscribe(
-    data => {
-      let response  = JSON.stringify(data)
-      var obj = JSON.parse(response);
-      this.dataResponse =obj.Data.Response;
-     
-      if(this.dataResponse == '0'){
-        this.errorMessage = obj.Data.ErrorMessage
-        this.error()
-      
+  this.isSaving = true;
+  this.showButton = false;
+  this.messageSuccess = false;
+
+  const requestData: any = {
+    ...this.addEditHolderForm.getRawValue()
+  };
+
+  if (this.HoldingID) {
+    requestData.holdingID = this.HoldingID;
+  }
+
+  console.log('Request:', requestData);
+
+  this.http.addEditData(ApiUrl.addEditHolder, requestData).subscribe({
+    next: (res: any) => {
+      console.log('API Response:', res);
+
+      const result = res?.Data ?? res;
+
+      if (result?.response == 1) {
+        this.toastr.success(
+          result.errorMessage || 'Record saved successfully',
+          '',
+          { timeOut: 3000 }
+        );
+
+        // Close dialog and inform parent component to refresh
+        this.dialogRef.close(true);
+      } else {
+        this.isSaving = false;
+        this.showButton = true;
+        this.messageSuccess = true;
+
+        this.toastr.error(
+          result?.errorMessage || 'Unable to save record',
+          '',
+          { timeOut: 3000 }
+        );
       }
-      else{
-        this.alertMessage = obj.Data.ErrorMessage
-        this.showSuccess()
-      }
-   
-      this.onNoClick1()
-      console.log(obj)
-      
+    },
+
+    error: (err: any) => {
+      console.error('API Error:', err);
+
+      this.isSaving = false;
+      this.showButton = true;
+      this.messageSuccess = true;
+
+      const message =
+        err?.error?.errorMessage ||
+        err?.error?.message ||
+        'Something went wrong while saving record';
+
+      this.toastr.error(message, '', {
+        timeOut: 3000
+      });
     }
-  
-  )
+  });
 }
-
 
 rowClicked:any
 changeTableRowColor(idx: any) { 
@@ -151,11 +298,16 @@ changeTableRowColor(idx: any) {
 }
 
 showSuccess() {
-  this.toastr.success(this.alertMessage, '' ,{
-    timeOut: 3000,
-  });
-  this.changeLocation()
-} 
+  this.toastr.success(
+    this.alertMessage || 'Record saved successfully',
+    '',
+    {
+      timeOut: 3000
+    }
+  );
+
+  this.changeLocation();
+}
 
 error() {
   this.toastr.error(this.errorMessage, '' ,{

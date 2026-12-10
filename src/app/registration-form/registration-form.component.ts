@@ -65,16 +65,11 @@ export class RegistrationFormComponent {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfAllLoginDetail = obj.LoginDetail ;
+        this.listOfAllLoginDetail = obj.loginDetail ;
       }
     )   
   }
-addEditRegistrationDetail(data: any) {
-
-  this.LoginID = data.LoginID;
-
-  // Show password for selected user
-  this.selectedLoginID = data.LoginID;
+addEditRegistrationDetail(row: any) {
 
   const dialogRef = this.dialog.open(
     AddEditRegistrationFormComponent,
@@ -82,17 +77,17 @@ addEditRegistrationDetail(data: any) {
       width: '500px',
       height: '400px',
       data: {
-        LoginID: this.LoginID,
-        Team: data.Team,
-        UserName: data.UserName,
-        Password: data.Password,
-        EmailID: data.EmailID
-      },
+        loginID: row.loginID,
+        team: row.team,
+        teamType: row.teamType,
+        userName: row.userName,
+        password: row.password,
+        emailID: row.emailID
+      }
     }
   );
 
   dialogRef.afterClosed().subscribe(() => {
-    // Hide password after dialog closes
     this.selectedLoginID = null;
   });
 }
@@ -100,12 +95,12 @@ addEditRegistrationDetail(data: any) {
 
 togglePassword(data: any): void {
 
-  if (this.selectedLoginID === data.LoginID) {
+  if (this.selectedLoginID === data.loginID) {
     // Hide password
     this.selectedLoginID = null;
   } else {
     // Show password
-    this.selectedLoginID = data.LoginID;
+    this.selectedLoginID = data.loginID;
   }
 
 }

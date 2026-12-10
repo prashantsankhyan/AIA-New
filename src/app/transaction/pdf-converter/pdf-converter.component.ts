@@ -50,13 +50,13 @@ export class PdfConverterComponent {
     this.http.getAllDataByTwoId(ApiUrl.getDatForInvoice,this.AccountId,this.InvoiceID).subscribe(data=>{
       let response = JSON.stringify(data)
       let obj  = JSON.parse(response)
-      this.listForPdf = obj.Detail ;
+      this.listForPdf = obj.detail ;
        this.allNotes = [];
 
-      obj.Detail.forEach((outer: any) => {
-        outer.Detail.forEach((inner: any) => {
-          if (inner.Notes) {
-            this.allNotes.push(inner.Notes);
+      obj.detail.forEach((outer: any) => {
+        outer.detail.forEach((inner: any) => {
+          if (inner.notes) {
+            this.allNotes.push(inner.notes);
           }
         });
       });
@@ -68,14 +68,14 @@ export class PdfConverterComponent {
   }
 getCalculatedValues(data1: any) {
 
-  const amount = Number(data1?.Amount || 0);
-  const policyFee = Number(data1?.PolicyFee || 0);
-  const companyFinanced = Number(data1?.CompanyFinanced || 0);
+  const amount = Number(data1?.amount || 0);
+  const policyFee = Number(data1?.policyFee || 0);
+  const companyFinanced = Number(data1?.companyFinanced || 0);
 
-  const AgencyFees = Number(data1?.AgencyFees || 0);
+  const AgencyFees = Number(data1?.agencyFees || 0);
 
-  const surpluxPercent = Number(data1?.SurpluxTax || 0);
-  const stamingPercent = Number(data1?.StamingFee || 0);
+  const surpluxPercent = Number(data1?.surpluxTax || 0);
+  const stamingPercent = Number(data1?.stamingFee || 0);
 
 
 
@@ -96,7 +96,7 @@ getCalculatedValues(data1: any) {
     this.http.getAllDataByTwoId(ApiUrl.submitChangeRequestForDriverAndVehicle, this.AccountId, this.Service)
       .subscribe(data => {
         const obj = JSON.parse(JSON.stringify(data));
-        this.ListOfAllVehicle = obj.Vehicles || [];
+        this.ListOfAllVehicle = obj.vehicles || [];
       });
   } else {
     // Optionally clear or set empty list if Service is invalid

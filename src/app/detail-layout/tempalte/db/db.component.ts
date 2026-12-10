@@ -77,15 +77,15 @@ export class DBComponent {
         this.showSpiner = false;
 
         // ✅ Handle nested response safely
-        this.listOfData = res?.AccountName ? res : (res?.Data || {});
+        this.listOfData = res?.accountName ? res : (res?.Data || {});
 
-        this.primacryName = this.listOfData?.AccountPrimaryDetail || {};
-        this.ClientSummary = this.listOfData?.ClientSummary || {};
+        this.primacryName = this.listOfData?.accountPrimaryDetail || {};
+        this.ClientSummary = this.listOfData?.clientSummary || {};
 
-        this.vehicleDetails = this.listOfData?.Vehicles || [];
-        this.driverDetails = this.listOfData?.Drivers || [];
+        this.vehicleDetails = this.listOfData?.vehicles || [];
+        this.driverDetails = this.listOfData?.drivers || [];
 
-        this.setBusinessType(this.listOfData?.AccountName);
+        this.setBusinessType(this.listOfData?.accountName);
 
         this.getCommodity();
       },
@@ -106,7 +106,7 @@ export class DBComponent {
       this.MarkedPolicyId,
       this.ChildPolicyID
     ).subscribe((res: any) => {
-      this.listOfCommodity = res?.Commodity || [];
+      this.listOfCommodity = res?.commodity || [];
     });
   }
 
@@ -131,7 +131,7 @@ export class DBComponent {
   // =========================
 async getDataAndFillPdf() {
 
-  if (!this.listOfData?.AccountName) {
+  if (!this.listOfData?.accountName) {
     this.toastr.warning('Data not loaded yet!');
     return;
   }
@@ -142,31 +142,31 @@ async getDataAndFillPdf() {
     const form = pdfDoc.getForm();
 
     // ✅ FIX: Extract first item from arrays
-    const primary = this.listOfData?.AccountPrimaryDetail?.[0] || {};
-    const summary = this.listOfData?.ClientSummary?.[0] || {};
+    const primary = this.listOfData?.accountPrimaryDetail?.[0] || {};
+    const summary = this.listOfData?.clientSummary?.[0] || {};
 
     // =========================
     // 🧾 GENERAL INFO
     // =========================
-    form.getTextField('Text364')?.setText(this.clean(this.listOfData?.AccountName));
-     form.getTextField('Text365')?.setText(this.clean(this.listOfData?.BDA));
+    form.getTextField('Text364')?.setText(this.clean(this.listOfData?.accountName));
+     form.getTextField('Text365')?.setText(this.clean(this.listOfData?.bda));
      
-    form.getTextField('Text358')?.setText(this.clean(this.listOfData?.EmailID));
+    form.getTextField('Text358')?.setText(this.clean(this.listOfData?.emailID));
 
     // ✅ FIXED ADDRESS
-    form.getTextField('Text376')?.setText(this.clean(this.listOfData?.Description));
-    form.getTextField('Text378')?.setText(this.clean(this.listOfData?.City));
-    form.getTextField('Text379')?.setText(this.clean(this.listOfData?.State));
-    form.getTextField('Text380')?.setText(this.clean(this.listOfData?.ZIP));
+    form.getTextField('Text376')?.setText(this.clean(this.listOfData?.description));
+    form.getTextField('Text378')?.setText(this.clean(this.listOfData?.city));
+    form.getTextField('Text379')?.setText(this.clean(this.listOfData?.state));
+    form.getTextField('Text380')?.setText(this.clean(this.listOfData?.zip));
 
     // ✅ FIXED NAME + PHONE
-    form.getTextField('Text386')?.setText(this.clean(primary?.Name));
-    form.getTextField('Text388')?.setText(this.clean(this.listOfData?.PhoneNumber));
+    form.getTextField('Text386')?.setText(this.clean(primary?.name));
+    form.getTextField('Text388')?.setText(this.clean(this.listOfData?.phoneNumber));
 
     // =========================
     // 💰 COVERAGE
     // =========================
-    form.getTextField('Text390')?.setText(this.clean(summary?.LiabilityLimit));
+    form.getTextField('Text390')?.setText(this.clean(summary?.liabilityLimit));
 
     // =========================
     // 🚛 VEHICLES (SAFE)
@@ -174,11 +174,11 @@ async getDataAndFillPdf() {
     (this.vehicleDetails || []).slice(0, 5).forEach((v: any, i: number) => {
       const base = 459 + (i * 7);
 
-      form.getTextField(`Text${base}`)?.setText(this.clean(v?.Year));
-      form.getTextField(`Text${base + 1}`)?.setText(this.clean(v?.Make));
-      form.getTextField(`Text${base + 2}`)?.setText(this.clean(v?.BodyType));
-      form.getTextField(`Text${base + 3}`)?.setText(this.clean(v?.VIN));
-      form.getTextField(`Text${base + 5}`)?.setText(this.clean(v?.Value));
+      form.getTextField(`Text${base}`)?.setText(this.clean(v?.year));
+      form.getTextField(`Text${base + 1}`)?.setText(this.clean(v?.make));
+      form.getTextField(`Text${base + 2}`)?.setText(this.clean(v?.bodyType));
+      form.getTextField(`Text${base + 3}`)?.setText(this.clean(v?.vin));
+      form.getTextField(`Text${base + 5}`)?.setText(this.clean(v?.value));
     });
 
     // =========================

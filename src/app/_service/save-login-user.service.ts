@@ -31,9 +31,9 @@ export class SaveLoginUserService {
           return throwError(() => error);
         })
       ).subscribe(data => {
-        if (data?.Data?.Response === 1) {
+        if (data?.response === 1) {
           
-          this.toastr.success(data?.Data?.ErrorMessage, '', { timeOut: 3000 });
+          this.toastr.success(data?.errorMessage, '', { timeOut: 3000 });
           this.router.navigate(['/dashboard'])
         } else {
         

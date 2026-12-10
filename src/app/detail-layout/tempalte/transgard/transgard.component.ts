@@ -153,13 +153,13 @@ export class TransgardComponent {
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
         this.listOfData = obj;
-        this.vehicleDetails = obj.Vehicles;
+        this.vehicleDetails = obj.vehicles;
         // this.driverDetails = obj.Drivers;
         this.driverDetails = obj.Drivers.map((driver: any) => ({
           ...driver,
-          Experience: this.getDriverExperience(driver.YearofLicenceIssued) // Calculate experience dynamically
+          Experience: this.getDriverExperience(driver.yearofLicenceIssued) // Calculate experience dynamically
         }));
-        this.ClientSummary =obj.ClientSummary
+        this.ClientSummary =obj.clientSummary
   
         console.log("Vehicle Details:", this.vehicleDetails);
         console.log("Driver Details:", this.driverDetails);

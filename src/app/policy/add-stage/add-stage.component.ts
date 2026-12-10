@@ -53,45 +53,110 @@ export class AddStageComponent {
     });
   }
 
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.updateForm.valid){
-      this.messageSuccess = true
-      
-      return
-    }
-   
 
-   let obj = JSON.parse(JSON.stringify(this.updateForm.value))
+onSubmit(): void {
 
-   if(this.ChildPolicyID){
-    obj['ChildPolicyID'] = this.ChildPolicyID
+  this.submit = true;
+  this.messageSuccess = false;
+
+  // Validation
+  if (this.updateForm.invalid) {
+
+    this.messageSuccess = true;
+    this.updateForm.markAllAsTouched();
+
+    return;
   }
 
-    this.http.addEditData(ApiUrl.updateStage,obj).subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-       
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-          this.error()
-        
-        }
-        else{
-          this.alertMessage = obj.Data.ErrorMessage
-          this.showSuccess()
-        }
-     
-        this.closeModel()
-        console.log(obj)
-        
+  // Request Object
+  const obj: any = {
+    ...this.updateForm.getRawValue(),
+
+    ChildPolicyID: this.ChildPolicyID
+  };
+
+  console.log('UPDATE STAGE REQUEST:', obj);
+
+  // API Call
+  this.http.addEditData(
+    ApiUrl.updateStage,
+    obj
+  ).subscribe({
+
+    next: (data: any) => {
+
+      console.log('UPDATE STAGE RESPONSE:', data);
+
+      let result: any;
+
+      try {
+
+        result = typeof data === 'string'
+          ? JSON.parse(data)
+          : data;
+
+      } catch (error) {
+
+        console.error('Response Parse Error:', error);
+
+        this.toastr.error(
+          'Invalid response received from server.'
+        );
+
+        return;
       }
-    
-    )
-  }
+
+      // API Response
+      this.dataResponse = Number(result?.response);
+
+      // Error
+      if (this.dataResponse === 0) {
+
+        this.errorMessage =
+          result?.errorMessage ||
+          'Unable to update stage.';
+
+        this.toastr.error(
+          this.errorMessage,
+          '',
+          { timeOut: 3000 }
+        );
+
+        return;
+      }
+
+      // Success
+      this.alertMessage =
+        result?.errorMessage ||
+        'Stage updated successfully.';
+
+      this.toastr.success(
+        this.alertMessage,
+        '',
+        { timeOut: 3000 }
+      );
+
+      // Close Dialog and Refresh
+      this.closeModel();
+
+    },
+
+    error: (error) => {
+
+      console.error('Update Stage API Error:', error);
+
+      this.toastr.error(
+        'Something went wrong while updating stage.',
+        '',
+        { timeOut: 3000 }
+      );
+
+    }
+
+  });
+
+}
+
   
 
 

@@ -33,11 +33,11 @@
  
 
     <p style="margin:0;">
-      Account Name :- <span style="font-weight:500;">{{data.AccountName}}</span><br/>
-       Phone :- <span style="font-weight:500;">{{data.PhoneNumber}}</span><br/>
-      Address :- <span style="font-weight:500;">{{data.Description}}</span><br/>
-      City :- <span style="font-weight:500;">{{data.City}}</span><br/>
-      State :- <span style="font-weight:500;">{{data.State}}</span>
+      Account Name :- <span style="font-weight:500;">{{data.accountName}}</span><br/>
+       Phone :- <span style="font-weight:500;">{{data.phoneNumber}}</span><br/>
+      Address :- <span style="font-weight:500;">{{data.description}}</span><br/>
+      City :- <span style="font-weight:500;">{{data.city}}</span><br/>
+      State :- <span style="font-weight:500;">{{data.state}}</span>
     </p>
 
   </div>
@@ -50,7 +50,7 @@
 
  <div class="col-sm-4">
   
-   <h3>Invoice#: <span style="font-weight: 600"> {{InvoiceID}}{{data.AccountName | slice:0:3 }}</span></h3>
+   <h3>Invoice#: <span style="font-weight: 600"> {{InvoiceID}}{{data.accountName | slice:0:3 }}</span></h3>
  
    
    
@@ -64,7 +64,7 @@
        </thead>
        <tbody>
          <tr>
-           <td> {{data.LookUpCode}}</td>
+           <td> {{data.lookUpCode}}</td>
            <td> {{currentDate |date :'MM/dd/yyyy'}} </td>
          
          </tr>
@@ -82,7 +82,7 @@
            </thead>
            <tbody>
              <tr>
-               <td>{{data.ARDue |date:'MM/dd/yyyy'}} </td>
+               <td>{{data.arDue |date:'MM/dd/yyyy'}} </td>
               
              
              </tr>
@@ -100,8 +100,8 @@
                </thead>
                <tbody>
                  <tr>
-                   <td>{{data.ReceiveAmount | currency}}</td>
-                   <td>{{data.TotalOpeningBalance | currency }}</td>
+                   <td>{{data.receiveAmount | currency}}</td>
+                   <td>{{data.totalOpeningBalance | currency }}</td>
                   
                  
                  </tr>
@@ -142,13 +142,13 @@
   </thead>
   <tbody>
     <tr *ngFor="let vehicle of ListOfAllVehicle">
-      <td>{{ vehicle.VehicleID }}</td>
-      <td>{{ vehicle.Year}}</td>
+      <td>{{ vehicle.vehicleID }}</td>
+      <td>{{ vehicle.year}}</td>
       
-      <td>{{ vehicle.Make }}</td>
-      <td>{{ vehicle.Model }}</td>
-      <td>{{ vehicle.VIN }}</td>
-      <td>{{ vehicle.Value | currency }}</td>
+      <td>{{ vehicle.make }}</td>
+      <td>{{ vehicle.model }}</td>
+      <td>{{ vehicle.vin }}</td>
+      <td>{{ vehicle.value | currency }}</td>
       <!-- <td>{{ vehicle.Status }}</td> -->
       <!-- Add other columns as needed -->
     </tr>
@@ -195,7 +195,7 @@
        </tr>
      </thead>
      <tbody>
-      <ng-container *ngFor ="let data1 of data.Detail; let i=index;">
+      <ng-container *ngFor ="let data1 of data.detail; let i=index;">
         <tr >
           <td>{{i+1}}</td>
          
@@ -203,12 +203,12 @@
            <!-- <td>{{data1.LineShortName}}</td> -->
            
          
-           <td >{{data1.Effective | date:'MM/dd/YYYY' }} - {{data1.Expiration | date:'MM/dd/YYYY'}} </td>
+           <td >{{data1.effective | date:'MM/dd/YYYY' }} - {{data1.expiration | date:'MM/dd/YYYY'}} </td>
           
-             <td>{{data1.TransCode }}</td>
-             <td>{{data1.EffectiveDate | date:'MM/dd/YYYY' }}</td>
+             <td>{{data1.transCode }}</td>
+             <td>{{data1.effectiveDate | date:'MM/dd/YYYY' }}</td>
              
-             <td> {{ data1.LineName === 'Auto Liability' ? 'AL' : data1.LineName }}-{{data1.ChildPolicyName}}</td>
+             <td> {{ data1.lineName === 'Auto Liability' ? 'AL' : data1.lineName }}-{{data1.childPolicyName}}</td>
            <!-- <td *ngIf="data1.Endorsement_Date !==null">{{data1.Endorsement_Date |date:'MM/dd/yyyy'}}</td> -->
            <td>
             Premium
@@ -226,15 +226,15 @@
 
   <!-- Amount -->
   <span style="color: red;">
-    {{ data1.Amount | currency:'USD' }}
+    {{ data1.amount | currency:'USD' }}
   </span><br/>
 
   <!-- Policy Fee -->
   <span style="color: red; margin-top:20px;">
-    {{ data1.PolicyFee | currency:'USD' }}
+    {{ data1.policyFee | currency:'USD' }}
   </span><br/>
   <span style="color: red; margin-top:20px;">
-    {{ data1.AgencyFees | currency:'USD' }}
+    {{ data1.agencyFees | currency:'USD' }}
   </span><br/>
 
   <!-- Surplus Tax (Calculated Amount, NOT percent) -->
@@ -272,11 +272,11 @@
         
        
         
-        <td >{{transaction.Notes}}-<span >{{transaction.CurDate | date:'MM/dd/YYYY'}}</span></td>
+        <td >{{transaction.notes}}-<span >{{transaction.curDate | date:'MM/dd/YYYY'}}</span></td>
         
       <td scope="row">
   <div class="top-line">
-    {{transaction.RecieveAmount | currency}}
+    {{transaction.recieveAmount | currency}}
   </div>
 </td>
       
@@ -309,7 +309,7 @@
         <td  scope="row"></td>
         
         <td >Remaining Balance</td>
-        <td style="font-weight: 600;color: red;">{{data.TotalOpeningBalance | currency }}</td>
+        <td style="font-weight: 600;color: red;">{{data.totalOpeningBalance | currency }}</td>
         </tr>
      </tbody>
     

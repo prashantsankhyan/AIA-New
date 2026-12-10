@@ -22,40 +22,51 @@
 
 <div *ngIf ="showSaleTeam" class=""  >
 
-  <div class="container mt-1 mb-3">
-    <div class="row">
-      <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.name"  (ngModelChange)="onNameChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Name</button>
-		
-	</div>
+   <div class="claim-search-panel">
+    <div class="search-item">
+      <label>Search By Name</label>
+      <div class="search-input">
+        <i class="fa fa-user"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.name"
+          (ngModelChange)="onNameChange($event)"
+          placeholder="Enter account name">
       </div>
-       <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.lookUpCode"
-         (ngModelChange)="onLookUpCodeChange($event)"/>
-		<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Code</button>
-		
-	</div>
-      </div>
-       <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"   [(ngModel)]="searchCriteria.city"
-  (ngModelChange)="onCityChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Type</button>
-		
-	</div>
-      </div>
-
     </div>
 
-	
-	
-</div>
+    <div class="search-item">
+      <label>Search By DOT</label>
+      <div class="search-input">
+        <i class="fa fa-search"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.lookUpCode"
+          (ngModelChange)="onLookUpCodeChange($event)"
+          placeholder="Enter DOT / Lookup Code">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Policy</label>
+      <div class="search-input">
+        <i class="fa fa-file-text"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.childPolicyName"
+          (ngModelChange)="onChildPolicyChange($event)"
+          placeholder="Enter policy name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Email</label>
+      <div class="search-input">
+        <i class="fa fa-folder-open"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.Email"
+          (ngModelChange)="onEmailChange($event)"
+          placeholder="Enter Email number">
+      </div>
+    </div>
+  </div>
     <!-- <div class="row p-2 ">
       <div class="col-sm-2 ">
         <div class="search__container">
@@ -118,9 +129,9 @@
 
       </div>
       <div *ngIf ="!showSpiner">
-        <div class="scrollable-table-body mt-2"  >
-        
-          <table  class="table table-bordered table-hover dt-responsive">
+       <div class="claim-table-card">
+      <div class="table-responsive claim-table-wrapper">
+      <table   class="table claim-table">
          
             <thead>
               <tr>
@@ -128,7 +139,7 @@
                 <th>Code</th>
                 <th>Number</th>
                 <th>Email</th>
-                <th>Zip</th>
+                
                 <th>Address</th>
                 <th>Date</th>
                 <th>Entered By</th>
@@ -139,14 +150,14 @@
             <tbody>
             
                <tr  *ngFor ="let data of listOfAllAcount | searchFilter: searchCriteria" (dblclick)="getNoteByAccountId(data)">
-                <td (click)="getNoteByAccountId(data)">{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-                 <td>{{data.LookUpCode}}</td>
-                 <td>{{data.PhoneNumber }}</td>
-                 <td>{{data.EmailID | lowercase}}</td>
-                 <td>{{data.ZIP}}</td>
-                 <td>{{data.City}}-{{data.State}}-{{data.Country}}</td>
-                 <td [ngClass]="getEffectiveDateFlagClass(data.EffectiveDateFlag)" style="text-align: center;">{{data.EffectiveDate}}</td>
-                 <td>{{data.EnteredBy}}</td>
+                <td (click)="getNoteByAccountId(data)">{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+                 <td>{{data.lookUpCode}}</td>
+                 <td>{{data.phoneNumber }}</td>
+                 <td>{{data.emailID | lowercase}}</td>
+                 
+                 <td>{{data.city}}-{{data.state}}-{{data.zip}}</td>
+                 <td [ngClass]="getEffectiveDateFlagClass(data.effectiveDateFlag)" style="text-align: center;">{{data.effectiveDate}}</td>
+                 <td>{{data.enteredBy}}</td>
                  
                  <!-- <td >
                   <mat-icon style="color: red; font-size: small;" *ngIf="data.AccountType === 'Prospective'" (click) ="deleteProspectiveAccount(data)">error</mat-icon>
@@ -169,6 +180,7 @@
       </div>
     
      
+</div>
 </div>
 
 <div *ngIf ="showLossRun" class="">
@@ -290,39 +302,50 @@ aria-label="Search By Account Type"
  <!-- submissionTeam1 -->
 
  <div *ngIf ="showSubmissionTeam">
-  <div class="row p-2 mt-2">
-    
-    <div class="col-sm-4 ">
-     <div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.name"   (ngModelChange)="onNameChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Name</button>
-		
-	</div>
-    
-   </div>
-   <div class="col-sm-4">
-   <div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.lookUpCode"
-       (ngModelChange)="onLookUpCodeChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Code</button>
-		
-	</div>
-  </div>
-   
-   <div class="col-sm-4">
-    <div class="container__item">
-	
-			<input type="text" class="form__field"   [(ngModel)]="searchCriteria.city"
-      (ngModelChange)="onCityChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By City</button>
-		
-	</div>
-   
-  </div>
-  
+  <div class="claim-search-panel">
+    <div class="search-item">
+      <label>Search By Name</label>
+      <div class="search-input">
+        <i class="fa fa-user"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.name"
+          (ngModelChange)="onNameChange($event)"
+          placeholder="Enter account name">
+      </div>
+    </div>
 
+    <div class="search-item">
+      <label>Search By DOT</label>
+      <div class="search-input">
+        <i class="fa fa-search"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.lookUpCode"
+          (ngModelChange)="onLookUpCodeChange($event)"
+          placeholder="Enter DOT / Lookup Code">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Policy</label>
+      <div class="search-input">
+        <i class="fa fa-file-text"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.childPolicyName"
+          (ngModelChange)="onChildPolicyChange($event)"
+          placeholder="Enter policy name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Email</label>
+      <div class="search-input">
+        <i class="fa fa-folder-open"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.Email"
+          (ngModelChange)="onEmailChange($event)"
+          placeholder="Enter Email number">
+      </div>
+    </div>
   </div>
  
   <div *ngIf ="showSpiner">
@@ -332,10 +355,9 @@ aria-label="Search By Account Type"
 
   <div *ngIf ="!showSpiner">
 
-  
-    <div class="scrollable-table-body mt-2"  >
-      
-      <table  class="table table-bordered table-hover dt-responsive">
+      <div class="claim-table-card">
+      <div class="table-responsive claim-table-wrapper">
+      <table   class="table claim-table">
      
         <thead>
           <tr>
@@ -343,7 +365,7 @@ aria-label="Search By Account Type"
             <th> Code</th>
             <th>Number</th>
             <th>Email</th>
-            <th>Zip</th>
+           
             <th>Address</th>
             <th>Details </th>
             <th>Entered</th>
@@ -354,14 +376,14 @@ aria-label="Search By Account Type"
         <tbody>
         
            <tr  *ngFor ="let data of listOfAllAcountForSubmission | searchFilter: searchCriteria" (dblclick)="openMarketd(data)">
-            <td (click)="openMarketd(data)" >{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-             <td>{{data.LookUpCode}}</td>
-             <td>{{data.PhoneNumber}}</td>
-             <td>{{data.EmailID | lowercase}}</td>
-             <td>{{data.ZIP}}</td>
-             <td>{{data.City}}-{{data.State}}-{{data.Country}}</td>
-             <td>{{data.PolicyType}}-{{data.No_of_Driver}}-{{data.No_of_Unit}}</td>
-             <td>{{data.EnteredBy}}</td>
+            <td (click)="openMarketd(data)" >{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+             <td>{{data.lookUpCode}}</td>
+             <td>{{data.phoneNumber}}</td>
+             <td>{{data.emailID | lowercase}}</td>
+             
+             <td>{{data.city}}-{{data.state}}-{{data.zip}}</td>
+             <td>{{data.policyType}}-{{data.no_of_Driver}}-{{data.no_of_Unit}}</td>
+             <td>{{data.enteredBy}}</td>
            
              
  
@@ -373,7 +395,7 @@ aria-label="Search By Account Type"
         </tbody>
        
       </table>
-   
+   </div>
   </div>
   </div>
   
@@ -461,12 +483,12 @@ aria-label="Search By Account Type"
         <tbody>
         
            <tr  *ngFor ="let data of listOfClinetForBunding | searchFilter: searchCriteria" >
-            <td (click)="goToPolicyBySubmissio(data)" class="hover-cell">{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-             <td>{{data.LookUpCode}}</td>
-             <td>{{data.PhoneNumber}}</td>
-             <td>{{data.EmailID}}</td>
+            <td (click)="goToPolicyBySubmissio(data)" class="hover-cell">{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+             <td>{{data.lookUpCode}}</td>
+             <td>{{data.phoneNumber}}</td>
+             <td>{{data.emailID}}</td>
             
-             <td>{{data.Description}} {{data.City}} {{data.State}} {{data.ZIP}}</td>
+             <td>{{data.description}} {{data.city}} {{data.state}} {{data.zip}}</td>
            
              
  
@@ -586,7 +608,7 @@ aria-label="Search By Account Type"
   </div>
   
 </div>
-<div *ngIf ="showTransactionTeam">
+<!-- <div *ngIf ="showTransactionTeam">
  
   <div class="row p-2">
     <div class="col-sm-3 ">
@@ -647,12 +669,12 @@ aria-label="Search By Account Type"
         <tbody>
         
            <tr  *ngFor ="let data of listOfAllAcountForTransaction |  searchFilter: searchCriteria" >
-            <td (click)="addTranshaction(data)">{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-             <td>{{data.LookUpCode}}</td>
-             <td>{{data.PhoneNumber}}</td>
-             <td>{{data.EmailID}}</td>
-             <td>{{data.Description}} {{data.City}} {{data.State}} {{data.ZIP}}</td>
-             <td style="font-size: medium;">{{data.TotalBalance |  currency:'USD'}}</td>
+            <td (click)="addTranshaction(data)">{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+             <td>{{data.lookUpCode}}</td>
+             <td>{{data.phoneNumber}}</td>
+             <td>{{data.emailID}}</td>
+             <td>{{data.description}} {{data.city}} {{data.state}} {{data.zip}}</td>
+             <td style="font-size: medium;">{{data.totalBalance |  currency:'USD'}}</td>
            
              
  
@@ -673,34 +695,56 @@ aria-label="Search By Account Type"
 </div>
 
 <div *ngIf ="showEndrosement">
-   <div class="row mt-3">
-      <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.name"  (ngModelChange)="onNameChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Name</button>
-		
-	</div>
+   <div class="row mt-3"  class="claim-selection-container">
+      
+  <div class="claim-search-panel">
+    <div class="search-item">
+      <label>Search By Name   {{ (listOfAllAcountForTransaction | searchFilter: searchCriteria).length }} Accounts</label>
+      <div class="search-input">
+        <i class="fa fa-user"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.name"
+          (ngModelChange)="onNameChange($event)"
+          placeholder="Enter account name">
       </div>
-       <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.lookUpCode"
-         (ngModelChange)="onLookUpCodeChange($event)"/>
-		<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Code</button>
-		
-	</div>
-      </div>
-       <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"   [(ngModel)]="searchCriteria.accountType"
-  (ngModelChange)="onAccountTypeChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Type</button>
-		
-	</div>
-      </div>
+    </div>
 
+    <div class="search-item">
+      <label>Search By DOT</label>
+      <div class="search-input">
+        <i class="fa fa-search"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.lookUpCode"
+          (ngModelChange)="onLookUpCodeChange($event)"
+          placeholder="Enter DOT / Lookup Code">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Policy</label>
+      <div class="search-input">
+        <i class="fa fa-file-text"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.childPolicyName"
+          (ngModelChange)="onChildPolicyChange($event)"
+          placeholder="Enter policy name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Type</label>
+      <div class="search-input">
+        <i class="fa fa-folder-open"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.accountType"
+          (ngModelChange)="onAccountTypeChange($event)"
+          placeholder="Enter Account Type">
+      </div>
+    </div>
+  </div>
+
+   
+      
     </div>
  
    
@@ -709,9 +753,10 @@ aria-label="Search By Account Type"
     <app-spinner></app-spinner>
    </div>
    <div *ngIf ="!showSpiner">
-    <div class="scrollable-table-body mt-2" style="background-color: white;">
+    <div class="claim-table-card">
+    <div class="table-responsive claim-table-wrapper">
       
-        <table  class="table table-bordered table-hover dt-responsive">
+        <table  class="table claim-table">
        
           <thead>
             <tr>
@@ -729,12 +774,12 @@ aria-label="Search By Account Type"
           <tbody>
           
              <tr  *ngFor ="let data of listOfAllAcountForTransaction |  searchFilter: searchCriteria" (click)="goToEndorsement(data)">
-              <td>{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></td>
-               <td>{{data.LookUpCode}}</td>
-               <td>{{data.PhoneNumber}}</td>
-               <td>{{data.EmailID}}</td>
-               <td>{{data.Description}} {{data.City}} {{data.State}} {{data.ZIP}}</td>
-               <td style="font-size: medium;">{{data.TotalBalance |  currency:'USD'}}</td>
+              <td>{{data.accountName}} <span *ngIf="data.bda"> - {{data.bda}}</span></td>
+               <td>{{data.lookUpCode}}</td>
+               <td>{{data.phoneNumber}}</td>
+               <td>{{data.emailID}}</td>
+               <td>{{data.description}} {{data.city}} {{data.state}} {{data.zip}}</td>
+               <td style="font-size: medium;">{{data.totalBalance |  currency:'USD'}}</td>
              
                
    
@@ -749,23 +794,384 @@ aria-label="Search By Account Type"
      
     </div>
     </div>
+    </div>
 
   
  
+</div> -->
+
+
+
+<!-- ==========================================
+     TRANSACTION TEAM
+========================================== -->
+
+<div *ngIf="showTransactionTeam" class="account-selection-page">
+
+  <!-- Search Panel -->
+  <div class="selection-header">
+    <div class="selection-title">
+      <div class="selection-title-icon">
+        <i class="fa fa-users"></i>
+      </div>
+      <div>
+        <h4>Transaction Team</h4>
+        <p>Search and select an account for transaction</p>
+      </div>
+    </div>
+
+    <span class="account-count">
+      <i class="fa fa-database"></i>
+      {{ (listOfAllAcountForTransaction | searchFilter:searchCriteria).length }}
+      Accounts
+    </span>
+  </div>
+
+  <div class="account-filter-card">
+
+    <div class="filter-title">
+      <i class="fa fa-filter"></i>
+      Search Accounts
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-xl-3 col-md-6">
+        <label>Account Name</label>
+        <div class="account-search-input">
+          <i class="fa fa-user"></i>
+          <input type="text"
+                 placeholder="Search by name..."
+                 [(ngModel)]="searchCriteria.name"
+                 (ngModelChange)="onNameChange($event)">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>Lookup Code</label>
+        <div class="account-search-input">
+          <i class="fa fa-barcode"></i>
+          <input type="text"
+                 placeholder="Search by code..."
+                 [(ngModel)]="searchCriteria.lookUpCode"
+                 (ngModelChange)="onLookUpCodeChange($event)">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>City</label>
+        <div class="account-search-input">
+          <i class="fa fa-map-marker"></i>
+          <input type="text"
+                 placeholder="Search by city..."
+                 [(ngModel)]="searchCriteria.city"
+                 (ngModelChange)="onCityChange($event)">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>State</label>
+        <div class="account-search-input">
+          <i class="fa fa-map"></i>
+          <input type="text"
+                 placeholder="Search by state..."
+                 [(ngModel)]="searchCriteria.state"
+                 (ngModelChange)="onStateChange($event)">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="account-spinner">
+    <app-spinner></app-spinner>
+  </div>
+
+  <!-- Account Table -->
+  <div *ngIf="!showSpiner" class="account-table-card">
+
+    <div class="account-table-heading">
+      <div>
+        <h5>Account Records</h5>
+        <p>Select an account to continue</p>
+      </div>
+
+      <span class="table-record-count">
+        {{ (listOfAllAcountForTransaction | searchFilter:searchCriteria).length }}
+        Records
+      </span>
+    </div>
+
+    <div class="account-table-wrapper">
+
+      <table class="table account-table">
+
+        <thead>
+          <tr>
+            <th>Account Name</th>
+            <th>Code</th>
+            <th>Number</th>
+            <th>Email</th>
+            <th>Mailing Address</th>
+           
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let data of listOfAllAcountForTransaction | searchFilter:searchCriteria"
+              (click)="addTranshaction(data)"
+              title="Click to select account">
+
+            <td class="account-name-cell">
+              <div class="account-name-content">
+                <div class="account-avatar">
+                  <i class="fa fa-building"></i>
+                </div>
+                <div>
+                  <span>{{ data.accountName }}</span>
+                  <small *ngIf="data.bda">{{ data.bda }}</small>
+                  <small>   {{ data.totalBalance | currency:'USD' }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="account-code">{{ data.lookUpCode }}</span>
+            </td>
+
+            <td>{{ data.phoneNumber }}</td>
+
+            <td class="email-cell">{{ data.emailID }}</td>
+
+            <td class="address-cell">
+              {{ data.description }} {{ data.city }}
+              {{ data.state }} {{ data.zip }}
+            </td>
+
+          
+
+          </tr>
+
+          <tr *ngIf="!(listOfAllAcountForTransaction | searchFilter:searchCriteria)?.length">
+            <td colspan="6" class="account-empty-state">
+              <i class="fa fa-folder-open"></i>
+              <h6>No Accounts Found</h6>
+              <p>Try searching with different keywords.</p>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="account-table-footer">
+      <span><i class="fa fa-info-circle"></i> Click any account to select it</span>
+      <span>Transaction Team</span>
+    </div>
+
+  </div>
+
 </div>
 
 
-<div *ngIf ="showClaimTeam" class="mt-3">
+<!-- ==========================================
+     ENDORSEMENT ACCOUNT SELECTION
+========================================== -->
+
+<div *ngIf="showEndrosement" class="account-selection-page">
+
+  <!-- Header -->
+  <div class="selection-header">
+
+    <div class="selection-title">
+      <div class="selection-title-icon endorsement-title-icon">
+        <i class="fa fa-shield"></i>
+      </div>
+
+      <div>
+        <h4>Select Account for Endorsement</h4>
+        <p>Find an account and continue to endorsement management</p>
+      </div>
+    </div>
+
+    <span class="account-count">
+      <i class="fa fa-database"></i>
+      {{ (listOfAllAcountForTransaction | searchFilter:searchCriteria).length }}
+      Accounts
+    </span>
+
+  </div>
+
+  <!-- Search Panel -->
+  <div class="account-filter-card">
+
+    <div class="filter-title">
+      <i class="fa fa-search"></i>
+      Search Accounts
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-xl-3 col-md-6">
+        <label>Account Name</label>
+        <div class="account-search-input">
+          <i class="fa fa-user"></i>
+          <input type="text"
+                 [(ngModel)]="searchCriteria.name"
+                 (ngModelChange)="onNameChange($event)"
+                 placeholder="Enter account name">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>DOT / Lookup Code</label>
+        <div class="account-search-input">
+          <i class="fa fa-barcode"></i>
+          <input type="text"
+                 [(ngModel)]="searchCriteria.lookUpCode"
+                 (ngModelChange)="onLookUpCodeChange($event)"
+                 placeholder="Enter DOT / Lookup Code">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>Policy Name</label>
+        <div class="account-search-input">
+          <i class="fa fa-file-text"></i>
+          <input type="text"
+                 [(ngModel)]="searchCriteria.childPolicyName"
+                 (ngModelChange)="onChildPolicyChange($event)"
+                 placeholder="Enter policy name">
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <label>Account Type</label>
+        <div class="account-search-input">
+          <i class="fa fa-folder-open"></i>
+          <input type="text"
+                 [(ngModel)]="searchCriteria.accountType"
+                 (ngModelChange)="onAccountTypeChange($event)"
+                 placeholder="Enter account type">
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="account-spinner">
+    <app-spinner></app-spinner>
+  </div>
+
+  <!-- Endorsement Table -->
+  <div *ngIf="!showSpiner" class="account-table-card">
+
+    <div class="account-table-heading">
+      <div>
+        <h5>Available Accounts</h5>
+        <p>Select an account to view its endorsements</p>
+      </div>
+
+      <span class="table-record-count">
+        {{ (listOfAllAcountForTransaction | searchFilter:searchCriteria).length }}
+        Records
+      </span>
+    </div>
+
+    <div class="account-table-wrapper">
+
+      <table class="table account-table endorsement-account-table">
+
+        <thead>
+          <tr>
+            <th>Account Name</th>
+            <th>DOT / Code</th>
+            <th>Number</th>
+            <th>Email</th>
+            <th>Full Address</th>
+            <th class="text-end">Balance</th>
+            <th class="text-center">Select</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let data of listOfAllAcountForTransaction | searchFilter:searchCriteria"
+              (click)="goToEndorsement(data)"
+              title="Click to view endorsements">
+
+            <td class="account-name-cell">
+              <div class="account-name-content">
+                <div class="account-avatar endorsement-avatar">
+                  <i class="fa fa-shield"></i>
+                </div>
+
+                <div>
+                  <span>{{ data.accountName }}</span>
+                  <small *ngIf="data.bda">{{ data.bda }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="account-code">{{ data.lookUpCode }}</span>
+            </td>
+
+            <td>{{ data.phoneNumber }}</td>
+
+            <td class="email-cell">{{ data.emailID }}</td>
+
+            <td class="address-cell">
+              {{ data.description }} {{ data.city }}
+              {{ data.state }} {{ data.zip }}
+            </td>
+
+            <td class="balance-cell text-end">
+              {{ data.totalBalance | currency:'USD' }}
+            </td>
+
+            <td class="text-center">
+              <span class="select-account-btn">
+                <i class="fa fa-arrow-right"></i>
+              </span>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="!(listOfAllAcountForTransaction | searchFilter:searchCriteria)?.length">
+            <td colspan="7" class="account-empty-state">
+              <i class="fa fa-folder-open"></i>
+              <h6>No Accounts Found</h6>
+              <p>Try searching with different keywords.</p>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="account-table-footer">
+      <span><i class="fa fa-info-circle"></i> Click any account to view endorsements</span>
+      <span>Endorsement Selection</span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- <div *ngIf ="showClaimTeam" class="mt-3">
   
     <div class="row  mt-3">
       <div class="col-sm-3 ">
-        <!-- <input
-        class="form__field" type="text"
-         [(ngModel)]="searchCriteria.name"
-         (ngModelChange)="onNameChange($event)"
-         placeholder="Search By Name"
-         aria-label="Search"
-       /> -->
+      
        <input type="text" class="form__field"  [(ngModel)]="searchCriteria.name"  (ngModelChange)="onNameChange($event)"/>
 			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Name</button>
      </div>
@@ -780,23 +1186,9 @@ aria-label="Search By Account Type"
        <input type="text" class="form__field"   [(ngModel)]="searchCriteria.childPolicyName"   (ngModelChange)="onChildPolicyChange($event)"/>
 			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍Policy</button>
     </div>
-    <!-- <div class="col-sm-2">
-      <input
-      class="search__input" type="text"
-        [(ngModel)]="searchCriteria.state"
-        (ngModelChange)="onStateChange($event)"
-        placeholder="Search By State"
-        aria-label="Search"
-      />
-    </div> -->
+    
     <div class="col-sm-3">
-      <!-- <input
-      class="search__input" type="text"
-        [(ngModel)]="searchCriteria.claimNumber"
-        (ngModelChange)="onClaimNumberChange($event)"
-        placeholder="Search By claim"
-        aria-label="Search"
-      /> -->
+    
          <input type="text" class="form__field"  [(ngModel)]="searchCriteria.claimNumber"  (ngModelChange)="onClaimNumberChange($event)"/>
 			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By claim</button>
     </div>
@@ -856,6 +1248,140 @@ aria-label="Search By Account Type"
 
   
  
+</div> -->
+
+ <div *ngIf="showClaimTeam" class="claim-selection-container">
+
+  <!-- Header -->
+  <div class="claim-header">
+    <div>
+      <h4>Claim Account Selection</h4>
+      
+    </div>
+    <span class="claim-count">
+      {{ (listOfAllAcountForClaim | searchFilter: searchCriteria).length }} Accounts
+    </span>
+  </div>
+
+  <!-- Search Section -->
+  <div class="claim-search-panel">
+    <div class="search-item">
+      <label>Search By Name</label>
+      <div class="search-input">
+        <i class="fa fa-user"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.name"
+          (ngModelChange)="onNameChange($event)"
+          placeholder="Enter account name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By DOT</label>
+      <div class="search-input">
+        <i class="fa fa-search"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.lookUpCode"
+          (ngModelChange)="onLookUpCodeChange($event)"
+          placeholder="Enter DOT / Lookup Code">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Policy</label>
+      <div class="search-input">
+        <i class="fa fa-file-text"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.childPolicyName"
+          (ngModelChange)="onChildPolicyChange($event)"
+          placeholder="Enter policy name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Claim</label>
+      <div class="search-input">
+        <i class="fa fa-folder-open"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.claimNumber"
+          (ngModelChange)="onClaimNumberChange($event)"
+          placeholder="Enter claim number">
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Table -->
+  <div class="claim-table-card">
+
+   
+
+    <div class="table-responsive claim-table-wrapper">
+      <table class="table claim-table">
+        <thead>
+          <tr>
+            <th>ACCOUNT NAME</th>
+            <th>LOOKUP CODE</th>
+            <th>PHONE NUMBER</th>
+            <th>EMAIL ADDRESS</th>
+            <th>STREET ADDRESS</th>
+            <th>LOCATION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let data of listOfAllAcountForClaim | searchFilter: searchCriteria"
+            (dblclick)="addClaim(data)"
+            [matTooltip]="
+              (data.accountPrimaryDetail?.[0]?.name || '') +
+              (data.accountPrimaryDetail?.[0]?.phoneNo
+                ? ' - ' + data.accountPrimaryDetail[0].designation
+                : '')
+            "
+            matTooltipPosition="above">
+
+            <td>
+              <div class="account-name">{{data.accountName}}</div>
+              <div class="account-contact">
+                {{data.accountPrimaryDetail?.[0]?.name}}
+                <span *ngIf="data.accountPrimaryDetail?.[0]?.phoneNo">
+                  - {{data.accountPrimaryDetail[0].phoneNo}}
+                </span>
+              </div>
+              <span *ngIf="data.BDA" class="bda-label">
+                {{data.bda}}
+              </span>
+            </td>
+
+            <td>
+              <span class="lookup-badge">{{data.lookUpCode}}</span>
+            </td>
+
+            <td>{{ formatUSPhone(data.phoneNumber) }}</td>
+
+            <td>{{data.emailID}}</td>
+
+            <td>{{data.description}}</td>
+
+            <td>
+              {{data.city}} - {{data.state}} - {{data.zip}}
+            </td>
+
+          </tr>
+
+          <tr *ngIf="(listOfAllAcountForClaim | searchFilter: searchCriteria).length === 0">
+            <td colspan="6" class="no-records">
+              <i class="fa fa-search"></i>
+              <p>Data loading please wait</p>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
 </div>
 
 <div *ngIf ="showAppRegistration">
@@ -919,43 +1445,60 @@ aria-label="Search By Account Type"
   </div>
 
   </div> -->
-    <div class="row mt-3">
-      <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.name"  (ngModelChange)="onNameChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Name</button>
-		
-	</div>
+  <div class="claim-search-panel">
+    <div class="search-item">
+      <label>Search By Name</label>
+      <div class="search-input">
+        <i class="fa fa-user"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.name"
+          (ngModelChange)="onNameChange($event)"
+          placeholder="Enter account name">
       </div>
-       <div class="col-sm-4">
-	<div class="container__item">
-	
-			<input type="text" class="form__field"  [(ngModel)]="searchCriteria.lookUpCode"
-         (ngModelChange)="onLookUpCodeChange($event)"/>
-		<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Code</button>
-		
-	</div>
-      </div>
-    
-        <div class="col-sm-4">
-		<div class="container__item">
-	
-			<input type="text" class="form__field"   [(ngModel)]="searchCriteria.Email"
-      (ngModelChange)="onEmailChange($event)"/>
-			<button type="button" class="btn btn--primary btn--inside uppercase" >🔍 By Email</button>
-		
-	</div>
-      </div>
-
     </div>
+
+    <div class="search-item">
+      <label>Search By DOT</label>
+      <div class="search-input">
+        <i class="fa fa-search"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.lookUpCode"
+          (ngModelChange)="onLookUpCodeChange($event)"
+          placeholder="Enter DOT / Lookup Code">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Policy</label>
+      <div class="search-input">
+        <i class="fa fa-file-text"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.childPolicyName"
+          (ngModelChange)="onChildPolicyChange($event)"
+          placeholder="Enter policy name">
+      </div>
+    </div>
+
+    <div class="search-item">
+      <label>Search By Email</label>
+      <div class="search-input">
+        <i class="fa fa-folder-open"></i>
+        <input type="text"
+          [(ngModel)]="searchCriteria.Email"
+          (ngModelChange)="onEmailChange($event)"
+          placeholder="Enter Email number">
+      </div>
+    </div>
+  </div>
+
+  
   <div *ngIf ="showSpiner">
    <app-spinner></app-spinner>
   </div>
   <div *ngIf ="!showSpiner">
-    <div class="scrollable-table-body mt-2">
-      
-      <table  class="table table-bordered table-hover dt-responsive">
+    <div class="claim-table-card">
+      <div class="table-responsive claim-table-wrapper">
+      <table   class="table claim-table">
      
         <thead>
           <tr>
@@ -972,13 +1515,13 @@ aria-label="Search By Account Type"
         <tbody>
         
            <tr  *ngFor ="let data of listOfClinetForBunding | searchFilter: searchCriteria" (dblclick)="certs(data)">
-            <td (dblclick) ="certs(data)" class="hover-color"><p>{{data.AccountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></p></td>
+            <td (dblclick) ="certs(data)" class="hover-color"><p>{{data.accountName}} <span *ngIf="data.BDA"> - {{data.BDA}}</span></p></td>
            
-             <td>{{data.LookUpCode}}</td>
-             <td>{{data.PhoneNumber}}</td>
-             <td>{{data.EmailID}}</td>
+             <td>{{data.lookUpCode}}</td>
+             <td>{{data.phoneNumber}}</td>
+             <td>{{data.emailID}}</td>
             
-             <td>{{data.Description}} {{data.City}} {{data.State}} {{data.ZIP}}</td>
+             <td>{{data.description}} {{data.city}} {{data.state}} {{data.zip}}</td>
            
              
  
@@ -990,6 +1533,7 @@ aria-label="Search By Account Type"
         </tbody>
        
       </table>
+      </div>
    
   </div>
   </div>

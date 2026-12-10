@@ -243,439 +243,465 @@ export class AddPolicyRepotingStatusComponent {
 
   getData(): void {
 
-    this.showSpiner = true;
-
-
-    this.http
-      .getAllDataId(
-        ApiUrl.getPolicyStatus,
-        this.ChildPolicyID
-      )
-      .subscribe({
-
-        // ======================================================
-        // SUCCESS
-        // ======================================================
-
-        next: (data: any) => {
-
-          try {
-
-            const obj =
-              typeof data === 'string'
-                ? JSON.parse(data)
-                : data;
-
-
-            console.log(
-              'POLICY STATUS RESPONSE:',
-              obj
-            );
-
-
-            // ==================================================
-            // EXISTING RECORD
-            // ==================================================
-
-            if (
-
-              obj &&
-
-              obj.Response != 0 &&
-
-              Array.isArray(obj.Reposting) &&
-
-              obj.Reposting.length > 0
-
-            ) {
-
-              const existingData =
-                obj.Reposting[0];
-
-
-              // Get existing ID
-
-              this.RepostingID =
-                Number(
-                  existingData.RepostingID
-                ) || 0;
-
-
-              console.log(
-                'EXISTING RECORD FOUND'
-              );
-
-              console.log(
-                'RepostingID:',
-                this.RepostingID
-              );
-
-              console.log(
-                'Existing RepostingType:',
-                existingData.RepostingType
-              );
-
-
-              // ==============================================
-              // PATCH EXISTING DATA
-              // ==============================================
-
-              this.updateForm.patchValue({
-
-                RepostingID:
-                  this.RepostingID,
-
-                AccountId:
-                  this.accountId,
-
-                ChildPolicyId:
-                  this.ChildPolicyID,
-
-                RepostingType:
-                  existingData.RepostingType || '',
-
-                EnteredBy:
-                  this.userName
-
-              });
-
-
-              console.log(
-                'UPDATE MODE:',
-                this.updateForm.value
-              );
-
-            }
-
-
-            // ==================================================
-            // NO RECORD
-            // ==================================================
-
-            else {
-
-              this.RepostingID = 0;
-
-
-              this.updateForm.patchValue({
-
-                RepostingID: 0,
-
-                AccountId:
-                  this.accountId,
-
-                ChildPolicyId:
-                  this.ChildPolicyID,
-
-                RepostingType: '',
-
-                EnteredBy:
-                  this.userName
-
-              });
-
-
-              console.log(
-                'INSERT MODE'
-              );
-
-            }
-
-
-          }
-
-          catch (error) {
-
-            console.error(
-              'Policy Status Parse Error:',
-              error
-            );
-
-
-            this.RepostingID = 0;
-
-          }
-
-
-          finally {
-
-            this.showSpiner = false;
-
-          }
-
-        },
-
-
-        // ======================================================
-        // ERROR
-        // ======================================================
-
-        error: (error) => {
-
-          console.error(
-            'Get Policy Status Error:',
-            error
-          );
-
-
-          this.RepostingID = 0;
-
-
-          this.showSpiner = false;
-
-
-          this.toastr.error(
-            'Unable to load policy reporting status.',
-            '',
-            {
-              timeOut: 3000
-            }
-          );
-
-        }
-
-      });
-
-  }
-
-
-  // ============================================================
-  // SAVE / UPDATE
-  // ============================================================
-
-  onSubmit(): void {
-
-    this.submit = true;
-
-
-    // ==========================================================
-    // VALIDATION
-    // ==========================================================
-
-    if (this.updateForm.invalid) {
-
-      this.updateForm.markAllAsTouched();
-
-      return;
-
-    }
-
-
-    // ==========================================================
-    // GET REPORTING TYPE
-    // ==========================================================
-
-    const reportingType =
-      this.updateForm
-        .get('RepostingType')
-        ?.value;
-
-
-    // ==========================================================
-    // REQUEST OBJECT
-    // ==========================================================
-
-    const obj: any = {
-
-      RepostingID:
-        Number(
-          this.RepostingID
-        ) || 0,
-
-      AccountId:
-        this.accountId,
-
-      ChildPolicyId:
-        this.ChildPolicyID,
-
-      RepostingType:
-        reportingType,
-
-      EnteredBy:
-        this.userName
-
-    };
-
-
-    // ==========================================================
-    // LOG
-    // ==========================================================
-
-    console.log(
-      '================================'
-    );
-
-    console.log(
-      this.RepostingID > 0
-        ? 'UPDATE POLICY REPORTING STATUS'
-        : 'INSERT POLICY REPORTING STATUS'
-    );
-
-    console.log(
-      'RepostingID:',
-      this.RepostingID
-    );
-
-    console.log(
-      'RepostingType:',
-      reportingType
-    );
-
-    console.log(
-      'Request:',
-      obj
-    );
-
-    console.log(
-      '================================'
-    );
-
-
-    // ==========================================================
-    // API
-    // ==========================================================
-
-    this.http
-      .addEditData(
-        ApiUrl.addPolicyStatus,
-        obj
-      )
-      .subscribe({
-
-        // ======================================================
-        // SUCCESS
-        // ======================================================
-
-        next: (data: any) => {
+  this.showSpiner = true;
+
+  this.http
+    .getAllDataId(
+      ApiUrl.getPolicyStatus,
+      this.ChildPolicyID
+    )
+    .subscribe({
+
+      next: (data: any) => {
+
+        try {
+
+          const obj =
+            typeof data === 'string'
+              ? JSON.parse(data)
+              : data;
 
           console.log(
-            'API SAVE RESPONSE:',
-            data
+            'POLICY STATUS RESPONSE:',
+            obj
           );
-
-
-          let result: any;
-
-
-          try {
-
-            result =
-              typeof data === 'string'
-                ? JSON.parse(data)
-                : data;
-
-          }
-
-          catch (error) {
-
-            console.error(
-              'Save Response Parse Error:',
-              error
-            );
-
-
-            this.toastr.error(
-              'Invalid response received from server.',
-              '',
-              {
-                timeOut: 3000
-              }
-            );
-
-            return;
-
-          }
 
 
           // ==================================================
           // API RESPONSE
           // ==================================================
 
-          this.dataResponse =
-            result?.Data?.Response;
+          const response =
+            Number(obj?.response) || 0;
+
+          const repostingList =
+            Array.isArray(obj?.reposting)
+              ? obj.reposting
+              : [];
+
+
+          console.log(
+            'Response:',
+            response
+          );
+
+          console.log(
+            'Reposting List:',
+            repostingList
+          );
 
 
           // ==================================================
-          // ERROR
+          // EXISTING RECORD FOUND
           // ==================================================
 
           if (
-            this.dataResponse == '0'
+            response !== 0 &&
+            repostingList.length > 0
           ) {
 
-            this.errorMessage =
-              result?.Data?.ErrorMessage ||
-              'Unable to save record.';
+            const existingData =
+              repostingList[0];
 
 
-            this.toastr.error(
-              this.errorMessage,
-              '',
-              {
-                timeOut: 3000
-              }
+            // ----------------------------------------------
+            // Existing ID
+            // ----------------------------------------------
+
+            this.RepostingID =
+              Number(
+                existingData?.repostingID
+              ) || 0;
+
+
+            console.log(
+              'EXISTING RECORD FOUND'
+            );
+
+            console.log(
+              'RepostingID:',
+              this.RepostingID
+            );
+
+            console.log(
+              'RepostingType:',
+              existingData?.repostingType
             );
 
 
-            return;
+            // ----------------------------------------------
+            // PATCH FORM
+            // ----------------------------------------------
+
+            this.updateForm.patchValue({
+
+              RepostingID:
+                this.RepostingID,
+
+              AccountId:
+                existingData?.accountId ??
+                this.accountId,
+
+              ChildPolicyId:
+                existingData?.childPolicyId ??
+                this.ChildPolicyID,
+
+              RepostingType:
+                existingData?.repostingType || '',
+
+              EnteredBy:
+                this.userName
+
+            });
+
+
+            console.log(
+              'UPDATE MODE FORM:',
+              this.updateForm.getRawValue()
+            );
 
           }
 
 
           // ==================================================
-          // SUCCESS
+          // NO RECORD FOUND
           // ==================================================
 
-          this.alertMessage =
-            result?.Data?.ErrorMessage ||
-            (
-              this.RepostingID > 0
-                ? 'Reporting status updated successfully.'
-                : 'Reporting status saved successfully.'
+          else {
+
+            this.RepostingID = 0;
+
+
+            this.updateForm.patchValue({
+
+              RepostingID: 0,
+
+              AccountId:
+                this.accountId,
+
+              ChildPolicyId:
+                this.ChildPolicyID,
+
+              RepostingType: '',
+
+              EnteredBy:
+                this.userName
+
+            });
+
+
+            console.log(
+              'INSERT MODE'
             );
 
+          }
 
-          this.toastr.success(
-            this.alertMessage,
-            '',
-            {
-              timeOut: 3000
-            }
-          );
+        }
 
-
-          // Close dialog
-
-          this.closeModel();
-
-        },
-
-
-        // ======================================================
-        // API ERROR
-        // ======================================================
-
-        error: (error) => {
+        catch (error) {
 
           console.error(
-            'Save API Error:',
+            'Policy Status Parse Error:',
             error
           );
 
 
+          this.RepostingID = 0;
+
+        }
+
+        finally {
+
+          this.showSpiner = false;
+
+        }
+
+      },
+
+
+      error: (error) => {
+
+        console.error(
+          'Get Policy Status Error:',
+          error
+        );
+
+        this.RepostingID = 0;
+
+        this.showSpiner = false;
+
+        this.toastr.error(
+          'Unable to load policy reporting status.',
+          '',
+          {
+            timeOut: 3000
+          }
+        );
+
+      }
+
+    });
+
+}
+
+
+  // ============================================================
+  // SAVE / UPDATE
+  // ============================================================
+
+onSubmit(): void {
+
+  this.submit = true;
+
+  // ==========================================================
+  // VALIDATION
+  // ==========================================================
+
+  if (this.updateForm.invalid) {
+
+    this.updateForm.markAllAsTouched();
+
+    return;
+
+  }
+
+
+  // ==========================================================
+  // GET REPORTING TYPE
+  // ==========================================================
+
+  const reportingType =
+    this.updateForm
+      .get('RepostingType')
+      ?.value;
+
+
+  // ==========================================================
+  // REQUEST OBJECT
+  // ==========================================================
+
+  const obj: any = {
+
+    RepostingID:
+      Number(this.RepostingID) || 0,
+
+    AccountId:
+      Number(this.accountId) || 0,
+
+    ChildPolicyId:
+      Number(this.ChildPolicyID) || 0,
+
+    RepostingType:
+      reportingType,
+
+    EnteredBy:
+      this.userName
+
+  };
+
+
+  // ==========================================================
+  // LOG
+  // ==========================================================
+
+  console.log(
+    '================================'
+  );
+
+  console.log(
+    this.RepostingID > 0
+      ? 'UPDATE POLICY REPORTING STATUS'
+      : 'INSERT POLICY REPORTING STATUS'
+  );
+
+  console.log(
+    'RepostingID:',
+    this.RepostingID
+  );
+
+  console.log(
+    'RepostingType:',
+    reportingType
+  );
+
+  console.log(
+    'Request:',
+    obj
+  );
+
+  console.log(
+    '================================'
+  );
+
+
+  // ==========================================================
+  // API
+  // ==========================================================
+
+  this.http
+    .addEditData(
+      ApiUrl.addPolicyStatus,
+      obj
+    )
+    .subscribe({
+
+      // ======================================================
+      // SUCCESS
+      // ======================================================
+
+      next: (data: any) => {
+
+        console.log(
+          'API SAVE RESPONSE:',
+          data
+        );
+
+
+        // ====================================================
+        // PARSE RESPONSE
+        // ====================================================
+
+        let result: any;
+
+        try {
+
+          result =
+            typeof data === 'string'
+              ? JSON.parse(data)
+              : data;
+
+        }
+        catch (error) {
+
+          console.error(
+            'Save Response Parse Error:',
+            error
+          );
+
           this.toastr.error(
-            'Something went wrong while saving.',
+            'Invalid response received from server.',
             '',
             {
               timeOut: 3000
             }
           );
 
+          return;
+
         }
 
-      });
 
-  }
+        // ====================================================
+        // API RESPONSE
+        // ====================================================
+
+        const response =
+          Number(result?.response) || 0;
+
+        const errorMessage =
+          result?.errorMessage ||
+          '';
+
+
+        console.log(
+          'Response:',
+          response
+        );
+
+        console.log(
+          'Error Message:',
+          errorMessage
+        );
+
+
+        // ====================================================
+        // SAVE RESPONSE
+        // ====================================================
+
+        this.dataResponse =
+          response;
+
+
+        // ====================================================
+        // ERROR
+        // ====================================================
+
+        if (response === 0) {
+
+          this.errorMessage =
+            errorMessage ||
+            'Unable to save record.';
+
+
+          this.toastr.error(
+            this.errorMessage,
+            '',
+            {
+              timeOut: 3000
+            }
+          );
+
+          return;
+
+        }
+
+
+        // ====================================================
+        // SUCCESS
+        // ====================================================
+
+        this.alertMessage =
+          errorMessage ||
+          (
+            this.RepostingID > 0
+              ? 'Reporting status updated successfully.'
+              : 'Reporting status saved successfully.'
+          );
+
+
+        this.toastr.success(
+          this.alertMessage,
+          '',
+          {
+            timeOut: 3000
+          }
+        );
+
+
+        // ====================================================
+        // CLOSE DIALOG
+        // ====================================================
+
+        this.closeModel();
+
+      },
+
+
+      // ======================================================
+      // API ERROR
+      // ======================================================
+
+      error: (error) => {
+
+        console.error(
+          'Save API Error:',
+          error
+        );
+
+
+        this.toastr.error(
+          'Something went wrong while saving.',
+          '',
+          {
+            timeOut: 3000
+          }
+        );
+
+      }
+
+    });
+
+}
 
 
   // ============================================================

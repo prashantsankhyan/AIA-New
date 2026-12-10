@@ -1,562 +1,263 @@
-<!-- =========================================================
-     LOADER
-     ========================================================= -->
+
 <div *ngIf="showSpiner" class="policy-loader">
   <app-spinner></app-spinner>
 </div>
 
+<div *ngIf="!showSpiner" class="marked-policy-container">
 
-<!-- =========================================================
-     MAIN DIALOG
-     ========================================================= -->
-<div *ngIf="!showSpiner" class="marked-policy-dialog">
-
-  <!-- =======================================================
-       HEADER
-       ======================================================= -->
-  <div class="policy-dialog-header">
-
-    <div class="header-left">
-
-      <div class="header-icon">
-        <i class="fas fa-file-signature"></i>
-      </div>
-
-      <div>
-        <div class="header-title">
-          {{ MarkedPolicyID == '0' ? 'ADD MARKED' : 'UPDATE MARKED' }}
-        </div>
-
-        <div class="header-subtitle">
-          Enter policy information and coverage details
-        </div>
-      </div>
-
+  <!-- HEADER -->
+  <div class="form-header">
+    <div>
+      <h2>{{ MarkedPolicyID == '0' ? 'Add Marked Policy' : 'Update Marked Policy' }}</h2>
+      <p>Enter basic information and policy details</p>
     </div>
 
-    <button
-      type="button"
-      class="header-close"
-      mat-dialog-close
-      aria-label="Close">
-      <i class="fas fa-times"></i>
+    <button type="button" mat-dialog-close class="close-btn">
+      &times;
     </button>
-
   </div>
 
-
-  <!-- =======================================================
-       CONTENT
-       ======================================================= -->
-  <mat-dialog-content class="marked-policy-content">
+  <mat-dialog-content class="form-content">
 
     <form [formGroup]="addEditMarkedForm">
 
+      <!-- BASIC INFORMATION -->
+    
 
-      <!-- =====================================================
-           POLICY INFORMATION
-           ===================================================== -->
-      <div class="design-section">
+      <div class="form-grid">
 
-        <div class="section-title">
+        <!-- ACCOUNT NAME -->
+        <div class="form-field">
+          <label>Account Name <span>*</span></label>
+          <input
+            type="text"
+            id="floatingName"
+            class="form-control"
+            placeholder="Enter account name"
+            formControlName="Name"
+            [ngClass]="{'is-invalid': submit && f['Name'].errors}">
 
-          <div class="section-title-icon">
-            <i class="fas fa-id-card"></i>
-          </div>
-
-          <div>
-            <h3>Basic Information</h3>
-            <span>Basic account and policy details</span>
-          </div>
-
+          <small *ngIf="submit && f['Name'].errors" class="error-text">
+            Account name is required.
+          </small>
         </div>
 
-
-        <div class="policy-info-grid">
-
-
-          <!-- ACCOUNT NAME -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-building"></i>
-              Account Name
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-building field-icon"></i>
-
-              <input
-                type="text"
-                class="modern-input"
-                id="floatingName"
-                placeholder="Name"
-                formControlName="Name"
-                [ngClass]="{
-                  'is-invalid': submit && f['Name'].errors
-                }">
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Name'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Name is required
-            </div>
-
-          </div>
-
-
-          <!-- EFFECTIVE DATE -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-calendar-days"></i>
-              Effective Date
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-calendar-days field-icon"></i>
-
-              <input
-                type="text"
-                id="floatingEffective"
-                placeholder="Effective"
-                class="modern-input"
-                formControlName="Effective"
-                [(ngModel)]="Effective"
-                (ngModelChange)="changeNextDate()"
-                [ngClass]="{
-                  'is-invalid': submit && f['Effective'].errors
-                }">
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Effective'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Effective is required
-            </div>
-
-          </div>
-
-
-          <!-- EXPIRATION DATE -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-calendar-check"></i>
-              Expiration Date
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-calendar-check field-icon"></i>
-
-              <input
-                type="text"
-                class="modern-input"
-                formControlName="Expiration"
-                id="floatingExpiration"
-                placeholder="Expiration"
-                [(ngModel)]="Expiration"
-                bsDatepicker
-                [ngClass]="{
-                  'is-invalid': submit && f['Expiration'].errors
-                }">
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Expiration'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Expiration is required
-            </div>
-
-          </div>
-
-
-          <!-- SOURCE -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-share-nodes"></i>
-              Source
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-share-nodes field-icon"></i>
-
-              <select
-                aria-label="Default select example"
-                id="floatingSource"
-                placeholder="Source"
-                class="modern-input modern-select"
-                formControlName="Source"
-                [ngClass]="{
-                  'is-invalid': submit && f['Source'].errors
-                }">
-
-                <option hidden value="" disabled selected>
-                  Select Source
-                </option>
-
-                <option value="AIA Direct">
-                  AIA Direct
-                </option>
-
-                <option value="AIA Call Center">
-                  AIA Call Center
-                </option>
-
-                <option value="Boota Singh Dhami">
-                  Boota Singh Dhami
-                </option>
-
-                <option value="Many">
-                  Many
-                </option>
-
-                <option value="Kabier">
-                  Kabier
-                </option>
-
-              </select>
-
-              <i class="fas fa-chevron-down select-arrow"></i>
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Source'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Source is required
-            </div>
-
-          </div>
-
-
-          <!-- DEPARTMENT -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-sitemap"></i>
-              Department
-            </label>
-
-            <div class="field-control readonly-control">
-
-              <i class="fas fa-sitemap field-icon"></i>
-
-              <input
-                type="text"
-                id="floatingDepartment"
-                placeholder="Department"
-                class="modern-input"
-                [(ngModel)]="Department"
-                formControlName="Department"
-                readonlyt
-                tabindex="-1"
-                [ngClass]="{
-                  'is-invalid': submit && f['Department'].errors
-                }"
-                readonly>
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Department'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Department is required
-            </div>
-
-          </div>
-
-
-          <!-- TYPE -->
-          <div class="modern-field">
-
-            <label>
-              <i class="fas fa-tag"></i>
-              Type
-            </label>
-
-            <div class="field-control readonly-control">
-
-              <i class="fas fa-tag field-icon"></i>
-
-              <input
-                type="text"
-                id="floatingType"
-                placeholder="Type"
-                class="modern-input"
-                [(ngModel)]="Type"
-                formControlName="Type"
-                readonlyt
-                tabindex="-1"
-                [ngClass]="{
-                  'is-invalid': submit && f['Type'].errors
-                }"
-                readonly>
-
-            </div>
-
-            <div
-              *ngIf="submit && f['Type'].errors"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              Type is required
-            </div>
-
-          </div>
-
+        <!-- EFFECTIVE DATE -->
+        <div class="form-field">
+          <label>Effective Date <span>*</span></label>
+          <input
+            type="text"
+            id="floatingEffective"
+            class="form-control"
+            placeholder="Effective Date"
+            formControlName="Effective"
+            [(ngModel)]="Effective"
+            (ngModelChange)="changeNextDate()"
+            [ngClass]="{'is-invalid': submit && f['Effective'].errors}">
+
+          <small *ngIf="submit && f['Effective'].errors" class="error-text">
+            Effective date is required.
+          </small>
+        </div>
+
+        <!-- EXPIRATION DATE -->
+        <div class="form-field">
+          <label>Expiration Date <span>*</span></label>
+          <input
+            type="text"
+            id="floatingExpiration"
+            class="form-control"
+            placeholder="Expiration Date"
+            formControlName="Expiration"
+            [(ngModel)]="Expiration"
+            bsDatepicker
+            [ngClass]="{'is-invalid': submit && f['Expiration'].errors}">
+
+          <small *ngIf="submit && f['Expiration'].errors" class="error-text">
+            Expiration date is required.
+          </small>
+        </div>
+
+        <!-- SOURCE -->
+        <div class="form-field">
+          <label>Source <span>*</span></label>
+          <select
+            id="floatingSource"
+            class="form-control"
+            formControlName="Source"
+            [ngClass]="{'is-invalid': submit && f['Source'].errors}">
+
+            <option value="" disabled>Select Source</option>
+            <option value="AIA Direct">AIA Direct</option>
+            <option value="AIA Call Center">AIA Call Center</option>
+            <option value="Boota Singh Dhami">Boota Singh Dhami</option>
+            <option value="Many">Many</option>
+            <option value="Kabier">Kabier</option>
+          </select>
+
+          <small *ngIf="submit && f['Source'].errors" class="error-text">
+            Source is required.
+          </small>
+        </div>
+
+        <!-- DEPARTMENT -->
+        <div class="form-field">
+          <label>Department</label>
+          <input
+            type="text"
+            id="floatingDepartment"
+            class="form-control readonly-field"
+            placeholder="Department"
+            [(ngModel)]="Department"
+            formControlName="Department"
+            readonly>
+        </div>
+
+        <!-- TYPE -->
+        <div class="form-field">
+          <label>Type</label>
+          <input
+            type="text"
+            id="floatingType"
+            class="form-control readonly-field"
+            placeholder="Type"
+            [(ngModel)]="Type"
+            formControlName="Type"
+            readonly>
         </div>
 
       </div>
 
-
-
-      <!-- =====================================================
-           POLICY DETAILS
-           ===================================================== -->
-      <div
-        class="design-section policy-detail-section"
-        formArrayName="MarkedPolicyDetail">
-
-        <div class="section-title">
-
-          <div class="section-title-icon">
-            <i class="fas fa-list-check"></i>
-          </div>
-
-          <div>
-            <h3>Policy Details</h3>
-            <span>Configure line, profit center, status and location</span>
-          </div>
-
-        </div>
-
-
-        <!-- COLUMN HEADERS -->
-        <div class="policy-column-header">
-
-          <div>
-            <i class="fas fa-road"></i>
-            Line
-          </div>
-
-          <div>
-            <i class="fas fa-chart-line"></i>
-            Profit Center
-          </div>
-
-          <div>
-            <i class="fas fa-circle-check"></i>
-            Line Status
-          </div>
-
-          <div>
-            <i class="fas fa-location-dot"></i>
-            Issuing Location
-          </div>
-
-        </div>
-
-
-        <!-- FORM ARRAY -->
-        <div
-          *ngFor="let data of formArr.controls; let i = index"
-          [formGroupName]="i"
-          class="policy-detail-row">
-
-
-          <!-- LINE -->
-          <div class="detail-field">
-
-            <label class="mobile-field-label">
-              Line
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-road field-icon"></i>
-
-              <select
-                class="modern-input modern-select"
-                id="floatingLineNameID{{i}}"
-                placeholder="LineNameID"
-                formControlName="LineNameID"
-                [(ngModel)]="LineNameID"
-                (change)="getlineIdToHideAndClose()">
-
-                <option hidden value="" disabled selected>
-                  Select
-                </option>
-
-                <option
-                  *ngFor="let dataOfLineName of getAllLineName"
-                  value="{{dataOfLineName.ID}}">
-                  {{dataOfLineName.LineCode}}
-                </option>
-
-              </select>
-
-              <i class="fas fa-chevron-down select-arrow"></i>
-
-            </div>
-
-            <div
-              *ngIf="formArr.controls[i].get('LineNameID')?.errors?.['required'] && formArr != null && submit"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              LineNameID is required.
-            </div>
-
-          </div>
-
-
-
-          <!-- PROFIT CENTER -->
-          <div class="detail-field">
-
-            <label class="mobile-field-label">
-              Profit Center
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-chart-line field-icon"></i>
-
-              <select
-                class="modern-input modern-select"
-                id="floatingProfileCenterID{{i}}"
-                placeholder="ProfileCenterID"
-                formControlName="ProfileCenterID"
-                aria-label="Default select example">
-
-                <option hidden value="" disabled selected>
-                  Select Profile
-                </option>
-
-                <option
-                  *ngFor="let dataProfileCenter of getAllProfleName"
-                  value="{{dataProfileCenter.ProfileCenterID}}">
-                  {{dataProfileCenter.ProfileCenter}}
-                </option>
-
-              </select>
-
-              <i class="fas fa-chevron-down select-arrow"></i>
-
-            </div>
-
-            <div
-              *ngIf="formArr.controls[i].get('ProfileCenterID')?.errors?.['required'] && formArr != null && submit"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              ProfileCenterID is required.
-            </div>
-
-          </div>
-
-
-
-          <!-- LINE STATUS -->
-          <div class="detail-field">
-
-            <label class="mobile-field-label">
-              Line Status
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-circle-check field-icon"></i>
-
-              <select
-                class="modern-input modern-select"
-                id="floatingLineCodeID{{i}}"
-                placeholder="LineCodeID"
-                formControlName="LineCodeID"
-                aria-label="Default select example">
-
-                <option hidden value="" disabled selected>
-                  Select LineCode
-                </option>
-
-                <option
-                  *ngFor="let dataLineCode of getAllLineCode"
-                  value="{{dataLineCode.ID}}">
-                  {{dataLineCode.LineCode}}
-                </option>
-
-              </select>
-
-              <i class="fas fa-chevron-down select-arrow"></i>
-
-            </div>
-
-            <div
-              *ngIf="formArr.controls[i].get('LineCodeID')?.errors?.['required'] && formArr != null && submit"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              LineCodeID is required.
-            </div>
-
-          </div>
-
-
-
-          <!-- ISSUING LOCATION -->
-          <div class="detail-field">
-
-            <label class="mobile-field-label">
-              Issuing Location
-            </label>
-
-            <div class="field-control">
-
-              <i class="fas fa-location-dot field-icon"></i>
-
-              <select
-                class="modern-input modern-select"
-                id="floatingLocationID{{i}}"
-                placeholder="LocationID"
-                formControlName="LocationID"
-                aria-label="Default select example">
-
-                <option hidden value="" disabled selected>
-                  Select Location
-                </option>
-
-                <option
-                  *ngFor="let dataLocationID of getAllLineLocation"
-                  value="{{dataLocationID.IssuingLocationID}}">
-                  {{dataLocationID.IssuingLocation}}
-                </option>
-
-              </select>
-
-              <i class="fas fa-chevron-down select-arrow"></i>
-
-            </div>
-
-            <div
-              *ngIf="formArr.controls[i].get('LocationID')?.errors?.['required'] && formArr != null && submit"
-              class="modern-error">
-              <i class="fas fa-circle-exclamation"></i>
-              LocationID is required.
-            </div>
-
-          </div>
-
+      <!-- POLICY DETAILS -->
+      <div class="section-heading policy-heading">
+        <h3>Policy Details</h3>
+        <span>{{ formArr.controls.length }} Records</span>
+      </div>
+
+      <div formArrayName="MarkedPolicyDetail">
+
+        <div class="table-responsive">
+          <table class="policy-table">
+
+            <thead>
+              <tr>
+                <th width="25%">Line</th>
+                <th width="25%">Profit Center</th>
+                <th width="25%">Line Status</th>
+                <th width="25%">Issuing Location</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr
+                *ngFor="let data of formArr.controls; let i = index"
+                [formGroupName]="i">
+
+                <!-- LINE -->
+                <td>
+                  <select
+                    class="form-control"
+                    id="floatingLineNameID{{i}}"
+                    formControlName="LineNameID"
+                    [(ngModel)]="LineNameID"
+                    (change)="getlineIdToHideAndClose()">
+
+                    <option value="" disabled>Select Line</option>
+
+                    <option
+                      *ngFor="let dataOfLineName of getAllLineName"
+                      [value]="dataOfLineName.id">
+                      {{ dataOfLineName.lineCode }}
+                    </option>
+                  </select>
+
+                  <small
+                    *ngIf="formArr.controls[i].get('LineNameID')?.errors?.['required'] && submit"
+                    class="error-text">
+                    Line is required.
+                  </small>
+                </td>
+
+                <!-- PROFIT CENTER -->
+                <td>
+                  <select
+                    class="form-control"
+                    id="floatingProfileCenterID{{i}}"
+                    formControlName="ProfileCenterID">
+
+                    <option value="" disabled>Select Profit Center</option>
+
+                    <option
+                      *ngFor="let dataProfileCenter of getAllProfleName"
+                      [value]="dataProfileCenter.profileCenterID">
+                      {{ dataProfileCenter.profileCenter }}
+                    </option>
+                  </select>
+
+                  <small
+                    *ngIf="formArr.controls[i].get('ProfileCenterID')?.errors?.['required'] && submit"
+                    class="error-text">
+                    Profit Center is required.
+                  </small>
+                </td>
+
+                <!-- LINE STATUS -->
+                <td>
+                  <select
+                    class="form-control"
+                    id="floatingLineCodeID{{i}}"
+                    formControlName="LineCodeID">
+
+                    <option value="" disabled>Select Status</option>
+
+                    <option
+                      *ngFor="let dataLineCode of getAllLineCode"
+                      [value]="dataLineCode.id">
+                      {{ dataLineCode.lineCode }}
+                    </option>
+                  </select>
+
+                  <small
+                    *ngIf="formArr.controls[i].get('LineCodeID')?.errors?.['required'] && submit"
+                    class="error-text">
+                    Line Status is required.
+                  </small>
+                </td>
+
+                <!-- ISSUING LOCATION -->
+                <td>
+                  <select
+                    class="form-control"
+                    id="floatingLocationID{{i}}"
+                    formControlName="LocationID">
+
+                    <option value="" disabled>Select Location</option>
+
+                    <option
+                      *ngFor="let dataLocationID of getAllLineLocation"
+                      [value]="dataLocationID.issuingLocationID">
+                      {{ dataLocationID.issuingLocation }}
+                    </option>
+                  </select>
+
+                  <small
+                    *ngIf="formArr.controls[i].get('LocationID')?.errors?.['required'] && submit"
+                    class="error-text">
+                    Location is required.
+                  </small>
+                </td>
+
+              </tr>
+
+              <tr *ngIf="formArr.controls.length === 0">
+                <td colspan="4" class="text-center no-data">
+                  No policy details available.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
         </div>
 
       </div>
@@ -565,38 +266,24 @@
 
   </mat-dialog-content>
 
-
-
-  <!-- =======================================================
-       FOOTER
-       ======================================================= -->
+  <!-- FOOTER -->
   <mat-dialog-actions
-    align="end"
     *ngIf="messageSuccess"
-    class="modern-dialog-actions">
+    class="form-footer">
 
-    <a
-      href="javascript:void(0)"
-      (click)="onSubmit();"
-      class="modern-save-btn">
-
-      <i class="fas fa-check"></i>
-
-      {{ MarkedPolicyID == '0' ? ' Save ' : 'Update' }}
-
-    </a>
-
-
-    <a
-      href="javascript:void(0)"
-      class="modern-cancel-btn"
+    <button
+      type="button"
+      class="btn-cancel"
       mat-dialog-close>
-
-      <i class="fas fa-times"></i>
-
       Cancel
+    </button>
 
-    </a>
+    <button
+      type="button"
+      class="btn-save"
+      (click)="onSubmit()">
+      {{ MarkedPolicyID == '0' ? 'Save' : 'Update' }}
+    </button>
 
   </mat-dialog-actions>
 

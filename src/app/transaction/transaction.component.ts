@@ -127,8 +127,8 @@ export class TransactionComponent {
        let response = JSON.stringify(data)
        let obj  = JSON.parse(response)
        
-       this.listOfTransactions = obj.TransactionNews
-       this.TotalBalance =obj.TotalBalance
+       this.listOfTransactions = obj.transactionNews
+       this.TotalBalance =obj.totalBalance
        
 
       }
@@ -266,7 +266,7 @@ export class TransactionComponent {
     this.dialog.open(AddEditTransactionComponent ,{
       width: '1800px',
       height:'800px',
-      data: {TransactionID:data.TransactionID  }
+      data: {TransactionID:data.transactionID  }
 
     });
   
@@ -278,7 +278,7 @@ export class TransactionComponent {
     this.dialog.open(AddEditTransactionComponent ,{
       width: '1800px',
       height:'800px',
-      data: {TransactionID:data.TransactionID,HideShowButtoon:'0' }
+      data: {TransactionID:data.transactionID,HideShowButtoon:'0' }
 
     });
   
@@ -289,7 +289,7 @@ export class TransactionComponent {
     this.dialog.open(ManageBalanceComponent ,{
       width: '400px',
       height:'400px',
-      data: {InvoiceID:data.InvoiceID,AccountID:data.AccountID,TransactionID:data.TransactionID
+      data: {InvoiceID:data.invoiceID,AccountID:data.accountID,TransactionID:data.transactionID
        }
     });
   }
@@ -308,7 +308,7 @@ export class TransactionComponent {
     this.dialog.open(PdfConverterComponent,{
       width: '1800px',
       height:'1000px',
-      data: {InvoiceID:data.InvoiceID,AccountID:data.AccountID,Service:data.Service}
+      data: {InvoiceID:data.invoiceID,AccountID:data.accountID,Service:data.service}
     });
   }
 
@@ -317,7 +317,7 @@ export class TransactionComponent {
     this.dialog.open(ReceiptComponent,{
       width: '1800px',
       height:'1000px',
-      data: {InvoiceID:data.InvoiceID,AccountID:data.AccountID}
+      data: {InvoiceID:data.invoiceID,AccountID:data.accountID}
     });
   }
 

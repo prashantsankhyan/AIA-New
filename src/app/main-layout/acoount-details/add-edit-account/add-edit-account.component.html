@@ -579,8 +579,8 @@
                     aria-label="Select Related Account"
                   >
                     <option hidden value="" disabled selected>Select Type</option>
-                    <option *ngFor="let data of listOfAccount" [value]="data.AccountID">
-                      {{data.AccountName}}
+                    <option *ngFor="let data of listOfAccount" [value]="data.accountID">
+                      {{data.accountName}}
                     </option>
                   </select>
                   <label for="floatingRelatedAccountID{{i}}">Select Related Account</label>

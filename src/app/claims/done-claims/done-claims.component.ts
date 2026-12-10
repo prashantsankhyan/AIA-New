@@ -66,7 +66,7 @@ export class DoneClaimsComponent {
        
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.listOfMoveClaim = obj.Claims
+        this.listOfMoveClaim = obj.claims
         this.showSpiner = false
 
       }
@@ -87,7 +87,7 @@ export class DoneClaimsComponent {
      
       this.dialog.open(ListOfNoteComponent ,{
       
-         data:{ClaimID:data.ClaimID}
+         data:{ClaimID:data.claimID}
       });
       
     }
@@ -95,7 +95,7 @@ export class DoneClaimsComponent {
   reverseClaim(data:any) {
     this.dialog.open(ReverseClaimComponent ,{
      
-      data:{ClaimID:data.ClaimID}
+      data:{ClaimID:data.claimID}
 
     });
   }

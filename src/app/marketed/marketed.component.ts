@@ -207,7 +207,7 @@ onLineShortNameChange(newLineShortName: string) {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.listOfMarkedPolicy = obj.MarkedPolicy ;
+        this.listOfMarkedPolicy = obj.markedPolicy ;
         this.getRowClass()
        
         
@@ -252,7 +252,7 @@ onLineShortNameChange(newLineShortName: string) {
         this.showSpiner = false
         let response = JSON.stringify(data)
         var obj  = JSON.parse(response)
-        this.deleteMarkedt = obj.MarkedPolicy ;
+        this.deleteMarkedt = obj.markedPolicy ;
         this.getRowClass()
        
         
@@ -262,7 +262,7 @@ onLineShortNameChange(newLineShortName: string) {
 
 
   editMarketd(data:any) {
-    this.MarkedPolicyID = data.MarkedPolicyID
+    this.MarkedPolicyID = data.markedPolicyID
     if(this.MarkedPolicyID == undefined){
       let MarkedPolicyID =0
       // alert(this.MarkedPolicyID)
@@ -306,11 +306,11 @@ onLineShortNameChange(newLineShortName: string) {
 
 
   completeNextStep(data:any){
-    let MarkedPolicyId = data.MarkedPolicyID;
+    let MarkedPolicyId = data.markedPolicyID;
     let ChildPolicyID = '0';
     let EndorsementID ='0';
-    let IsChildPolicyExist = data.IsChildPolicyExist;
-    let marketedName = data.LineShortName;
+    let IsChildPolicyExist = data.isChildPolicyExist;
+    let marketedName = data.lineShortName;
     
     
    
@@ -331,7 +331,7 @@ onLineShortNameChange(newLineShortName: string) {
     this.dialog.open(UpdateMarketedStatusComponent ,{
       width: '450px',
       height:'250px',
-      data:{MarkedPolicyID:data.MarkedPolicyID}
+      data:{MarkedPolicyID:data.markedPolicyID}
 
     });
     
@@ -341,7 +341,7 @@ onLineShortNameChange(newLineShortName: string) {
     this.dialog.open(DeleteMarketedComponent ,{
       width: '450px',
       height:'250px',
-      data:{MarkedPolicyID:data.MarkedPolicyID}
+      data:{MarkedPolicyID:data.markedPolicyID}
 
     });
     

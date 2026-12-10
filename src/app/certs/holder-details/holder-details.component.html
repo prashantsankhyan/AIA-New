@@ -109,11 +109,11 @@
   </thead>
   <tbody>
     <tr *ngFor ="let data of listOFHolderDetails|searchHolder:searchCriteria">
-      <td (click)="addEditAttachement(data)"> {{data.HoldingDetails}}</td>
-      <td > {{data.HoldingID}}</td>
-      <td > {{data.EnteredDateTime | date:'MM/dd/yyyy'}}</td>
+      <td (click)="addEditAttachement(data)"> {{data.holdingDetails}}</td>
+      <td > {{data.holdingID}}</td>
+      <td > {{data.enteredDateTime | date:'MM/dd/yyyy'}}</td>
       
-      <td [ngClass]="{ 'attachment-exists': data.HoldingAttachmentExists }"> {{data.EnteredBy}}</td>
+      <td [ngClass]="{ 'attachment-exists': data.holdingAttachmentExists }"> {{data.enteredBy}}</td>
      
       <td><a href="javascript:void(0)" [matMenuTriggerFor]="menu" style="text-align: center;font-size: small;">
        <i class="fa fa-cog" aria-hidden="true"></i>

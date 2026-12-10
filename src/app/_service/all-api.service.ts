@@ -9,6 +9,7 @@ import { throwError, } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../_core/apiUrl';
 import { HttpHeaders } from '@angular/common/http';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -95,12 +96,35 @@ export class AllApiService {
     })
     )
   } 
+  addEditDataNew(url: string, json: any): Observable<any> {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post<any>(apiUrl, json);
+}
 
   addEditDataDetail(url: string, body: any): Observable<any> {
   const apiUrl = `${environment.apiBaseUrl}${url}`;
   return this.http.post<any>(apiUrl, body);
 }
 
+addEditFormDataText(url: string, formData: FormData) {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post(apiUrl, formData, {
+    responseType: 'text'
+  });
+}
+addEditFormDataTextNew(
+  url: string,
+  formData: FormData
+): Observable<string> {
+
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post(apiUrl, formData, {
+    responseType: 'text'
+  });
+}
 getAllDataByTwoDate(url: string, fromDate: string, toDate: string): Observable<any> {
   const apiUrl = `${environment.apiBaseUrl}${url}/${fromDate}/${toDate}`;
 
@@ -172,7 +196,17 @@ sendHoldingCertificateMail(HolderId: number, emailTo: string): Observable<any> {
     })
     )
   }
+addEditFormDataNew(url: string, productData: FormData): Observable<string> {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
 
+  return this.http.post(
+    apiUrl,
+    productData,
+    {
+      responseType: 'text'
+    }
+  );
+}
   delete(url:string,id?:any, name?:any):Observable<any>{
     const apiUrl =`${environment.apiBaseUrl}${url}/${id}//${name}`;
     return this.http.post(apiUrl ,id ,name) .pipe((data=>{
@@ -185,7 +219,19 @@ sendHoldingCertificateMail(HolderId: number, emailTo: string): Observable<any> {
       return data;
     }))
   }
-  
+upDateByPassParameterNew(
+  url: string,
+  id?: any,
+  name?: any
+): Observable<any> {
+
+  const apiUrl = `${environment.apiBaseUrl}${url}/${id}/${name}`;
+
+  console.log('FINAL API URL:', apiUrl);
+
+  return this.http.post(apiUrl, {});
+}
+
   deleteByThree(url:string,id?:any, name?:any,DeletedBy?:any):Observable<any>{
     const apiUrl =`${environment.apiBaseUrl}${url}/${id}/${name}/${DeletedBy}`;
     return this.http.post(apiUrl ,id ,name) .pipe((data=>{

@@ -15,6 +15,7 @@ import { DeletePolicyComponent } from '../../policy/delete-policy/delete-policy.
 import { SubmitChangeRequestComponent } from './submit-change-request/submit-change-request.component';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { LogDataDisplayComponent } from './log-data-display/log-data-display.component';
 
 @Component({
   selector: 'app-endrosement-details',
@@ -100,12 +101,12 @@ export class EndrosementDetailsComponent {
           ? JSON.parse(data)
           : data;
 
-      if (obj?.Reposting?.length > 0) {
+      if (obj?.reposting?.length > 0) {
 
-        const repostingData = obj.Reposting[0];
+        const repostingData = obj.reposting[0];
 
-        this.repostingType = repostingData.RepostingType;
-        const enteredBy = repostingData.EnteredBy;
+        this.repostingType = repostingData.repostingType;
+        const enteredBy = repostingData.enteredBy;
 
         console.log('RepostingType:', this.repostingType);
         console.log('EnteredBy:', enteredBy);
@@ -125,7 +126,7 @@ export class EndrosementDetailsComponent {
            let respone  = JSON.stringify(data)
            let obj = JSON.parse(respone)
            
-           this.listOfEndorsements = obj.Endorsements
+           this.listOfEndorsements = obj.endorsements
          
            console.log(this.listOfEndorsements)
            
@@ -230,19 +231,19 @@ exportToExcel(): void {
     searchPipeData.filter((data: any) => {
 
       const endorsementType =
-        String(data.EndorsementType ?? '')
+        String(data.endorsementType ?? '')
           .toLowerCase();
 
       const entered =
-        String(data.Entered ?? '')
+        String(data.entered ?? '')
           .toLowerCase();
 
       const stage =
-        String(data.Stage ?? '')
+        String(data.stage ?? '')
           .toLowerCase();
 
       const description =
-        String(data.Description ?? '')
+        String(data.description ?? '')
           .toLowerCase();
 
 
@@ -316,15 +317,15 @@ exportToExcel(): void {
       // Enter No
       row.getCell(1).value =
         data.IDBasedOnAMC == null
-          ? data.LineShortName || ''
-          : data.IDBasedOnAMC;
+          ? data.lineShortName || ''
+          : data.iDBasedOnAMC;
 
 
       // Entered
-      if (data.Entered) {
+      if (data.entered) {
 
         row.getCell(2).value =
-          new Date(data.Entered);
+          new Date(data.entered);
 
         row.getCell(2).numFmt =
           'mm/dd/yyyy';
@@ -338,14 +339,14 @@ exportToExcel(): void {
 
       // Endorsement
       row.getCell(3).value =
-        data.EndorsementType == null
+        data.endorsementType == null
           ? 'Policy Detail'
-          : data.EndorsementType;
+          : data.endorsementType;
 
 
       // Description
       row.getCell(4).value =
-        data.Description || '';
+        data.description || '';
 
 
       // Effective Date
@@ -358,16 +359,16 @@ exportToExcel(): void {
       if (index === 0) {
 
         const effectiveDate =
-          data.EffectiveDate
+          data.effectiveDate
             ? this.formatExcelDate(
-                data.EffectiveDate
+                data.effectiveDate
               )
             : '';
 
         const expirationDate =
-          data.ExpirationDate
+          data.expirationDate
             ? this.formatExcelDate(
-                data.ExpirationDate
+                data.expirationDate
               )
             : '';
 
@@ -389,9 +390,9 @@ exportToExcel(): void {
       } else {
 
         row.getCell(5).value =
-          data.EffectiveDateChange
+          data.effectiveDateChange
             ? this.formatExcelDate(
-                data.EffectiveDateChange
+                data.effectiveDateChange
               )
             : '';
 
@@ -400,16 +401,16 @@ exportToExcel(): void {
 
       // Stage
       row.getCell(6).value =
-        data.Stage || '';
+        data.stage || '';
 
 
       // Changed - Entered By
       row.getCell(7).value =
-        `${data.UpdatedBy || ''}${
-          data.UpdatedBy && data.EnteredBy
+        `${data.updatedBy || ''}${
+          data.updatedBy && data.enteredBy
             ? ' - '
             : ''
-        }${data.EnteredBy || ''}`;
+        }${data.enteredBy || ''}`;
 
 
       rowNumber++;
@@ -600,26 +601,26 @@ formatExcelDate(dateValue: any): string {
     this.dialog.open(AddOrEditEndrosementComponent ,{
       width: '400px',
      
-      data:{EndorsementID:data.EndorsementID,Description:data.Description,EndorsementType:data.EndorsementType
-        ,EffectiveDateChange:data.EffectiveDateChange,Code:data.Code
+      data:{EndorsementID:data.endorsementID,Description:data.description,EndorsementType:data.endorsementType
+        ,EffectiveDateChange:data.effectiveDateChange,Code:data.code
       }
     
     });
   }
 
   goToChickAddOrVistEndroseemtLine(data:any){
-    this.EndorsementID =data.EndorsementID;
+    this.EndorsementID =data.endorsementID;
 
    
    
     // alert( this.EndorsementID)
    
-    this.ChildPolicyID = data.ChildPolicyID;
+    this.ChildPolicyID = data.childPolicyID;
     
-    this.MarkedPolicyID = data.MarkedPolicyID
+    this.MarkedPolicyID = data.markedPolicyID
    
-    this.EndorsementType = data.EndorsementType;
-    this.marketedName  =   data.LineShortName;
+    this.EndorsementType = data.endorsementType;
+    this.marketedName  =   data.lineShortName;
    
   
     if(this.EndorsementType =='Driver'){
@@ -627,7 +628,7 @@ formatExcelDate(dateValue: any): string {
             
       // this.addDriverByEndrosement()
       this.router.navigate(['/detailLayout/driver'])
-      let endorsementType = data.EndorsementType
+      let endorsementType = data.endorsementType
       
 
       localStorage.setItem('MarkedPolicyID',this.MarkedPolicyID )
@@ -635,7 +636,7 @@ formatExcelDate(dateValue: any): string {
       localStorage.setItem('EndorsementID',  this.EndorsementID)
       localStorage.setItem('marketedName',  this.marketedName)
       localStorage.setItem('endorsementType',  endorsementType)
-       localStorage.setItem('ExpirationDate', data.EffectiveDateChange);
+       localStorage.setItem('ExpirationDate', data.effectiveDateChange);
       localStorage.setItem('IsChildPolicyExist', 'false')
       
       
@@ -644,13 +645,13 @@ formatExcelDate(dateValue: any): string {
     
       // this.addUnitByEndrosement()
       this.router.navigate(['/detailLayout/vehicle'])
-      let endorsementType = data.EndorsementType
+      let endorsementType = data.endorsementType
       localStorage.setItem('MarkedPolicyID',this.MarkedPolicyID )
       localStorage.setItem('ChildPolicyID', this.ChildPolicyID)
       localStorage.setItem('EndorsementID',  this.EndorsementID)
       localStorage.setItem('marketedName',  this.marketedName)
       localStorage.setItem('endorsementType',  endorsementType)
-       localStorage.setItem('ExpirationDate', data.EffectiveDateChange);
+       localStorage.setItem('ExpirationDate', data.effectiveDateChange);
       localStorage.setItem('IsChildPolicyExist', 'false')
      
   
@@ -658,13 +659,13 @@ formatExcelDate(dateValue: any): string {
     
       // this.addUnitByEndrosement()
       this.router.navigate(['/detailLayout/vehicle'])
-      let endorsementType = data.EndorsementType
+      let endorsementType = data.endorsementType
       localStorage.setItem('MarkedPolicyID',this.MarkedPolicyID )
       localStorage.setItem('ChildPolicyID',this.ChildPolicyID)
       localStorage.setItem('EndorsementID',this.EndorsementID)
       localStorage.setItem('marketedName',  this.marketedName)
       localStorage.setItem('endorsementType',endorsementType)
-      localStorage.setItem('ExpirationDate', data.EffectiveDateChange);
+      localStorage.setItem('ExpirationDate', data.effectiveDateChange);
       localStorage.setItem('IsChildPolicyExist', 'false')
    
     }
@@ -677,7 +678,7 @@ formatExcelDate(dateValue: any): string {
       localStorage.setItem('EndorsementID',this.EndorsementID)
       localStorage.setItem('marketedName',  this.marketedName)
       localStorage.setItem('endorsementType',endorsementType)
-       localStorage.setItem('ExpirationDate', data.EffectiveDateChange);
+       localStorage.setItem('ExpirationDate', data.effectiveDateChange);
       localStorage.setItem('IsChildPolicyExist', 'false')
     }
      
@@ -685,13 +686,13 @@ formatExcelDate(dateValue: any): string {
   }
 
   updateEndrosement(data:any){
-    this.EndorsementID = data.EndorsementID;
+    this.EndorsementID = data.endorsementID;
    
     this.dialog.open(UpdateEndorsementStageComponent ,{
       width: '400px',
      
      data: {EndorsementID:this.EndorsementID,MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:this.ChildPolicyID,
-      EffectiveDateChange:data.EffectiveDateChange
+      EffectiveDateChange:data.effectiveDateChange
       }
     });
   }
@@ -719,7 +720,7 @@ formatExcelDate(dateValue: any): string {
     this.dialog.open(ListOfPreviousDriverAndVehicleComponent ,{
       width: '1800px',
       height:'900px',
-     data: {ChildPolicyID:data.ChildPolicyID,EndorsementID:data.EndorsementID,MarkedPolicyID:data.MarkedPolicyID,
+     data: {ChildPolicyID:data.childPolicyID,EndorsementID:data.endorsementID,MarkedPolicyID:data.markedPolicyID,
       }
     });
 
@@ -728,8 +729,8 @@ formatExcelDate(dateValue: any): string {
     this.dialog.open(SubmitChangeRequestComponent ,{
       width: '1800px',
       height:'900px',
-     data: {ChildPolicyID:data.ChildPolicyID,EndorsementID:data.EndorsementID,AccountID:data.AccountID,EffectiveDateChange:data.EffectiveDateChange,
-      IDBasedOnAMC:data.IDBasedOnAMC,LineShortName:data.LineShortName,LineName:data.LineName,EnteredBy:data.EnteredBy
+     data: {ChildPolicyID:data.childPolicyID,EndorsementID:data.endorsementID,AccountID:data.accountID,EffectiveDateChange:data.effectiveDateChange,
+      IDBasedOnAMC:data.IDBasedOnAMC,LineShortName:data.lineShortName,LineName:data.lineName,EnteredBy:data.enteredBy
 
       }
     });
@@ -741,9 +742,21 @@ formatExcelDate(dateValue: any): string {
     this.dialog.open(ListOfAllEditByEndrosementComponent ,{
       width: '1800px',
       height:'900px',
-     data: {ChildPolicyID:data.ChildPolicyID,EndorsementID:data.EndorsementID,MarkedPolicyID:data.MarkedPolicyID,
-      EndorsementType:data.EndorsementType
+     data: {ChildPolicyID:data.childPolicyID,EndorsementID:data.endorsementID,MarkedPolicyID:data.markedPolicyID,
+      EndorsementType:data.endorsementType
       }
+    });
+
+  }
+
+
+  viewOfLogData(data:any){
+    let e =  data.endorsementID
+   
+     this.dialog.open(LogDataDisplayComponent ,{
+      width: '1800px',
+      height:'900px',
+     data: {ChildPolicyID:data.childPolicyID,MarkedPolicyID:data.markedPolicyID,EndorsementID:data.endorsementID }
     });
 
   }

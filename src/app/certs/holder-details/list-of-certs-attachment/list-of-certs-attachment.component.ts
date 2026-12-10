@@ -55,7 +55,7 @@ ngOnInit() {
 
 
   sendHoldingMail(data:any) {
-    let HolderId =data.HoldingID
+    let HolderId =data.holdingID
     
   this.http
     .sendHoldingCertificateMail(Number(HolderId), 'certs@aiazone.net')
@@ -97,20 +97,46 @@ ngOnInit() {
 
   
   
-  getAllFile(){
-    this.http.getAllDataId(ApiUrl.getHolderCertificateByAccountId,this.accountId).subscribe(
-      data=>{
-        this.showSpiner = false
-        let response = JSON.stringify(data)
-        let obj  = JSON.parse(response);
-        this.listOfAllFatchData =obj.Holding_Attachments
-           
-         
-        }
+getAllFile(): void {
 
-    
-    )
-  }
+  this.showSpiner = true;
+
+  console.log('ACCOUNT ID:', this.accountId);
+  console.log('API URL:', ApiUrl.getHolderCertificateByAccountId);
+
+  this.http.getAllDataId(
+    ApiUrl.getHolderCertificateByAccountId,
+    this.accountId
+  ).subscribe({
+
+    next: (data: any) => {
+
+      console.log('HOLDING CERTIFICATE API RESPONSE:', data);
+
+      this.showSpiner = false;
+
+      this.listOfAllFatchData = data?.Holding_Attachments || [];
+
+      console.log('HOLDING ATTACHMENTS:', this.listOfAllFatchData);
+
+      this.cdr.detectChanges();
+    },
+
+    error: (error: any) => {
+
+      this.showSpiner = false;
+
+      console.error('API STATUS:', error.status);
+      console.error('API ERROR BODY:', error.error);
+      console.error('API ERROR MESSAGE:', error.message);
+
+      this.listOfAllFatchData = [];
+
+      this.cdr.detectChanges();
+    }
+
+  });
+}
  onClickDataGetClick(file: any) {
   const httpsFileUrl = file.FileUrl.replace('http://', 'https://');
   const fileName = file.FileName;

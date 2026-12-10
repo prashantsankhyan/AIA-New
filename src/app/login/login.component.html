@@ -37,10 +37,10 @@
   <h2>Welcome Team</h2>
   <form [formGroup]="confirmLogin" >
     <div class="input-field">
-      <input type="text" formControlName="UserName" placeholder="Username" />
+      <input type="text" formControlName="userName" placeholder="Username" />
     </div>
     <div class="input-field">
-      <input type="password" formControlName="Password" placeholder="Password"  (keydown)="onKeydown($event)"/>
+      <input type="password" formControlName="password" placeholder="Password"  (keydown)="onKeydown($event)"/>
     </div>
     <!-- <button type="submit" routerLink="/delete"> Forgot Password</button> -->
   </form>

@@ -486,7 +486,7 @@ return;
       this.showSaleTeam = true;
       this.http.getAllData(ApiUrl.getAllAccountDetail).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcount = data.Accounts;
+        this.listOfAllAcount = data.accounts;
       });
       break;
 
@@ -495,7 +495,7 @@ return;
       this.showSubmissionTeam = true;
       this.http.getAllData(ApiUrl.getAllAccountForSubmiisonTeam).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForSubmission = data.Accounts;
+        this.listOfAllAcountForSubmission = data.accounts;
       });
       break;
 
@@ -504,7 +504,7 @@ return;
       this.showClientButtonForBindingteam = true;
       this.http.getAllData(ApiUrl.getAllAccountForSubmiisonTeam).subscribe(data => {
         this.showSpiner = false;
-        this.listOfClinetForBunding = data.Accounts;
+        this.listOfClinetForBunding = data.accounts;
       });
       break;
 
@@ -512,7 +512,7 @@ return;
       this.showEndrosement = true;
       this.http.getAllData(ApiUrl.getAllAcountForTransactionAndClaim).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForTransaction = data.Accounts;
+        this.listOfAllAcountForTransaction = data.accounts;
       });
       break;
 
@@ -520,7 +520,7 @@ return;
       this.showClaimTeam = true;
       this.http.getAllData(ApiUrl.getAllAcountForTransactionAndClaim).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForClaim = data.Accounts;
+        this.listOfAllAcountForClaim = data.accounts;
        // Restore last searched account
     this.searchCriteria.name = localStorage.getItem('claimAccountName') || '';
 
@@ -531,7 +531,7 @@ return;
       this.showTransactionTeam = true;
       this.http.getAllData(ApiUrl.getTransactionData).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForTransaction = data.Accounts;
+        this.listOfAllAcountForTransaction = data.accounts;
       });
       break;
 
@@ -539,7 +539,7 @@ return;
       this.showAppRegistration = true;
       this.http.getAllData(ApiUrl.getAllAcountForTransactionAndClaim).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForTransaction = data.Accounts;
+        this.listOfAllAcountForTransaction = data.accounts;
       });
       break;
 
@@ -547,7 +547,7 @@ return;
       this.showGenrateCertificateTeam = true;
       this.http.getAllData(ApiUrl.getAllAcountForTransactionAndClaim).subscribe(data => {
         this.showSpiner = false;
-        this.listOfClinetForBunding = data.Accounts;
+        this.listOfClinetForBunding = data.accounts;
       });
       break;
 
@@ -555,7 +555,7 @@ return;
       this.showRenewableTeam = true;
       this.http.getAllData(ApiUrl.getAllAcountForTransactionAndClaim).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcountForTransaction = data.Accounts;
+        this.listOfAllAcountForTransaction = data.accounts;
       });
       break;
 
@@ -563,7 +563,7 @@ return;
       this.showLossRun = true;
       this.http.getAllData(ApiUrl.getAllAccountDetail).subscribe(data => {
         this.showSpiner = false;
-        this.listOfAllAcount = data.Accounts;
+        this.listOfAllAcount = data.accounts;
       });
       break;
 
@@ -572,7 +572,7 @@ return;
       this.showSuppoertTeam = true;
       this.http.getAllData(ApiUrl.getAllAccountForSubmiisonTeam).subscribe(data => {
         this.showSpiner = false;
-        this.listOfClinetForBunding = data.Accounts;
+        this.listOfClinetForBunding = data.accounts;
       });
       break;
 
@@ -678,22 +678,22 @@ resetTeamFlags() {
 
     openMarketd(data:any) {
       this.clearLocalStorageValue();
-      this.accountId = data.AccountID
-        this.accountName = data.AccountName
-        this.lookUpCode = data.LookUpCode;
-        this.emailID = data.EmailID;
-        this.phoneNumber = data.PhoneNumber
-        this.Yard_Address = data.Yard_Address;
-        this.No_of_Driver = data.No_of_Driver
-        this.No_of_Unit = data.No_of_Unit
-        this.PolicyType = data.PolicyType;
-        let ownerName  = data.AccountPrimaryDetail[0]?.Name
+      this.accountId = data.accountID
+        this.accountName = data.accountName
+        this.lookUpCode = data.lookUpCode;
+        this.emailID = data.emailID;
+        this.phoneNumber = data.phoneNumber
+        this.Yard_Address = data.yard_Address;
+        this.No_of_Driver = data.no_of_Driver
+        this.No_of_Unit = data.no_of_Unit
+        this.PolicyType = data.policyType;
+        let ownerName  = data.accountPrimaryDetail[0]?.name
       
         const locationData = {
-          City: data.City,
-          State: data.State,
-          ZIP: data.ZIP,
-          Description: data.Description
+          City: data.city,
+          State: data.state,
+          ZIP: data.zip,
+          Description: data.description
         };
     
         localStorage.setItem("locationData", JSON.stringify(locationData));
@@ -719,100 +719,179 @@ resetTeamFlags() {
       //     data: {MarkedPolicyID:MarkedPolicyID},
       //   });
     }
-    goToPolicyBySubmissio(data:any) {
-      this.clearLocalStorageValue();
+    // goToPolicyBySubmissio(data:any) {
+    //   this.clearLocalStorageValue();
      
-      this.accountId = data.AccountID
-      this.accountName = data.AccountName;
-      this.lookUpCode = data.LookUpCode
-      this.emailID = data.EmailID
-      this.phoneNumber = data.PhoneNumber
-      this.descriptionClient = data.Description
-      this.City = data.City
-      this.State = data.State
-      this.ZIP = data.ZIP;
-       this.ownerName  = data.AccountPrimaryDetail[0]?.Name
+    //   this.accountId = data.accountID
+    //   this.accountName = data.accountName;
+    //   this.lookUpCode = data.lookUpCode
+    //   this.emailID = data.emailID
+    //   this.phoneNumber = data.phoneNumber
+    //   this.descriptionClient = data.description
+    //   this.City = data.city
+    //   this.State = data.state
+    //   this.ZIP = data.zip;
+    //    this.ownerName  = data.accountPrimaryDetail[0]?.name
     
        
-      this.GaragingAddress = data.GaragingAddress;
-      this.GaragingCity = data.GaragingCity;
-      this.GaragingState = data.GaragingState;
-      this.GaragingPinCode = data.GaragingPinCode
+    //   this.GaragingAddress = data.garagingAddress;
+    //   this.GaragingCity = data.garagingCity;
+    //   this.GaragingState = data.garagingState;
+    //   this.GaragingPinCode = data.garagingPinCode
 
-      const locationData = {
-        City: data.City,
-        State: data.State,
-        ZIP: data.ZIP,
-        Description: data.Description
-      };
-      const accountPrimaryDetail = data.AccountPrimaryDetail?.[0]; 
+    //   const locationData = {
+    //     City: data.city,
+    //     State: data.state,
+    //     ZIP: data.zip,
+    //     Description: data.description
+    //   };
+    //   const accountPrimaryDetail = data.accountPrimaryDetail?.[0]; 
 
-      this.ownerName = accountPrimaryDetail?.Name || 'N/A';
+    //   this.ownerName = accountPrimaryDetail?.name || 'N/A';
       
-     this.ownerDesignation = accountPrimaryDetail?.Designation || 'N/A';
-     this.ownerPhoneNo = accountPrimaryDetail?.PhoneNo || 'N/A';
-      this.ownerEmailID = accountPrimaryDetail?.EmailID || 'N/A';
+      
+    //  this.ownerDesignation = accountPrimaryDetail?.designation || 'N/A';
+    //  this.ownerPhoneNo = accountPrimaryDetail?.phoneNo || 'N/A';
+    //   this.ownerEmailID = accountPrimaryDetail?.emailID || 'N/A';
     
       
       
-      if (!data) {
+    //   if (!data) {
        
-        console.error('Submission is undefined or null');
-        return;
-    }
-    try {
-        const name = data.AccountPrimaryDetail[0].Name;
-        this.ownerName =name
+    //     console.error('Submission is undefined or null');
+    //     return;
+    // }
+    // try {
+    //     const name = data.accountPrimaryDetail[0].name;
+    //     this.ownerName =name
      
-        if (!name) {
+    //     if (!name) {
         
-            console.error('Name is undefined or null');
-            return;
-        }
-        // Rest of the code
-    } catch (error) {
-      this.ownerName ='null'
+    //         console.error('Name is undefined or null');
+    //         return;
+    //     }
+    //     // Rest of the code
+    // } catch (error) {
+    //   this.ownerName ='null'
      
-        // console.log('Error accessing Name property', 'check');
-    }
+    //     // console.log('Error accessing Name property', 'check');
+    // }
    
     
     
-      localStorage.setItem("accountId" ,this.accountId)
-      localStorage.setItem("accountName" ,this.accountName)
-      localStorage.setItem("lookUpCode" ,this.lookUpCode)
-      localStorage.setItem("emailID" ,this.emailID)
-      localStorage.setItem("phoneNumber" ,this.phoneNumber)
-      localStorage.setItem("ownerName" ,this.ownerName);
-      localStorage.setItem("descriptionClient" ,this.descriptionClient)
-      localStorage.setItem("City" ,this.City)
-      localStorage.setItem("State" ,this.State)
-      localStorage.setItem("ZIP" ,this.ZIP)
-      localStorage.setItem("ownerName" ,this.ownerName)
-      localStorage.setItem("locationData", JSON.stringify(locationData));
+    //   localStorage.setItem("accountId" ,this.accountId)
+    //   localStorage.setItem("accountName" ,this.accountName)
+    //   localStorage.setItem("lookUpCode" ,this.lookUpCode)
+    //   localStorage.setItem("emailID" ,this.emailID)
+    //   localStorage.setItem("phoneNumber" ,this.phoneNumber)
+    //   localStorage.setItem("ownerName" ,this.ownerName);
+    //   localStorage.setItem("descriptionClient" ,this.descriptionClient)
+    //   localStorage.setItem("City" ,this.City)
+    //   localStorage.setItem("State" ,this.State)
+    //   localStorage.setItem("ZIP" ,this.ZIP)
+    //   localStorage.setItem("ownerName" ,this.ownerName)
+    //   localStorage.setItem("locationData", JSON.stringify(locationData));
       
       
 
 
-       localStorage.setItem("GaragingAddress" ,this.GaragingAddress)
-       localStorage.setItem("GaragingCity" ,this.GaragingCity)
-       localStorage.setItem("GaragingState" ,this.GaragingState)
-       localStorage.setItem("GaragingPinCode" ,this.GaragingPinCode)
-       localStorage.setItem("ownerName" ,this.ownerName)
-       localStorage.setItem("ownerDesignation" ,this.ownerDesignation)
-       localStorage.setItem("ownerPhoneNo" ,this.ownerPhoneNo)
-       localStorage.setItem("ownerEmailID" ,this.ownerEmailID)
+    //    localStorage.setItem("GaragingAddress" ,this.GaragingAddress)
+    //    localStorage.setItem("GaragingCity" ,this.GaragingCity)
+    //    localStorage.setItem("GaragingState" ,this.GaragingState)
+    //    localStorage.setItem("GaragingPinCode" ,this.GaragingPinCode)
+    //    localStorage.setItem("ownerName" ,this.ownerName)
+    //    localStorage.setItem("ownerDesignation" ,this.ownerDesignation)
+    //    localStorage.setItem("ownerPhoneNo" ,this.ownerPhoneNo)
+    //    localStorage.setItem("ownerEmailID" ,this.ownerEmailID)
        
    
-      // const dialogRef = this.dialog.open(AddEditMarketdComponent, {
-      //   width: '1400px',
-      //   height: '400px',
-      //   data: {MarkedPolicyID:MarkedPolicyID},
-      // });
-      this.router.navigateByUrl('/policy',);
+    //   // const dialogRef = this.dialog.open(AddEditMarketdComponent, {
+    //   //   width: '1400px',
+    //   //   height: '400px',
+    //   //   data: {MarkedPolicyID:MarkedPolicyID},
+    //   // });
+    //   this.router.navigateByUrl('/policy',);
       
   
-    }
+    // }
+
+
+goToPolicyBySubmissio(data: any): void {
+
+  // Validate submission data first
+  if (!data) {
+    console.error('Submission is undefined or null');
+    return;
+  }
+
+  this.clearLocalStorageValue();
+
+  // Account details
+  this.accountId = data.accountID ?? '';
+  this.accountName = data.accountName ?? '';
+  this.lookUpCode = data.lookUpCode ?? '';
+  this.emailID = data.emailID ?? '';
+  this.phoneNumber = data.phoneNumber ?? '';
+
+  this.descriptionClient = data.description ?? '';
+  this.City = data.city ?? '';
+  this.State = data.state ?? '';
+  this.ZIP = data.zip ?? '';
+
+  // Primary account details (safely access array)
+  const accountPrimaryDetail = Array.isArray(data.accountPrimaryDetail)
+    ? data.accountPrimaryDetail[0]
+    : null;
+
+  this.ownerName = accountPrimaryDetail?.name?.trim() || 'N/A';
+
+  this.ownerDesignation = accountPrimaryDetail?.designation || 'N/A';
+  this.ownerPhoneNo = accountPrimaryDetail?.phoneNo || 'N/A';
+  this.ownerEmailID = accountPrimaryDetail?.emailID || 'N/A';
+
+  // Garaging details
+  this.GaragingAddress = data.garagingAddress ?? '';
+  this.GaragingCity = data.garagingCity ?? '';
+  this.GaragingState = data.garagingState ?? '';
+  this.GaragingPinCode = data.garagingPinCode ?? '';
+
+  // Location data
+  const locationData = {
+    City: this.City,
+    State: this.State,
+    ZIP: this.ZIP,
+    Description: this.descriptionClient
+  };
+
+  // Save account details in localStorage
+  localStorage.setItem('accountId', String(this.accountId));
+  localStorage.setItem('accountName', String(this.accountName));
+  localStorage.setItem('lookUpCode', String(this.lookUpCode));
+  localStorage.setItem('emailID', String(this.emailID));
+  localStorage.setItem('phoneNumber', String(this.phoneNumber));
+
+  localStorage.setItem('ownerName', this.ownerName);
+  localStorage.setItem('ownerDesignation', this.ownerDesignation);
+  localStorage.setItem('ownerPhoneNo', this.ownerPhoneNo);
+  localStorage.setItem('ownerEmailID', this.ownerEmailID);
+
+  localStorage.setItem('descriptionClient', String(this.descriptionClient));
+  localStorage.setItem('City', String(this.City));
+  localStorage.setItem('State', String(this.State));
+  localStorage.setItem('ZIP', String(this.ZIP));
+
+  localStorage.setItem('locationData', JSON.stringify(locationData));
+
+  // Save garaging details
+  localStorage.setItem('GaragingAddress', String(this.GaragingAddress));
+  localStorage.setItem('GaragingCity', String(this.GaragingCity));
+  localStorage.setItem('GaragingState', String(this.GaragingState));
+  localStorage.setItem('GaragingPinCode', String(this.GaragingPinCode));
+
+  // Navigate to policy
+  this.router.navigateByUrl('/policy');
+}
+
 
 
 
@@ -910,72 +989,136 @@ resetTeamFlags() {
   
     }
 
-    goToEndorsement(data:any) {
-      this.clearLocalStorageValue();
-      this.accountId = data.AccountID
-      this.accountName = data.AccountName;
-      this.lookUpCode = data.LookUpCode
-      this.emailID = data.EmailID
-      this.phoneNumber = data.PhoneNumber
-      this.descriptionClient = data.Description
-      this.ownerName  = data.AccountPrimaryDetail[0]?.Name
+    // goToEndorsement(data:any) {
+    //   this.clearLocalStorageValue();
+    //   this.accountId = data.accountID
+    //   this.accountName = data.accountName;
+    //   this.lookUpCode = data.lookUpCode
+    //   this.emailID = data.emailID
+    //   this.phoneNumber = data.phoneNumber
+    //   this.descriptionClient = data.description
+    //   this.ownerName  = data.accountPrimaryDetail[0]?.name
       
-      this.City = data.City
-      this.State = data.State
-      this.ZIP = data.ZIP
-      const locationData = {
-        City: data.City,
-        State: data.State,
-        ZIP: data.ZIP,
-        Description: data.Description
-      };
+    //   this.City = data.city
+    //   this.State = data.state
+    //   this.ZIP = data.zip
+    //   const locationData = {
+    //     City: data.city,
+    //     State: data.state,
+    //     ZIP: data.zip,
+    //     Description: data.description
+    //   };
       
-      if (!data) {
+    //   if (!data) {
        
-        console.error('Submission is undefined or null');
-        return;
-    }
-    try {
-        const name = data.AccountPrimaryDetail[0].Name;
-        this.ownerName =name
+    //     console.error('Submission is undefined or null');
+    //     return;
+    // }
+    // try {
+    //     const name = data.accountPrimaryDetail[0].name;
+    //     this.ownerName =name
      
-        if (!name) {
+    //     if (!name) {
         
-            console.error('Name is undefined or null');
-            return;
-        }
-        // Rest of the code
-    } catch (error) {
-      this.ownerName ='null'
+    //         console.error('Name is undefined or null');
+    //         return;
+    //     }
+    //     // Rest of the code
+    // } catch (error) {
+    //   this.ownerName ='null'
      
-        console.log('Error accessing Name property', 'check');
-    }
+    //     console.log('Error accessing Name property', 'check');
+    // }
    
     
     
-      localStorage.setItem("accountId" ,this.accountId)
-      localStorage.setItem("accountName" ,this.accountName)
-      localStorage.setItem("lookUpCode" ,this.lookUpCode)
-      localStorage.setItem("emailID" ,this.emailID)
-      localStorage.setItem("phoneNumber" ,this.phoneNumber)
+    //   localStorage.setItem("accountId" ,this.accountId)
+    //   localStorage.setItem("accountName" ,this.accountName)
+    //   localStorage.setItem("lookUpCode" ,this.lookUpCode)
+    //   localStorage.setItem("emailID" ,this.emailID)
+    //   localStorage.setItem("phoneNumber" ,this.phoneNumber)
 
-      localStorage.setItem("descriptionClient" ,this.descriptionClient)
-      localStorage.setItem("City" ,this.City)
-      localStorage.setItem("State" ,this.State)
-      localStorage.setItem("ZIP" ,this.ZIP)
-      localStorage.setItem("ownerName" ,this.ownerName)
-      localStorage.setItem("locationData", JSON.stringify(locationData));
+    //   localStorage.setItem("descriptionClient" ,this.descriptionClient)
+    //   localStorage.setItem("City" ,this.City)
+    //   localStorage.setItem("State" ,this.State)
+    //   localStorage.setItem("ZIP" ,this.ZIP)
+    //   localStorage.setItem("ownerName" ,this.ownerName)
+    //   localStorage.setItem("locationData", JSON.stringify(locationData));
       
 
      
-      // const dialogRef = this.dialog.open(AddEditMarketdComponent, {
-      //   width: '1400px',
-      //   height: '400px',
-      //   data: {MarkedPolicyID:MarkedPolicyID},
-      // });
-      this.router.navigateByUrl('/endorsement',);
+    //   // const dialogRef = this.dialog.open(AddEditMarketdComponent, {
+    //   //   width: '1400px',
+    //   //   height: '400px',
+    //   //   data: {MarkedPolicyID:MarkedPolicyID},
+    //   // });
+    //   this.router.navigateByUrl('/endorsement',);
   
-    }
+    // }
+
+goToEndorsement(data: any) {
+console.log('Complete Selected Account:', data);
+  console.log('Primary Detail:', data?.accountPrimaryDetail);
+  console.log('First Primary Detail:', data?.accountPrimaryDetail?.[0]);
+
+  console.log('Available Keys:', Object.keys(data || {}));
+  // First validate data
+  if (!data) {
+    console.error('Account data is undefined or null');
+    return;
+  }
+
+  this.clearLocalStorageValue();
+
+  this.accountId = data.accountID ?? '';
+  this.accountName = data.accountName ?? '';
+  this.lookUpCode = data.lookUpCode ?? '';
+  this.emailID = data.emailID ?? '';
+  this.phoneNumber = data.phoneNumber ?? '';
+  this.descriptionClient = data.description ?? '';
+
+  // Safely get owner name
+ this.ownerName =
+  data.accountPrimaryDetail?.find((x: any) => x.name?.trim())?.name?.trim() ||
+  data.accountName ||
+  '';
+
+  this.City = data.city ?? '';
+  this.State = data.state ?? '';
+  this.ZIP = data.zip ?? '';
+
+  // Location data
+  const locationData = {
+    City: this.City,
+    State: this.State,
+    ZIP: this.ZIP,
+    Description: this.descriptionClient
+  };
+
+  // Check owner name
+  if (!this.ownerName) {
+    console.warn('Name is undefined or null', data.accountPrimaryDetail);
+  }
+
+  // Save data in localStorage
+  localStorage.setItem('accountId', String(this.accountId));
+  localStorage.setItem('accountName', String(this.accountName));
+  localStorage.setItem('lookUpCode', String(this.lookUpCode));
+  localStorage.setItem('emailID', String(this.emailID));
+  localStorage.setItem('phoneNumber', String(this.phoneNumber));
+
+  localStorage.setItem('descriptionClient', String(this.descriptionClient));
+  localStorage.setItem('City', String(this.City));
+  localStorage.setItem('State', String(this.State));
+  localStorage.setItem('ZIP', String(this.ZIP));
+  localStorage.setItem('ownerName', String(this.ownerName));
+
+  localStorage.setItem('locationData', JSON.stringify(locationData));
+
+  // Navigate
+  this.router.navigateByUrl('/endorsement');
+}
+
 
     getNoteByAccountId(data:any){
       this.clearLocalStorageValue();
@@ -1133,16 +1276,16 @@ resetTeamFlags() {
     }
     addTranshaction(data:any) {
       this.clearLocalStorageValue();
-      this.accountId = data.AccountID
-        this.accountName = data.AccountName
-        this.lookUpCode = data.LookUpCode;
-        this.emailID = data.EmailID;
-        this.phoneNumber = data.PhoneNumber
+      this.accountId = data.accountID
+        this.accountName = data.accountName
+        this.lookUpCode = data.lookUpCode;
+        this.emailID = data.emailID;
+        this.phoneNumber = data.phoneNumber
         const locationData = {
-          City: data.City,
-          State: data.State,
-          ZIP: data.ZIP,
-          Description: data.Description
+          City: data.city,
+          State: data.state,
+          ZIP: data.zip,
+          Description: data.description
         };
         if (!data) {
        
@@ -1150,7 +1293,7 @@ resetTeamFlags() {
           return;
       }
       try {
-          const name = data.AccountPrimaryDetail[0].Name;
+          const name = data.accountPrimaryDetail[0].name;
           this.ownerName =name
           
           if (!name) {
@@ -1185,23 +1328,23 @@ resetTeamFlags() {
 
 
     addClaim(data:any) {
-       this.selectedAccountName = data.AccountName;
-       localStorage.setItem('claimAccountName', data.AccountName);
+       this.selectedAccountName = data.accountName;
+       localStorage.setItem('claimAccountName', data.accountName);
       this.clearLocalStorageValue();
       this.router.navigateByUrl('/claims');
-      this.accountId = data.AccountID
-        this.accountName = data.AccountName
-        this.lookUpCode = data.LookUpCode;
-        this.emailID = data.EmailID;
-        this.phoneNumber = data.PhoneNumber
-        this.ownerName  = data.AccountPrimaryDetail[0]?.Name
+      this.accountId = data.accountID
+        this.accountName = data.accountName
+        this.lookUpCode = data.lookUpCode;
+        this.emailID = data.emailID;
+        this.phoneNumber = data.phoneNumber
+        this.ownerName  = data.accountPrimaryDetail[0]?.name
 
         let TransactionID = '0'
         const locationData = {
-          City: data.City,
-          State: data.State,
-          ZIP: data.ZIP,
-          Description: data.Description
+          City: data.city,
+          State: data.state,
+          ZIP: data.zip,
+          Description: data.description
         };
       
          
@@ -1227,18 +1370,18 @@ resetTeamFlags() {
 
       this.clearLocalStorageValue();
       this.router.navigateByUrl('/certs/holder');
-      this.accountId = data.AccountID
-        this.accountName = data.AccountName
-        this.lookUpCode = data.LookUpCode;
-        this.emailID = data.EmailID;
-        this.phoneNumber = data.PhoneNumber
-  this.ownerName  = data.AccountPrimaryDetail[0]?.Name
+      this.accountId = data.accountID
+        this.accountName = data.accountName
+        this.lookUpCode = data.lookUpCode;
+        this.emailID = data.emailID;
+        this.phoneNumber = data.phoneNumber
+       this.ownerName  = data.accountPrimaryDetail[0]?.name
         let TransactionID = '0'
         const locationData = {
-          City: data.City,
-          State: data.State,
-          ZIP: data.ZIP,
-          Description: data.Description
+          City: data.city,
+          State: data.state,
+          ZIP: data.zip,
+          Description: data.description
         };
         localStorage.setItem("accountId" ,this.accountId)
         localStorage.setItem("accountName" ,this.accountName)
@@ -1256,7 +1399,20 @@ resetTeamFlags() {
     }
     
   
-  
+  formatUSPhone(phone: string | number): string {
+  if (!phone) return '';
+
+  const digits = String(phone).replace(/\D/g, '');
+
+  // Remove USA country code (1)
+  const number = digits.length === 11 && digits.startsWith('1')
+    ? digits.substring(1)
+    : digits;
+
+  if (number.length !== 10) return String(phone);
+
+  return `(${number.substring(0, 3)}) ${number.substring(3, 6)}-${number.substring(6)}`;
+}
   
     clearLocalStorageValue(){
       localStorage.removeItem('accountId')

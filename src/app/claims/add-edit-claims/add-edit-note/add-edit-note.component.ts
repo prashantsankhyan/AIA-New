@@ -71,48 +71,54 @@ export class AddEditNoteComponent {
 makeForm(){
  
   this.addEditNoteForm = this.fb.group({
-    ID:['0'],
-    ClaimID:[this.ClaimID],
-    Notes:['',[Validators.required,]],
-    EnteredBy:[this.LoginUserName],
+    iD:['0'],
+    claimID:[this.ClaimID],
+    notes:['',[Validators.required,]],
+    enteredBy:[this.LoginUserName],
   });
 }
 
+
 onSubmit() {
- 
-  this.submit = true ; 
-  this.showButton = false
- this.messageSuccess = false
-  if(!this.addEditNoteForm.valid){
+  this.submit = true;
+  this.showButton = false;
+  this.messageSuccess = false;
+
+  if (this.addEditNoteForm.invalid) {
     this.messageSuccess = true;
-    this.showButton = true
-    return
+    this.showButton = true;
+    return;
   }
 
- let obj = JSON.parse(JSON.stringify(this.addEditNoteForm.value))
+  const payload: any = {
+    ...this.addEditNoteForm.getRawValue()
+  };
 
- if(this.ClaimID){
-  obj['ClaimID'] = this.ClaimID
-}
+  if (this.ClaimID) {
+    payload.ClaimID = this.ClaimID;
+  }
 
-  this.http.addEditData(ApiUrl.claimNote,obj).pipe().subscribe(
-    data => {
-      let response  = JSON.stringify(data)
-      var obj = JSON.parse(response);
-     
-     
-     
-      
-        this.alertMessage = obj.Data.ErrorMessage
-        this.showSuccess()
-     
-   
-      this.onNoClick1()
-      console.log(obj)
-      
+  this.http.addEditData(ApiUrl.claimNote, payload).subscribe({
+    next: (data: any) => {
+      console.log('API RESPONSE:', data);
+
+      if (data.response === 1) {
+        this.alertMessage = data.errorMessage;
+        this.showSuccess();
+        this.onNoClick1();
+      } else {
+        this.alertMessage = data.errorMessage || 'Unable to save note.';
+        this.error();
+        this.showButton = true;
+      }
+    },
+    error: (err: any) => {
+      console.error('API ERROR:', err);
+      this.alertMessage = 'Something went wrong while saving the note.';
+      this.error();
+      this.showButton = true;
     }
-  
-  )
+  });
 }
 
 

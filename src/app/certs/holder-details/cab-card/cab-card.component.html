@@ -110,7 +110,7 @@
           <div class="form-field">
             <label>COMPANY NUMBER</label>
             <div class="value">
-              {{ carrierData?.CompanyNumber || '' }}
+              {{ carrierData?.companyNumber || '' }}
               
             </div>
           </div>
@@ -118,7 +118,7 @@
           <div class="form-field">
             <label>POLICY NUMBER</label>
             <div class="value" style="margin-top: -13px;">
-              {{ policyData?.ChildPolicyName || '' }}
+              {{ policyData?.childPolicyName || '' }}
             </div>
           </div>
 
@@ -127,14 +127,14 @@
             <div>
               <label>EFFECTIVE DATE</label>
               <div class="value" style="margin-top: -13px;">
-                {{ policyData?.Effective | date:'MM/dd/yyyy' }}
+                {{ policyData?.effective | date:'MM/dd/yyyy' }}
               </div>
             </div>
 
             <div>
               <label>EXPIRATION DATE</label>
               <div class="value" style="margin-top: -13px;">
-                {{ policyData?.Expiration | date:'MM/dd/yyyy' }}
+                {{ policyData?.expiration | date:'MM/dd/yyyy' }}
               </div>
             </div>
 
@@ -149,9 +149,9 @@
           <label>COMPANY NAME AND ADDRESS</label>
 
          <strong class="company-details" style="margin-top: -13px;">
-  <span>{{ policyData?.IssuingCompanyName || '' }}</span>
-  <span>{{ carrierData?.Address || '' }}</span>
-  <span>{{ carrierData?.City || '' }} {{ carrierData?.State || '' }} {{ carrierData?.ZIP || '' }}</span>
+  <span>{{ policyData?.issuingCompanyName || '' }}</span>
+  <span>{{ carrierData?.address || '' }}</span>
+  <span>{{ carrierData?.city || '' }} {{ carrierData?.state || '' }} {{ carrierData?.zip || '' }}</span>
     
 </strong>
 
@@ -179,21 +179,21 @@
         <div > 
           <label>YEAR</label>
           <strong  >
-            {{ vehicle.Year || '' }}
+            {{ vehicle.year || '' }}
           </strong>
         </div>
 
         <div>
           <label>MAKE/MODEL</label>
           <strong >
-             {{ vehicle.Make || '' }} {{ vehicle.Model || '' }}
+             {{ vehicle.make || '' }} {{ vehicle.model || '' }}
           </strong>
         </div>
 
         <div>
           <label>VEHICLE IDENTIFICATION NUMBER</label>
           <strong >
-            {{ vehicle.VIN || vehicle.Vin || vehicle.VehicleIdentificationNumber || '' }}
+            {{ vehicle.vin || vehicle.vin || vehicle.vehicleIdentificationNumber || '' }}
           </strong>
         </div>
 
@@ -222,9 +222,9 @@
         <div class="insured-value" style="margin-top: -10px;">
 
          <strong class="insured-details">
-    <span>{{ listOfAccount?.[0]?.AccountName || '' }}</span>
-    <span>{{ listOfAccount?.[0]?.Description || '' }}</span>
-    <span>{{ listOfAccount?.[0]?.City || '' }} {{ listOfAccount?.[0]?.State || '' }} {{ listOfAccount?.[0]?.ZIP || '' }}</span>
+    <span>{{ listOfAccount?.[0]?.accountName || '' }}</span>
+    <span>{{ listOfAccount?.[0]?.description || '' }}</span>
+    <span>{{ listOfAccount?.[0]?.city || '' }} {{ listOfAccount?.[0]?.state || '' }} {{ listOfAccount?.[0]?.zip || '' }}</span>
   </strong>
 
         </div>

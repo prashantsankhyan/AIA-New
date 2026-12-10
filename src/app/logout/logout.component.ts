@@ -65,20 +65,42 @@ export class LogoutComponent implements OnInit {
           return throwError(() => error);
         })
       )
-      .subscribe(data => {
-        this.showSpinner = false; // Hide spinner after response
+     .subscribe({
+  next: (data: any) => {
+    this.showSpinner = false;
 
-        const responseObj = JSON.parse(JSON.stringify(data));
-       console.log('responseObj',responseObj.Data.Response)
-        if (responseObj.Data.Response === 1) {
-          this.clearLocalStorage();
-          
-          this.toastr.success('Logout successful', '', { timeOut: 3000 });
-          
-        } else {
-          this.toastr.error('You may logout it .', '', { timeOut: 3000 });
-        }
+    console.log('Logout API Response:', data);
+
+    if (data?.response === 1) {
+      this.clearLocalStorage();
+
+      this.toastr.success('Logout successful', '', {
+        timeOut: 3000
       });
+
+      // Optional: redirect after logout
+      this.router.navigate(['/login']);
+    } else {
+      this.toastr.error(
+        data?.errorMessage || 'Logout failed. Please try again.',
+        '',
+        { timeOut: 3000 }
+      );
+    }
+  },
+
+  error: (error) => {
+    this.showSpinner = false;
+
+    console.error('Logout API Error:', error);
+
+    this.toastr.error(
+      'Something went wrong, please try again.',
+      '',
+      { timeOut: 3000 }
+    );
+  }
+});
   }
 
   get f() {

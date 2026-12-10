@@ -127,8 +127,8 @@ onDriverLicenceNoChange(newDriverLicenceNo: string) {
     this.http.getAllDataByTwoId(ApiUrl.submitChangeRequestForDriverAndVehicle, this.AccountID, this.EndorsementID)
       .subscribe(data => {
         const obj = JSON.parse(JSON.stringify(data));
-        this.ListOfAllDriver = obj.Drivers || [];
-        this.ListOfAllVehicle = obj.Vehicles || [];
+        this.ListOfAllDriver = obj.drivers || [];
+        this.ListOfAllVehicle = obj.vehicles || [];
          this.showSpiner  = false ;
       });
   }
@@ -177,16 +177,16 @@ exportDataToExcel() {
 
   this.ListOfAllDriver.forEach((driver: any) => {
     const row = driverSheet.addRow([
-      driver.DriverName || '',
-      driver.DriverStage || '',
-      driver.DateofBirth ? this.formatDate(driver.DateofBirth) : '',
-      driver.YearofLicenceIssued ? this.formatDate(driver.YearofLicenceIssued) : '',
-      driver.StateLicenced || '',
-      driver.DriverLicenceNo || '',
-      driver.Age || '',
-      driver.Experience || '',
-      driver.Status || '',
-      driver.EnteredBy || driver.UpdatedBy || ''
+      driver.driverName || '',
+      driver.driverStage || '',
+      driver.dateofBirth ? this.formatDate(driver.DateofBirth) : '',
+      driver.yearofLicenceIssued ? this.formatDate(driver.YearofLicenceIssued) : '',
+      driver.stateLicenced || '',
+      driver.driverLicenceNo || '',
+      driver.age || '',
+      driver.experience || '',
+      driver.status || '',
+      driver.enteredBy || driver.updatedBy || ''
     ]);
 
     row.eachCell(cell => {
@@ -223,16 +223,16 @@ exportDataToExcel() {
 
   this.ListOfAllVehicle.forEach((vehicle: any) => {
     const row = vehicleSheet.addRow([
-      vehicle.Year || '',
-      vehicle.Make || '',
-      vehicle.Model || '',
-      vehicle.VIN || '',
-      vehicle.OwnerShipType || '',
-      vehicle.VehicleType || '',
-      vehicle.BodyType || '',
-      vehicle.Value != null ? vehicle.Value : '',
-      vehicle.Status || '',
-      vehicle.EnteredBy || vehicle.UpdatedBy || ''
+      vehicle.year || '',
+      vehicle.make || '',
+      vehicle.model || '',
+      vehicle.vin || '',
+      vehicle.ownerShipType || '',
+      vehicle.vehicleType || '',
+      vehicle.bodyType || '',
+      vehicle.value != null ? vehicle.value : '',
+      vehicle.status || '',
+      vehicle.enteredBy || vehicle.updatedBy || ''
     ]);
 
     row.eachCell(cell => {

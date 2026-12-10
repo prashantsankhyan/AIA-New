@@ -48,10 +48,10 @@
   </td>
 </tr>
         <tr *ngFor="let data of filteredData">
-          <td style="width: 350px;">{{ data.FileName }}</td>
-          <td style="width: 150px;">{{ data.AttachmentDate | date:'MM/dd/yyyy' }}</td>
-          <td style="width: 500px;">{{ data.Description }}</td>
-          <td style="width: 150px;">{{ data.EnteredBy }}</td>
+          <td style="width: 350px;">{{ data.fileName }}</td>
+          <td style="width: 150px;">{{ data.attachmentDate | date:'MM/dd/yyyy' }}</td>
+          <td style="width: 500px;">{{ data.description }}</td>
+          <td style="width: 150px;">{{ data.enteredBy }}</td>
           <td>
             <a *ngIf="data.FileUrl" (click)="onRowClick1(data)" style="cursor: pointer;">
               <mat-icon>visibility</mat-icon>

@@ -66,7 +66,7 @@ export class ZKnightDierctComponent {
 
   getCommodity() {
     this.http.getAllDataByTwoId(ApiUrl.GetAllCommodityByChildandMarkedPolicyID, this.MarkedPolicyId, this.ChildPolicyID).subscribe(data => {
-      this.listOfCommodity = data.Commodity;
+      this.listOfCommodity = data.commodity;
       console.log('Commodity Loaded:', this.listOfCommodity);
     });
   }
@@ -74,7 +74,7 @@ export class ZKnightDierctComponent {
   this.http.getAllDataId(ApiUrl.getRemarksById, this.accountId).subscribe({
     next: (res: any) => {
     
-      const rawRemarks = res?.Brokers || [];
+      const rawRemarks = res?.brokers || [];
       this.listOfRemarks = rawRemarks;
 
     
@@ -104,32 +104,32 @@ export class ZKnightDierctComponent {
       // Fill static business info cells
       const infoMap: Record<string, any> = {
           'E07': this.formatDate(new Date()),
-           'K07': this.listOfData.EffectiveDate || '',
-        'E22': this.listOfData.AccountName || '',
-        'E23': this.listOfData.BDA || '',
-        'E24': this.listOfData.AccountPrimaryDetail?.[0]?.Name || '',
-        'J24': this.listOfData.AccountPrimaryDetail?.[0]?.Title || '',
-        'E25': this.listOfData.PhoneNumber || '',
-        'J25': this.listOfData.EmailID || '',
+           'K07': this.listOfData.effectiveDate || '',
+        'E22': this.listOfData.cccountName || '',
+        'E23': this.listOfData.bda || '',
+        'E24': this.listOfData.accountPrimaryDetail?.[0]?.name || '',
+        'J24': this.listOfData.accountPrimaryDetail?.[0]?.title || '',
+        'E25': this.listOfData.phoneNumber || '',
+        'J25': this.listOfData.emailID || '',
 
-        'E27': this.listOfData.GaragingAddress || '',
-        'G28': this.listOfData.GaragingCity || '',
-        'I28': this.listOfData.GaragingState || 'CA',
-        'K28': this.listOfData.GaragingPinCode || '',
+        'E27': this.listOfData.garagingAddress || '',
+        'G28': this.listOfData.garagingCity || '',
+        'I28': this.listOfData.garagingState || 'CA',
+        'K28': this.listOfData.garagingPinCode || '',
         
-        'E29': this.listOfData.Description || '',
-        'E30': this.listOfData.City || '',
-        'I30': this.listOfData.State || '',
-        'K30': this.listOfData.ZIP || '',
+        'E29': this.listOfData.description || '',
+        'E30': this.listOfData.city || '',
+        'I30': this.listOfData.state || '',
+        'K30': this.listOfData.zip || '',
 
-       'D34': this.listOfData.AccountIdentificationDetail?.[0]?.IdentificationNumber || '',
-        'F34': this.listOfData.LookUpCode || '',
-        'H34': this.listOfData.MC || '',
+       'D34': this.listOfData.accountIdentificationDetail?.[0]?.identificationNumber || '',
+        'F34': this.listOfData.lookUpCode || '',
+        'H34': this.listOfData.mc || '',
         // 'I34': this.listOfData.DateOfAuthority || '',
         // 'J34': this.listOfData.StateID || '',
 
-        'H36': this.listOfData.OperationType || '',
-        'L36': this.listOfData.YearInBusiness || ''
+        'H36': this.listOfData.operationType || '',
+        'L36': this.listOfData.yearInBusiness || ''
       };
 
       for (const [cell, value] of Object.entries(infoMap)) {
@@ -142,7 +142,7 @@ export class ZKnightDierctComponent {
 
 // liabilityCell.value = liabilityValue;
 // liabilityCell.numFmt = '"$"#,##0.00';  
-const liabilityValue = this.listOfRemarks[0]?.AutoLiability ? Number(this.listOfRemarks[0]?.AutoLiability) : null;  // Only convert if available, else set null
+const liabilityValue = this.listOfRemarks[0]?.autoLiability ? Number(this.listOfRemarks[0]?.autoLiability) : null;  // Only convert if available, else set null
 const liabilityCell = sheet.getCell('E48');
 
 if (liabilityValue !== null && !isNaN(liabilityValue)) {
@@ -156,13 +156,13 @@ if (liabilityValue !== null && !isNaN(liabilityValue)) {
 const generalLiabilityData = this.listOfRemarks[0] || {};
 
 const liabilityMap = [
-  { cell: 'E71', value: generalLiabilityData.GLC_occurence },       // General Liability Each Occurrence Limit
-  { cell: 'E72', value: generalLiabilityData.GLC_GeneralAgg },       // General Aggregate Limit
-  { cell: 'E73', value: generalLiabilityData.GLC_Productcomp },      // Products and Completed Operations Aggregate
-  { cell: 'E74', value: generalLiabilityData.GLC_PersonalAdv },      // Personal and Advertising Injury Limit
-  { cell: 'E75', value: generalLiabilityData.GLC_occurence },        // Each Occurrence Limit (Same as Occurrence)
-  { cell: 'E76', value: generalLiabilityData.GLC_DamageToRented },   // Damage to Premises Rented to You
-  { cell: 'E77', value: generalLiabilityData.GLC_MedExp },           // Medical Expenses Limit
+  { cell: 'E71', value: generalLiabilityData.glC_occurence },       // General Liability Each Occurrence Limit
+  { cell: 'E72', value: generalLiabilityData.glC_GeneralAgg },       // General Aggregate Limit
+  { cell: 'E73', value: generalLiabilityData.glC_Productcomp },      // Products and Completed Operations Aggregate
+  { cell: 'E74', value: generalLiabilityData.glC_PersonalAdv },      // Personal and Advertising Injury Limit
+  { cell: 'E75', value: generalLiabilityData.glC_occurence },        // Each Occurrence Limit (Same as Occurrence)
+  { cell: 'E76', value: generalLiabilityData.glC_DamageToRented },   // Damage to Premises Rented to You
+  { cell: 'E77', value: generalLiabilityData.glC_MedExp },           // Medical Expenses Limit
   // { cell: 'E78', value: generalLiabilityData.GLC_Others }            // Employee Benefits Liability
 ];
 
@@ -175,8 +175,8 @@ for (const item of liabilityMap) {
 
 
  // === Mailing Address "Check if Same" Checkbox (C29:D29) ===
-const physicalAddress = (this.listOfData.GaragingAddress || '').trim().toLowerCase();
-const mailingAddress = (this.listOfData.MailingAddress || '').trim().toLowerCase();
+const physicalAddress = (this.listOfData.garagingAddress || '').trim().toLowerCase();
+const mailingAddress = (this.listOfData.mailingAddress || '').trim().toLowerCase();
 
 const checkBoxCell = sheet.getCell('C29');  // Cell for checkbox + text
 
@@ -211,8 +211,8 @@ const entityColumnsMap: { [entity: string]: number } = {
   'Other': 12                 // Column L
 };
 
-let entityToMark = (this.listOfData.EntityType || '').trim().toLowerCase();
-const accountName = (this.listOfData.AccountName || '').toLowerCase();
+let entityToMark = (this.listOfData.entityType || '').trim().toLowerCase();
+const accountName = (this.listOfData.accountName || '').toLowerCase();
 
 if (accountName.includes('llc')) {
   entityToMark = 'llc';
@@ -233,8 +233,8 @@ for (const [entity, col] of Object.entries(entityColumnsMap)) {
     sheet.getRow(checkmarkRow).getCell(col).value = 'Yes';
     console.log(`✓ Marked "${entity}" at column ${col}`);
 
-    if (entity === 'Other' && this.listOfData.OtherEntityDescription) {
-      sheet.getRow(checkmarkRow).getCell(col + 1).value = this.listOfData.OtherEntityDescription;
+    if (entity === 'Other' && this.listOfData.otherEntityDescription) {
+      sheet.getRow(checkmarkRow).getCell(col + 1).value = this.listOfData.otherEntityDescription;
     }
 
     break;
@@ -266,13 +266,13 @@ if (totalVal === '' || totalVal === null) {
 }
 
         const avgCell = sheet.getCell(`F${currentRow}`);
-        const avgVal = item?.AvgValue || '';
+        const avgVal = item?.avgValue || '';
         const numericAvg = Number(avgVal.toString().replace(/[^0-9.-]+/g, ''));
         avgCell.value = isNaN(numericAvg) ? '' : numericAvg;
         avgCell.numFmt = '"$"#,##0.00';
 
         const maxCell = sheet.getCell(`G${currentRow}`);
-        const maxVal = item?.MaxValue || '';
+        const maxVal = item?.maxValue || '';
         const numericMax = Number(maxVal.toString().replace(/[^0-9.-]+/g, ''));
         maxCell.value = isNaN(numericMax) ? '' : numericMax;
         maxCell.numFmt = '"$"#,##0.00';
@@ -289,13 +289,13 @@ const normalFont = { name: 'Calibri', size: 11, bold: false }; // Standard Excel
 const driversStartRow = 3;
 let driverSerialNum = 1; // Start from 1
 
-for (let i = 0; i < this.listOfData.Drivers.length; i++) {
-  const driver = this.listOfData.Drivers[i];
+for (let i = 0; i < this.listOfData.drivers.length; i++) {
+  const driver = this.listOfData.drivers[i];
   const row = driversSheet.getRow(driversStartRow + i);
    row.getCell('A').value = driverSerialNum++;
   row.getCell('A').font = normalFont;
 
-  const nameParts = (driver.DriverName || '').split(' ');
+  const nameParts = (driver.driverName || '').split(' ');
  
 
   row.getCell('B').value = nameParts[0] || '';
@@ -307,24 +307,24 @@ for (let i = 0; i < this.listOfData.Drivers.length; i++) {
   row.getCell('D').value = nameParts.slice(1).join(' ') || '';
   row.getCell('D').font = normalFont;
 
-  row.getCell('E').value = driver.DateofBirth ? new Date(driver.DateofBirth) : '';
+  row.getCell('E').value = driver.dateofBirth ? new Date(driver.dateofBirth) : '';
   row.getCell('E').numFmt = 'mm/dd/yyyy';
   row.getCell('E').font = normalFont;
 
-  row.getCell('F').value = driver.YearofLicenceIssued ? new Date(driver.YearofLicenceIssued) : '';
+  row.getCell('F').value = driver.yearofLicenceIssued ? new Date(driver.yearofLicenceIssued) : '';
   row.getCell('F').numFmt = 'mm/dd/yyyy';
   row.getCell('F').font = normalFont;
 
-  row.getCell('H').value = driver.DriverLicenceNo || '';
+  row.getCell('H').value = driver.driverLicenceNo || '';
   row.getCell('H').font = normalFont;
 
-  row.getCell('I').value = driver.StateLicenced || '';
+  row.getCell('I').value = driver.stateLicenced || '';
   row.getCell('I').font = normalFont;
 
-  row.getCell('J').value = driver.DriverType || '';
+  row.getCell('J').value = driver.driverType || '';
   row.getCell('J').font = normalFont;
 
-  row.getCell('K').value = driver.Experience || '';
+  row.getCell('K').value = driver.experience || '';
   row.getCell('K').font = normalFont;
 }
 
@@ -363,8 +363,8 @@ const vehiclesStartRow = 3;
 let excelRowIndex = 0; // This will control the row position without gaps
 let serialNum = 1; 
 
-for (let i = 0; i < this.listOfData.Vehicles.length; i++) {
-  const vehicle = this.listOfData.Vehicles[i];
+for (let i = 0; i < this.listOfData.vehicles.length; i++) {
+  const vehicle = this.listOfData.vehicles[i];
 
   // Skip trailers
   if ((vehicle.BodyType || '').toLowerCase() === 'trailer') {
@@ -374,28 +374,28 @@ for (let i = 0; i < this.listOfData.Vehicles.length; i++) {
   const row = driversSheet.getRow(vehiclesStartRow + excelRowIndex);
 row.getCell('R').value = serialNum++;
   row.getCell('R').font = normalFontVehicle;
-  row.getCell('S').value = vehicle.Year || '';
+  row.getCell('S').value = vehicle.year || '';
   row.getCell('S').font = normalFontVehicle;
 
-  row.getCell('T').value = vehicle.Make || '';
+  row.getCell('T').value = vehicle.make || '';
   row.getCell('T').font = normalFontVehicle;
 
-  row.getCell('U').value = vehicle.Model || '';
+  row.getCell('U').value = vehicle.model || '';
   row.getCell('U').font = normalFontVehicle;
 
-  row.getCell('V').value = vehicle.VIN || '';
+  row.getCell('V').value = vehicle.vin || '';
   row.getCell('V').font = normalFontVehicle;
 
-  row.getCell('W').value = vehicle.BodyType || '';
+  row.getCell('W').value = vehicle.bodyType || '';
   row.getCell('W').font = normalFontVehicle;
    row.getCell('X').value = '33000';
   row.getCell('X').font = normalFontVehicle;
    row.getCell('Z').value = 'CA';
   row.getCell('Z').font = normalFontVehicle;
 
-  row.getCell('AC').value = vehicle.OwnerShipType || '';
+  row.getCell('AC').value = vehicle.ownerShipType || '';
   row.getCell('AC').font = normalFontVehicle;
-   row.getCell('AD').value = this.listOfData.GaragingPinCode || '';
+   row.getCell('AD').value = this.listOfData.garagingPinCode || '';
   row.getCell('AD').font = normalFontVehicle;
 
   excelRowIndex++; // Move to next Excel row only for non-trailers
