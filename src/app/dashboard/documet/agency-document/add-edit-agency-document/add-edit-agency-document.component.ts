@@ -1,300 +1,464 @@
+
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
 import { MaterialModule } from '../../../../sharingModule/material/material.module';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SpinnerComponent } from '../../../../spinner/spinner.component';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+
+import { MatDialogRef } from '@angular/material/dialog';
+
 import { AllApiService } from '../../../../_service/all-api.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../../../../_core/apiUrl';
-import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+
+import { Subject, takeUntil } from 'rxjs';
+
 @Component({
   selector: 'app-add-edit-agency-document',
   standalone: true,
-  imports: [CommonModule,MaterialModule,RouterModule,ReactiveFormsModule,SpinnerComponent,
-    NgxMatSelectSearchModule
+
+  imports: [
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule,
+    SpinnerComponent
   ],
+
   templateUrl: './add-edit-agency-document.component.html',
   styleUrl: './add-edit-agency-document.component.scss'
 })
-export class AddEditAgencyDocumentComponent {
- addEditAttachmentForm!:FormGroup ;
-  submit = false ;
-  accountId =''
-  FileDisplay!: string | ArrayBuffer;
-  files: any;
-  file:any
-  listOfAllFolder:any =[];
-  fileName ='';
-   showFiv = true;
-   userPermission:any;
-   name =''
-   detail =''
-   myFile:string [] =[]
-   saveButtonShow = true;
-   userName:any;
-   accountName:any;
-   teamName:any;
-agencyDocumentSearchCtrl = new FormControl('');
+export class AddEditAgencyDocumentComponent implements OnInit, OnDestroy {
 
-filteredAgencyDocuments: string[] = [];
-  constructor(@Inject(MAT_DIALOG_DATA) public data:any,private fb: FormBuilder, private http:AllApiService,private toastr: ToastrService ,private router: Router,
-  public dialog: MatDialog,
-  public dialogRef: MatDialogRef<AddEditAgencyDocumentComponent>){
-     this.agencyDocuments.sort((a, b) => a.localeCompare(b));
-     this.invoices.sort((a, b) => a.localeCompare(b));
- 
-  }
-ngOnInit(): void {
+  private destroy$ = new Subject<void>();
 
-  this.accountId =
-    JSON.parse(localStorage.getItem('accountId') || '{}');
+  addEditAttachmentForm!: FormGroup;
 
-  this.teamName = localStorage.getItem('teamName');
-  this.userName = sessionStorage.getItem('UserName');
-  this.accountName = localStorage.getItem('accountName');
+  submit = false;
+  showFiv = true;
 
-  // Agency Document Search
-  this.filteredAgencyDocuments = [...this.agencyDocuments];
+  userName = '';
+  accountName = '';
+  teamName = '';
 
-  this.agencyDocumentSearchCtrl.valueChanges.subscribe(search => {
+  myFile: File[] = [];
+  files: File | null = null;
 
-    const value = (search || '').toLowerCase().trim();
+  isDragOver = false;
 
-    if (!value) {
-      this.filteredAgencyDocuments = [...this.agencyDocuments];
-      return;
-    }
+  agencyDocumentSearchCtrl = new FormControl('');
 
-    this.filteredAgencyDocuments =
-      this.agencyDocuments.filter(doc =>
-        doc.toLowerCase().includes(value)
-      );
-  });
+  selectedAgencyDocument = '';
 
-  this.getAllFileDetail();
-  this.makeForm();
-}
+  filteredAgencyDocuments: string[] = [];
 
-
- agencyDocuments: string[] = [
-  "All Licenses-AIA",
-    "Parmjit Dhami",
-    "Farmers insurance",
-    "Cyber Liability",
-    "Surplus Lines Tax",
-    "Agency Info",
-    "Bhuta Dhami",
-    "Kabir Sidhu",
-    "Nation Producer Number (NPN)",
-    "Passwords",
-    "Cyber Insurancer",
-    "Renewal Test Certificates-Parm Dhami & Sandy",
-    "Bond",
-    "Commercial Reqester-DMV-MVR(Related)",
-    "E&O",
-    "Miscellaneous Receipts",
-    "Pardeep Sidhu",
-    "Tax",
-    "Two Bros-Invoices",
-    "Rain sbd hill",
-    "W9"
-];
-
-  invoices: string[] = [
-    "Resource Pro-Invoice",
-    "Surplus Lines-Invoice",
-    "Applied Invoice",
-    "Cab & Carrier Software-Invoice",
-    "Computer Devices & Related-Invoice",
-    "Docu Sign",
-    "DYL",
-    "E&O",
-    "Electricity",
-    "Gifts",
-    "Internet",
-    "Miscellaneous",
-    "MVRs",
-    "Phone Devices & Related",
-    "Producer-Commissions",
-    "Team-Viewer",
-    "Excel Sheet-Expenses"
+  agencyDocuments: string[] = [
+    'All Licenses-AIA',
+    'Parmjit Dhami',
+    'Farmers insurance',
+    'Cyber Liability',
+    'Surplus Lines Tax',
+    'Agency Info',
+    'Bhuta Dhami',
+    'Kabir Sidhu',
+    'Nation Producer Number (NPN)',
+    'Passwords',
+    'Cyber Insurancer',
+    'Renewal Test Certificates-Parm Dhami & Sandy',
+    'Bond',
+    'Commercial Reqester-DMV-MVR(Related)',
+    'E&O',
+    'Miscellaneous Receipts',
+    'Pardeep Sidhu',
+    'Tax',
+    'Two Bros-Invoices',
+    'Rain sbd hill',
+    'W9'
   ];
 
-  getAllFileDetail(){
-    this.http.getAllData(ApiUrl.getListOfAllFilder).subscribe(
-      data=>{
-       let response  = JSON.stringify(data)
-       let obj = JSON.parse(response)
-       this.listOfAllFolder = obj.Folders
-      }
-    )
+  constructor(
+    private fb: FormBuilder,
+    private http: AllApiService,
+    private toastr: ToastrService,
+    public dialogRef: MatDialogRef<AddEditAgencyDocumentComponent>
+  ) {}
+
+  // INIT
+  ngOnInit(): void {
+
+    this.userName = sessionStorage.getItem('UserName') || '';
+    this.teamName = localStorage.getItem('teamName') || '';
+    this.accountName = localStorage.getItem('accountName') || '';
+
+    this.agencyDocuments.sort((a, b) => a.localeCompare(b));
+
+    this.filteredAgencyDocuments = [...this.agencyDocuments];
+
+    this.makeForm();
+
+    this.agencyDocumentSearchCtrl.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(search => {
+
+        const value = (search || '').toLowerCase().trim();
+
+        this.filteredAgencyDocuments = value
+          ? this.agencyDocuments.filter(doc =>
+              doc.toLowerCase().includes(value)
+            )
+          : [...this.agencyDocuments];
+
+      });
+
   }
 
- 
+  // FORM
+  makeForm(): void {
 
+    this.addEditAttachmentForm = this.fb.group({
 
-  makeForm() {
-  this.addEditAttachmentForm = this.fb.group({
-    abc: ['', Validators.required],
-    Invoice: [''],
-    AgencyDocument: ['', Validators.required],
-   
-   Description: [
-      '',
-      [
-        Validators.required,
-        Validators.minLength(3),
-        Validators.maxLength(500)
-      ]
-    ],
-  
-    EnteredBy: [this.userName]
+      abc: ['', Validators.required],
 
-  });
-}
+      Invoice: [''],
 
-    
+      AgencyDocument: ['', Validators.required],
 
+      Description: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(500)
+        ]
+      ],
 
+      EnteredBy: [this.userName]
 
-  get productForm() {
+    });
+
+  }
+
+  get f() {
     return this.addEditAttachmentForm.controls;
   }
 
+  // SELECT AGENCY FOLDER
+  selectAgencyDocument(folder: string): void {
 
- onSubmit(): void {
-
-  this.submit = true;
-
-  if (this.addEditAttachmentForm.invalid) {
-
-    this.addEditAttachmentForm.markAllAsTouched();
-
-    return;
-  }
-
-  if (!this.myFile || this.myFile.length === 0) {
+    this.selectedAgencyDocument = folder;
 
     this.addEditAttachmentForm
-      .get('abc')
-      ?.setErrors({ required: true });
+      .get('AgencyDocument')
+      ?.setValue(folder);
 
-    return;
+    this.addEditAttachmentForm
+      .get('AgencyDocument')
+      ?.markAsTouched();
+
   }
 
-  this.showFiv = false;
+  // FILE INPUT
+  onFileUpload(event: Event): void {
 
-  const productFormData = new FormData();
+    const input = event.target as HTMLInputElement;
 
-  // Files
-  for (let i = 0; i < this.myFile.length; i++) {
-    productFormData.append('abc', this.myFile[i]);
+    this.addFiles(input.files);
+
+    input.value = '';
+
   }
 
-  // Form values
-  productFormData.append(
-    'Invoice',
-    this.addEditAttachmentForm.get('Invoice')?.value || ''
-  );
+  // DRAG OVER
+  onDragOver(event: DragEvent): void {
 
-  productFormData.append(
-    'AgencyDocument',
-    this.addEditAttachmentForm.get('AgencyDocument')?.value || ''
-  );
+    event.preventDefault();
+    event.stopPropagation();
 
-  productFormData.append(
-    'DocumentType',
-    this.addEditAttachmentForm.get('DocumentType')?.value || ''
-  );
+    this.isDragOver = true;
 
-  productFormData.append(
-    'Description',
-    this.addEditAttachmentForm.get('Description')?.value || ''
-  );
+  }
 
-  productFormData.append(
-    'EnteredBy',
-    this.addEditAttachmentForm.get('EnteredBy')?.value || ''
-  );
+  // DRAG LEAVE
+  onDragLeave(event: DragEvent): void {
 
-  this._addProduct(productFormData);
-}
+    event.preventDefault();
+    event.stopPropagation();
 
+    this.isDragOver = false;
 
+  }
 
-    private _addProduct(productData: FormData): void {
-      this.changeLocation()
-    this.http.addEditFormData(ApiUrl.addAccountIngAttachement,productData).pipe().subscribe(
-        data => {
+  // DROP FILES
+  onFileDrop(event: DragEvent): void {
 
-         this.changeLocation()
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-       
-         this.showSuccess();
-         this.onNoClick1()
-      
-      },
-       
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.isDragOver = false;
+
+    this.addFiles(event.dataTransfer?.files || null);
+
+  }
+
+  // ADD MULTIPLE FILES
+  private addFiles(fileList: FileList | null): void {
+
+    if (!fileList?.length) {
+      return;
+    }
+
+    for (let i = 0; i < fileList.length; i++) {
+
+      const newFile = fileList.item(i);
+
+      if (!newFile) {
+        continue;
+      }
+
+      const alreadyExists = this.myFile.some(file =>
+        file.name === newFile.name &&
+        file.size === newFile.size &&
+        file.lastModified === newFile.lastModified
       );
-  }
 
-  
-  onFileUpload(event:any): void {
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
+      if (!alreadyExists) {
+        this.myFile.push(newFile);
+      }
+
     }
-    // if (this.files) {
-    //   this.addEditAttachmentForm.patchValue({ abc: this.files });
-    //   this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    //   const fileReader = new FileReader();
-    //   fileReader.onload = () => {
-    //     this.FileDisplay =fileReader.result!;
-    //   };
-    //   fileReader.readAsDataURL(this.files);
-    // }
-    console.log("filer", this.myFile)
 
-    this.detail  = this.files.name
+    this.updateFileControl();
+
   }
 
+  // UPDATE FILE CONTROL
+  private updateFileControl(): void {
 
-  
+    this.files = this.myFile[0] || null;
 
-  showSuccess() {
-    this.toastr.success('Save', 'Data Save' ,{
-      timeOut: 3000,
+    const control = this.addEditAttachmentForm.get('abc');
+
+    control?.setValue(this.myFile.length ? this.myFile : '');
+
+    control?.markAsTouched();
+
+    control?.updateValueAndValidity();
+
+  }
+
+  // REMOVE FILE
+  removeFile(index: number): void {
+
+    if (index < 0 || index >= this.myFile.length) {
+      return;
+    }
+
+    this.myFile.splice(index, 1);
+
+    this.updateFileControl();
+
+  }
+
+  // CLEAR ALL FILES
+  clearAllFiles(): void {
+
+    this.myFile = [];
+
+    this.updateFileControl();
+
+  }
+
+  // TOTAL SIZE
+  get totalFileSize(): number {
+
+    return this.myFile.reduce(
+      (total, file) => total + file.size,
+      0
+    );
+
+  }
+
+  // FORMAT SIZE
+  formatFileSize(bytes: number): string {
+
+    if (bytes < 1024) {
+      return bytes + ' B';
+    }
+
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+
+  }
+
+  // FILE ICON
+  getFileIcon(file: File): string {
+
+    const extension = file.name.split('.').pop()?.toLowerCase();
+
+    const icons: Record<string, string> = {
+
+      pdf: 'picture_as_pdf',
+
+      doc: 'description',
+      docx: 'description',
+
+      xls: 'table_chart',
+      xlsx: 'table_chart',
+      csv: 'table_chart',
+
+      ppt: 'slideshow',
+      pptx: 'slideshow',
+
+      jpg: 'image',
+      jpeg: 'image',
+      png: 'image',
+      gif: 'image',
+
+      eml: 'email',
+      msg: 'email',
+
+      wav: 'audio_file',
+      txt: 'text_snippet',
+      ico: 'image'
+
+    };
+
+    return icons[extension || ''] || 'insert_drive_file';
+
+  }
+
+  // SUBMIT
+  onSubmit(): void {
+
+    this.submit = true;
+
+    if (
+      this.addEditAttachmentForm.invalid ||
+      this.myFile.length === 0
+    ) {
+
+      this.addEditAttachmentForm.markAllAsTouched();
+
+      if (this.myFile.length === 0) {
+
+        this.addEditAttachmentForm
+          .get('abc')
+          ?.setErrors({ required: true });
+
+      }
+
+      return;
+    }
+
+    this.showFiv = false;
+
+    const formData = new FormData();
+
+    // MULTIPLE FILES
+    this.myFile.forEach(file => {
+
+      formData.append('abc', file, file.name);
+
     });
-    this.changeLocation()
-    this.showFiv = true
-    
-  } 
 
+    // NO ACCOUNT ID REQUIRED
 
+    formData.append(
+      'Invoice',
+      this.addEditAttachmentForm.get('Invoice')?.value || ''
+    );
 
+    formData.append(
+      'AgencyDocument',
+      this.addEditAttachmentForm.get('AgencyDocument')?.value || ''
+    );
 
-  get f() {
-    return this.addEditAttachmentForm.controls; }
-  
-    onNoClick1(): void {
-      this.dialogRef.close();
-     
-    }
-  
-  
-  
-    changeLocation() {
-  
-      // save current route first
-      let currentRoute = this.router.url;
-      console.log("rute" , currentRoute)
-      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigate([currentRoute]); // navigate to same route
-      }); 
-    }
+    formData.append(
+      'Description',
+      (this.addEditAttachmentForm.get('Description')?.value || '').trim()
+    );
+
+    formData.append(
+      'EnteredBy',
+      this.addEditAttachmentForm.get('EnteredBy')?.value || ''
+    );
+
+    // DEBUG
+    formData.forEach((value, key) => {
+      console.log(key, value);
+    });
+
+    this.saveAttachment(formData);
+
+  }
+
+  // SAVE API
+  private saveAttachment(formData: FormData): void {
+
+    this.http
+      .addEditFormDataText(
+        ApiUrl.addAccountIngAttachement,
+        formData
+      )
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+
+        next: (data: any) => {
+
+          console.log('Agency Document Upload Response:', data);
+
+          this.toastr.success(
+            'Agency documents uploaded successfully',
+            'Success',
+            { timeOut: 3000 }
+          );
+
+          this.dialogRef.close(true);
+
+        },
+
+        error: (error: any) => {
+
+          console.error('Agency Document Upload Error:', error);
+
+          this.showFiv = true;
+
+          this.toastr.error(
+            error?.error?.message || 'File upload failed',
+            'Error',
+            { timeOut: 3000 }
+          );
+
+        }
+
+      });
+
+  }
+
+  // CLOSE
+  onNoClick1(): void {
+
+    this.dialogRef.close(false);
+
+  }
+
+  // DESTROY
+  ngOnDestroy(): void {
+
+    this.destroy$.next();
+
+    this.destroy$.complete();
+
+  }
+
 }

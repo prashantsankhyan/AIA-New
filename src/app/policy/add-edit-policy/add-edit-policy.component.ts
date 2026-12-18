@@ -68,17 +68,55 @@ export class AddEditPolicyComponent {
     
      this.Effective  =month + "/" + day + "/" + year
   }
-  changeNextDate(){
-    this.Effective
+  // changeNextDate(){
+  //   this.Effective
     
-    let dte = new Date(this.Effective)
-     var month = dte.getUTCMonth() + 1; //months from 1-12
-     var day = dte.getUTCDate();
-     var year = dte.getUTCFullYear() +1;
-     let newdate  =month + "/" + day + "/" + year
-     this.Expiration = newdate 
+  //   let dte = new Date(this.Effective)
+  //    var month = dte.getUTCMonth() + 1; //months from 1-12
+  //    var day = dte.getUTCDate();
+  //    var year = dte.getUTCFullYear() +1;
+  //    let newdate  =month + "/" + day + "/" + year
+  //    this.Expiration = newdate 
+  // }
+changeNextDate() {
+
+  if (!this.Effective) {
+    return;
   }
 
+  const parts = this.Effective.split('/');
+
+  if (parts.length !== 3) {
+    return;
+  }
+
+  const month = Number(parts[0]);
+  const day = Number(parts[1]);
+  const year = Number(parts[2]);
+
+  const effectiveDate = new Date(year, month - 1, day);
+
+  if (
+    isNaN(effectiveDate.getTime()) ||
+    effectiveDate.getMonth() !== month - 1 ||
+    effectiveDate.getDate() !== day
+  ) {
+    return;
+  }
+
+  const expirationDate = new Date(year + 1, month - 1, day);
+
+  const newExpiration =
+    `${String(expirationDate.getMonth() + 1).padStart(2, '0')}/` +
+    `${String(expirationDate.getDate()).padStart(2, '0')}/` +
+    `${expirationDate.getFullYear()}`;
+
+  this.Expiration = newExpiration;
+
+  this.addEditPolicyForm.patchValue({
+    Expiration: newExpiration
+  });
+}
    getAllMarkedPolicy(){
     this.http.getAllDataId(ApiUrl.getMarkedPolicy,this.AccountID).subscribe(
       data=>{
@@ -128,86 +166,95 @@ export class AddEditPolicyComponent {
     })
   }
 
-  load(){
-    this.data
-    this.ChildPolicyID = this.data.ChildPolicyID
-    
-    if(this.ChildPolicyID == '0') {
-      
 
-   }
-   else {
-    this.hideDrodownOfMarketed = false;
+load() {
 
-   
-   
-    this.http.getAllDataId(ApiUrl.getPolicyByChildPolcyId,this.ChildPolicyID).subscribe(data=>{
-      let response  = JSON.stringify(data)
-      let obj = JSON.parse(response);
-      this.listOfMarkedPolicyById = obj.childPolicys;  
-      this.PremiumPayableID = obj.childPolicys.premiumPayableID;
-      this.addEditPolicyForm.controls['ChildPolicyID'].setValue(this.listOfMarkedPolicyById[0].childPolicyID);
-      this.addEditPolicyForm.controls['AccountID'].setValue(this.listOfMarkedPolicyById[0].accountID)
-      this.MarkedPolicyID =this.listOfMarkedPolicyById[0].markedPolicyID
-     
-     
-      this.Effective =this.listOfMarkedPolicyById[0].effective;
-      this.Effective = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].effective), 'MM/dd/yyyy')
-      this.addEditPolicyForm.controls['Effective'].patchValue(this.Effective);
-      this.Expiration = this.datepipe.transform(new Date(this.listOfMarkedPolicyById[0].expiration), 'MM/dd/yyyy')
-      
-      this.addEditPolicyForm.controls['Expiration'].setValue(this.Expiration)
+  this.ChildPolicyID = this.data.ChildPolicyID;
 
-      
-      
-      this.addEditPolicyForm.controls['CarrierSubmissionID'].setValue(this.listOfMarkedPolicyById[0].carrierSubmissionID)
-     
-   
-    
-      this.addEditPolicyForm.controls['SubPolicy'].setValue(this.listOfMarkedPolicyById[0].subPolicy)
-     
-      this.addEditPolicyForm.controls['Type'].setValue(this.listOfMarkedPolicyById[0].type)
-      this.addEditPolicyForm.controls['LineID'].setValue(this.listOfMarkedPolicyById[0].lineID)
-     
-      
-      this.addEditPolicyForm.controls['Description'].setValue(this.listOfMarkedPolicyById[0].description)
-      console.log('des',
-  this.addEditPolicyForm.get('Description')?.value
-);
-      this.addEditPolicyForm.controls['ChildPolicyName'].setValue(this.listOfMarkedPolicyById[0].childPolicyName)
-      // this.addEditPolicyForm.controls['Description'].setValue(this.listOfMarkedPolicyById[0].Description)
-      this.addEditPolicyForm.controls['Source'].setValue(this.listOfMarkedPolicyById[0].source)
-     this.PremiumPayableID= this.listOfMarkedPolicyById[0].premiumPayableID
-      
-      this.addEditPolicyForm.controls['PremiumPayableID'].setValue( this.PremiumPayableID)
-      let SelectPayableID = this.listOfMarkedPolicyById[0].selectPayableID
-      this.getAllDataByPremiumPayableId()
-
-      
-      this.addEditPolicyForm.controls['BrokerID'].setValue(this.listOfMarkedPolicyById[0].brokerID)
-      
-      this.addEditPolicyForm.controls['SelectPayableID'].setValue(SelectPayableID)
-      
-      let IsDeleted = false;
-      this.addEditPolicyForm.controls['IsDeleted'].setValue(IsDeleted)
-      
-     let IssuingCompany = this.listOfMarkedPolicyById[0].issuingCompany
-     this.addEditPolicyForm.controls['IssuingCompany'].setValue(IssuingCompany)
-     this.addEditPolicyForm.controls['Policy_Status'].setValue(this.listOfMarkedPolicyById[0].policy_Status)
-     this.addEditPolicyForm.controls['BillType'].setValue(this.listOfMarkedPolicyById[0].billType)
-    //  this.addEditPolicyForm.controls['StageType'].setValue(this.listOfMarkedPolicyById[0].StageType)
-     this.addEditPolicyForm.controls['UpdatedBy'].setValue(this.LoginUserName)
-     
-    //  this.addEditPolicyForm.controls['UpdatedBy'].setValue(this.LoginUserName)
-
-    })
-
-  
-  
-  
-   }
-   
+  if (this.ChildPolicyID === '0') {
+    return;
   }
+
+  this.hideDrodownOfMarketed = false;
+
+  this.http.getAllDataId(
+    ApiUrl.getPolicyByChildPolcyId,
+    this.ChildPolicyID
+  ).subscribe({
+
+    next: (data: any) => {
+
+      this.listOfMarkedPolicyById = data.childPolicys;
+
+      const policy = this.listOfMarkedPolicyById[0];
+
+      if (!policy) {
+        return;
+      }
+
+      this.PremiumPayableID = policy.premiumPayableID;
+
+      this.addEditPolicyForm.patchValue({
+
+        ChildPolicyID: policy.childPolicyID,
+        AccountID: policy.accountID,
+
+        // Effective Date
+        Effective: this.datepipe.transform(
+          new Date(policy.effective),
+          'MM/dd/yyyy'
+        ),
+
+        // Expiration Date from API (editable)
+        Expiration: this.datepipe.transform(
+          new Date(policy.expiration),
+          'MM/dd/yyyy'
+        ),
+
+        CarrierSubmissionID: policy.carrierSubmissionID,
+        SubPolicy: policy.subPolicy,
+        Type: policy.type,
+        LineID: policy.lineID,
+        Description: policy.description,
+        ChildPolicyName: policy.childPolicyName,
+        Source: policy.source,
+
+        PremiumPayableID: policy.premiumPayableID,
+        BrokerID: policy.brokerID,
+        SelectPayableID: policy.selectPayableID,
+        StageType:policy.stageType,
+
+        IsDeleted: false,
+        IssuingCompany: policy.issuingCompany,
+        Policy_Status: policy.policy_Status,
+        BillType: policy.billType,
+
+        UpdatedBy: this.LoginUserName
+
+      });
+
+      // Keep component variables updated
+      this.Effective = this.addEditPolicyForm.get('Effective')?.value;
+      this.Expiration = this.addEditPolicyForm.get('Expiration')?.value;
+
+      this.MarkedPolicyID = policy.markedPolicyID;
+
+      this.getAllDataByPremiumPayableId();
+
+      console.log('Loaded Effective Date:', this.Effective);
+      console.log('Loaded Expiration Date:', this.Expiration);
+
+    },
+
+    error: (error) => {
+      console.log('Policy Load Error:', error);
+      this.toastr.error('Unable to load policy details');
+    }
+
+  });
+
+}
+
   makeForm(){
    
     this.addEditPolicyForm = this.fb.group({
@@ -220,7 +267,7 @@ export class AddEditPolicyComponent {
       ChildPolicyName:['',[Validators.required,]],
       Description:['',[Validators.required,]],
       Effective:['',{ value: '', disabled: true }],
-      Expiration:['',{ value: '', disabled: true }],
+      Expiration:[''],
       IssuingCompany:[''],
       Source:[''],
       SubmitType:['Pro'],
@@ -235,7 +282,6 @@ export class AddEditPolicyComponent {
       EnteredBy:[this.LoginUserName],
       IsDeleted:[false],
       UpdatedBy:[''],
-      
       
       
     });
@@ -285,21 +331,33 @@ onSubmit() {
   this.submit = true;
   this.messageSuccess = false;
 
-  if (!this.addEditPolicyForm.valid) {
+  if (this.addEditPolicyForm.invalid) {
     this.messageSuccess = true;
+    this.toastr.warning('Please fill all required fields');
     return;
   }
 
-  let obj = this.addEditPolicyForm.getRawValue();
+  // Get complete form values
+  const obj = this.addEditPolicyForm.getRawValue();
 
-  if (this.ChildPolicyID) {
-    obj['ChildPolicyID'] = this.ChildPolicyID;
+  if (this.ChildPolicyID && this.ChildPolicyID !== '0') {
+    obj.ChildPolicyID = this.ChildPolicyID;
   }
 
-  obj['Effective'] = this.formatDateForApi(obj['Effective']);
-  obj['Expiration'] = this.formatDateForApi(obj['Expiration']);
+  // Convert dates for API
+  const effectiveDate = this.formatDateForApi(obj.Effective);
+  const expirationDate = this.formatDateForApi(obj.Expiration);
 
-  obj['IsDeleted'] = obj['IsDeleted'] === true;
+  if (!effectiveDate || !expirationDate) {
+    this.toastr.error('Please enter valid Effective and Expiration dates');
+    return;
+  }
+
+  // Send dates to API
+  obj.Effective = effectiveDate;
+  obj.Expiration = expirationDate;
+
+  obj.IsDeleted = obj.IsDeleted === true;
 
   console.log('API Request Payload:', obj);
 
@@ -338,13 +396,31 @@ onSubmit() {
 
 formatDateForApi(date: any): string | null {
 
-  if (!date) return null;
+  if (!date) {
+    return null;
+  }
 
-  const d = new Date(date);
+  const parts = date.split('/');
 
-  if (isNaN(d.getTime())) return null;
+  if (parts.length !== 3) {
+    return null;
+  }
 
-  return d.toISOString();
+  const month = Number(parts[0]);
+  const day = Number(parts[1]);
+  const year = Number(parts[2]);
+
+  const d = new Date(year, month - 1, day);
+
+  if (
+    isNaN(d.getTime()) ||
+    d.getMonth() !== month - 1 ||
+    d.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T00:00:00`;
 }
 
 

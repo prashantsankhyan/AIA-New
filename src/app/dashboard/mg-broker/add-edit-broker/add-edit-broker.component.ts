@@ -1,164 +1,183 @@
-import { CommonModule, DatePipe } from '@angular/common';
-import { Component,Inject } from '@angular/core';
 
-import { ActivatedRoute, Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router';
-
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
-
-import { NgbAlertModule, NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ToastrService } from 'ngx-toastr';
+
 import { MaterialModule } from '../../../sharingModule/material/material.module';
-import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { AllApiService } from '../../../_service/all-api.service';
 import { ApiUrl } from '../../../_core/apiUrl';
 
 @Component({
   selector: 'app-add-edit-broker',
   standalone: true,
-  imports: [CommonModule,MaterialModule,RouterModule,ReactiveFormsModule,FormsModule ,NgbAlertModule,],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule,
+    FormsModule
+  ],
   templateUrl: './add-edit-broker.component.html',
   styleUrl: './add-edit-broker.component.scss'
 })
-export class AddEditBrokerComponent {
-  showSpiner = true;
-  submit = false ;
-  
-  alertMessage =''
-  addEditBrokerForm!:FormGroup;
-  BrokerID:any;
-  LoginUserName:any;
-  messageSuccess = true;
-  CarrierName ='';
-  listOfBrokerName:any=[];
-  constructor(@Inject(MAT_DIALOG_DATA) public data:any,private fb: FormBuilder, private http:AllApiService,private toastr: ToastrService,private cRouter:ActivatedRoute,private router: Router,public dialog: MatDialog,public dialogRef: MatDialogRef<AddEditBrokerComponent>){}
- 
- 
+export class AddEditBrokerComponent implements OnInit {
+
+  addEditBrokerForm!: FormGroup;
+
+  BrokerID: any = null;
+  LoginUserName: any;
+
+  submit = false;
+  isSaving = false;
+  showSpiner = false;
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    private http: AllApiService,
+    private toastr: ToastrService,
+    public dialogRef: MatDialogRef<AddEditBrokerComponent>
+  ) {}
+
   ngOnInit(): void {
-    this.data;
     this.LoginUserName = sessionStorage.getItem('UserName');
-    this.BrokerID = this.data.BrokerID ;
-    this.makeForm()
-    if(this.BrokerID == undefined) { 
-    
-   }
-   else{
-    this.updateCarrier()
-    
-      }
-   }
 
-   updateCarrier(){
-       
-   
-    this.http.getAllDataId(ApiUrl.getBrokerById,this.BrokerID).subscribe(data=>
-      {
-      let response  = JSON.stringify(data)
-      let obj = JSON.parse(response);
-      this.listOfBrokerName = obj.Brokers;  
-      
-      this.addEditBrokerForm.controls['BrokerID'].setValue(this.listOfBrokerName[0].BrokerID)
-      this.addEditBrokerForm.controls['AccountName'].setValue(this.listOfBrokerName[0].AccountName)
-      this.addEditBrokerForm.controls['LookUpCode'].setValue(this.listOfBrokerName[0].LookUpCode)
-      this.addEditBrokerForm.controls['Address1'].setValue(this.listOfBrokerName[0].Address1)
-      this.addEditBrokerForm.controls['City'].setValue(this.listOfBrokerName[0].City)
-      this.addEditBrokerForm.controls['StateCode'].setValue(this.listOfBrokerName[0].StateCode)
-      this.addEditBrokerForm.controls['ZipCode'].setValue(this.listOfBrokerName[0].ZipCode)
-      this.addEditBrokerForm.controls['PrimaryNumber'].setValue(this.listOfBrokerName[0].PrimaryNumber)
-      this.addEditBrokerForm.controls['PrimaryEmailAddress'].setValue(this.listOfBrokerName[0].PrimaryEmailAddress)
-      this.addEditBrokerForm.controls['WebsiteAddress'].setValue(this.listOfBrokerName[0].WebsiteAddress)
-    
+    this.BrokerID = this.data?.BrokerID ?? this.data?.brokerID ?? null;
 
-      })
-      
+    this.makeForm();
 
-   }
+    if (this.BrokerID) {
+      this.updateCarrier();
+    }
+  }
 
-   makeForm(){
-   
+  makeForm(): void {
     this.addEditBrokerForm = this.fb.group({
-      BrokerID:['0'],
-    
-      AccountName:['',[Validators.required,]],
-      LookUpCode:['',],
-      Address1:[''],
-      Address2:['',],
-      City:['',],
-      StateCode:['',],
-      ZipCode:['',],
-      RegionProvince:['',],
-      PrimaryNumber:[''],
-      PrimaryEmailAddress:[''],
-      WebsiteAddress:[''],
-      WebsiteDescription:[''],
+      BrokerID: ['0'],
+      AccountName: ['', Validators.required],
+      LookUpCode: [''],
+      Address1: [''],
+      Address2: [''],
+      City: [''],
+      StateCode: [''],
+      ZipCode: [''],
+      RegionProvince: [''],
+      PrimaryNumber: [''],
+      PrimaryEmailAddress: ['', Validators.email],
+      WebsiteAddress: [''],
+      WebsiteDescription: ['']
     });
   }
-  
-  onSubmit() {
-    this.submit = true ; 
-   this.messageSuccess = false;
-    if(!this.addEditBrokerForm.valid){
-      this.messageSuccess= true
-      
-      return
-    }
 
+  // Get broker details for Edit
+  updateCarrier(): void {
+    this.showSpiner = true;
 
-   
-   let obj = JSON.parse(JSON.stringify(this.addEditBrokerForm.value))
+    this.http.getAllDataId(ApiUrl.getBrokerById, this.BrokerID).subscribe({
+      next: (response: any) => {
+        console.log('Broker Details:', response);
 
-   if(this.BrokerID){
-    obj['BrokerID'] = this.BrokerID
-  }
+        // Support both PascalCase and camelCase API responses
+        const broker =
+          response?.Brokers?.[0] ??
+          response?.brokers?.[0] ??
+          response?.Data?.Brokers?.[0] ??
+          response?.Data?.brokers?.[0] ??
+          response?.data?.brokers?.[0] ??
+          response?.data ??
+          response;
 
-    this.http.addEditData(ApiUrl.addEditBroker,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-
-        if(obj.Data.Response =='1'){
-          this.alertMessage =obj.Data.ErrorMessage;
-          this.showSuccess()
-
+        if (!broker) {
+          this.toastr.error('Broker details not found.');
+          this.showSpiner = false;
+          return;
         }
 
+        this.addEditBrokerForm.patchValue({
+          BrokerID: broker.BrokerID ?? broker.brokerID ?? this.BrokerID,
+          AccountName: broker.AccountName ?? broker.accountName ?? '',
+          LookUpCode: broker.LookUpCode ?? broker.lookUpCode ?? '',
+          Address1: broker.Address1 ?? broker.address1 ?? '',
+          Address2: broker.Address2 ?? broker.address2 ?? '',
+          City: broker.City ?? broker.city ?? '',
+          StateCode: broker.StateCode ?? broker.stateCode ?? '',
+          ZipCode: broker.ZipCode ?? broker.zipCode ?? '',
+          RegionProvince: broker.RegionProvince ?? broker.regionProvince ?? '',
+          PrimaryNumber: broker.PrimaryNumber ?? broker.primaryNumber ?? '',
+          PrimaryEmailAddress: broker.PrimaryEmailAddress ?? broker.primaryEmailAddress ?? '',
+          WebsiteAddress: broker.WebsiteAddress ?? broker.websiteAddress ?? '',
+          WebsiteDescription: broker.WebsiteDescription ?? broker.websiteDescription ?? ''
+        });
 
-        
-       
-       
-       
-        
+        this.showSpiner = false;
+      },
+      error: (error: any) => {
+        console.error('Get Broker Error:', error);
+        this.showSpiner = false;
+        this.toastr.error('Unable to load broker details.');
       }
-    
-    )
-  }
-
-  showSuccess() {
-    this.toastr.success(this.alertMessage, '' ,{
-      timeOut: 3000,
     });
-    this.changeLocation()
-    this.closeModel()
   }
 
-  changeLocation() {
+  // Save / Update Broker
+  onSubmit(): void {
+    this.submit = true;
 
-    // save current route first
-    let currentRoute = this.router.url;
-    console.log("rute" , currentRoute)
-    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-    this.router.navigate([currentRoute]); // navigate to same route
-    }); 
+    if (this.addEditBrokerForm.invalid || this.isSaving) {
+      this.addEditBrokerForm.markAllAsTouched();
+      return;
+    }
+
+    this.isSaving = true;
+
+    const obj = {
+      ...this.addEditBrokerForm.getRawValue(),
+      BrokerID: this.BrokerID ?? this.addEditBrokerForm.value.BrokerID ?? '0'
+    };
+
+    this.http.addEditData(ApiUrl.addEditBroker, obj).subscribe({
+      next: (response: any) => {
+        console.log('Save Broker Response:', response);
+
+        const result =
+          response?.Data ??
+          response?.data ??
+          response;
+
+        const status = result?.Response ?? result?.response;
+
+        if (String(status) === '1') {
+          const message =
+            result?.ErrorMessage ??
+            result?.errorMessage ??
+            (this.BrokerID ? 'Broker updated successfully.' : 'Broker added successfully.');
+
+          this.toastr.success(message);
+          this.dialogRef.close(true);
+        } else {
+          const message =
+            result?.ErrorMessage ??
+            result?.errorMessage ??
+            'Unable to save broker.';
+
+          this.toastr.error(message);
+          this.isSaving = false;
+        }
+      },
+      error: (error: any) => {
+        console.error('Save Broker Error:', error);
+        this.toastr.error('Something went wrong while saving broker.');
+        this.isSaving = false;
+      }
+    });
+  }
+
+  closeModel(): void {
+    this.dialogRef.close(false);
   }
 
   get f() {
     return this.addEditBrokerForm.controls;
-    
   }
-
-  closeModel(): void {
-    this.dialogRef.close();
-   
-  }
-
 }

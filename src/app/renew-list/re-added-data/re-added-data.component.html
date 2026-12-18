@@ -1,57 +1,144 @@
 
-<mat-dialog-content class="mat-typography">
+<div class="restore-dialog">
 
- <form [formGroup] ="retoreFormForm">
-   <div class="row p-1">
-    
-      <div class="col-sm-12">
-        <div class="form-floating" >
-      
-      <input type="text" id="floatingEffective" 
-        placeholder="Effective"  class="form-control mt-1"
-        formControlName ="Effective"[(ngModel)]="Effective" 
-        (ngModelChange)="changeNextDate()"[ngClass]= "{ 'is-invalid': submit && f['Effective'].errors }">
-      <div *ngIf ="submit && f['Effective'].errors" class="invalid-feedback">
-        <div *ngIf ="f['Effective'].errors">Effective is required</div>
-      </div> 
-    <label for="floatingEffective">Effective Date</label> 
-  </div>
+  <!-- Header -->
+  <div class="restore-header">
+    <div class="header-icon">
+      <i class="fas fa-undo-alt"></i>
     </div>
-      <div class="col-sm-12 mt-3">
-        <div class="form-floating" >
-          
-          <input type="text" class="form-control"
-           formControlName ="Expiration"
-           id="floatingExpiration" 
-           placeholder="Expiration"  
-           [(ngModel)]="Expiration" bsDatepicker  [ngClass]= "{ 'is-invalid': submit && f['Expiration'].errors }">
-          <div *ngIf ="submit && f['Expiration'].errors" class="invalid-feedback">
-            <div *ngIf ="f['Expiration'].errors">Expiration is required</div>
-        </div> 
-        <label for="floatingExpiration">Expiration Date</label> 
-      </div>
+
+    <div class="header-content">
+      <h2>Restore Policy Data</h2>
+      <p>Select the effective and expiration dates to restore this policy.</p>
+    </div>
+
+    <button
+      type="button"
+      class="close-btn"
+      mat-dialog-close
+      aria-label="Close">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <mat-dialog-content class="restore-content">
+
+    <!-- Loader -->
+    <div *ngIf="showSpiner" class="restore-loader">
+      <mat-spinner diameter="38"></mat-spinner>
+      <span>Restoring policy data...</span>
+    </div>
+
+    <form [formGroup]="retoreFormForm" *ngIf="!showSpiner">
+
+      <div class="date-section">
+
+        <div class="section-heading">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Policy Date Information</span>
         </div>
- 
-     
-   </div>
-  
-   
-  
- 
-      
- 
-  
- 
- </form>
- 
- 
- </mat-dialog-content>
- <mat-dialog-actions align="end"  *ngIf ="messageSuccess">
-  <a href="javascript:void(0)" (click)="onSubmit();" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm me-2"><i class="fas fa-check fa-sm text-white-50"></i> {{MarkedPolicyID == '0'? ' Save ':'Update'}}</a>
-  <a href="javascript:void(0)"  class="d-none d-sm-inline-block btn btn-sm btn-danger shadow-sm"  mat-dialog-close><i class="fas fa-times fa-sm text-white-50"></i> Cancel</a>
- 
- </mat-dialog-actions>
- 
- 
- 
- 
+
+        <div class="row g-3">
+
+          <!-- Effective Date -->
+          <div class="col-12">
+
+            <label for="floatingEffective" class="form-label">
+              Effective Date <span class="required">*</span>
+            </label>
+
+            <div class="input-group date-input">
+              <span class="input-group-text">
+                <i class="fas fa-calendar-check"></i>
+              </span>
+
+              <input
+                type="date"
+                id="floatingEffective"
+                class="form-control"
+                formControlName="Effective"
+                (change)="changeNextDate()"
+                [ngClass]="{
+                  'is-invalid': submit && f['Effective'].errors
+                }">
+            </div>
+
+            <div
+              *ngIf="submit && f['Effective'].errors"
+              class="text-danger validation-message">
+              Effective date is required.
+            </div>
+
+          </div>
+
+          <!-- Expiration Date -->
+          <div class="col-12">
+
+            <label for="floatingExpiration" class="form-label">
+              Expiration Date <span class="required">*</span>
+            </label>
+
+            <div class="input-group date-input">
+              <span class="input-group-text">
+                <i class="fas fa-calendar-times"></i>
+              </span>
+
+              <input
+                type="date"
+                id="floatingExpiration"
+                class="form-control"
+                formControlName="Expiration"
+                [ngClass]="{
+                  'is-invalid': submit && f['Expiration'].errors
+                }">
+            </div>
+
+            <div
+              *ngIf="submit && f['Expiration'].errors"
+              class="text-danger validation-message">
+              Expiration date is required.
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="date-info">
+          <i class="fas fa-info-circle"></i>
+          Expiration date is automatically calculated one year after the effective date.
+        </div>
+
+      </div>
+
+    </form>
+
+  </mat-dialog-content>
+
+  <!-- Footer -->
+  <mat-dialog-actions
+    align="end"
+    class="restore-footer"
+    *ngIf="!showSpiner">
+
+    <button
+      type="button"
+      class="btn btn-light cancel-btn"
+      (click)="onNoClick()">
+      <i class="fas fa-times me-1"></i>
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary save-btn"
+      (click)="onSubmit()"
+      [disabled]="showSpiner">
+
+      <i class="fas fa-check me-1"></i>
+      {{ MarkedPolicyID == '0' ? 'Restore' : 'Restore Data' }}
+
+    </button>
+
+  </mat-dialog-actions>
+
+</div>

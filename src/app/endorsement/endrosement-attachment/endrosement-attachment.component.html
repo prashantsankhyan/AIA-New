@@ -1,87 +1,431 @@
 
+<div class="attachment-page">
 
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
-<div class="container-fluid" style="background-color: white;">
-
- <div *ngIf ="!showSpiner">
-
-  <div class="row mt-2">
-   
-  
+  <!-- Loader -->
+  <div *ngIf="showSpiner" class="page-loader">
+    <app-spinner></app-spinner>
+    <p>Loading attachments...</p>
   </div>
 
- 
-  
- 
+  <div *ngIf="!showSpiner">
+
+    <!-- Page Header -->
    
-   <div class="card-header mt-2">
-    <div class="row p-1">
-      <div class="col-sm-1">
-        <a routerLink ="/endorsement/endrosementDetail" style="text-decoration: none;color: black;"><i class="fa fa-angle-double-left" ></i> Back </a>
-       </div>
-      <div class="col-sm-2 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.TeamName" (ngModelChange)="onNewTeamNameChange($event)" style="font-size: xx-small;" placeholder="Search By Team">
-      </div> 
-      <div class="col-sm-3 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.Description" (ngModelChange)="onDescriptionChange($event)" style="font-size: xx-small;" placeholder="Search By Description">
-      </div>
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.AttachmentDate" (ngModelChange)="onAttachmentDateChange($event)" style="font-size: xx-small;"placeholder="Search By Date">
-       </div>
-     
-       
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.EnteredBy" (ngModelChange)="onEnteredByChange($event)" style="font-size: xx-small;" placeholder="Search By Enter By">
-       </div>
-       
+
+    <!-- Account Information & Actions -->
+    <div class="account-card">
+
+   
+
+      <!-- Left Section -->
+   <div class="account-left" >
+
       
-      <div class="col-sm-2 mt- mb-1" style="text-align: right;">
-        <a href="javascript:void(0)" (click)="addEditAttachement($event)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm " style="margin-right: 10px;"><i class="fas fa-check fa-sm text-white-50"></i> Add Attachment </a>
-       
-       </div>
+
+         <div class="action-icon" (click)="goBack()">
+          <img src="assets/back.png" alt="Back" style="height: 30px;">
+        </div>
+          <div class="filter-title" (click)="goBack()">
+         
+          <span style="color: rgba(0, 0, 0, 0.571);">{{ (accountName || 'Account Details') | titlecase }}</span>
+        </div>
+         
+
+     
+   
+ 
+
+
+ 
+
+</div>
+
+      <!-- Right Section -->
+      <div class="account-right">
+
+        
+
+        <button
+          type="button"
+          class="add-button"
+          (click)="addEditAttachement()">
+
+          <i class="fas fa-folder-open"></i>
+          <span>ADD FILE</span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Search Card -->
+    <div class="filter-card">
+
+      <div class="filter-heading">
+
+        <div class="filter-title">
+          <i class="fas fa-filter"></i>
+          <span>Search Attachments</span>
+        </div>
+
+        <button
+          type="button"
+          class="clear-button"
+          (click)="clearSearch()">
+
+           {{ (listOfAllFatchData | seachEndAttach:searchCriteria).length }}
+         Records
+
+        </button>
+
+      </div>
+
+     
+<div class="row g-3">
+
+  <!-- Team Name -->
+  <div class="col-lg-3 col-md-6">
+    <label>Team Name</label>
+    <div class="search-input">
+      <i class="fas fa-users"></i>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchCriteria.TeamName"
+        placeholder="Search by team">
     </div>
   </div>
-   
 
-   
-      <div class="card mt-3 scrolling" style="box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); ">
-        
-       <table  class="table table-bordered table-hover dt-responsive">
-             <thead >
-               <tr>
-                <th style="width: 150px;">Team Name</th>
-                 <th style="width: 200px;">File Path</th>
-                
-                
-                 <th style="width: 200px;">Sender Type </th>
-                
-                 <th style="width: 400px;">Description</th>
-                 <th style="width: 150px;">Date</th>
-                 <th style="width: 150px;">Attached By </th>
-                
-                
-               </tr>
-             </thead>
-             <tbody>
-              <tr *ngFor ="let data of listOfAllFatchData  | seachEndAttach:searchCriteria" >
-                <th style="width: 150px;">{{data.TeamName}}</th>
-                <td style="width: 350px;">{{data.FileName}}</td>
-                
-                <td style="width: 200px;">{{data.TransactionType}}</td>
-               <td style="width: 400px;">{{data.Description}}</td>
-               <td style="width: 150px;">{{data.AttachmentDate | date :'MM/dd/yyyy'}}</td>
-               <td style="width: 150px; cursor: pointer; color: blue;" (click)="onRowClick(data)">{{data.EnteredBy}}</td>
-               <!-- <td> <a href="javascript:void(0)"><mat-icon>visibility</mat-icon> </a></td> -->
-            
-              </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- </div>
+  <!-- File Name -->
+  <div class="col-lg-3 col-md-6">
+    <label>File Name</label>
+    <div class="search-input">
+      <i class="fas fa-file"></i>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchCriteria.FileName"
+        placeholder="Search file name">
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="col-lg-2 col-md-6">
+    <label>Description</label>
+    <div class="search-input">
+      <i class="fas fa-align-left"></i>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchCriteria.Description"
+        placeholder="Search description">
+    </div>
+  </div>
+
+  <!-- Attachment Date -->
+  <div class="col-lg-2 col-md-6">
+    <label>Attachment Date</label>
+    <div class="search-input">
+      <i class="fas fa-calendar-alt"></i>
+      <input
+        type="date"
+        class="form-control"
+        [(ngModel)]="searchCriteria.AttachmentDate">
+    </div>
+  </div>
+
+  <!-- Uploaded By -->
+  <!-- <div class="col-lg-2 col-md-6">
+    <label>Uploaded By</label>
+    <div class="search-input">
+      <i class="fas fa-user"></i>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchCriteria.EnteredBy"
+        placeholder="Search user">
+    </div>
+  </div> -->
+
+  <!-- Policy Type -->
+  <div class="col-lg-2 col-md-6">
+    <label>Policy Type</label>
+    <div class="search-input">
+      <i class="fas fa-shield-alt"></i>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="searchCriteria.PolicyType"
+        placeholder="Policy type">
+    </div>
+  </div>
+
 </div>
 
 
+    </div>
+
+    <!-- Table Card -->
+    <div class="table-card">
+
+      <!-- Table Header -->
+  
+
+      <!-- Table -->
+      <div class="table-responsive attachment-table-wrapper">
+
+        <table class="table attachment-table">
+
+         <thead>
+  <tr>
+
+    <th (click)="sortData('TeamName')" class="sortable">
+      Team Name
+      <i class="fas"
+         [ngClass]="sortColumn === 'TeamName'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('FileName')" class="sortable">
+      File Name
+      <i class="fas"
+         [ngClass]="sortColumn === 'FileName'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('PolicyType')" class="sortable">
+      Policy Type
+      <i class="fas"
+         [ngClass]="sortColumn === 'PolicyType'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('TransactionType')" class="sortable">
+      Transaction
+      <i class="fas"
+         [ngClass]="sortColumn === 'TransactionType'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('Description')" class="sortable">
+      Description
+      <i class="fas"
+         [ngClass]="sortColumn === 'Description'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('AttachmentDate')" class="sortable">
+      Date
+      <i class="fas"
+         [ngClass]="sortColumn === 'AttachmentDate'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th (click)="sortData('EnteredBy')" class="sortable">
+      Uploaded By
+      <i class="fas"
+         [ngClass]="sortColumn === 'EnteredBy'
+          ? (sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down')
+          : 'fa-sort'">
+      </i>
+    </th>
+
+    <th class="text-center">
+      Action
+    </th>
+
+  </tr>
+</thead>
+
+          <tbody>
+
+          <tr *ngFor="let data of listOfAllFatchData | seachEndAttach:searchCriteria">
+
+              <!-- Team Name -->
+              <td>
+                <span class="team-badge">
+                  {{ data.TeamName || '-' }}
+                </span>
+              </td>
+
+              <!-- File Name -->
+              <td>
+                <div class="file-name-cell">
+
+                  <div class="table-file-icon">
+
+                    <i
+                      class="fas fa-file-pdf"
+                      *ngIf="data.FileType?.toLowerCase() === '.pdf'">
+                    </i>
+
+                    <i
+                      class="fas fa-file-excel"
+                      *ngIf="
+                        data.FileType?.toLowerCase() === '.xlsx' ||
+                        data.FileType?.toLowerCase() === '.xls'
+                      ">
+                    </i>
+
+                    <i
+                      class="fas fa-file-image"
+                      *ngIf="
+                        data.FileType?.toLowerCase() === '.png' ||
+                        data.FileType?.toLowerCase() === '.jpg' ||
+                        data.FileType?.toLowerCase() === '.jpeg'
+                      ">
+                    </i>
+
+                    <i
+                      class="fas fa-file-word"
+                      *ngIf="
+                        data.FileType?.toLowerCase() === '.doc' ||
+                        data.FileType?.toLowerCase() === '.docx'
+                      ">
+                    </i>
+
+                    <i
+                      class="fas fa-file-alt"
+                      *ngIf="
+                        data.FileType?.toLowerCase() !== '.pdf' &&
+                        data.FileType?.toLowerCase() !== '.xlsx' &&
+                        data.FileType?.toLowerCase() !== '.xls' &&
+                        data.FileType?.toLowerCase() !== '.png' &&
+                        data.FileType?.toLowerCase() !== '.jpg' &&
+                        data.FileType?.toLowerCase() !== '.jpeg' &&
+                        data.FileType?.toLowerCase() !== '.doc' &&
+                        data.FileType?.toLowerCase() !== '.docx'
+                      ">
+                    </i>
+
+                  </div>
+
+                  <span class="file-name" [title]="data.FileName">
+                    {{ data.FileName }}
+                  </span>
+
+                </div>
+              </td>
+
+              <!-- Policy Type -->
+              <td>
+                <span class="policy-text">
+                  {{ data.PolicyType || '-' }}
+                </span>
+              </td>
+
+              <!-- Transaction -->
+              <td>
+                <span
+                  class="transaction-badge"
+                  [ngClass]="data.TransactionType === 'Received' ? 'received' : 'sent'">
+
+                  {{ data.TransactionType || '-' }}
+
+                </span>
+              </td>
+
+              <!-- Description -->
+              <td>
+                <span
+                  class="description-text"
+                  [title]="data.Description">
+
+                  {{ data.Description || '-' }}
+
+                </span>
+              </td>
+
+              <!-- Date -->
+              <td>
+                <span class="date-text">
+                  {{ data.AttachmentDate | date:'MM/dd/yyyy' }}
+                </span>
+              </td>
+
+              <!-- Uploaded By -->
+              <td>
+                <div class="user-cell">
+
+                  <div class="user-avatar">
+                    {{ (data.EnteredBy || 'U').charAt(0).toUpperCase() }}
+                  </div>
+
+                  <span>{{ data.EnteredBy || '-' }}</span>
+
+                </div>
+              </td>
+
+              <!-- Download Action -->
+              <td class="text-center">
+
+                <button
+                  type="button"
+                  class="download-button"
+                  title="Download Attachment"
+                  matTooltip="Download Attachment"
+                  (click)="onRowClick(data)">
+
+                  <i class="fas fa-download"></i>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr
+              *ngIf="(listOfAllFatchData | seachEndAttach:searchCriteria).length === 0">
+
+              <td colspan="8">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+                    <i class="fas fa-folder-open"></i>
+                  </div>
+
+                  <h5>No Attachments Found</h5>
+
+                  <p>No matching attachment records are available.</p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Table Footer -->
+      <div class="table-footer">
+
+        Showing
+        {{ (listOfAllFatchData | seachEndAttach:searchCriteria).length }}
+        attachment records
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

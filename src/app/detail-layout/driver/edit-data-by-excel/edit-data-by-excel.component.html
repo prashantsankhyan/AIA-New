@@ -1,66 +1,147 @@
-<div class="container">
- <div class="card mt-2">
-     <div  class="card-header" style="background-color: #3f51b5; color: white;">
-         <a href="javascript:void(0)" style=" color: white;text-decoration: dashed;" >  Upload Driver Only</a>  
-       </div>
- </div>
- <div *ngIf ="displayError">
-<div class="alert alert-danger" role="alert">
-  {{displayExcellError}}
-</div>
- </div>
- 
 
-    <form [formGroup]="addExcelForm">
-        <div class="row">
-          
-          
-            <div class="col-sm-12 mt-3">
-                <label>Upload Excel File</label>
-              
-                <div class=" file-container center  text-center mt-2" >
-                               
-                 <label>Upload file here</label>
-                 <input
-                 type="file"
-                 class="file"
-                 placeholder="File Name"
-                 multiple
-                 accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
-                 
-                 (change)= "onFileUpload($event)"  />
-                 <!-- <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                     <div *ngIf ="f['abc'].errors">FIle is required</div>
-                 </div> -->
-                 <label>Upload file here</label>
-             </div>
-              
-            </div>
-          
-          
-           
-          
-           
-          
-          
-          
-          
-        <h4 class="mt-2">upload file name is <span style="color: rgba(0, 0, 255, 0.704);">{{detail}}</span> </h4>
-            <div class="text-center mt-3">
-                <div  *ngIf ="showFiv">
-                            
-                    <button style="width: 140px;color: green;" class="learn-more"(click)="onSubmit()">Save</button>
-                    <button style="width: 140px; color: red; margin-left: 10px;" class="learn-more" mat-dialog-close>cancel</button>
-                                           
-                                               
-                                              
-                                             
-             </div>
-              </div>
-       
+<div class="driver-upload-page">
+
+  <!-- Loading -->
+  <div *ngIf="!showFiv" class="upload-loader">
+    <app-spinner></app-spinner>
+    <h5>Uploading Driver Excel...</h5>
+    <p>Please wait while your file is being processed.</p>
+  </div>
+
+  <div *ngIf="showFiv" class="upload-card">
+
+    <!-- Header -->
+    <div class="upload-header">
+      <div class="header-icon">
+        <mat-icon>person_add</mat-icon>
+      </div>
+
+      <div>
+        <h5>Upload Driver Excel</h5>
+        <p>Import driver records using an Excel file</p>
+      </div>
+    </div>
+
+    <form [formGroup]="addExcelForm" (ngSubmit)="onSubmit()">
+
+      <div class="upload-body">
+
+        <!-- API Error -->
+        <div *ngIf="displayError" class="error-message">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ displayExcellError }}</span>
         </div>
-       
-       </form>
 
+        <!-- Instructions -->
+      
 
+        <label class="section-label">Select Excel File</label>
+
+        <!-- Upload Area -->
+        <div class="file-container"
+             [class.dragging]="isDragging"
+             (dragover)="onDragOver($event)"
+             (dragleave)="onDragLeave($event)"
+             (drop)="onFileDrop($event)">
+
+          <div class="upload-icon">
+            <mat-icon>cloud_upload</mat-icon>
+          </div>
+
+          <h6>Drag and drop your Excel file here</h6>
+          <p>or browse files from your computer</p>
+
+          <input
+            #fileInput
+            type="file"
+            class="d-none"
+            accept=".xlsx,.xls"
+            multiple
+            (change)="onFileUpload($event)"
+          />
+
+          <button type="button"
+                  class="browse-btn"
+                  (click)="fileInput.click()">
+            <mat-icon>folder_open</mat-icon>
+            Browse Files
+          </button>
+
+          <small>Supported formats: .XLS, .XLSX</small>
+
+        </div>
+
+        <!-- Selected Files -->
+        <div class="selected-files"
+             *ngIf="myFile && myFile.length > 0">
+
+          <div class="files-heading">
+            <span>
+              <mat-icon>attach_file</mat-icon>
+              Selected Files
+            </span>
+
+            <span class="file-count">
+              {{ myFile.length }} File(s)
+            </span>
+          </div>
+
+          <div class="file-list">
+
+            <div class="file-item"
+                 *ngFor="let file of myFile; let i = index">
+
+              <div class="file-info">
+                <div class="excel-icon">
+                  <mat-icon>description</mat-icon>
+                </div>
+
+                <div class="file-details">
+                  <strong>{{ file.name }}</strong>
+                  <small>{{ formatFileSize(file.size) }}</small>
+                </div>
+              </div>
+
+              <button type="button"
+                      class="remove-file-btn"
+                      (click)="removeFile(i)"
+                      title="Remove file">
+                <mat-icon>close</mat-icon>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Validation -->
+        <div class="validation-message"
+             *ngIf="submit && (!myFile || myFile.length === 0)">
+          <mat-icon>error_outline</mat-icon>
+          Please select an Excel file.
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="upload-footer">
+
+        <button type="button"
+                class="cancel-btn"
+                mat-dialog-close>
+          <mat-icon>close</mat-icon>
+          Cancel
+        </button>
+
+        <button type="submit"
+                class="save-btn"
+                [disabled]="!myFile || myFile.length === 0">
+          <mat-icon>cloud_upload</mat-icon>
+          Upload Drivers
+        </button>
+
+      </div>
+
+    </form>
+  </div>
 </div>

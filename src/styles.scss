@@ -43,8 +43,26 @@ $theme: mat.define-light-theme((
 
 @import url('https://fonts.googleapis.com/css?family=Damion|Muli:400,600');
 
+.renew-driver-dialog .mat-mdc-dialog-surface {
+  overflow: auto !important;
+  border-radius: 12px;
+}
 
+// styles.scss
+.cdk-overlay-container {
+  z-index: 2000;
+}
 
+.renew-driver-dialog.cdk-overlay-pane {
+  max-width: calc(100vw - 260px) !important; // adjust to match your sidebar width
+}
+
+.renew-driver-dialog .mat-mdc-dialog-container,
+.renew-driver-dialog .mat-mdc-dialog-surface {
+  max-width: 100% !important;
+  max-height: 90vh !important;
+  overflow: auto !important;
+}
 @media print {
   .pdf-render-mode {
     width: 1024px;
@@ -54,3 +72,22 @@ $theme: mat.define-light-theme((
 
 
 
+.expense-upload-dialog .mat-mdc-dialog-container {
+  height: 100%;
+  overflow: hidden;
+}
+
+.expense-upload-dialog .mat-mdc-dialog-surface {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.agency-document-dialog .mat-mdc-dialog-container {
+  height: 100%;
+  overflow: hidden;
+}
+
+.agency-document-dialog .mat-mdc-dialog-surface {
+  height: 100%;
+  overflow: hidden !important;
+}

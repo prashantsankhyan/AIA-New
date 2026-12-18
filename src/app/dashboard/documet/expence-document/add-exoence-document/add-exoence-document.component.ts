@@ -1,7 +1,6 @@
+
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
-import { MaterialModule } from '../../../../sharingModule/material/material.module';
-import { Router, RouterModule } from '@angular/router';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -9,12 +8,11 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Subject, takeUntil } from 'rxjs';
+
+import { MaterialModule } from '../../../../sharingModule/material/material.module';
 import { SpinnerComponent } from '../../../../spinner/spinner.component';
-import {
-  MAT_DIALOG_DATA,
-  MatDialog,
-  MatDialogRef
-} from '@angular/material/dialog';
 import { AllApiService } from '../../../../_service/all-api.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../../../../_core/apiUrl';
@@ -23,62 +21,32 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 @Component({
   selector: 'app-add-exoence-document',
   standalone: true,
-
   imports: [
     CommonModule,
     MaterialModule,
-    RouterModule,
     ReactiveFormsModule,
     SpinnerComponent,
     NgxMatSelectSearchModule
   ],
-
   templateUrl: './add-exoence-document.component.html',
   styleUrl: './add-exoence-document.component.scss'
 })
-export class AddExoenceDocumentComponent {
+export class AddExoenceDocumentComponent implements OnInit, OnDestroy {
+
+  private destroy$ = new Subject<void>();
 
   addEditAttachmentForm!: FormGroup;
 
   submit = false;
-  accountId = '';
-
-  FileDisplay!: string | ArrayBuffer;
-
-  files: File | null = null;
-  file: File | null = null;
-
-  listOfAllFolder: any[] = [];
-
-  fileName = '';
   showFiv = true;
-
-  userPermission: any;
-
-  name = '';
-  detail = '';
+  isDragOver = false;
 
   myFile: File[] = [];
+  files: File | null = null;
 
-  saveButtonShow = true;
-
-  userName: any;
-  accountName: any;
-  teamName: any;
-
-
-  // =========================================================
-  // EXPENSE SEARCH
-  // =========================================================
+  userName = '';
 
   documentTypeSearchCtrl = new FormControl('');
-
-  filteredDocumentTypes: string[] = [];
-
-
-  // =========================================================
-  // EXPENSE LIST
-  // =========================================================
 
   documentTypes: string[] = [
     'Resource Pro-Invoice',
@@ -100,438 +68,284 @@ export class AddExoenceDocumentComponent {
     'Excel Sheet-Expenses'
   ];
 
+  filteredDocumentTypes: string[] = [];
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
     private http: AllApiService,
     private toastr: ToastrService,
-    private router: Router,
-    public dialog: MatDialog,
     public dialogRef: MatDialogRef<AddExoenceDocumentComponent>
-  ) {
-
-    this.documentTypes.sort((a, b) =>
-      a.localeCompare(b)
-    );
-
-  }
-
+  ) {}
 
   ngOnInit(): void {
+    this.userName = sessionStorage.getItem('UserName') || '';
 
-    this.accountId =
-      JSON.parse(
-        localStorage.getItem('accountId') || '""'
-      );
-
-    this.teamName =
-      localStorage.getItem('teamName');
-
-    this.userName =
-      sessionStorage.getItem('UserName');
-
-    this.accountName =
-      localStorage.getItem('accountName');
-
-
-    // Initial dropdown data
-    this.filteredDocumentTypes =
-      [...this.documentTypes];
-
-
-    // Search
-    this.documentTypeSearchCtrl.valueChanges
-      .subscribe(search => {
-
-        const value =
-          (search || '')
-            .toLowerCase()
-            .trim();
-
-
-        if (!value) {
-
-          this.filteredDocumentTypes =
-            [...this.documentTypes];
-
-          return;
-        }
-
-
-        this.filteredDocumentTypes =
-          this.documentTypes.filter(doc =>
-            doc.toLowerCase().includes(value)
-          );
-
-      });
-
-
-    this.getAllFileDetail();
+    this.documentTypes.sort((a, b) => a.localeCompare(b));
+    this.filteredDocumentTypes = [...this.documentTypes];
 
     this.makeForm();
-  }
 
+    this.documentTypeSearchCtrl.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(search => {
+        const value = (search || '').toLowerCase().trim();
 
-  // =========================================================
-  // FOLDER DATA
-  // =========================================================
-
-  getAllFileDetail(): void {
-
-    this.http
-      .getAllData(ApiUrl.getListOfAllFilder)
-      .subscribe({
-
-        next: (data: any) => {
-
-          this.listOfAllFolder =
-            data?.Folders || [];
-
-        },
-
-        error: error => {
-
-          console.error(
-            'Folder API Error:',
-            error
-          );
-
-        }
-
+        this.filteredDocumentTypes = value
+          ? this.documentTypes.filter(item =>
+              item.toLowerCase().includes(value)
+            )
+          : [...this.documentTypes];
       });
-
   }
 
-
-  // =========================================================
   // FORM
-  // =========================================================
-
   makeForm(): void {
-
-    this.addEditAttachmentForm =
-      this.fb.group({
-
-        abc: [
-          '',
-          Validators.required
-        ],
-
-          AgencyDocument: ['', ],
-
-         Invoice: [''],
-        DocumentType: [
-          '',
-          Validators.required
-        ],
-
-        Description: [
-          '',
-          [
-            Validators.required,
-            Validators.minLength(3),
-            Validators.maxLength(500)
-          ]
-        ],
-
-        EnteredBy: [
-          this.userName
+    this.addEditAttachmentForm = this.fb.group({
+      abc: ['', Validators.required],
+      AgencyDocument: [''],
+      Invoice: [''],
+      DocumentType: ['', Validators.required],
+      Description: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.maxLength(500)
         ]
-
-      });
-
+      ],
+      EnteredBy: [this.userName]
+    });
   }
-
-
-  // =========================================================
-  // FORM CONTROLS
-  // =========================================================
 
   get f() {
     return this.addEditAttachmentForm.controls;
   }
 
+  // SELECT EXPENSE FOLDER
+  selectDocumentType(type: string): void {
+    this.addEditAttachmentForm.get('DocumentType')?.setValue(type);
+    this.addEditAttachmentForm.get('DocumentType')?.markAsTouched();
+  }
 
-  // =========================================================
+  // FILE INPUT
+  onFileUpload(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.addFiles(input.files);
+
+    // Same file can be selected again
+    input.value = '';
+  }
+
+  // DRAG OVER
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragOver = true;
+  }
+
+  // DRAG LEAVE
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragOver = false;
+  }
+
+  // DROP FILES
+  onFileDrop(event: DragEvent): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.isDragOver = false;
+    this.addFiles(event.dataTransfer?.files || null);
+  }
+
+  // ADD MULTIPLE FILES
+  private addFiles(fileList: FileList | null): void {
+    if (!fileList?.length) {
+      return;
+    }
+
+    for (let i = 0; i < fileList.length; i++) {
+      const newFile = fileList.item(i);
+
+      if (!newFile) {
+        continue;
+      }
+
+      const alreadyExists = this.myFile.some(file =>
+        file.name === newFile.name &&
+        file.size === newFile.size &&
+        file.lastModified === newFile.lastModified
+      );
+
+      if (!alreadyExists) {
+        this.myFile.push(newFile);
+      }
+    }
+
+    this.updateFileControl();
+  }
+
+  // REMOVE SELECTED FILE
+  removeFile(index: number): void {
+    if (index < 0 || index >= this.myFile.length) {
+      return;
+    }
+
+    this.myFile.splice(index, 1);
+    this.updateFileControl();
+  }
+
+  // CLEAR ALL FILES
+  clearAllFiles(): void {
+    this.myFile = [];
+    this.updateFileControl();
+  }
+
+  // UPDATE FILE CONTROL
+  private updateFileControl(): void {
+    this.files = this.myFile[0] || null;
+
+    const control = this.addEditAttachmentForm.get('abc');
+
+    control?.setValue(this.myFile.length ? this.myFile : '');
+    control?.markAsTouched();
+    control?.updateValueAndValidity();
+  }
+
+  // FILE SIZE
+  get totalFileSize(): number {
+    return this.myFile.reduce((total, file) => total + file.size, 0);
+  }
+
+  formatFileSize(bytes: number): string {
+    if (bytes < 1024) {
+      return bytes + ' B';
+    }
+
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  // FILE ICON
+  getFileIcon(file: File): string {
+    const extension = file.name.split('.').pop()?.toLowerCase();
+
+    const icons: Record<string, string> = {
+      pdf: 'picture_as_pdf',
+      doc: 'description',
+      docx: 'description',
+      xls: 'table_chart',
+      xlsx: 'table_chart',
+      csv: 'table_chart',
+      ppt: 'slideshow',
+      pptx: 'slideshow',
+      jpg: 'image',
+      jpeg: 'image',
+      png: 'image',
+      gif: 'image',
+      eml: 'email',
+      msg: 'email',
+      wav: 'audio_file',
+      txt: 'text_snippet'
+    };
+
+    return icons[extension || ''] || 'insert_drive_file';
+  }
+
   // SUBMIT
-  // =========================================================
-
   onSubmit(): void {
-
     this.submit = true;
 
-
-    // Form validation
-    if (this.addEditAttachmentForm.invalid) {
-
+    if (this.addEditAttachmentForm.invalid || this.myFile.length === 0) {
       this.addEditAttachmentForm.markAllAsTouched();
 
-      return;
-    }
-
-
-    // File validation
-    if (!this.myFile || this.myFile.length === 0) {
-
-      this.addEditAttachmentForm
-        .get('abc')
-        ?.setErrors({
-          required: true
-        });
+      if (this.myFile.length === 0) {
+        this.addEditAttachmentForm.get('abc')?.setErrors({ required: true });
+      }
 
       return;
     }
-
 
     this.showFiv = false;
 
+    const formData = new FormData();
 
-    const productFormData =
-      new FormData();
+    // Keep existing API file key
+    this.myFile.forEach(file => {
+      formData.append('abc', file, file.name);
+    });
 
+    formData.append(
+      'Invoice',
+      this.addEditAttachmentForm.get('Invoice')?.value || ''
+    );
 
-    // =======================================================
-    // FILES
-    // =======================================================
+    formData.append(
+      'AgencyDocument',
+      this.addEditAttachmentForm.get('AgencyDocument')?.value || ''
+    );
 
-    for (const selectedFile of this.myFile) {
-
-      productFormData.append(
-        'abc',
-        selectedFile
-      );
-
-    }
-  productFormData.append(
-    'Invoice',
-    this.addEditAttachmentForm.get('Invoice')?.value || ''
-  );
-
-  
-  productFormData.append(
-    'AgencyDocument',
-    this.addEditAttachmentForm.get('AgencyDocument')?.value || ''
-  );
-
-    // =======================================================
-    // EXPENSE / DOCUMENT TYPE
-    // =======================================================
-
-    productFormData.append(
+    formData.append(
       'DocumentType',
-      this.addEditAttachmentForm
-        .get('DocumentType')
-        ?.value || ''
+      this.addEditAttachmentForm.get('DocumentType')?.value || ''
     );
 
-
-    // =======================================================
-    // DESCRIPTION
-    // =======================================================
-
-    productFormData.append(
+    formData.append(
       'Description',
-      this.addEditAttachmentForm
-        .get('Description')
-        ?.value?.trim() || ''
+      (this.addEditAttachmentForm.get('Description')?.value || '').trim()
     );
 
-
-    // =======================================================
-    // ENTERED BY
-    // =======================================================
-
-    productFormData.append(
+    formData.append(
       'EnteredBy',
-      this.addEditAttachmentForm
-        .get('EnteredBy')
-        ?.value || ''
+      this.addEditAttachmentForm.get('EnteredBy')?.value || ''
     );
 
-
-    console.log('FormData prepared');
-
-    this._addProduct(productFormData);
-
+    this.saveAttachment(formData);
   }
 
-
-  // =========================================================
   // SAVE API
-  // =========================================================
-
-  private _addProduct(
-    productData: FormData
-  ): void {
-
+  private saveAttachment(formData: FormData): void {
     this.http
-      .addEditFormData(
-        ApiUrl.addAccountIngAttachement,
-        productData
-      )
+      .addEditFormDataText(ApiUrl.addAccountIngAttachement, formData)
+      .pipe(takeUntil(this.destroy$))
       .subscribe({
-
         next: (data: any) => {
+          console.log('Upload Response:', data);
 
-          console.log(
-            'Upload Response:',
-            data
+          this.toastr.success(
+            'Expense documents uploaded successfully',
+            'Success',
+            { timeOut: 3000 }
           );
 
-
-          this.showSuccess();
-
-
-          // Close dialog
           this.dialogRef.close(true);
-
         },
-
-
-        error: error => {
-
-          console.error(
-            'Upload Error:',
-            error
-          );
-
+        error: (error: any) => {
+          console.error('Upload Error:', error);
 
           this.showFiv = true;
-
 
           this.toastr.error(
             'File upload failed',
             'Error',
-            {
-              timeOut: 3000
-            }
+            { timeOut: 3000 }
           );
-
         }
-
       });
-
   }
 
-
-  // =========================================================
-  // FILE SELECT
-  // =========================================================
-
-  onFileUpload(event: any): void {
-
-    const selectedFiles =
-      event.target.files;
-
-
-    if (
-      !selectedFiles ||
-      selectedFiles.length === 0
-    ) {
-
-      this.myFile = [];
-      this.files = null;
-
-      this.addEditAttachmentForm
-        .get('abc')
-        ?.reset();
-
-      return;
-    }
-
-
-    this.myFile = [];
-
-
-    for (
-      let i = 0;
-      i < selectedFiles.length;
-      i++
-    ) {
-
-      this.myFile.push(
-        selectedFiles[i]
-      );
-
-    }
-
-
-    // First file display
-    this.files =
-      this.myFile[0];
-
-
-    this.addEditAttachmentForm
-      .get('abc')
-      ?.setValue(this.myFile);
-
-
-    this.addEditAttachmentForm
-      .get('abc')
-      ?.markAsTouched();
-
-
-    this.detail =
-      this.files?.name || '';
-
-  }
-
-
-  // =========================================================
-  // SUCCESS
-  // =========================================================
-
-  showSuccess(): void {
-
-    this.toastr.success(
-      'Data Save',
-      'Save',
-      {
-        timeOut: 3000
-      }
-    );
-
-    this.showFiv = true;
-
-  }
-
-
-  // =========================================================
   // CLOSE
-  // =========================================================
-
   onNoClick1(): void {
-
-    this.dialogRef.close(true);
-
+    this.dialogRef.close(false);
   }
 
-
-  // =========================================================
-  // REFRESH
-  // =========================================================
-
-  changeLocation(): void {
-
-    const currentRoute =
-      this.router.url;
-
-    this.router
-      .navigateByUrl(
-        '/',
-        {
-          skipLocationChange: true
-        }
-      )
-      .then(() => {
-
-        this.router.navigate([
-          currentRoute
-        ]);
-
-      });
-
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
-
 }

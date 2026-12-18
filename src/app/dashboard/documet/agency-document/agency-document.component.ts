@@ -133,21 +133,37 @@ export class AgencyDocumentComponent {
      INIT
      ========================================================= */
 
-  ngOnInit(): void {
+ ngOnInit(): void {
+
+  const storedAccountId = localStorage.getItem('accountId');
+
+  try {
+    const parsed = storedAccountId
+      ? JSON.parse(storedAccountId)
+      : '';
 
     this.accountId =
-      JSON.parse(
-        localStorage.getItem('accountId') || '""'
-      );
+      typeof parsed === 'object' && parsed !== null
+        ? String(
+            parsed.accountID ??
+            parsed.AccountID ??
+            parsed.accountId ??
+            parsed.id ??
+            parsed.Id ??
+            ''
+          )
+        : String(parsed);
 
-    this.teamName =
-      localStorage.getItem('teamName');
-
-
-    // API CALL
-    this.getAllFile();
-
+  } catch {
+    this.accountId = storedAccountId || '';
   }
+
+  this.teamName = localStorage.getItem('teamName');
+
+  console.log('Parent Account ID:', this.accountId);
+
+  this.getAllFile();
+}
 
 
   /* =========================================================
@@ -216,85 +232,54 @@ export class AgencyDocumentComponent {
      TRACK BY
      ========================================================= */
 
-  trackByFileId(
-    index: number,
-    item: any
-  ): number {
-
-    return item.FileID;
-
-  }
+trackByFileId(index: number, item: any): number {
+  return item.fileID ?? item.FileID ?? index;
+}
 
 
   /* =========================================================
      FILE ICON
      ========================================================= */
 
-  getFileIcon(fileType: string): string {
+getFileIcon(fileType: string): string {
 
-    const type =
-      (fileType || '').toLowerCase();
+  const type = (fileType || '').toLowerCase();
 
+  switch (type) {
 
-    if (type === '.pdf') {
-
+    case '.pdf':
       return 'fas fa-file-pdf';
 
-    }
-
-
-    if (
-      type === '.xlsx' ||
-      type === '.xls'
-    ) {
-
+    case '.xlsx':
+    case '.xls':
       return 'fas fa-file-excel';
 
-    }
-
-
-    if (
-      type === '.doc' ||
-      type === '.docx'
-    ) {
-
+    case '.doc':
+    case '.docx':
       return 'fas fa-file-word';
 
-    }
-
-
-    if (
-      type === '.ppt' ||
-      type === '.pptx'
-    ) {
-
+    case '.ppt':
+    case '.pptx':
       return 'fas fa-file-powerpoint';
 
-    }
-
-
-    if (
-      type === '.jpg' ||
-      type === '.jpeg' ||
-      type === '.png' ||
-      type === '.gif'
-    ) {
-
+    case '.jpg':
+    case '.jpeg':
+    case '.png':
+    case '.gif':
       return 'fas fa-file-image';
 
-    }
-
-
-    if (type === '.txt') {
-
+    case '.txt':
       return 'fas fa-file-alt';
 
-    }
+    case '.ico':
+      return 'fas fa-image';
 
-
-    return 'fas fa-file';
+    default:
+      return 'fas fa-file';
 
   }
+
+}
 
 
   /* =========================================================
@@ -302,103 +287,64 @@ export class AgencyDocumentComponent {
      ONLY AGENCY DOCUMENT RECORDS
      ========================================================= */
 
-  getAllFile(): void {
+ 
+getAllFile(): void {
 
-    this.showSpiner = true;
+  this.showSpiner = true;
 
+  this.http
+    .getAllData(ApiUrl.getDataForAccountingTeam)
+    .subscribe({
 
-    this.http
-      .getAllData(ApiUrl.getDataForAccountingTeam)
-      .subscribe({
+      next: (data: any) => {
 
-        next: (data: any) => {
+        this.showSpiner = false;
 
-          this.showSpiner = false;
+        console.log('Agency Document API Response:', data);
 
+        const allFiles =
+          data?.attachmentDetail ||
+          data?.AttachmentDetail ||
+          [];
 
-          console.log(
-            'Agency Document API Response:',
-            data
-          );
+        // Only Agency Documents
+        this.listOfAllFatchData = allFiles.filter(
+          (item: any) =>
+            item.agencyDocument?.toString().trim() !== '' &&
+            item.agencyDocument !== null &&
+            item.agencyDocument !== undefined
+        );
 
+        // Latest first
+        this.listOfAllFatchData.sort(
+          (a: any, b: any) =>
+            new Date(b.enteredDate || 0).getTime() -
+            new Date(a.enteredDate || 0).getTime()
+        );
 
-          const obj = data;
+        this.pageIndex = 0;
 
+        console.log(
+          'Agency Document Records:',
+          this.listOfAllFatchData
+        );
 
-          const allFiles =
-            obj?.AttachmentDetail || [];
+      },
 
+      error: (error) => {
 
-          /* =================================================
-             ONLY RECORDS HAVING AgencyDocument
-             ================================================= */
+        this.showSpiner = false;
 
-          this.listOfAllFatchData =
-            allFiles.filter((item: any) =>
+        console.error('Agency Document API Error:', error);
 
-              item.AgencyDocument !== null &&
+        this.listOfAllFatchData = [];
 
-              item.AgencyDocument !== undefined &&
+      }
 
-              item.AgencyDocument
-                .toString()
-                .trim() !== ''
+    });
 
-            );
+}
 
-
-          /* =================================================
-             LATEST FIRST
-             ================================================= */
-
-          this.listOfAllFatchData.sort(
-            (a: any, b: any) =>
-
-              new Date(
-                b.EnteredDate || 0
-              ).getTime()
-
-              -
-
-              new Date(
-                a.EnteredDate || 0
-              ).getTime()
-          );
-
-
-          /* =================================================
-             RESET PAGE
-             ================================================= */
-
-          this.pageIndex = 0;
-
-
-          console.log(
-            'Agency Document Records:',
-            this.listOfAllFatchData
-          );
-
-        },
-
-
-        error: (error) => {
-
-          this.showSpiner = false;
-
-
-          console.error(
-            'Agency Document API Error:',
-            error
-          );
-
-
-          this.listOfAllFatchData = [];
-
-        }
-
-      });
-
-  }
 
 
   /* =========================================================
@@ -406,234 +352,119 @@ export class AgencyDocumentComponent {
      SEARCH + AGENCY DOCUMENT FILTER
      ========================================================= */
 
-  get filteredAttachments(): any[] {
+ 
+get filteredAttachments(): any[] {
 
-    const search =
-      (this.searchTerm || '')
-        .trim()
-        .toLowerCase();
+  const search =
+    (this.searchTerm || '').trim().toLowerCase();
 
+  const selectedDocument =
+    (this.selectedAgencyDocument || 'ALL')
+      .trim()
+      .toLowerCase();
 
-    const selectedDocument =
-      (this.selectedAgencyDocument || 'ALL')
-        .trim()
-        .toLowerCase();
+  return this.listOfAllFatchData.filter((item: any) => {
 
+    const agencyName =
+      (item.agencyDocument || '').toString().trim().toLowerCase();
 
-    /* =======================================================
-       FILTER DATA
-       ======================================================= */
+    const agencyDocumentMatch =
+      selectedDocument === 'all' ||
+      agencyName === selectedDocument;
 
-    return this.listOfAllFatchData.filter(
-      (item: any) => {
+    const searchMatch =
+      !search ||
+      Object.keys(item).some((key: string) => {
 
+        const value = item[key];
 
-        /* =================================================
-           AGENCY DOCUMENT FILTER
-           ================================================= */
+        if (value === null || value === undefined) {
+          return false;
+        }
 
-        const agencyDocumentMatch =
+        if (key.toLowerCase() === 'entereddate') {
 
-          selectedDocument === 'all' ||
+          const d = new Date(value);
 
-          (
-            item.AgencyDocument || ''
-          )
-            .toString()
-            .trim()
-            .toLowerCase()
+          if (isNaN(d.getTime())) {
+            return false;
+          }
 
-            ===
+          const formattedDate =
+            ('0' + (d.getMonth() + 1)).slice(-2) +
+            '/' +
+            ('0' + d.getDate()).slice(-2) +
+            '/' +
+            d.getFullYear();
 
-          selectedDocument;
+          return formattedDate.toLowerCase().includes(search);
+        }
 
+        return value.toString().toLowerCase().includes(search);
 
-        /* =================================================
-           SEARCH FILTER
-           ================================================= */
+      });
 
-        const searchMatch =
+    return agencyDocumentMatch && searchMatch;
 
-          !search ||
+  });
 
-          Object.keys(item).some(
-            (key: string) => {
+}
 
-              const value =
-                item[key];
-
-
-              if (
-                value === null ||
-                value === undefined
-              ) {
-
-                return false;
-
-              }
-
-
-              /* ===========================================
-                 DATE SEARCH
-                 =========================================== */
-
-              if (
-                key === 'EnteredDate'
-              ) {
-
-                const d =
-                  new Date(value);
-
-
-                if (
-                  isNaN(
-                    d.getTime()
-                  )
-                ) {
-
-                  return false;
-
-                }
-
-
-                const formattedDate =
-
-                  ('0' +
-                    (d.getMonth() + 1)
-                  ).slice(-2)
-
-                  +
-
-                  '/'
-
-                  +
-
-                  ('0' +
-                    d.getDate()
-                  ).slice(-2)
-
-                  +
-
-                  '/'
-
-                  +
-
-                  d.getFullYear();
-
-
-                return formattedDate
-                  .toLowerCase()
-                  .includes(search);
-
-              }
-
-
-              /* =========================================
-                 NORMAL SEARCH
-                 ========================================= */
-
-              return value
-                .toString()
-                .toLowerCase()
-                .includes(search);
-
-            }
-          );
-
-
-        /* =================================================
-           BOTH FILTERS MUST MATCH
-           ================================================= */
-
-        return (
-          agencyDocumentMatch &&
-          searchMatch
-        );
-
-      }
-    );
-
-  }
 
 
   /* =========================================================
      DOWNLOAD FILE
      ========================================================= */
 
-  onRowClick(file: any): void {
+ onRowClick(file: any): void {
 
-    if (!file?.FileUrl) {
+  const fileUrl =
+    file?.fileUrl || file?.FileUrl;
 
-      return;
-
-    }
-
-
-    const httpsFileUrl =
-      file.FileUrl.replace(
-        'http://',
-        'https://'
-      );
-
-
-    const link =
-      document.createElement('a');
-
-
-    link.href =
-      httpsFileUrl;
-
-
-    link.download =
-      file.FileName || 'download';
-
-
-    link.target =
-      '_blank';
-
-
-    document.body.appendChild(
-      link
-    );
-
-
-    link.click();
-
-
-    document.body.removeChild(
-      link
-    );
-
+  if (!fileUrl) {
+    console.error('File URL not found:', file);
+    return;
   }
+
+  const link = document.createElement('a');
+
+  link.href = fileUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+}
 
 
   /* =========================================================
      ADD AGENCY DOCUMENT
      ========================================================= */
 
-  addEditAttachement(): void {
+ addEditAttachement(): void {
 
-    const dialogRef =
-      this.dialog.open(
-        AddEditAgencyDocumentComponent,
-        {
-          width: '800px'
-        }
-      );
+  const dialogRef = this.dialog.open(
+    AddEditAgencyDocumentComponent,
+    {
+      width: '1100px',
+      maxWidth: '96vw',
+      height: '850px',
+      maxHeight: '95vh',
+      panelClass: 'agency-document-dialog'
+    }
+  );
 
+  dialogRef.afterClosed().subscribe((result) => {
 
-    /* =======================================================
-       REFRESH LIST AFTER UPLOAD
-       ======================================================= */
+    if (result) {
+      this.getAllFile();
+    }
 
-    dialogRef
-      .afterClosed()
-      .subscribe(() => {
+  });
 
-        this.getAllFile();
+}
 
-      });
-
-  }
 
 }

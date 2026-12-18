@@ -4,94 +4,96 @@
   <!-- Header -->
   <div class="stage-header">
     <div class="header-left">
+
       <div class="header-icon">
-        <i class="fa fa-refresh"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 7v5h-5"/>
+          <path d="M4 17v-5h5"/>
+          <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12"/>
+          <path d="M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
+        </svg>
       </div>
 
-      <div>
-        <h5>Update Endorsement Stage</h5>
-        <p>Change the current endorsement status</p>
+      <div class="header-title">
+        <h5 style="text-align: center;">CONFIRM THIS</h5>
+        <p>Manage and update the current endorsement status</p>
       </div>
+
     </div>
 
-    <button
-      type="button"
-      class="close-btn"
-      (click)="closeModel()"
-      aria-label="Close">
-      <i class="fa fa-times"></i>
-    </button>
+   
   </div>
 
-  <!-- Body -->
-  <form
-    [formGroup]="updateForm"
-    (ngSubmit)="onSubmit()"
-    autocomplete="off">
+  <!-- Form -->
+  <form [formGroup]="updateForm"
+        (ngSubmit)="onSubmit()"
+        autocomplete="off">
 
     <div class="stage-body">
 
-      <div class="section-heading">
-        <i class="fa fa-info-circle"></i>
-        Stage Information
-      </div>
-
-      <!-- Endorsement ID -->
-      <!-- <div class="info-box" *ngIf="EndorsementID">
-        <div class="info-label">Endorsement ID</div>
-        <div class="info-value">
-          #{{ EndorsementID }}
-        </div>
-      </div> -->
+      <!-- Section Heading -->
+   
 
       <!-- Stage Selection -->
       <div class="form-group">
 
-        <label for="stageType">
-          Select Stage
+        <label for="stageType" class="form-label">
+          SELECT OPTION
           <span class="required">*</span>
         </label>
 
         <div class="input-wrapper">
-          <i class="fa fa-tasks input-icon"></i>
 
           <select
-            id="stageType"
-            class="form-select stage-select"
-            formControlName="StageType"
-            [class.is-invalid]="submit && f['StageType'].invalid">
+  id="stageType"
+  class="form-select stage-select"
+  formControlName="StageType"
+  [class.is-invalid]="submit && f['StageType'].invalid">
 
-            <option value="" disabled>Select endorsement stage</option>
+  <option value="" disabled>Select endorsement stage</option>
 
-            <option value="Issue">Issue</option>
+  <option value="Issue">✓  Issue - Completed</option>
 
-            <option value="In process">In process</option>
+  <option value="In process">◷  In Process - Under Review</option>
 
-            <option value="Not Issue">Not Issue</option>
+  <option value="Not Issue">✕  Not Issue - Rejected</option>
 
-          </select>
-
+</select>
         </div>
 
-        <div
-          class="error-message"
-          *ngIf="submit && f['StageType'].hasError('required')">
-
-          <i class="fa fa-exclamation-circle"></i>
+        <div class="error-message"
+             *ngIf="submit && f['StageType'].hasError('required')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v5M12 16h.01"/>
+          </svg>
           Please select a stage.
-
         </div>
+
+        <small class="field-hint">
+          Choose the latest status of this endorsement.
+        </small>
 
       </div>
 
-      <!-- User Information -->
+      <!-- Updated By -->
       <div class="user-info">
-        <i class="fa fa-user-circle"></i>
 
-        <div>
+        <div class="user-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </div>
+
+        <div class="user-details">
           <span>Updated By</span>
           <strong>{{ userName || 'N/A' }}</strong>
         </div>
+
       </div>
 
     </div>
@@ -99,27 +101,27 @@
     <!-- Footer -->
     <div class="stage-footer">
 
-      <button
-        type="button"
-        class="btn-cancel"
-        (click)="closeModel()">
-
-        <i class="fa fa-times"></i>
-        Cancel
-
+      <button type="button" class="btn-cancel"
+              (click)="closeModel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+        CANCEL
       </button>
 
-      <button
-        type="submit"
-        class="btn-update"
-        [disabled]="showSpiner">
+      <button type="submit" class="btn-update"
+              [disabled]="showSpiner">
 
-        <i
-          class="fa"
-          [ngClass]="showSpiner ? 'fa-spinner fa-spin' : 'fa-check-circle'">
-        </i>
+        <svg *ngIf="!showSpiner" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12 4 4L19 6"/>
+        </svg>
 
-        {{ showSpiner ? 'Updating...' : 'Update Stage' }}
+        <span *ngIf="showSpiner" class="loading-spinner"></span>
+
+        {{ showSpiner ? 'Updating...' : 'UPDATE STAGE' }}
 
       </button>
 

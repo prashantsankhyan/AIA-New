@@ -18,7 +18,12 @@ import { ApiUrl } from '../../../_core/apiUrl';
 @Component({
   selector: 'app-edit-data-by-excel',
   standalone: true,
-  imports: [CommonModule,MaterialModule,ReactiveFormsModule],
+ imports: [
+  CommonModule,
+  MaterialModule,
+  ReactiveFormsModule,
+  SpinnerComponent
+],
   templateUrl: './edit-data-by-excel.component.html',
   styleUrl: './edit-data-by-excel.component.scss'
 })
@@ -42,7 +47,8 @@ export class EditDataByExcelComponent {
    userPermission:any;
    name =''
    detail =''
-   myFile:string [] =[]
+   myFile: File[] = [];
+isDragging = false;
    fileNameLista:any;
    userName:any;
    displayError = false;
@@ -97,94 +103,179 @@ export class EditDataByExcelComponent {
   }
 
 
-  onSubmit(): void {
-    this.submit  = true ;
-    this.showFiv = false
-    
-   
-    if(this.addExcelForm.invalid){
-      
-     this.showFiv = true
-      return ;
-    }
-    const productFormData = new FormData();
+onSubmit(): void {
 
-    for(let i=0 ; i< this.myFile.length; i++){
-      productFormData.append('ExcelFile',this.myFile[i])
-      
-    }
-   
-    productFormData.append('AccountID',this.addExcelForm.get('AccountID')?.value);
-    productFormData.append('MarkedPolicyID',this.addExcelForm.get('MarkedPolicyID')?.value);
-    productFormData.append('ChildPolicyID',this.addExcelForm.get('ChildPolicyID')?.value);
-    productFormData.append('EndorsementID',this.addExcelForm.get('EndorsementID')?.value);
-    productFormData.append('EnteredBy',this.addExcelForm.get('EnteredBy')?.value);
-    
-  
+  this.submit = true;
 
-    
-    this._addProduct(productFormData);
-  
+  if (this.addExcelForm.invalid || this.myFile.length === 0) {
+    this.showFiv = true;
+    return;
   }
 
+  this.showFiv = false;
+
+  const productFormData = new FormData();
+
+  this.myFile.forEach(file => {
+    productFormData.append('ExcelFile', file);
+  });
+
+  productFormData.append('AccountID', this.addExcelForm.get('AccountID')?.value);
+  productFormData.append('MarkedPolicyID', this.addExcelForm.get('MarkedPolicyID')?.value);
+  productFormData.append('ChildPolicyID', this.addExcelForm.get('ChildPolicyID')?.value);
+  productFormData.append('EndorsementID', this.addExcelForm.get('EndorsementID')?.value);
+  productFormData.append('EnteredBy', this.addExcelForm.get('EnteredBy')?.value);
+
+  this._addProduct(productFormData);
+}
 
 
-    private _addProduct(productData: FormData): void {
-     
-      
-      
-       this.http.addEditFormData(ApiUrl.addDriverExcel,productData).pipe().subscribe(
-        data => {
-          this.showFiv = false
-          this.changeLocation()
-        
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-         if(obj ==='The Excel file has been successfully uploaded.'){
-         this.showSuccess();
-         this.onNoClick1()
-         }else{
+
+private _addProduct(productData: FormData): void {
+
+  this.http.addEditFormDataText(ApiUrl.addDriverExcel, productData)
+    .subscribe({
+
+      next: (response: string) => {
+
+        console.log('Driver Excel API Response:', response);
+
+        this.showFiv = true;
+
+        const message = response?.trim();
+
+        if (message === 'The Excel file has been successfully uploaded.') {
+
+          this.toastr.success('Driver Excel uploaded successfully', 'Success', {
+            timeOut: 3000
+          });
+
+          this.dialogRef.close(true);
+          this.changeLocation();
+
+        } else {
+
           this.displayError = true;
-          this.displayExcellError = obj
-             this.toastr.error('Save', obj ,{
-                   timeOut: 3000,
-           });
+          this.displayExcellError = message || 'Excel upload failed';
 
-         }
-    
-        
-      
+          this.toastr.error(this.displayExcellError, 'Upload Error', {
+            timeOut: 4000
+          });
+        }
       },
-       
+
+      error: (error: any) => {
+
+        console.error('Driver Excel API Error:', error);
+
+        this.showFiv = true;
+
+        const errorMessage =
+          typeof error.error === 'string'
+            ? error.error
+            : error.error?.message || 'Excel upload failed';
+
+        this.displayError = true;
+        this.displayExcellError = errorMessage;
+
+        this.toastr.error(errorMessage, 'Upload Error', {
+          timeOut: 4000
+        });
+      }
+    });
+}
+
+onFileUpload(event: Event): void {
+
+  const input = event.target as HTMLInputElement;
+
+  if (input.files) {
+    this.addSelectedFiles(Array.from(input.files));
+  }
+
+  input.value = '';
+}
+
+
+  removeFile(index: number): void {
+
+  this.myFile.splice(index, 1);
+
+  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+
+  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+
+  this.detail = this.myFile.map(file => file.name).join(', ');
+}
+
+
+onDragOver(event: DragEvent): void {
+  event.preventDefault();
+  this.isDragging = true;
+}
+
+
+onDragLeave(event: DragEvent): void {
+  event.preventDefault();
+  this.isDragging = false;
+}
+
+
+onFileDrop(event: DragEvent): void {
+  event.preventDefault();
+  this.isDragging = false;
+
+  const files = Array.from(event.dataTransfer?.files || []);
+
+  this.addSelectedFiles(files);
+}
+
+
+addSelectedFiles(files: File[]): void {
+
+  files.forEach(file => {
+
+    const extension = file.name.split('.').pop()?.toLowerCase();
+
+    if (extension !== 'xls' && extension !== 'xlsx') {
+      this.toastr.warning(
+        'Only XLS and XLSX files are allowed',
+        'Invalid File'
       );
-  }
-
-  
-  onFileUpload(event:any): void {
-    this.showFiv = true
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+      return;
     }
-    // if (this.files) {
-    //   this.addEditAttachmentForm.patchValue({ abc: this.files });
-    //   this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    //   const fileReader = new FileReader();
-    //   fileReader.onload = () => {
-    //     this.FileDisplay =fileReader.result!;
-    //   };
-    //   fileReader.readAsDataURL(this.files);
-    // }
-    console.log("filer", this.myFile)
-    this.fileNameLista = this.myFile
 
-    this.detail  = this.files.name
+    const exists = this.myFile.some(
+      existingFile =>
+        existingFile.name === file.name &&
+        existingFile.size === file.size
+    );
+
+    if (!exists) {
+      this.myFile.push(file);
+    }
+
+  });
+
+  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+
+  this.detail = this.myFile.map(file => file.name).join(', ');
+}
+
+
+formatFileSize(bytes: number): string {
+
+  if (bytes < 1024) {
+    return bytes + ' Bytes';
   }
 
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(2) + ' KB';
+  }
 
-  
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
 
   showSuccess() {
     this.toastr.success('Save', 'Data Save' ,{

@@ -16,11 +16,13 @@ import { SubmitChangeRequestComponent } from './submit-change-request/submit-cha
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { LogDataDisplayComponent } from './log-data-display/log-data-display.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-endrosement-details',
   standalone: true,
-  imports: [CommonModule,MaterialModule,RouterLink,SpinnerComponent,SearchEndrosementPipe],
+  imports: [CommonModule,
+    FormsModule,MaterialModule,RouterLink,SpinnerComponent,SearchEndrosementPipe],
   templateUrl: './endrosement-details.component.html',
   styleUrl: './endrosement-details.component.scss'
 })
@@ -39,6 +41,7 @@ export class EndrosementDetailsComponent {
   searchCriteria = {
     EndorsementType: '',
     Entered: '',
+    EnteredBy: '',
     Stage: '',
     Description:'',
   };
@@ -76,8 +79,8 @@ export class EndrosementDetailsComponent {
     
   }
   
-  onEnteredChange(newEntered: string) {
-    this.updateSearchCriteria({ Entered: newEntered });
+  onEnteredChange(newEnteredBy: string) {
+    this.updateSearchCriteria({ EnteredBy: newEnteredBy });
   }
   
   onStageChange(newStage: string) {

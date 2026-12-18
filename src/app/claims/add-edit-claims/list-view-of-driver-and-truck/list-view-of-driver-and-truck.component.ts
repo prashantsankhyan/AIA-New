@@ -41,7 +41,7 @@ repostingType: any = '';
 ChildPolicyID: any;
 MarkedPolicyID: any;
 EndrosememtId = '0';
-
+repostingTypeMap: { [key: number]: string } = {};
 listOfAllData: any = {};
 
 filteredDrivers: any[] = [];
@@ -54,11 +54,51 @@ filteredVehicles: any[] = [];
     
     
      this.getListOfAllData();
+     this.getRepoting();
     
 
    }
 
+getRepoting(): void {
+  this.http
+    .getAllDataId(
+      ApiUrl.getPolicyStatus,
+      this.ChildPolicyID
+    )
+    .subscribe({
+      next: (response: any) => {
 
+        const obj =
+          typeof response === 'string'
+            ? JSON.parse(response)
+            : response;
+
+        if (obj?.reposting?.length > 0) {
+
+          const repostingData = obj.reposting[0];
+
+          this.repostingType =
+            repostingData.repostingType || '';
+
+          this.repostingTypeMap[this.ChildPolicyID] =
+            this.repostingType;
+
+        } else {
+
+          this.repostingType = '';
+
+          this.repostingTypeMap[this.ChildPolicyID] = '';
+        }
+
+        console.log('Policy Type:', this.repostingType);
+      },
+
+      error: (error: any) => {
+        console.error('Reposting API Error:', error);
+        this.repostingType = '';
+      }
+    });
+}
    
 
 

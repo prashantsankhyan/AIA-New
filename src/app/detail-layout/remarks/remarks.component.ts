@@ -84,7 +84,7 @@ export class RemarksComponent implements OnInit {
     console.log('Account ID:', this.accountId);
     console.log('Marked Policy ID:', this.MarkedPolicyId);
     console.log('Child Policy ID:', this.ChildPolicyID);
-
+    
     if (!this.accountId) {
       this.toastr.error(
         'Account ID not found. Please select an account.',
@@ -106,7 +106,7 @@ export class RemarksComponent implements OnInit {
     this.addEditRemarksForm = this.fb.group({
 
       RemarkID: [0],
-
+      
       AutoLiability: [''],
       AL_Deductible: [''],
 
@@ -311,89 +311,57 @@ export class RemarksComponent implements OnInit {
   // SAVE REMARKS
   // ==========================================
 
-  saveRemarks(): void {
+saveRemarks(): void {
 
-    if (!this.addEditRemarksForm) {
-      return;
-    }
+  if (!this.addEditRemarksForm || !this.accountId) {
+    return;
+  }
 
-    if (!this.accountId) {
+  if (this.showSpinner) {
+    return;
+  }
 
-      this.toastr.error(
-        'Account ID is missing',
-        'Error'
-      );
+  const childPolicyId = Number(
+    localStorage.getItem('ChildPolicyID') ||
+    sessionStorage.getItem('ChildPolicyID') ||
+    0
+  );
 
-      return;
-    }
+  const formData = {
+    ...this.addEditRemarksForm.getRawValue(),
+    AccountId: Number(this.accountId),
+    ChildPolicyID: childPolicyId
+  };
 
-    if (this.showSpinner) {
-      return;
-    }
+  console.log('FINAL SAVE PAYLOAD:', formData);
+  console.log('ChildPolicyID:', formData.ChildPolicyID);
 
-    const formData = {
+  this.showSpinner = true;
 
-      ...this.addEditRemarksForm.getRawValue(),
+  this.http.addEditFormData(
+    ApiUrl.addEditRemakrs,
+    formData
+  ).subscribe({
+    next: (res: any) => {
+      this.showSpinner = false;
 
-      AccountId: Number(this.accountId),
-
-      ChildPolicyID: Number(this.ChildPolicyID || 0)
-
-    };
-
-    console.log('Save Remarks Payload:', formData);
-
-    this.showSpinner = true;
-
-    this.http.addEditFormData(
-      ApiUrl.addEditRemakrs,
-      formData
-    ).subscribe({
-
-      next: (res: any) => {
-
-        console.log('Save Remarks API Response:', res);
-
-        this.showSpinner = false;
-
-        if (res?.response !== 1) {
-
-          this.toastr.error(
-            res?.errorMessage || 'Unable to save remarks',
-            'Error'
-          );
-
-          return;
-        }
-
-        this.toastr.success(
-          res?.errorMessage || 'Remarks saved successfully',
-          'Success'
-        );
-
-        this.getListOfRemarks();
-
-      },
-
-      error: (err: any) => {
-
-        this.showSpinner = false;
-
-        console.error('Save Remarks API Error:', err);
-        console.error('API Error Details:', err?.error);
-
+      if (res?.response !== 1) {
         this.toastr.error(
-          err?.error?.errorMessage ||
-          err?.message ||
-          'Error saving remarks',
-          'Error'
+          res?.errorMessage || 'Unable to save remarks'
         );
-
+        return;
       }
 
-    });
-
-  }
+      this.toastr.success('Remarks saved successfully');
+      this.getListOfRemarks();
+    },
+    error: (err: any) => {
+      this.showSpinner = false;
+      console.error(err);
+      this.toastr.error('Error saving remarks');
+    }
+  });
+}
 
   // ==========================================
   // CURRENCY FORMATTING WHILE TYPING

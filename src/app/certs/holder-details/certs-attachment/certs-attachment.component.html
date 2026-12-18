@@ -1,116 +1,247 @@
 
-<div class="container">
- <div *ngIf ="!showFiv">
-     <h5>File Size is  Big sow it will take some time to Upload</h5>
-     <app-spinner></app-spinner>
-   </div>
-   <h4 class="mt-3"   style="text-align: center;"> Account Name  : {{accountName}}</h4>
-   
-   
-    <div class="container-fluid " *ngIf ="showFiv" >
-    
- 
-       
-         <form [formGroup] ="addEditAttachmentForm"> 
-             <div class="row ">
-            
-                 
-                 <div class="col-sm-12 mt-3">
-                     <label>ATTACH FILE HERE</label>
-                     <div class=" file-container center  text-center" >
-                         
-                         <label>ATTACH  HERE</label>
-                         <input
-                         type="file"
-                         class="file"
-                         placeholder="File Name"
-                         multiple
-                         accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav"
-                         
-                         (change)= "onFileUpload($event)"  [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-                         <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                             <div *ngIf ="f['abc'].errors">FIle is required</div>
-                         </div>
-                         <label>ATTACH ANY HERE</label>
-                     </div>
-                 </div>
-                  
-                    
-             <!-- <div *ngIf ="files">
-                 {{files.name}}
-              
-             </div> -->
-             <div class="mt-1"> 
-                 <label>Description</label>
-                 <input type="text" class="form-control" formControlName="Description" value="files.name" readonly>
-                 <!-- <select class="form-select form-select-sm" formControlName="Description" aria-label=".form-select-sm example"[ngClass]= "{ 'is-invalid': submit && f['Description'].errors }">
-                   
-                    <option hidden value="" disabled selected  >Select Description Type</option>
-                    <option value="Agency communication">Agency communication</option>
-                    <option  value="Application">Application</option>
-                    <option value="Company Reports">Company Reports</option>
-                    <option value="Drivers">Drivers</option>
-                    <option value="MVRs">MVRs</option>
-                    <option value="Safety Reports">Safety reports</option>
-                    <option value="Financials heading">Financials</option>
+<div class="attachment-dialog">
 
-                    
-                    
-                    <option value="Vehicles">Vehicles</option>
-                    <option value="IFTA">IFTA</option>
-                    <option value="Loss Runs">Loss Runs</option>
-                    <option value="Endorsement ">Endorsement </option>
-                    <option value="Submissions">Submissions</option>
-                    <option value="Quote">Quote</option>
-                    <option value="Cab Card">Cab Card</option>
+  <!-- Upload Loader -->
+  <div *ngIf="!showFiv" class="upload-loading">
+    <app-spinner></app-spinner>
+    <h5>Uploading Documents...</h5>
+    <p>Please wait while your documents are being uploaded.</p>
+  </div>
 
-                  </select> -->
-                
-                 <div *ngIf ="submit && f['Description'].errors" class="invalid-feedback">
-                     <div *ngIf ="f['Description'].errors">Description is required</div>
-                 </div>
-             </div>
-             <div class="mt-1"> 
-                <label>Attach By</label>
-                <select class="form-select form-select-sm" formControlName="AttachedBy" aria-label=".form-select-sm example">
-                    <option hidden value="" disabled selected  > ⬇️</option>
-                  
-                    <option value="By Mail Details">By Mail Details</option>
-                    <option  value="Offical">Offical</option>
-                    
-                    
-                  </select>
+  <ng-container *ngIf="showFiv">
+
+    <!-- Header -->
+    <div class="dialog-header">
+      <div class="header-icon">
+        <i class="fas fa-file-upload"></i>
+      </div>
+
+      <div>
+        <h4>Upload Certificate</h4>
+        <p>Attach and manage account documents</p>
+      </div>
+    </div>
+
+    <!-- Account Information -->
+    <div class="account-info">
+      <div class="account-icon">
+        <i class="fas fa-building"></i>
+      </div>
+
+      <div class="account-details">
+        <span>ACCOUNT NAME</span>
+        <strong>{{ accountName }}</strong>
+      </div>
+    </div>
+
+    <!-- Upload Form -->
+    <form
+      [formGroup]="addEditAttachmentForm"
+      (ngSubmit)="onSubmit()" style="margin-top: -10px;"
+    >
+
+      <!-- Scrollable Form Content -->
+      <div class="form-content">
+
+        <!-- File Upload Section -->
+        <div class="form-section">
+
+          <label class="section-label">
+            ATTACH DOCUMENT <span>*</span>
+          </label>
+
+          <label class="upload-area" for="certificateFile">
+
+            <div class="upload-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
             </div>
-                     
-               
-             </div>
-         
-            
-         </form>
-      
-    
-        <div class="text-right mt-4">
-         <div >
-             <a href="javascript:void(0)" (click)="onSubmit();" class="d-none d-sm-inline-block btn btn-sm   me-2" style="background-color: #1397d5;color: white;"><i class="fas fa-check fa-sm text-white-50"></i> Upload File</a>
-    <a href="javascript:void(0)"  class="d-none d-sm-inline-block btn btn-sm btn-danger"  mat-dialog-close><i class="fas fa-times fa-sm text-white-50"></i> Cancel</a>
-   
-           
-            
-           
-           </div>
-       </div>
-     
-         <!-- <div class="text-center mt-5 mb-5">
-             <div class="btn-group  gap-2  " >
-                
-                 <button mat-stroked-button class="text-right" (click)="onSubmit()">Save</button>
-                 <button mat-stroked-button class="text-right" color="warn" mat-button mat-dialog-close>Clear</button>
-                
-               
-               </div>
-         </div> -->
-     
-     </div>
-   
+
+            <h5>Click to browse files</h5>
+            <p>Select one or multiple documents</p>
+
+            <span class="file-types">
+              PDF, Excel, Word, PowerPoint, Images and TXT
+            </span>
+
+            <input
+              id="certificateFile"
+              type="file"
+              class="d-none"
+              multiple
+              accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+              (change)="onFileUpload($event)"
+            />
+
+          </label>
+
+          <!-- File Validation -->
+          <div
+            *ngIf="submit && f['abc'].errors"
+            class="validation-message"
+          >
+            <i class="fas fa-exclamation-circle"></i>
+            Please select at least one file.
+          </div>
+
+          <!-- Selected Files -->
+          
+
+        </div>
+
+        <!-- Document Details -->
+        <div class="row">
+
+          <!-- Document Description -->
+          <div class="col-sm-6">
+
+            <div class="form-section">
+
+              <label
+                class="section-label"
+                for="description"
+              >
+                DOCUMENT DESCRIPTION <span>*</span>
+              </label>
+
+              <div class="input-wrapper">
+
+                <span class="field-icon">
+                  <i class="fas fa-file-alt"></i>
+                </span>
+
+                <input
+                  id="description"
+                  type="text"
+                  class="official-input"
+                  formControlName="Description"
+                  placeholder="Enter document description"
+                  [ngClass]="{
+                    'is-invalid': submit && f['Description'].errors
+                  }"
+                />
+
+              </div>
+
+              <div
+                *ngIf="submit && f['Description'].errors"
+                class="validation-message"
+              >
+                Description is required.
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Attachment Source -->
+          <div class="col-sm-6">
+
+            <div class="form-section">
+
+              <label
+                class="section-label"
+                for="attachedBy"
+              >
+                ATTACHMENT SOURCE <span>*</span>
+              </label>
+
+              <div class="input-wrapper">
+
+                <span class="field-icon">
+                  <i class="fas fa-user-edit"></i>
+                </span>
+
+                <select
+                  id="attachedBy"
+                  class="official-input"
+                  formControlName="AttachedBy"
+                  [ngClass]="{
+                    'is-invalid': submit && f['AttachedBy'].errors
+                  }"
+                >
+                  <option value="" disabled>
+                    Select attachment source
+                  </option>
+
+                  <option value="By Mail Details">
+                    By Mail Details
+                  </option>
+
+                  <option value="Offical">
+                    Official
+                  </option>
+                </select>
+
+              </div>
+
+              <div
+                *ngIf="submit && f['AttachedBy'].errors"
+                class="validation-message"
+              >
+                Please select attachment source.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+        <div
+            class="selected-files"
+            *ngIf="myFile.length > 0"
+          >
+
+            <div class="selected-heading">
+              <span>Selected Documents</span>
+              <span class="file-count">
+                {{ myFile.length }} File(s)
+              </span>
+            </div>
+
+            <div
+              class="selected-file"
+              *ngFor="let file of myFile"
+            >
+              <i class="fas fa-file-alt"></i>
+
+              <span class="file-name">
+                {{ file.name }}
+              </span>
+
+              <span class="file-size">
+                {{ (file.size / 1024 / 1024).toFixed(2) }} MB
+              </span>
+            </div>
+
+          </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="dialog-footer">
+
+        <button
+          type="button"
+          class="btn-cancel"
+          mat-dialog-close
+        >
+          <i class="fas fa-times"></i>
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-upload"
+          [disabled]="!saveButtonShow"
+        >
+          <i class="fas fa-cloud-upload-alt"></i>
+          Upload Document
+        </button>
+
+      </div>
+
+    </form>
+
+  </ng-container>
 
 </div>

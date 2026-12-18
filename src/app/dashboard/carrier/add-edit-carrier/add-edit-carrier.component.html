@@ -1,100 +1,215 @@
 
+<div class="carrier-dialog">
 
-
-
-<div class="container-fluid"   >
-
-  <form [formGroup]="addEditCarrierForm">
-  
-    <div class="row p-1">
-       <div class="col-sm-6">
-           <label>Carrier</label>
-           <input type="text" class="form-control" formControlName ='CarrierName' [(ngModel)]="CarrierName" (keyup)="onChangeAccountName()">
-           <input type="text" class="form-control" formControlName ='AccountName' [(ngModel)]="CarrierName" style="display: none;">
-           
-       </div>
-       <div class="col-sm-6">
-        <label>Phone</label>
-        <input type="text" class="form-control" formControlName ='Phone'>
-      </div>
-      <div class="col-sm-6">
-        <label>NAIC</label>
-        <input type="text" class="form-control" formControlName ='NAIC'>
-      </div>
-      <div class="col-sm-6">
-       <label>EmailID</label>
-       <input type="text" class="form-control" formControlName ='EmailID'>
-     </div>
-     <div class="col-sm-6">
-      <label>FaxNo</label>
-      <input type="text" class="form-control" formControlName ='FaxNo'>
+  <!-- Header -->
+  <div class="carrier-header">
+    <div>
+      <h4>{{ carrierId ? 'Edit Carrier' : 'Add New Carrier' }}</h4>
+      <p>Enter carrier information and contact details</p>
     </div>
-    <div class="col-sm-6">
-     <label>Country</label>
-     <input type="text" class="form-control" formControlName ='Country'>
-   </div>
-   <div class="col-sm-6">
-    <label>Street Address</label>
-    <textarea type="text" class="form-control" formControlName ='Address' row="10"></textarea>
-   </div>
-   <div class="col-sm-6">
-    <label>City</label>
-    <input type="text" class="form-control" formControlName ='City'>
+
+    <button type="button" class="close-btn" (click)="closeModel()">
+      &times;
+    </button>
   </div>
-   <div class="col-sm-6">
-    <label>State</label>
-    <input type="text" class="form-control" formControlName ='State'>
-  </div>
- 
- <div class="col-sm-6">
-  <label>ZIP</label>
-  <input type="text" class="form-control" formControlName ='ZIP'>
-</div>
-<div class="col-sm-6">
- <label>Description</label>
 
- <textarea class="form-control" rows="3" formControlName ='Description'></textarea>
-</div>
+  <form [formGroup]="addEditCarrierForm" (ngSubmit)="onSubmit()">
 
-<div class="col-sm-6">
- <label>Website</label>
- <input type="text" class="form-control" formControlName ='Website'>
-</div>
+    <div class="carrier-body">
 
-    </div>
-   
-    
-    
-  
-    
-  
-     
-     
-     
-
- 
-     <div style="text-align: right;" class="mt-2 mb-2">
-
-      <div *ngIf ="messageSuccess">
-        <button type="button" style="width: 140px;" class="btn btn-outline-success"(click)="onSubmit()">{{carrierId == undefined? ' SAVE ':'UPDATE'}} CARRIER</button>
-        <button type="button" style="width: 130px; margin-left: 5px;" class="btn btn-outline-danger "mat-dialog-close>CANCEL</button>
-        
-       
-    
-          
-         
-        
+      <!-- Basic Information -->
+      <div class="section-heading">
+        <span class="section-icon">
+          <i class="fa fa-building"></i>
+        </span>
+        <div>
+          <h6>Carrier Information</h6>
+          <small>Basic company details</small>
         </div>
-     
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Carrier Name <span>*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="CarrierName"
+            placeholder="Enter carrier name"
+            (input)="onChangeAccountName()">
+
+          <small class="error-text"
+            *ngIf="f['CarrierName'].touched && f['CarrierName'].invalid">
+            Carrier name is required.
+          </small>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="Phone"
+            placeholder="Enter phone number">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">NAIC</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="NAIC"
+            placeholder="Enter NAIC number">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email Address</label>
+          <input
+            type="email"
+            class="form-control"
+            formControlName="EmailID"
+            placeholder="Enter email address">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Fax Number</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="FaxNo"
+            placeholder="Enter fax number">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Website</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="Website"
+            placeholder="Enter website">
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Address Information -->
+      <div class="section-heading">
+        <span class="section-icon">
+          <i class="fa fa-map-marker"></i>
+        </span>
+        <div>
+          <h6>Address Information</h6>
+          <small>Carrier office location</small>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-12">
+          <label class="form-label">Street Address</label>
+          <textarea
+            class="form-control"
+            rows="2"
+            formControlName="Address"
+            placeholder="Enter street address">
+          </textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Country</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="Country"
+            placeholder="Enter country">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">City</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="City"
+            placeholder="Enter city">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">State</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="State"
+            placeholder="Enter state">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">ZIP Code</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="ZIP"
+            placeholder="Enter ZIP code">
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Additional Information -->
+      <div class="section-heading">
+        <span class="section-icon">
+          <i class="fa fa-file-text-o"></i>
+        </span>
+        <div>
+          <h6>Additional Information</h6>
+          <small>Other carrier details</small>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-12">
+          <label class="form-label">Description</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            formControlName="Description"
+            placeholder="Enter carrier description">
+          </textarea>
+        </div>
+
+      </div>
+
     </div>
-   
-   
- </form>
 
+    <!-- Footer -->
+    <div class="carrier-footer">
 
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="closeModel()">
+        <i class="fa fa-times"></i>
+        Cancel
+      </button>
 
+      <button
+        type="submit"
+        class="btn-save"
+        [disabled]="showSpiner">
 
- 
-  
-  
- </div>
+        <i class="fa"
+          [ngClass]="carrierId ? 'fa-refresh' : 'fa-save'">
+        </i>
+
+        {{ carrierId ? 'Update Carrier' : 'Save Carrier' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

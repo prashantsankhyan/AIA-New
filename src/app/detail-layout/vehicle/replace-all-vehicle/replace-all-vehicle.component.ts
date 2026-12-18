@@ -1,238 +1,557 @@
-import { Component,  Inject, OnInit  } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
+import { Component, Inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { MaterialModule } from '../../../sharingModule/material/material.module';
 
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef
+} from '@angular/material/dialog';
 
-import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { AddEditMarketdComponent } from '../../../marketed/add-edit-marketd/add-edit-marketd.component';
-import {FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import { ActivatedRoute, Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
+import {
+  ActivatedRoute,
+  Router,
+  RouterModule
+} from '@angular/router';
 
 import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { AllApiService } from '../../../_service/all-api.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../../../_core/apiUrl';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-replace-all-vehicle',
   standalone: true,
-  imports: [CommonModule,MaterialModule,RouterModule,ReactiveFormsModule,],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    RouterModule,
+    ReactiveFormsModule,
+    SpinnerComponent
+  ],
   templateUrl: './replace-all-vehicle.component.html',
   styleUrl: './replace-all-vehicle.component.scss'
 })
-export class ReplaceAllVehicleComponent {
-  showSpiner = true
-  addExcelForm!:FormGroup ;
-  submit = false ;
-  accountId =''
-  VehicleID =''
-  MarkedPolicyId:any;
-  EndorsementID:any;
-  ChildPolicyID:any;
-  IsChildPolicyExist:any;
-myFile: File[] = [];
-  alertMessage =''
+export class ReplaceAllVehicleComponent implements OnInit {
+
+  showSpiner = true;
+
+  addExcelForm!: FormGroup;
+
+  submit = false;
+
+  accountId: any = '';
+  VehicleID: any = '';
+
+  MarkedPolicyId: any;
+  EndorsementID: any;
+  ChildPolicyID: any;
+  IsChildPolicyExist: any;
+
+  myFile: File[] = [];
+
+  alertMessage = '';
+
   FileDisplay!: string | ArrayBuffer;
+
   files: any;
-  file:any
-  listOfAllFolder:any =[];
-  fileName ='';
-   showFiv = true;
-   userPermission:any;
-   name =''
-   detail =''
-   
-   userName:any;
-  constructor(@Inject(MAT_DIALOG_DATA) public data:any ,private fb: FormBuilder,private http:AllApiService ,private cRouter:ActivatedRoute, private router:Router,private toastr: ToastrService,public dialogRef: MatDialogRef<ReplaceAllVehicleComponent>) { }
+  file: any;
+
+  listOfAllFolder: any = [];
+
+  fileName = '';
+
+  showFiv = true;
+
+  isDragging = false;
+
+  userPermission: any;
+  name = '';
+  detail = '';
+
+  userName: any;
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    private http: AllApiService,
+    private cRouter: ActivatedRoute,
+    private router: Router,
+    private toastr: ToastrService,
+    public dialogRef: MatDialogRef<ReplaceAllVehicleComponent>
+  ) { }
 
   ngOnInit(): void {
-    this.accountId = JSON.parse(localStorage.getItem('accountId')||'{}') 
-    console.log('this.accountId',this.accountId)
-    this.userName = sessionStorage.getItem('UserName')
-    if(this.userName == null){
-      this.router.navigate(['/login'])
+
+    this.accountId = JSON.parse(
+      localStorage.getItem('accountId') || 'null'
+    );
+
+    this.userName = sessionStorage.getItem('UserName');
+
+    if (!this.userName) {
+      this.router.navigate(['/login']);
       this.dialogRef.close();
-  }
-  
-    this.MarkedPolicyId = localStorage.getItem('MarkedPolicyID')
-    console.log('this.MarkedPolicyId',this.MarkedPolicyId)
+      return;
+    }
+
+    this.MarkedPolicyId = localStorage.getItem('MarkedPolicyID');
+
     this.ChildPolicyID = localStorage.getItem('ChildPolicyID');
-    console.log('this.ChildPolicyID',this.ChildPolicyID)
-    this.EndorsementID = localStorage.getItem('EndorsementID')
-    console.log('this.EndorsementID',this.EndorsementID)
-  
-    if(this.EndorsementID == null){
-      this.EndorsementID = '0'
-    }
-    else{
-      this.EndorsementID = localStorage.getItem('EndorsementID')
-    }
-    this.IsChildPolicyExist = localStorage.getItem('IsChildPolicyExist')
 
-    this.makeForm()
-   
+    this.EndorsementID = localStorage.getItem('EndorsementID');
 
+    if (this.EndorsementID == null) {
+      this.EndorsementID = '0';
+    }
+
+    this.IsChildPolicyExist = localStorage.getItem('IsChildPolicyExist');
+
+    this.makeForm();
   }
-  makeForm(){
-   
+
+
+  // =====================================
+  // FORM
+  // =====================================
+
+  makeForm(): void {
+
     this.addExcelForm = this.fb.group({
-      ExcelFile:['',[Validators.required,]],
-      AccountID:[this.accountId ,[Validators.required,]],
-      MarkedPolicyID:[this.MarkedPolicyId,[Validators.required,]],
-      ChildPolicyID:[this.ChildPolicyID,[Validators.required,]],
-      EndorsementID:[this.EndorsementID,[Validators.required]],
-      EnteredBy:[this.userName],
-      
-      
+
+      ExcelFile: ['', Validators.required],
+
+      AccountID: [
+        this.accountId,
+        Validators.required
+      ],
+
+      MarkedPolicyID: [
+        this.MarkedPolicyId,
+        Validators.required
+      ],
+
+      ChildPolicyID: [
+        this.ChildPolicyID,
+        Validators.required
+      ],
+
+      EndorsementID: [
+        this.EndorsementID,
+        Validators.required
+      ],
+
+      EnteredBy: [
+        this.userName
+      ]
+
     });
+
   }
 
-  
-  
+
   get productForm() {
     return this.addExcelForm.controls;
   }
 
 
-  onSubmit(): void {
-    this.submit  = true ;
-    this.showFiv = false
-    
-   
-    if(this.addExcelForm.invalid){
-      
-     this.showFiv = true
-      return ;
-    }
-    const productFormData = new FormData();
-
-    for(let i=0 ; i< this.myFile.length; i++){
-      productFormData.append('ExcelFile',this.myFile[i])
-      
-    }
-   
-    productFormData.append('AccountID',this.addExcelForm.get('AccountID')?.value);
-    productFormData.append('MarkedPolicyID',this.addExcelForm.get('MarkedPolicyID')?.value);
-    productFormData.append('ChildPolicyID',this.addExcelForm.get('ChildPolicyID')?.value);
-    productFormData.append('EndorsementID',this.addExcelForm.get('EndorsementID')?.value);
-    productFormData.append('EnteredBy',this.addExcelForm.get('EnteredBy')?.value);
-    
-  
-
-    
-    this._addProduct(productFormData);
-  
+  get f() {
+    return this.addExcelForm.controls;
   }
 
 
+  // =====================================
+  // FILE UPLOAD
+  // =====================================
 
- private _addProduct(productData: FormData): void {
+  onFileUpload(event: Event): void {
 
-  this.http
-    .addEditFormDataTextNew(ApiUrl.addVechileReplace, productData)
-    .subscribe({
-      next: (data: string) => {
+    const input = event.target as HTMLInputElement;
 
-        console.log('Replace Vehicle API Response:', data);
+    if (input.files && input.files.length > 0) {
 
-        this.showFiv = false;
+      const selectedFiles = Array.from(input.files);
 
-        this.showSuccess();
+      this.addSelectedFiles(selectedFiles);
 
-        this.onNoClick1();
+    }
 
-        this.changeLocation();
-      },
+    // Allow selecting same file again
+    input.value = '';
 
-      error: (error: any) =>  {
+  }
 
-        console.error('Replace Vehicle API Error:', error);
 
-        this.showFiv = true;
+  // =====================================
+  // ADD SELECTED FILES
+  // =====================================
 
-        this.toastr.error(
-          error?.error || 'Excel upload failed',
-          'Upload Error',
-          {
-            timeOut: 4000
-          }
+  addSelectedFiles(selectedFiles: File[]): void {
+
+    selectedFiles.forEach(file => {
+
+      const extension = file.name
+        .split('.')
+        .pop()
+        ?.toLowerCase();
+
+      if (extension !== 'xls' && extension !== 'xlsx') {
+
+        this.toastr.warning(
+          `${file.name} is not a valid Excel file.`,
+          'Invalid File'
         );
+
+        return;
       }
+
+      // Prevent duplicate files
+      const exists = this.myFile.some(
+        existingFile =>
+          existingFile.name === file.name &&
+          existingFile.size === file.size &&
+          existingFile.lastModified === file.lastModified
+      );
+
+      if (!exists) {
+
+        this.myFile.push(file);
+
+      } else {
+
+        this.toastr.info(
+          `${file.name} is already selected.`,
+          'Duplicate File'
+        );
+
+      }
+
     });
-}
 
-  
- onFileUpload(event: any): void {
+    this.updateFileForm();
 
-  this.showFiv = true;
+  }
 
-  const selectedFiles = Array.from(event.target.files) as File[];
 
-  selectedFiles.forEach(file => {
+  // =====================================
+  // UPDATE FORM FILE VALUE
+  // =====================================
 
-    const exists = this.myFile.some(
-      existingFile => existingFile.name === file.name &&
-      existingFile.size === file.size
+  updateFileForm(): void {
+
+    if (!this.addExcelForm) {
+      return;
+    }
+
+    this.addExcelForm.get('ExcelFile')?.setValue(
+      this.myFile.length > 0 ? this.myFile : ''
     );
 
-    if (!exists) {
-      this.myFile.push(file);
+    this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+
+    this.detail = this.myFile
+      .map(file => file.name)
+      .join(', ');
+
+  }
+
+
+  // =====================================
+  // REMOVE FILE
+  // =====================================
+
+  removeFile(index: number): void {
+
+    if (index < 0 || index >= this.myFile.length) {
+      return;
     }
 
-  });
+    const removedFile = this.myFile[index];
 
-  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
+    this.myFile.splice(index, 1);
 
-  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
+    this.updateFileForm();
 
-  this.detail = this.myFile.map(file => file.name).join(', ');
+    this.toastr.info(
+      `${removedFile.name} removed.`,
+      'File Removed',
+      {
+        timeOut: 2000
+      }
+    );
 
-  console.log('Selected Files:', this.myFile);
-
-  event.target.value = '';
-}
+  }
 
 
-  
+  // =====================================
+  // FILE SIZE
+  // =====================================
 
-  showSuccess() {
-    this.toastr.success('Save', 'Data Save' ,{
-      timeOut: 3000,
+  formatFileSize(bytes: number): string {
+
+    if (bytes < 1024) {
+      return bytes + ' Bytes';
+    }
+
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(2) + ' KB';
+    }
+
+    if (bytes < 1024 * 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+
+  }
+
+
+  // =====================================
+  // DRAG OVER
+  // =====================================
+
+  onDragOver(event: DragEvent): void {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.isDragging = true;
+
+  }
+
+
+  // =====================================
+  // DRAG LEAVE
+  // =====================================
+
+  onDragLeave(event: DragEvent): void {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.isDragging = false;
+
+  }
+
+
+  // =====================================
+  // DROP FILE
+  // =====================================
+
+  onFileDrop(event: DragEvent): void {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.isDragging = false;
+
+    const files = Array.from(
+      event.dataTransfer?.files || []
+    );
+
+    if (files.length > 0) {
+
+      this.addSelectedFiles(files);
+
+    }
+
+  }
+
+
+  // =====================================
+  // SUBMIT
+  // =====================================
+
+  onSubmit(): void {
+
+    this.submit = true;
+
+    this.addExcelForm.markAllAsTouched();
+
+    if (this.myFile.length === 0) {
+
+      this.addExcelForm.get('ExcelFile')?.setErrors({
+        required: true
+      });
+
+      this.toastr.warning(
+        'Please select an Excel file.',
+        'File Required'
+      );
+
+      return;
+
+    }
+
+    this.updateFileForm();
+
+    if (this.addExcelForm.invalid) {
+
+      this.toastr.warning(
+        'Please check all required fields.',
+        'Validation'
+      );
+
+      return;
+
+    }
+
+    this.showFiv = false;
+
+    const productFormData = new FormData();
+
+    // Append all selected Excel files
+    for (let i = 0; i < this.myFile.length; i++) {
+
+      productFormData.append(
+        'ExcelFile',
+        this.myFile[i]
+      );
+
+    }
+
+    productFormData.append(
+      'AccountID',
+      this.addExcelForm.get('AccountID')?.value
+    );
+
+    productFormData.append(
+      'MarkedPolicyID',
+      this.addExcelForm.get('MarkedPolicyID')?.value
+    );
+
+    productFormData.append(
+      'ChildPolicyID',
+      this.addExcelForm.get('ChildPolicyID')?.value
+    );
+
+    productFormData.append(
+      'EndorsementID',
+      this.addExcelForm.get('EndorsementID')?.value
+    );
+
+    productFormData.append(
+      'EnteredBy',
+      this.addExcelForm.get('EnteredBy')?.value || ''
+    );
+
+    this._addProduct(productFormData);
+
+  }
+
+
+  // =====================================
+  // API CALL
+  // =====================================
+
+  private _addProduct(productData: FormData): void {
+
+    this.http
+      .addEditFormDataTextNew(
+        ApiUrl.addVechileReplace,
+        productData
+      )
+      .subscribe({
+
+        next: (data: any) => {
+
+          console.log(
+            'Replace Vehicle API Response:',
+            data
+          );
+
+          this.showSuccess();
+
+          this.dialogRef.close(true);
+
+          this.changeLocation();
+
+        },
+
+        error: (error: any) => {
+
+          console.error(
+            'Replace Vehicle API Error:',
+            error
+          );
+
+          this.showFiv = true;
+
+          const errorMessage =
+            error?.error?.message ||
+            error?.error ||
+            error?.message ||
+            'Excel upload failed. Please try again.';
+
+          this.toastr.error(
+            typeof errorMessage === 'string'
+              ? errorMessage
+              : 'Excel upload failed. Please try again.',
+            'Upload Error',
+            {
+              timeOut: 4000
+            }
+          );
+
+        }
+
+      });
+
+  }
+
+
+  // =====================================
+  // SUCCESS MESSAGE
+  // =====================================
+
+  showSuccess(): void {
+
+    this.toastr.success(
+      'Vehicle data replaced successfully.',
+      'Success',
+      {
+        timeOut: 3000
+      }
+    );
+
+  }
+
+
+  // =====================================
+  // CLOSE DIALOG
+  // =====================================
+
+  onNoClick1(): void {
+
+    this.dialogRef.close(false);
+
+  }
+
+
+  // =====================================
+  // REFRESH CURRENT ROUTE
+  // =====================================
+
+  changeLocation(): void {
+
+    const currentRoute = this.router.url;
+
+    this.router.navigateByUrl(
+      '/',
+      { skipLocationChange: true }
+    ).then(() => {
+
+      this.router.navigateByUrl(currentRoute);
+
     });
-  
-   
-    
-  } 
 
+  }
 
-removeFile(index: number): void {
-
-  this.myFile.splice(index, 1);
-
-  this.addExcelForm.get('ExcelFile')?.setValue(this.myFile);
-
-  this.addExcelForm.get('ExcelFile')?.updateValueAndValidity();
-
-  this.detail = this.myFile.map(file => file.name).join(', ');
-}
-
-  get f() {
-    return this.addExcelForm.controls; }
-  
-    onNoClick1(): void {
-      this.dialogRef.close();
-     
-    }
-  
-  
-  
-    changeLocation() {
-     let currentRoute = this.router.url;
-      console.log("rute" , currentRoute)
-      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigate([currentRoute]); // navigate to same route
-      }); 
-    }
 }

@@ -260,18 +260,28 @@ export class TransactionComponent {
     this.getAllTransationByAccountId();
   }
 
-  addEditTransactions(data?:any) {
-  
-  
-    this.dialog.open(AddEditTransactionComponent ,{
-      width: '1800px',
-      height:'800px',
-      data: {TransactionID:data.transactionID  }
 
-    });
-  
-   
-  }
+addEditTransactions(data?: any) {
+  const dialogRef = this.dialog.open(AddEditTransactionComponent, {
+    width: '95vw',
+    maxWidth: '1800px',
+    height: '90vh',
+    maxHeight: '950px',
+    panelClass: 'transaction-dialog',
+    disableClose: true,
+    autoFocus: false,
+    data: {
+      TransactionID: data?.transactionID ?? null
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+     this.getAllTransationByAccountId()
+    }
+  });
+}
+
 
     viewTransactions(data?:any) {
   

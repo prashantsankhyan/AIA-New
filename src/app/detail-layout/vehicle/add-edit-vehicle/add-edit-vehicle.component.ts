@@ -114,7 +114,7 @@ if (this.ExpirationDate) {
       MarkedPolicyID:[this.MarkedPolicyId,[Validators.required,]],
       ChildPolicyID:[this.ChildPolicyID,[Validators.required,]],
       EndorsementID:[this.EndorsementID],
-      Year:[''],
+      Year: [null],
       Make:[''],
       Model:[''],
       BodyType:[''],
@@ -282,7 +282,15 @@ if (this.ExpirationDate) {
   this.messageSuccess = false;
 
   let obj = JSON.parse(JSON.stringify(this.addEditVehicleForm.value));
+// Convert empty Year to null
+obj.Year = obj.Year === '' || obj.Year === undefined
+  ? null
+  : Number(obj.Year);
 
+// Convert other numeric fields if required
+obj.Value = obj.Value === '' || obj.Value === undefined
+  ? null
+  : Number(obj.Value);
   if (this.VehicleID) {
     obj['VehicleID'] = this.VehicleID;
   }
@@ -433,7 +441,7 @@ if (this.ExpirationDate) {
       MarkedPolicyID:[this.MarkedPolicyId,[Validators.required,]],
       ChildPolicyID:[this.ChildPolicyID,[Validators.required,]],
       EndorsementID:[this.EndorsementID],
-      Year:[''],
+      Year: [null],
       Make:[''],
       Model:[''],
       BodyType:[''],

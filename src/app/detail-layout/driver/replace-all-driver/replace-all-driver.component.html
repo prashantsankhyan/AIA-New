@@ -1,65 +1,161 @@
-<div class="container">
- <div class="card mt-2">
-     <div  class="card-header" style="background-color: #3f51b5; color: white;">
-         <a href="javascript:void(0)" style=" color: white;text-decoration: dashed;" >  Replace Driver </a>  
-       </div>
- </div>
-  <div *ngIf ="displayError">
-<div class="alert alert-danger" role="alert">
-  {{displayExcellError}}
-</div>
- </div>
 
-    <form [formGroup]="addExcelForm">
-        <div class="row">
-          
-          
-            <div class="col-sm-12 mt-3">
-                <label>Upload Excel File</label>
-              
-                <div class=" file-container center  text-center mt-2" >
-                               
-                 <label>Upload file here</label>
-                 <input
-                 type="file"
-                 class="file"
-                 placeholder="File Name"
-                 multiple
-                 accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
-                 
-                 (change)= "onFileUpload($event)"  />
-                 <!-- <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                     <div *ngIf ="f['abc'].errors">FIle is required</div>
-                 </div> -->
-                 <label>Upload file here</label>
-             </div>
-              
-            </div>
-          
-          
-           
-          
-           
-          
-          
-          
-          
-        <h4 class="mt-2">upload file name is <span style="color: rgba(0, 0, 255, 0.704);">{{detail}}</span> </h4>
-            <div class="text-center mt-3">
-                <div  *ngIf ="showFiv">
-                            
-                    <button style="width: 140px;color: green;" class="learn-more"(click)="onSubmit()">Save</button>
-                    <button style="width: 140px; color: red; margin-left: 10px;" class="learn-more" mat-dialog-close>cancel</button>
-                                           
-                                               
-                                              
-                                             
-             </div>
-              </div>
-       
+<div class="replace-upload-page">
+
+  <!-- HEADER -->
+  <div class="upload-header">
+    <div class="header-icon">
+      <mat-icon>description</mat-icon>
+    </div>
+
+    <div class="header-content">
+      <h4>Replace Driver</h4>
+      <p>Upload Excel file to replace driver records</p>
+    </div>
+  </div>
+
+  <!-- LOADER -->
+  <div *ngIf="!showFiv" class="upload-loader">
+    <app-spinner></app-spinner>
+    <h5>Uploading driver data...</h5>
+    <p>Please wait while your Excel file is being processed.</p>
+  </div>
+
+  <div *ngIf="showFiv">
+
+    <!-- ERROR MESSAGE -->
+    <div *ngIf="displayError" class="alert alert-danger error-alert">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ displayExcellError }}</span>
+    </div>
+
+    <form [formGroup]="addExcelForm" (ngSubmit)="onSubmit()">
+
+      <!-- UPLOAD SECTION -->
+      <div class="upload-content">
+
+        <div class="section-heading">
+          <div>
+            <h5>Upload Excel File</h5>
+            <p>Select or drag your Excel file below</p>
+          </div>
+          <span class="file-format">XLS / XLSX</span>
         </div>
-       
-       </form>
 
+        <!-- DROP ZONE -->
+        <div
+          class="file-container"
+          [class.dragging]="isDragging"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onFileDrop($event)">
+
+          <div class="upload-icon">
+            <mat-icon>cloud_upload</mat-icon>
+          </div>
+
+          <h6>Drag and drop your Excel files here</h6>
+          <p>or browse files from your computer</p>
+
+          <label class="browse-btn">
+            <mat-icon>folder_open</mat-icon>
+            Browse Files
+
+            <input
+              type="file"
+              hidden
+              multiple
+              accept=".xls,.xlsx"
+              (change)="onFileUpload($event)">
+          </label>
+
+          <div class="supported-format">
+            Supported formats: .XLS, .XLSX
+          </div>
+
+        </div>
+
+        <!-- SELECTED FILES -->
+        <div class="selected-files" *ngIf="myFile.length > 0">
+
+          <div class="selected-header">
+            <h6>
+              Selected Files
+              <span class="file-count">{{ myFile.length }}</span>
+            </h6>
+          </div>
+
+          <div
+            class="file-item"
+            *ngFor="let file of myFile; let i = index">
+
+            <div class="file-info">
+
+              <div class="excel-icon">
+                <mat-icon>description</mat-icon>
+              </div>
+
+              <div class="file-details">
+                <div class="file-name">{{ file.name }}</div>
+                <div class="file-size">
+                  {{ formatFileSize(file.size) }}
+                </div>
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="remove-file"
+              matTooltip="Remove file"
+              (click)="removeFile(i)">
+
+              <mat-icon>close</mat-icon>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- VALIDATION -->
+        <div
+          class="validation-message"
+          *ngIf="submit && myFile.length === 0">
+
+          <mat-icon>warning_amber</mat-icon>
+          Please select at least one Excel file.
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="upload-footer">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          mat-dialog-close>
+
+          <mat-icon>close</mat-icon>
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="save-btn"
+          [disabled]="myFile.length === 0">
+
+          <mat-icon>cloud_upload</mat-icon>
+          Replace Drivers
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
 
 </div>

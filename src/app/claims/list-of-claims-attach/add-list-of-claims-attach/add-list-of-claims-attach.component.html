@@ -1,31 +1,143 @@
+
 <h3 mat-dialog-title class="text-center">
-  Account Name : {{ accountName }}
+  Account Name: {{ accountName }}
 </h3>
 
-<!-- Spinner -->
-<div *ngIf="!showFiv" class="text-center p-3">
-  <h5>File Size is Big so it will take some time to Upload</h5>
+<!-- UPLOAD LOADER -->
+<div *ngIf="!showFiv" class="text-center p-4">
+
+  <h5>Uploading files, please wait...</h5>
+
   <app-spinner></app-spinner>
+
 </div>
 
-<form [formGroup]="addEditAttachmentForm" *ngIf="showFiv">
+<form
+  [formGroup]="addEditAttachmentForm"
+  (ngSubmit)="onSubmit()"
+  *ngIf="showFiv"
+>
 
-  <!-- 🔽 SCROLLABLE FORM BODY -->
-  <mat-dialog-content class="dialog-content mt-1">
+  <mat-dialog-content class="dialog-content">
 
-    <div class="col-sm-12"> <label>Upload file here</label>
-         <div class=" file-container center text-center" > <label>Upload file here</label>
-             <input type="file" class="file" placeholder="File Name" multiple accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav" (change)= "onFileUpload($event)" [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-              <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback"> <div *ngIf ="f['abc'].errors">FIle is required</div> 
-            </div> <label>Upload file here</label> </div> </div> <div *ngIf ="files"> {{files.name}} </div>
+    <!-- DRAG DROP -->
+    <div
+      class="upload-area"
+      [class.drag-active]="isDragOver"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+    >
 
-  
+      <mat-icon class="upload-icon">
+        cloud_upload
+      </mat-icon>
 
-    <!-- Policies -->
-    <div>
+      <h4>Drag & Drop Files Here</h4>
+
+      <p>or click below to browse files</p>
+
+      <label class="browse-btn">
+
+        <mat-icon>folder_open</mat-icon>
+        Browse Files
+
+        <input
+          type="file"
+          multiple
+          hidden
+          accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+          (change)="onFileUpload($event)"
+        />
+
+      </label>
+
+      <small>
+        You can select multiple files at once.
+      </small>
+
+    </div>
+
+    <!-- SELECTED FILES -->
+    <div class="selected-files mt-3" *ngIf="myFile.length > 0">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+
+        <h5 class="mb-0">
+          Selected Files ({{ myFile.length }})
+        </h5>
+
+        <button
+          type="button"
+          mat-button
+          color="warn"
+          (click)="clearFiles()"
+        >
+          Clear All
+        </button>
+
+      </div>
+
+      <div
+        class="file-item"
+        *ngFor="let file of myFile; let i = index"
+      >
+
+        <div class="file-info">
+
+          <mat-icon class="file-icon">
+            insert_drive_file
+          </mat-icon>
+
+          <div class="file-details">
+
+            <div class="file-name">
+              {{ file.name }}
+            </div>
+
+            <small>
+              {{ formatFileSize(file.size) }}
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          mat-icon-button
+          color="warn"
+          matTooltip="Remove file"
+          (click)="removeFile(i)"
+        >
+
+          <mat-icon>delete</mat-icon>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="text-danger mt-2"
+      *ngIf="submit && myFile.length === 0"
+    >
+      Please select at least one file.
+    </div>
+    
+    <div class="row">
+
+    </div>
+    <!-- POLICY TYPE -->
+    <div class="">
+
       <label>Policies</label>
+
       <mat-form-field appearance="outline" class="w-100">
+
         <mat-select formControlName="PolicyType">
+
           <mat-option value="Physical Damage">Physical Damage</mat-option>
           <mat-option value="General Liability">General Liability</mat-option>
           <mat-option value="Motor Truck Cargo">Motor Truck Cargo</mat-option>
@@ -36,47 +148,54 @@
           <mat-option value="Contingent Auto Liability">Contingent Auto Liability</mat-option>
           <mat-option value="Dec Pages">Dec Pages</mat-option>
           <mat-option value="Non-Truck Liability">Non-Truck Liability</mat-option>
+
         </mat-select>
+
       </mat-form-field>
+
     </div>
 
-   
-   
+    <!-- DESCRIPTION -->
+    <div>
 
-    <!-- Notice -->
-   <!-- Notice -->
-<div>
-  <label>Description</label>
-  <mat-form-field appearance="outline" class="w-100">
-    <textarea
-      matInput
-      formControlName="Description"
-      rows="5"
-      placeholder="Enter Description here...">
-    </textarea>
-  </mat-form-field>
-</div>
+      <label>Description</label>
 
-    <!-- File Upload -->
-  
+      <mat-form-field appearance="outline" class="w-100">
+
+        <textarea
+          matInput
+          formControlName="Description"
+          rows="3"
+          placeholder="Enter Description here..."
+        ></textarea>
+
+      </mat-form-field>
+
+    </div>
+
   </mat-dialog-content>
 
-  <!-- 🔒 FIXED BUTTONS -->
+  <!-- BUTTONS -->
   <mat-dialog-actions align="end" class="dialog-footer">
 
     <button
+      type="submit"
       mat-raised-button
       color="primary"
-      (click)="onSubmit()"
+      [disabled]="!showFiv"
     >
-      <mat-icon>upload</mat-icon>
-      Upload Data
+
+      <mat-icon>cloud_upload</mat-icon>
+
+      Upload {{ myFile.length }} Files
+
     </button>
 
     <button
+      type="button"
       mat-raised-button
       color="warn"
-      mat-dialog-close
+      (click)="closeModel()"
     >
       Cancel
     </button>

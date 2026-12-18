@@ -1,61 +1,148 @@
-<div class="container">
- <div class="card mt-2">
-     <div  class="card-header" style="background-color: #3f51b5; color: white;">
-         <a href="javascript:void(0)" style=" color: white;text-decoration: dashed;" >  Replace Vehcicle All</a>  
-       </div>
- </div>
- 
 
-    <form [formGroup]="addExcelForm">
-        <div class="row">
-          
-          
-            <div class="col-sm-12 mt-3">
-                <label>Upload Excel File</label>
-              
-                <div class=" file-container center  text-center mt-2" >
-                               
-                 <label>Upload file here</label>
-                 <input
-                 type="file"
-                 class="file"
-                 placeholder="File Name"
-                 multiple
-                 accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
-                 
-                 (change)= "onFileUpload($event)"  />
-                 <!-- <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                     <div *ngIf ="f['abc'].errors">FIle is required</div>
-                 </div> -->
-                 <label>Upload file here</label>
-             </div>
-              
-            </div>
-          
-          
-           
-          
-           
-          
-          
-          
-          
-        
-            <div class="text-center mt-5">
-                <div  *ngIf ="showFiv">
-                            
-                    <button style="width: 140px;color: green;" class="learn-more"(click)="onSubmit()">Save</button>
-                    <button style="width: 140px; color: red; margin-left: 10px;" class="learn-more" mat-dialog-close>Cancel</button>
-                                           
-                                               
-                                              
-                                             
-             </div>
-              </div>
-       
+<div class="replace-upload-page">
+
+  <!-- Loading Section -->
+  <div *ngIf="!showFiv" class="upload-loader">
+    <app-spinner></app-spinner>
+    <h5>Replacing vehicle data...</h5>
+    <p>Please wait while your files are being processed.</p>
+  </div>
+
+  <div *ngIf="showFiv" class="upload-card">
+
+    <!-- Header -->
+    <div class="upload-header">
+      <div class="header-icon">
+        <mat-icon>sync_alt</mat-icon>
+      </div>
+
+      <div>
+        <h5>Replace All Vehicles</h5>
+        <p>Upload an Excel file to replace vehicle records</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="addExcelForm" (ngSubmit)="onSubmit()">
+
+      <div class="upload-body">
+
+        <div class="upload-instruction">
+          <mat-icon>info_outline</mat-icon>
+          <span>
+            Please upload your updated vehicle Excel file.
+            Supported formats: XLS and XLSX.
+          </span>
         </div>
-       
-       </form>
 
+        <label class="section-label">Upload Excel File</label>
 
+        <!-- Drag & Drop -->
+        <div class="file-container"
+             [class.dragging]="isDragging"
+             (dragover)="onDragOver($event)"
+             (dragleave)="onDragLeave($event)"
+             (drop)="onFileDrop($event)">
+
+          <div class="upload-icon">
+            <mat-icon>cloud_upload</mat-icon>
+          </div>
+
+          <h6>Drag and drop your Excel file here</h6>
+          <p>or browse files from your computer</p>
+
+          <input
+            #fileInput
+            type="file"
+            class="d-none"
+            accept=".xlsx,.xls"
+            multiple
+            (change)="onFileUpload($event)"
+          />
+
+          <button type="button"
+                  class="browse-btn"
+                  (click)="fileInput.click()">
+            <mat-icon>folder_open</mat-icon>
+            Browse Files
+          </button>
+
+          <small>Supported formats: .XLS, .XLSX</small>
+
+        </div>
+
+        <!-- Selected Files -->
+        <div class="selected-files"
+             *ngIf="myFile && myFile.length > 0">
+
+          <div class="files-heading">
+            <span>
+              <mat-icon>attach_file</mat-icon>
+              Selected Files
+            </span>
+
+            <span class="file-count">
+              {{ myFile.length }} File(s)
+            </span>
+          </div>
+
+          <div class="file-list">
+
+            <div class="file-item"
+                 *ngFor="let file of myFile; let i = index">
+
+              <div class="file-info">
+                <div class="excel-icon">
+                  <mat-icon>description</mat-icon>
+                </div>
+
+                <div class="file-details">
+                  <strong>{{ file.name }}</strong>
+                  <small>{{ formatFileSize(file.size) }}</small>
+                </div>
+              </div>
+
+              <button type="button"
+                      class="remove-file-btn"
+                      title="Remove file"
+                      (click)="removeFile(i)">
+                <mat-icon>close</mat-icon>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Validation -->
+        <div class="validation-message"
+             *ngIf="submit && (!myFile || myFile.length === 0)">
+          <mat-icon>error_outline</mat-icon>
+          Please select an Excel file.
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="upload-footer">
+
+        <button type="button"
+                class="cancel-btn"
+                mat-dialog-close>
+          <mat-icon>close</mat-icon>
+          Cancel
+        </button>
+
+        <button type="submit"
+                class="save-btn"
+                [disabled]="!myFile || myFile.length === 0 || !showFiv">
+          <mat-icon>sync</mat-icon>
+          Replace Vehicles
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
 </div>

@@ -830,7 +830,7 @@ getAllTrucksParallel(): void {
   }
 
   const requests = this.idPairs.map(pair => {
-    const url = `https://www.the-aia.com/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.MarkedPolicyID}/${pair.ChildPolicyID}`;
+    const url = `https://aiainfo.in/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.MarkedPolicyID}/${pair.ChildPolicyID}`;
 
     return this.httpClient.get<any>(url).pipe(
       catchError(error => {

@@ -150,20 +150,36 @@ addEditHolder(data: any) {
     });  
   }
 
+addEditAttachement(data: any): void {
 
-   addEditAttachement(data:any) {
-      
-      if (!data.HoldingAttachmentExists) {
-    const dialogRef = this.dialog.open(CertsAttachmentComponent, {
-      width: '800px',
-      height: '540px',
-      data: { HoldingID: data.holdingID }
+  if (!data.HoldingAttachmentExists) {
+
+   const dialogRef = this.dialog.open(CertsAttachmentComponent, {
+  width: '800px',
+  maxWidth: '95vw',
+  height: '700px',
+  maxHeight: '90vh',
+  disableClose: true,
+  data: {
+    HoldingID: data.holdingID
+  }
+});
+
+    dialogRef.afterClosed().subscribe((result: boolean) => {
+      if (result === true) {
+        this.getHolderDetails();
+      }
     });
+
   } else {
-      this.toastr.warning('An attachment already exists for this HoldingID.', 'Warning');
-  
+
+    this.toastr.warning(
+      'An attachment already exists for this HoldingID.',
+      'Warning'
+    );
+
   }
-  }
+}
 
      nwCertsPdfConverterComponent(data:any) {
       

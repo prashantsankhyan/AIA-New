@@ -1,87 +1,139 @@
+
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'seachEndAttach',
-  standalone: true
+  standalone: true,
+  pure: false
 })
 export class SeachEndAttachPipe implements PipeTransform {
 
   transform(items: any[], criteria: any): any[] {
-    if (!items) return [];
+
+    if (!items || !Array.isArray(items)) return [];
     if (!criteria) return items;
 
-    const { AttachmentDate, Description, EnteredBy,TeamName ,PolicyType } = criteria;
+    const {
+      AttachmentDate,
+      Description,
+      EnteredBy,
+      TeamName,
+      PolicyType,
+      FileName,
+      StageType
+    } = criteria;
 
-    console.log('Filtering with criteria:', criteria);
+    return items.filter((item: any) => {
 
-    return items.filter(item => {
-      const matchesAttachmentDate = AttachmentDate ? this.dateMatches(item.AttachmentDate, AttachmentDate) : true;
-      const matchesEnteredBy = EnteredBy ? (item.EnteredBy ? item.EnteredBy.toLowerCase().includes(EnteredBy.toLowerCase()) : false) : true;
-      const matchesDescription = Description ? (item.Description ? item.Description.toLowerCase().includes(Description.toLowerCase()) : false) : true;
-      const matchesTeamName = TeamName ? (item.TeamName ? item.TeamName.toLowerCase().includes(TeamName.toLowerCase()) : false) : true;
-      const matchesPolicyType = PolicyType ? (item.PolicyType ? item.PolicyType.toLowerCase().includes(PolicyType.toLowerCase()) : false) : true;
+      const itemDate =
+        item.AttachmentDate ??
+        item.attachmentDate ??
+        item.entered;
 
-      const result = matchesAttachmentDate && matchesEnteredBy && matchesDescription && matchesTeamName && matchesPolicyType;
+      const enteredBy = item.EnteredBy ?? item.enteredBy;
+      const description = item.Description ?? item.description;
+      const teamName = item.TeamName ?? item.teamName;
+      const policyType = item.PolicyType ?? item.policyType;
+      const fileName = item.FileName ?? item.fileName;
+      const stageType = item.StageType ?? item.stageType ?? item.stage;
 
-      console.log(`Item: ${item.AttachmentDate}, Result: ${result}`);
-      return result;
+      const matchesAttachmentDate = AttachmentDate
+        ? this.dateMatches(itemDate, AttachmentDate)
+        : true;
+
+      const matchesEnteredBy = EnteredBy
+        ? this.textMatches(enteredBy, EnteredBy)
+        : true;
+
+      const matchesDescription = Description
+        ? this.textMatches(description, Description)
+        : true;
+
+      const matchesTeamName = TeamName
+        ? this.textMatches(teamName, TeamName)
+        : true;
+
+      const matchesPolicyType = PolicyType
+        ? this.textMatches(policyType, PolicyType)
+        : true;
+
+      const matchesFileName = FileName
+        ? this.textMatches(fileName, FileName)
+        : true;
+
+      const matchesStageType = StageType
+        ? this.textMatches(stageType, StageType)
+        : true;
+
+      return (
+        matchesAttachmentDate &&
+        matchesEnteredBy &&
+        matchesDescription &&
+        matchesTeamName &&
+        matchesPolicyType &&
+        matchesFileName &&
+        matchesStageType
+      );
     });
   }
 
-  private dateMatches(itemDate: string, criteriaDate: string): boolean {
-    if (!itemDate || !criteriaDate) return false;
+  private textMatches(value: any, search: any): boolean {
 
-    const itemDateParsed = this.parseDate(itemDate);
-    const criteriaDateParsed = this.parseDate(criteriaDate);
-
-    if (!itemDateParsed || !criteriaDateParsed) {
-      console.warn(`Invalid dates: Item Date - ${itemDateParsed}, Criteria Date - ${criteriaDateParsed}`);
-      return false;
+    if (!search || !String(search).trim()) {
+      return true;
     }
 
-    console.log(`Comparing dates: Item Date - ${itemDateParsed.toISOString()}, Criteria Date - ${criteriaDateParsed.toISOString()}`);
-    return itemDateParsed.toDateString() === criteriaDateParsed.toDateString();
+    return String(value ?? '')
+      .toLowerCase()
+      .includes(String(search).trim().toLowerCase());
   }
 
-  private parseDate(dateString: string): Date | null {
-    // Remove the time component if present
-    dateString = dateString.split('T')[0];
+  private dateMatches(itemDate: any, criteriaDate: any): boolean {
 
-    // Handle ISO format (yyyy-MM-dd)
+    if (!criteriaDate) return true;
+    if (!itemDate) return false;
+
+    const itemParsed = this.parseDate(itemDate);
+    const criteriaParsed = this.parseDate(criteriaDate);
+
+    if (!itemParsed || !criteriaParsed) return false;
+
+    return itemParsed.toDateString() === criteriaParsed.toDateString();
+  }
+
+  private parseDate(value: any): Date | null {
+
+    if (!value) return null;
+
+    const dateString = String(value).trim().split('T')[0];
+
+    let year: number;
+    let month: number;
+    let day: number;
+
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
-      const parsedDate = new Date(dateString);
-      if (!isNaN(parsedDate.getTime())) {
-        console.log(`Parsed date (ISO format): ${parsedDate.toISOString()}`);
-        return parsedDate;
-      }
+
+      [year, month, day] = dateString.split('-').map(Number);
+
+    } else if (/^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(dateString)) {
+
+      [month, day, year] = dateString.split(/[-/]/).map(Number);
+
+    } else {
+
+      return null;
     }
 
-    // Handle MM-dd-yyyy format
-    const dashParts = dateString.split('-');
-    if (dashParts.length === 3) {
-      const [month, day, year] = dashParts.map(part => parseInt(part, 10));
-      const parsedDate = new Date(year, month - 1, day); // month is 0-based
-      if (parsedDate.getFullYear() === year && parsedDate.getMonth() === month - 1 && parsedDate.getDate() === day) {
-        console.log(`Parsed date (MM-dd-yyyy format): ${parsedDate.toISOString()}`);
-        return parsedDate;
-      }
+    const date = new Date(year, month - 1, day);
+
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month - 1 ||
+      date.getDate() !== day
+    ) {
+      return null;
     }
 
-    // Handle MM/dd/yyyy format
-    const slashParts = dateString.split('/');
-    if (slashParts.length === 3) {
-      const [month, day, year] = slashParts.map(part => parseInt(part, 10));
-      const parsedDate = new Date(year, month - 1, day); // month is 0-based
-      if (parsedDate.getFullYear() === year && parsedDate.getMonth() === month - 1 && parsedDate.getDate() === day) {
-        console.log(`Parsed date (MM/dd/yyyy format): ${parsedDate.toISOString()}`);
-        return parsedDate;
-      }
-    }
-
-    // Return null if parsing fails
-    console.warn(`Invalid date format: ${dateString}`);
-    return null;
+    return date;
   }
-
-
 }

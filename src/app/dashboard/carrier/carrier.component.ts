@@ -22,7 +22,14 @@ import { DeleteCarrierComponent } from './delete-carrier/delete-carrier.componen
 @Component({
   selector: 'app-carrier',
   standalone: true,
-  imports: [CommonModule,MaterialModule,ReactiveFormsModule,FormsModule,SpinnerComponent],
+  imports: [
+  CommonModule,
+  MaterialModule,
+  ReactiveFormsModule,
+  FormsModule,
+  SpinnerComponent,
+  SearchFilterPipe
+],
   templateUrl: './carrier.component.html',
   styleUrl: './carrier.component.scss'
 })
@@ -47,77 +54,117 @@ export class CarrierComponent {
    
   }
 
-  getListOfCarrier(){
-    this.http.getAllData(ApiUrl.getAllCarrier).subscribe(
-      data=>{
-        this.showSpiner = false
-        let response = JSON.stringify(data)
-        var obj  = JSON.parse(response)
-        this.listOfCarrier = obj.Carrier;
-        
-       
-       
-        
-      })
+getListOfCarrier() {
+  this.http.getAllData(ApiUrl.getAllCarrier).subscribe(
+    (data: any) => {
 
-  }
+      this.showSpiner = false;
 
-   get filteredCarrier() {
-    if (!this.searchText) return this.listOfCarrier;
+      const obj = typeof data === 'string'
+        ? JSON.parse(data)
+        : data;
 
-    const text = this.searchText.toLowerCase();
-    return this.listOfCarrier.filter((c: any) =>
-      (c.CarrierName || '').toLowerCase().includes(text) ||
-      (c.Phone || '').toLowerCase().includes(text) ||
-      (c.City || '').toLowerCase().includes(text) ||
-      (c.State || '').toLowerCase().includes(text)
-    );
-  }
+      this.listOfCarrier = obj?.carrier || [];
 
+      console.log(this.listOfCarrier);
 
-  addEditCarrier(data:any){
-    let carrierId = data.ID;
-    let CarrierName = data.CarrierName
-    let NAIC = data.NAIC
-    let Phone =data.Phone
-    let State = data.State
-    let City = data.City
-    let ZIP = data.ZIP
-    let Website = data.Website
-    let FaxNo = data.FaxNo
-    let Address = data.Address
-    let EmailID = data.EmailID
-    let Description = data.Description
-
-    this.dialog.open(AddEditCarrierComponent ,{
-      width: '900px',
-   
-     data: {carrierId:carrierId,CarrierName:CarrierName,NAIC:NAIC,Phone:Phone,State:State,City:City,Description:Description}
-    });
-    
-
-  }
-  deleteCarrier(data:any){
-    let carrierId = data.ID
-
-   this.dialog.open(DeleteCarrierComponent ,{
-    width: '350px',
-    height:'200px',
-    data: {carrierId:carrierId}
-   });
-   
-
- }
-
-goToAttachment(data:any) {
- 
-this.router.navigate(
-    ['carrierAttachment', data.ID],
-    { relativeTo: this.route }
+    },
+    error => {
+      this.showSpiner = false;
+      console.error('Carrier API Error:', error);
+    }
   );
-  this.storeCarrierName(data)
+}
+
+get filteredCarrier() {
+
+  if (!this.searchText?.trim()) {
+    return this.listOfCarrier;
+  }
+
+  const text = this.searchText.trim().toLowerCase();
+
+  return this.listOfCarrier.filter((c: any) =>
+
+    String(c.carrierName ?? '').toLowerCase().includes(text) ||
+    String(c.accountName ?? '').toLowerCase().includes(text) ||
+    String(c.phone ?? '').toLowerCase().includes(text) ||
+    String(c.city ?? '').toLowerCase().includes(text) ||
+    String(c.state ?? '').toLowerCase().includes(text) ||
+    String(c.zip ?? '').toLowerCase().includes(text) ||
+    String(c.naic ?? '').toLowerCase().includes(text) ||
+    String(c.emailID ?? '').toLowerCase().includes(text)
+
+  );
+}
+
+
+addEditCarrier(data: any = null): void {
+
+  this.dialog.open(AddEditCarrierComponent, {
+    width: '900px',
+    maxWidth: '95vw',
+    disableClose: true,
+
+    data: data ? {
+      carrierId: data.id,
+      CarrierName: data.carrierName,
+      NAIC: data.naic,
+      Phone: data.phone,
+      State: data.state,
+      City: data.city,
+      ZIP: data.zip,
+      Website: data.website,
+      FaxNo: data.faxNo,
+      Address: data.address,
+      EmailID: data.emailID,
+      Description: data.description
+    } : null
+
+  }).afterClosed().subscribe(result => {
+
+    if (result) {
+      this.getListOfCarrier();
+    }
+
+  });
 
 }
+deleteCarrier(data: any) {
+
+  this.dialog.open(DeleteCarrierComponent, {
+    width: '350px',
+    height: '200px',
+    data: {
+      carrierId: data.id
+    }
+  });
+
+}
+
+goToAttachment(data: any) {
+
+  this.router.navigate(
+    ['carrierAttachment', data.id],
+    { relativeTo: this.route }
+  );
+
+  localStorage.setItem(
+    'CarrierName',
+    JSON.stringify(data.carrierName)
+  );
+
+}
+
+// goToAttachment(data:any) {
+ 
+// this.router.navigate(
+//     ['carrierAttachment', data.ID],
+//     { relativeTo: this.route }
+//   );
+//   this.storeCarrierName(data)
+
+// }
 
 storeCarrierName(data: any) {
   localStorage.setItem('CarrierName', JSON.stringify(data.CarrierName));

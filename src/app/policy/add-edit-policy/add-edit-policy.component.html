@@ -77,11 +77,11 @@
           <div class="form-group">
             <label>Expiration Date</label>
             <input
-              type="text"
-              class="form-control"
-              formControlName="Expiration"
-              [(ngModel)]="Expiration"
-              placeholder="MM-DD-YYYY">
+    type="text"
+    class="form-control"
+    formControlName="Expiration"
+    placeholder="MM/DD/YYYY"
+    autocomplete="off">
           </div>
         </div>
 
@@ -213,7 +213,7 @@
 
         <button type="button" class="btn-save" (click)="onSubmit()">
           <i class="fas fa-check"></i>
-          {{ ChildPolicyID == '0' ? 'Save Policy' : 'Update Policy' }}
+          {{ ChildPolicyID == '0' ? 'ADD POLICY' : 'UPDATE POLICY' }}
         </button>
 
         <button type="button" class="btn-cancel" mat-dialog-close>

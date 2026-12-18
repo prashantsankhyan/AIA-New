@@ -1,117 +1,189 @@
-
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
+<div *ngIf="showSpiner">
+  <app-spinner></app-spinner>
 </div>
 
-<div *ngIf ="!showSpiner">
- 
- <div class="container-fluid page-background">
- 
-    <div style="border-top: 1px solid rgba(0, 0, 0, 0.085);">
-      <div class ="row mt-2">
-   
-        <div class="col-sm-2 ">
-        
-           <a (click)="backToClaims()"href="javascript:void(0)"> <img src="assets/back.png" width="50px" /></a>
-        
-        </div>
-        <div class="col-sm-2">
-          
-        </div>
-        <div class="col-sm-2">
-          
-        </div>
-        <div class="col-sm-2">
-        
-       </div>
-       <div class="col-sm-2">
-        
-       </div>
-       
-        <div class="col-sm-2 mb-2" style="text-align: right;">
-           <button type="button" class="btn btn--primary  uppercase" (click)="addEditAdjustor($event)"  style="background-color: #1397d5;color: white;">🧾 Add Adjuster </button>
-      
-            
-        </div>
-    
+<div *ngIf="!showSpiner" class="adjuster-page">
+
+  <div class="page-header">
+
+    <div class="header-left">
+
+     
+
+      <div class="header-icon" (click)="backToClaims()" style="cursor: pointer;">
+       <img src="../../../assets/back.png" style="width: 30px;">
       </div>
+
+      <div class="header-title">
+        <h2 style="text-transform: uppercase;">Claim Adjusters</h2>
+        <p>Manage adjuster information for this claim</p>
+      </div>
+
     </div>
-  
- 
- 
- 
- 
+
+    <div class="header-right">
+
+      <div class="total-count">
+        <span class="count-number">{{ getALLAdjustsList.length }}</span>
+        <span class="count-label">Total Adjusters</span>
+      </div>
+
+      <button
+        type="button"
+        class="add-button"
+        (click)="addEditAdjustor()">
+
+        <mat-icon>person_add</mat-icon>
+        <span style="text-transform: uppercase;">Add Adjuster</span>
+
+      </button>
+
+    </div>
+
+  </div>
 
 
+  <div class="content-card">
+
+    <div class="table-heading">
+
+      <div>
+        <h3>Adjuster Directory</h3>
+        <p>Contact details and adjuster records</p>
+      </div>
+
+      <span class="record-badge">
+        {{ getALLAdjustsList.length }} Records
+      </span>
+
+    </div>
 
 
- <div class="scrolling">
- <table  class="table table-bordered">
-    <thead>
-      <tr>
-        <th>Name </th>
-        <th>Business </th>
-        
-        <th>Phone</th>
-        <th>Email</th>
+    <div class="table-responsive">
 
-       
-        <th>Fax</th>
-        <th>Comment</th>
+      <table class="adjuster-table">
 
-        <th>Detail</th>  
-        <th></th> 
-       
-       
-       
-   
-       
-       
-     
-      
+        <thead>
+          <tr>
+            <th>ADJUSTER NAME</th>
+            <th>BUSINESS</th>
+            <th>PHONE</th>
+            <th>EMAIL</th>
+            <th>FAX</th>
+            <th>COMMENTS</th>
+            <th>ADDED DETAILS</th>
+            <th class="text-center">ACTION</th>
+          </tr>
+        </thead>
 
-      </tr>
-    </thead>
-    <tbody>
-      <tr  *ngFor ="let data of  getALLAdjustsList">
-        <td >{{data.AdjustName}}</td>
-        <td>{{data.Business}}</td>
-       
-      
-       <td>{{data.Phone}}</td>
-       <td>{{data.Email}}</td>
-       <td>{{data.Fax}}</td>
-       <td>{{data.Comments}}</td>
-       <td>{{data.EnteredDateTime | date:'MM/dd/yyyy'}}<br/>{{data.EnteredBy}}</td>
-       
-      
-       <td> 
-        <a class="mr-5"  href="javascript:void(0)" (click)="addEditAdjustor(data)"  ><mat-icon class="mt-1">edit</mat-icon></a> 
-       </td>
+        <tbody>
 
-       
-       
-     
+          <tr *ngFor="let data of getALLAdjustsList">
 
-  
-     
-     
-      </tr>
-      
-    
-    
-     
-    </tbody>
-  </table>
- </div>
-  
- 
+            <td>
+              <div class="name-cell">
+                <div class="user-avatar">
+                  {{ (data.adjustName || 'A').charAt(0) | uppercase }}
+                </div>
+
+                <span class="adjuster-name">
+                  {{ data.adjustName || '-' }}
+                </span>
+              </div>
+            </td>
+
+            <td>{{ data.business || '-' }}</td>
+
+            <td>
+              <span class="contact-cell">
+                <mat-icon>call</mat-icon>
+                {{ data.phone || '-' }}
+              </span>
+            </td>
+
+            <td>{{ data.email || '-' }}</td>
+
+            <td>{{ data.fax || '-' }}</td>
+
+            <td class="comment-cell">
+              {{ data.comments || '-' }}
+            </td>
+
+            <td>
+              <div class="date-cell">
+                <span>
+                  {{ data.enteredDateTime | date:'MM/dd/yyyy' }}
+                </span>
+                <small>{{ data.enteredBy || '-' }}</small>
+              </div>
+            </td>
+
+            <td class="text-center">
+
+              <button
+                type="button"
+                class="edit-button"
+                matTooltip="Edit Adjuster"
+                (click)="addEditAdjustor(data)">
+
+                <mat-icon>edit</mat-icon>
+
+              </button>
+
+            </td>
+
+          </tr>
 
 
+          <tr *ngIf="getALLAdjustsList.length === 0">
 
+            <td colspan="8">
 
-  
-    
- 
-</div>
+              <div class="empty-state">
+
+                <div class="empty-icon">
+                  <mat-icon>support_agent</mat-icon>
+                </div>
+
+                <h3>No Adjusters Found</h3>
+
+                <p>No adjuster has been added to this claim yet.</p>
+
+                <button
+                  type="button"
+                  class="add-button"
+                  (click)="addEditAdjustor()">
+
+                  <mat-icon>person_add</mat-icon>
+                  Add First Adjuster
+
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer" *ngIf="getALLAdjustsList.length > 0">
+
+      <span>
+        Showing <strong>{{ getALLAdjustsList.length }}</strong> adjusters
+      </span>
+
+      <span class="secure-label">
+        <mat-icon>verified_user</mat-icon>
+        Claim Information
+      </span>
+
+    </div>
+
+  </div>
+
 </div>

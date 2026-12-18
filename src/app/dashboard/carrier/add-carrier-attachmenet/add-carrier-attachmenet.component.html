@@ -1,117 +1,233 @@
-<h3 mat-dialog-title class="text-center">
-  Carrier : {{ accountName }}
-</h3>
 
-<!-- Spinner -->
-<div *ngIf="!showFiv" class="text-center p-3">
-  <h5>File Size is Big so it will take some time to Upload</h5>
-  <app-spinner></app-spinner>
-</div>
+<div class="attachment-dialog">
 
-<form [formGroup]="addEditAttachmentForm" *ngIf="showFiv">
+  <!-- HEADER -->
+  <div class="attachment-header">
+    <div class="header-left">
+      <div class="header-icon">
+        <i class="fa fa-cloud-upload"></i>
+      </div>
 
-  <!-- 🔽 SCROLLABLE FORM BODY -->
-  <mat-dialog-content class="dialog-content mt-1">
-
-    <div class="col-sm-12"> <label>Upload file here</label>
-         <div class=" file-container center text-center" > <label>Upload file here</label>
-             <input type="file" class="file" placeholder="File Name" multiple accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav" (change)= "onFileUpload($event)" [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-              <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback"> <div *ngIf ="f['abc'].errors">FIle is required</div> 
-            </div> <label>Upload file here</label> </div> </div> <div *ngIf ="files"> {{files.name}} </div>
-
-    <!-- Binding -->
-    <div class="mt-2">
-      <label> Agency Earned & Unearned Commissions</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="AgencyEarned">
-          <mat-option
-            value="Agency Earned & Unearned Commissions">
-            Agency Earned & Unearned Commissions
-          </mat-option>
-         
-        </mat-select>
-      </mat-form-field>
+      <div>
+        <h2>Carrier Attachments</h2>
+        <p>{{ accountName || 'Carrier Documents' }}</p>
+      </div>
     </div>
 
-    <!-- Policies -->
-    <div>
-      <label>Agency Statement</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="AgencyStatement">
-          <mat-option value="Agency Statement">Agency Statement</mat-option>
-         
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <!-- Proposal -->
-   <div class="compact-field">
-  <label>How to make Payment</label>
-  <mat-form-field appearance="outline" class="w-100">
-    <mat-select formControlName="HowToMakePayment">
-      <mat-option value="How to make Payment">
-       How to make Payment
-      </mat-option>
-     
-    </mat-select>
-  </mat-form-field>
-</div>
-
-
-  <div >
-      <label>Payments</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="Payments">
-          <mat-option value="Payments">
-           Payments
-          </mat-option>
-        
-        </mat-select>
-      </mat-form-field>
-    </div>
-    <div >
-      <label>Documents</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="ParmjitDocuments">
-          <mat-option value="Parmjit Dhami Documents">
-           Parmjit Dhami Documents
-          </mat-option>
-          <mat-option value="Sandy Sidhu Documents">
-           Sandy Sidhu Documents
-          </mat-option>
-        </mat-select>
-       
-      </mat-form-field>
-      
-    </div>
-
-    
-
-    
-
-  
-  </mat-dialog-content>
-
-  <!-- 🔒 FIXED BUTTONS -->
-  <mat-dialog-actions align="end" class="dialog-footer">
-
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="onSubmit()"
-    >
-      <mat-icon>upload</mat-icon>
-      Upload Data
+    <button type="button" class="close-button" (click)="onNoClick1()">
+      <i class="fa fa-times"></i>
     </button>
+  </div>
 
-    <button
-      mat-raised-button
-      color="warn"
-      mat-dialog-close
-    >
-      Cancel
-    </button>
+  <!-- UPLOADING STATE -->
+  <div *ngIf="!showFiv" class="upload-progress">
+    <app-spinner></app-spinner>
+    <h5>Uploading your documents...</h5>
+    <p>Please wait. Do not close this window.</p>
+  </div>
 
-  </mat-dialog-actions>
+  <form
+    *ngIf="showFiv"
+    [formGroup]="addEditAttachmentForm"
+    (ngSubmit)="onSubmit()">
 
-</form>
+    <mat-dialog-content class="attachment-content">
+
+      <!-- FILE UPLOAD -->
+      <div class="section-title">
+        <div>
+          <h3>Upload Documents</h3>
+          <p>Select one or more files to attach to this carrier.</p>
+        </div>
+        <span class="required-label">Required</span>
+      </div>
+
+      <div
+        class="upload-box"
+        [class.upload-error]="submit && myFile.length === 0"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDropFiles($event)">
+
+        <input
+          #fileInput
+          type="file"
+          class="file-input"
+          multiple
+          accept=".xlsx,.xls,.jpg,.jpeg,.png,.gif,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+          (change)="onFileUpload($event)">
+
+        <div class="upload-icon">
+          <i class="fa fa-cloud-upload"></i>
+        </div>
+
+        <h4>Drag & Drop your files here</h4>
+        <p>or click below to browse files</p>
+
+        <button
+          type="button"
+          class="browse-button"
+          (click)="fileInput.click()">
+          <i class="fa fa-folder-open"></i>
+          Browse Files
+        </button>
+
+        <small>
+          Supported: PDF, Word, Excel, PowerPoint, Images and TXT
+        </small>
+      </div>
+
+      <div *ngIf="submit && myFile.length === 0" class="validation-error">
+        Please select at least one file.
+      </div>
+
+      <!-- SELECTED FILES -->
+      <div class="selected-files" *ngIf="myFile.length > 0">
+
+        <div class="files-heading">
+          <h4>Selected Files</h4>
+          <span>{{ myFile.length }} file(s)</span>
+        </div>
+
+        <div class="file-list">
+
+          <div class="file-item" *ngFor="let file of myFile; let i = index">
+
+            <div class="file-type-icon">
+              <i
+                class="fa"
+                [ngClass]="getFileIcon(file.name)">
+              </i>
+            </div>
+
+            <div class="file-info">
+              <strong>{{ file.name }}</strong>
+              <small>{{ formatFileSize(file.size) }}</small>
+            </div>
+
+            <button
+              type="button"
+              class="remove-file"
+              title="Remove file"
+              (click)="removeFile(i)">
+              <i class="fa fa-trash"></i>
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DOCUMENT CATEGORY -->
+      <div class="section-divider"></div>
+
+      <div class="section-title">
+        <div>
+          <h3>Document Categories</h3>
+          <p>Select the appropriate category for your documents.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-md-6">
+          <label class="field-label">Agency Earned & Unearned Commissions</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="AgencyEarned" placeholder="Select category">
+              <mat-option value="">None</mat-option>
+              <mat-option value="Agency Earned & Unearned Commissions">
+                Agency Earned & Unearned Commissions
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Agency Statement</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="AgencyStatement" placeholder="Select category">
+              <mat-option value="">None</mat-option>
+              <mat-option value="Agency Statement">
+                Agency Statement
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">How to Make Payment</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="HowToMakePayment" placeholder="Select category">
+              <mat-option value="">None</mat-option>
+              <mat-option value="How to make Payment">
+                How to Make Payment
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <label class="field-label">Payments</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="Payments" placeholder="Select category">
+              <mat-option value="">None</mat-option>
+              <mat-option value="Payments">Payments</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-12">
+          <label class="field-label">Documents</label>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-select formControlName="ParmjitDocuments" placeholder="Select document category">
+              <mat-option value="">None</mat-option>
+              <mat-option value="Parmjit Dhami Documents">
+                Parmjit Dhami Documents
+              </mat-option>
+              <mat-option value="Sandy Sidhu Documents">
+                Sandy Sidhu Documents
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+      </div>
+
+    </mat-dialog-content>
+
+    <!-- FOOTER -->
+    <mat-dialog-actions class="attachment-footer">
+
+      <div class="footer-note">
+        <i class="fa fa-shield"></i>
+        Your documents will be attached to this carrier.
+      </div>
+
+      <div class="footer-buttons">
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="onNoClick1()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="upload-button"
+          [disabled]="myFile.length === 0">
+          <i class="fa fa-upload"></i>
+          Upload Documents
+        </button>
+
+      </div>
+
+    </mat-dialog-actions>
+
+  </form>
+</div>

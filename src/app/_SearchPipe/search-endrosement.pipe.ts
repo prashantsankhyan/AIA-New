@@ -12,19 +12,19 @@ export class SearchEndrosementPipe implements PipeTransform {
     if (!items || !Array.isArray(items)) return [];
     if (!criteria) return items;
 
-    const entered = criteria.Entered || criteria.entered;
+    const enteredBy = criteria.EnteredBy || criteria.enteredBy;
     const endorsementType = criteria.EndorsementType || criteria.endorsementType;
     const stage = criteria.Stage || criteria.stage;
     const description = criteria.Description || criteria.description;
 
     return items.filter(item => {
 
-      const matchesEntered = entered
-        ? this.dateMatches(item.entered ?? item.Entered, entered)
+      const matchesEntered = enteredBy
+        ? this.textMatches(item.enteredBy ?? item.EnteredBy, enteredBy)
         : true;
 
       const matchesStage = stage
-        ? this.textMatches(item.stage ?? item.Stage, stage)
+        ? this.textMatches(item.stage ?? item.Stage, stage )
         : true;
 
       const matchesEndorsementType = endorsementType

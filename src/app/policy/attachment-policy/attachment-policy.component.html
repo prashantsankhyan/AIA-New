@@ -1,102 +1,263 @@
+
 <app-policy-nav></app-policy-nav>
 
- <hr class="policy-divider">
+<div class="attachment-page">
 
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
+  <!-- Professional Page Header -->
+  <div class="page-header">
 
-<div  class="container-fluid attachment-page" *ngIf ="!showSpiner">
- 
-  <!-- <a routerLink ="/policy"><i class="fa fa-angle-double-left" aria-hidden="true"></i> BACK TO</a> -->
- 
+    <div class="header-left">
 
+      <!-- Back Button -->
+      <a routerLink="/policy" class="back-link">
+        <span class="back-icon">
+          <i class="fas fa-arrow-left"></i>
+        </span>
 
+        <span class="back-text">
+          <strong>BACK TO POLICY</strong>
+          <small>Return to policy dashboard</small>
+        </span>
+      </a>
 
- 
-  
- 
-   <div class="row mt-2" >
-    <div class="col-sm-4 mt-1">
-       <a routerLink ="/policy" class="btn btn-primary" class="d"  data-title="Back To Policy"></a>
+      <div class="header-divider"></div>
+
+      <!-- Page Title -->
+      <div class="page-title">
+        <div class="title-icon">
+          <i class="fas fa-folder-open"></i>
+        </div>
+
+        <div>
+          <h2>POLICY ATTACHMENTS</h2>
+          <p>Manage and view all uploaded policy documents</p>
+        </div>
+      </div>
 
     </div>
-    
+
+    <!-- Add File -->
+    <button
+      type="button"
+      class="add-attachment-btn"
+      (click)="addEditAttachement()">
+
+      <i class="fas fa-cloud-upload-alt"></i>
+      <span>ADD FILE</span>
+
+    </button>
+
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="loading-container">
+    <app-spinner></app-spinner>
+    <p>Loading attachments...</p>
+  </div>
+
+  <ng-container *ngIf="!showSpiner">
+
+    <!-- Summary and Search -->
    
-    <div class="col-sm-3">
-    <input
-  type="text"
-  class="form-control mt-1 mb-3 text-center"
-  placeholder="Search File Here"
-  [(ngModel)]="searchTerm"
-/>
+    <!-- Attachment Table Card -->
+    <div class="attachment-card">
 
-    </div>
-     <div class="col-sm-3">
-      
-    </div>
+      <!-- Table Heading -->
+      <div class="table-heading">
 
-     <div class="col-sm-2 mt-2" style="text-align: right;">
-      <a (click)="addEditAttachement()" href="javascript:void(0)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" style="margin-right: 10px;"><i  class="fas fa-check fa-sm text-white-50"></i> Add Attachment </a>
-      
-    
- 
-    </div>
-   </div>
-   
-
-   
-      <div class="scrollable-table-body" >
+        <div class="table-title">
         
-       <table  class="table table-bordered table-hover dt-responsive" *ngIf="!showSpiner">
-             <thead >
-               <tr>
-                 <th >File Path</th>
-                 <th >Binding Property</th>
-                  <th >Policy Type</th>
-                
-                
-                 <th >Proposals & Initial Down Payments </th>
-                  <th >BORs </th>
-                   <th >Notice </th>
 
+          <div>
+           <div class="search-box">
 
-                 
-                 
-                 
-                 <th >Attached By </th>
-               
-                
-               </tr>
-             </thead>
-             <tbody>
+        <i class="fas fa-search"></i>
+
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search file, policy, binding, proposal..."
+        />
+
+        <button
+          *ngIf="searchTerm"
+          type="button"
+          class="clear-search"
+          (click)="searchTerm = ''"
+          aria-label="Clear search">
+
+          <i class="fas fa-times"></i>
+
+        </button>
+
+      </div>
+          </div>
+        </div>
+
+        <span class="record-count">
+          <i class="fas fa-list-ul"></i>
+          {{ filteredAttachments.length }} Records
+        </span>
+
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="table-responsive">
+
+        <table class="attachment-table">
+
+          <thead>
+            <tr>
+              <th class="file-column">DOCUMENT</th>
+              <th>BINDING</th>
+              <th>POLICY TYPE</th>
+              <th>PROPOSAL & DOWN PAYMENT</th>
+              <th>BORS</th>
+              <th>NOTICE</th>
+              <th>UPLOADED DATE</th>
+              <th>UPLOADED BY</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
             <tr
-        *ngFor="let data of filteredAttachments"
-        (click)="onRowClick(data)"
-        style="cursor: pointer"
-      >
-        <td>{{ data.FileName }}</td>
-        <td>{{ data.Binding || '—' }}</td>
-        <td>{{ data.Policies || '—' }}</td>
-        <td>{{ data.Proposal || '—' }}</td>
-        <td>{{ data.Notice || '—' }}</td>
-        <td>{{ data.AttachmentDate | date:'MM/dd/yyyy' }}</td>
-        <td>{{ data.EnteredBy }}</td>
-      </tr>
+              *ngFor="let data of filteredAttachments"
+              (click)="onRowClick(data)"
+              class="attachment-row">
 
-      <tr *ngIf="filteredAttachments.length === 0">
-        <td colspan="7" class="text-center text-muted">
-          No records found
-        </td>
-      </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- 
+              <!-- Document -->
+              <td>
+                <div class="file-info">
+
+                  <div class="file-icon">
+                    <i
+                      class="fas"
+                      [ngClass]="getFileIcon(data.fileType)">
+                    </i>
+                  </div>
+
+                  <div class="file-details">
+
+                    <span class="file-name">
+                      {{ data.fileName || 'Unnamed file' }}
+                    </span>
+
+                    <span class="file-meta">
+                      {{ data.fileType || 'File' }}
+                      <span class="meta-dot">•</span>
+                      {{ formatFileSize(data.fileSizeInBytes) }}
+                    </span>
+
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- Binding -->
+              <td>
+                <span class="classification-text">
+                  {{ data.binding || '—' }}
+                </span>
+              </td>
+
+              <!-- Policy Type -->
+              <td>
+                <span class="classification-text">
+                  {{ data.policies || '—' }}
+                </span>
+              </td>
+
+              <!-- Proposal -->
+              <td>
+                <span class="classification-text">
+                  {{ data.proposal || '—' }}
+                </span>
+              </td>
+
+              <!-- BORs -->
+              <td>
+                <span class="classification-text">
+                  {{ data.bors || '—' }}
+                </span>
+              </td>
+
+              <!-- Notice -->
+              <td>
+                <span class="classification-text">
+                  {{ data.notice || '—' }}
+                </span>
+              </td>
+
+              <!-- Uploaded Date -->
+              <td>
+                <div class="date-info">
+                  <i class="far fa-calendar-alt"></i>
+                  {{ data.attachmentDate | date:'MM/dd/yyyy' }}
+                </div>
+              </td>
+
+              <!-- Uploaded By -->
+              <td>
+                <div class="uploaded-by">
+
+                  <div class="user-avatar">
+                    {{ (data.enteredBy || 'U').charAt(0) | uppercase }}
+                  </div>
+
+                  <span>
+                    {{ data.enteredBy || '—' }}
+                  </span>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredAttachments.length === 0">
+
+              <td colspan="8">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+                    <i class="fas fa-folder-open"></i>
+                  </div>
+
+                  <h4>No Attachments Found</h4>
+
+                  <p>
+                    {{ searchTerm
+                      ? 'Try searching with a different keyword.'
+                      : 'No documents have been uploaded yet.' }}
+                  </p>
+
+                  <button
+                    *ngIf="!searchTerm"
+                    type="button"
+                    class="empty-add-btn"
+                    (click)="addEditAttachement()">
+
+                    <i class="fas fa-plus"></i>
+                    Add Your First File
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
 </div>
- 
-
-
-

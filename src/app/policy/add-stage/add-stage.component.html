@@ -1,8 +1,8 @@
+
 <div class="stage-dialog">
 
-  <!-- ================= HEADER ================= -->
+  <!-- HEADER -->
   <div class="stage-header">
-
     <div class="stage-header-icon">
       <i class="bi bi-flag-fill"></i>
     </div>
@@ -19,24 +19,19 @@
       aria-label="Close">
       <i class="bi bi-x-lg"></i>
     </button>
-
   </div>
 
-
-  <!-- ================= BODY ================= -->
+  <!-- BODY -->
   <div class="stage-body">
-
     <form [formGroup]="updateForm">
 
       <div class="stage-field">
-
         <label for="stageType">
           <span>Stage</span>
           <span class="required">*</span>
         </label>
 
         <div class="stage-input-wrapper">
-
           <i class="bi bi-list-check stage-input-icon"></i>
 
           <select
@@ -44,43 +39,26 @@
             class="form-select stage-select"
             formControlName="StageType"
             [ngClass]="{
-              'is-invalid': submit && f['StageType'].errors
+              'is-invalid': submit && f['StageType'].invalid
             }">
 
-            <option value="" disabled>
-              Select Stage
-            </option>
-
-            <option value="Issue">
-              Issue
-            </option>
-
-            <option value="Submit">
-              Submit
-            </option>
+            <option value="" disabled>Select Stage</option>
+            <option value="Issue">Issue</option>
+            <option value="Submit">Submit</option>
 
           </select>
-
         </div>
 
-
-        <!-- Validation -->
         <div
-          *ngIf="submit && f['StageType'].errors"
+          *ngIf="submit && f['StageType'].invalid"
           class="stage-validation">
 
           <i class="bi bi-exclamation-circle"></i>
-
-          <span>
-            Stage is required
-          </span>
-
+          <span>Stage is required</span>
         </div>
-
       </div>
 
-
-      <!-- ================= SELECTED STAGE ================= -->
+      <!-- SELECTED STAGE -->
       <div
         class="selected-stage"
         *ngIf="updateForm.get('StageType')?.value">
@@ -90,21 +68,12 @@
         </div>
 
         <div class="selected-stage-content">
-
-          <span>
-            Selected Stage
-          </span>
-
-          <strong>
-            {{ updateForm.get('StageType')?.value }}
-          </strong>
-
+          <span>Selected Stage</span>
+          <strong>{{ updateForm.get('StageType')?.value }}</strong>
         </div>
-
       </div>
 
-
-      <!-- ================= EMPTY MESSAGE ================= -->
+      <!-- EMPTY MESSAGE -->
       <div
         class="stage-info"
         *ngIf="!updateForm.get('StageType')?.value">
@@ -114,52 +83,39 @@
         </div>
 
         <div class="stage-info-content">
-
-          <span>
-            Stage Status
-          </span>
-
-          <strong>
-            Please select a stage to continue.
-          </strong>
-
+          <span>Stage Status</span>
+          <strong>Please select a stage to continue.</strong>
         </div>
-
       </div>
 
     </form>
-
   </div>
 
-
-  <!-- ================= FOOTER ================= -->
-  <div class="stage-footer" *ngIf="messageSuccess">
+  <!-- FOOTER -->
+  <div class="stage-footer">
 
     <button
       type="button"
       class="stage-clear-btn"
-      mat-dialog-close>
+      mat-dialog-close
+      [disabled]="isSaving">
 
       <i class="bi bi-x-circle"></i>
-
-      <span>
-        Clear
-      </span>
-
+      <span>Cancel</span>
     </button>
-
 
     <button
       type="button"
       class="stage-save-btn"
-      (click)="onSubmit()">
+      (click)="onSubmit()"
+      [disabled]="isSaving">
 
-      <i class="bi bi-check2-circle"></i>
+      <i
+        class="bi"
+        [ngClass]="isSaving ? 'bi-hourglass-split' : 'bi-check2-circle'">
+      </i>
 
-      <span>
-        Save
-      </span>
-
+      <span>{{ isSaving ? 'Saving...' : 'Save' }}</span>
     </button>
 
   </div>

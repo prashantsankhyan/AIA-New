@@ -1,278 +1,410 @@
-<div class="container-fluid">
 
-  <!-- =====================================================
-       UPLOAD LOADER
-       ===================================================== -->
+<div class="expense-upload-page">
 
-  <div
-    *ngIf="!showFiv"
-    class="text-center p-3"
-  >
+  <!-- HEADER -->
+  <div class="upload-header">
+    <div class="header-icon">
+      <mat-icon>account_balance_wallet</mat-icon>
+    </div>
 
-    <h5>
-      File Size is Big so it will take some time to Upload
-    </h5>
+    <div class="header-text">
+      <h2>Expense Documents</h2>
+      <p>Manage expense categories and upload supporting documents.</p>
+    </div>
 
-    <app-spinner></app-spinner>
-
+    <div class="header-badge">
+      <mat-icon>verified_user</mat-icon>
+      Secure Upload
+    </div>
   </div>
 
+  <!-- LOADER -->
+  <div *ngIf="!showFiv" class="upload-loader">
+    <app-spinner></app-spinner>
+    <h3>Uploading Documents...</h3>
+    <p>Please wait. Your files are being uploaded.</p>
+  </div>
 
+  <!-- MAIN FORM -->
   <form
-    [formGroup]="addEditAttachmentForm"
     *ngIf="showFiv"
-  >
+    [formGroup]="addEditAttachmentForm"
+    (ngSubmit)="onSubmit()"
+    class="expense-upload-form">
 
-    <mat-dialog-content
-      class="dialog-content mt-1"
-    >
+    <!-- MAIN LAYOUT -->
+    <div class="main-layout">
 
+      <!-- LEFT PANEL -->
+      <section class="expense-panel">
 
-      <!-- =================================================
-           FILE UPLOAD
-           ================================================= -->
+        <!-- CATEGORY HEADER -->
+        <div class="panel-heading">
+          <div>
+            <h3>Expense Categories</h3>
+            <p>Select an expense folder</p>
+          </div>
 
-      <div class="col-sm-12">
+          <span class="count-badge">
+            {{ documentTypes.length }}
+          </span>
+        </div>
 
-        <label class="form-label">
-          Upload File
-          <span class="required">*</span>
-        </label>
-
-
-        <div
-          class="file-container center text-center"
-        >
+        <!-- CATEGORY SEARCH -->
+        <div class="category-search">
+          <mat-icon>search</mat-icon>
 
           <input
+            type="text"
+            [formControl]="documentTypeSearchCtrl"
+            placeholder="Search expense category...">
+        </div>
+
+        <!-- CATEGORY FOLDERS -->
+        <div class="folder-grid">
+
+          <button
+            type="button"
+            class="folder-card"
+            *ngFor="let doc of filteredDocumentTypes"
+            [class.selected]="f['DocumentType'].value === doc"
+            (click)="selectDocumentType(doc)">
+
+            <div class="folder-icon">
+              <mat-icon>folder</mat-icon>
+            </div>
+
+            <div class="folder-details">
+              <span>{{ doc }}</span>
+              <small>Expense folder</small>
+            </div>
+
+            <mat-icon
+              class="selected-check"
+              *ngIf="f['DocumentType'].value === doc">
+              check_circle
+            </mat-icon>
+
+          </button>
+
+          <!-- NO CATEGORY -->
+          <div
+            class="no-category"
+            *ngIf="filteredDocumentTypes.length === 0">
+
+            <mat-icon>search_off</mat-icon>
+            <span>No expense category found</span>
+
+          </div>
+
+        </div>
+
+        <!-- CATEGORY VALIDATION -->
+        <div
+          class="field-error"
+          *ngIf="submit && f['DocumentType'].hasError('required')">
+
+          Please select an expense category.
+
+        </div>
+
+        <!-- ADDITIONAL DETAILS -->
+        <div class="additional-details">
+
+          <div class="panel-heading detail-heading">
+            <div>
+              <h3>Additional Details</h3>
+              <p>Enter invoice and document information</p>
+            </div>
+
+            <mat-icon>edit_note</mat-icon>
+          </div>
+
+          <!-- AGENCY DOCUMENT -->
+          <div class="form-field">
+
+            <label>Agency Document</label>
+
+            <mat-form-field appearance="outline" class="w-100">
+
+              <input
+                matInput
+                formControlName="AgencyDocument"
+                placeholder="Enter agency document reference">
+
+              <mat-icon matSuffix>business</mat-icon>
+
+            </mat-form-field>
+
+          </div>
+
+          <!-- INVOICE -->
+          <div class="form-field">
+
+            <label>Invoice Number</label>
+
+            <mat-form-field appearance="outline" class="w-100">
+
+              <input
+                matInput
+                formControlName="Invoice"
+                placeholder="Enter invoice number">
+
+              <mat-icon matSuffix>receipt_long</mat-icon>
+
+            </mat-form-field>
+
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-field">
+
+            <label>
+              Description
+              <span class="required">*</span>
+            </label>
+
+            <mat-form-field appearance="outline" class="w-100">
+
+              <textarea
+                matInput
+                formControlName="Description"
+                rows="4"
+                maxlength="500"
+                placeholder="Enter expense description...">
+              </textarea>
+
+              <mat-hint align="end">
+                {{ f['Description'].value?.length || 0 }}/500
+              </mat-hint>
+
+              <mat-error
+                *ngIf="submit && f['Description'].hasError('required')">
+                Description is required.
+              </mat-error>
+
+              <mat-error
+                *ngIf="submit && f['Description'].hasError('minlength')">
+                Minimum 3 characters required.
+              </mat-error>
+
+              <mat-error
+                *ngIf="submit && f['Description'].hasError('maxlength')">
+                Maximum 500 characters allowed.
+              </mat-error>
+
+            </mat-form-field>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="attachment-panel">
+
+        <!-- ATTACHMENT HEADER -->
+        <div class="panel-heading attachment-heading">
+
+          <div>
+            <h3>Upload Attachments</h3>
+            <p>Drag and drop files or browse your computer</p>
+          </div>
+
+          <span class="attachment-count">
+            {{ myFile.length }} Files
+          </span>
+
+        </div>
+
+        <!-- DRAG AND DROP -->
+        <div
+          class="drop-zone"
+          [class.drag-active]="isDragOver"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onFileDrop($event)">
+
+          <input
+            #fileInput
             type="file"
-            class="file"
+            id="expenseAttachment"
+            class="d-none"
             multiple
-            accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
-            (change)="onFileUpload($event)"
-            [ngClass]="{
-              'is-invalid':
-                submit && f['abc'].errors
-            }"
-          />
+            accept="*/*"
+            (change)="onFileUpload($event)">
 
+          <div class="drop-icon">
+            <mat-icon>cloud_upload</mat-icon>
+          </div>
 
-          <label>
-            Upload file here
+          <h3>Drag & Drop Your Files Here</h3>
+
+          <p>Drop multiple files to upload them together</p>
+
+          <label
+            for="expenseAttachment"
+            class="browse-btn">
+
+            <mat-icon>folder_open</mat-icon>
+            Browse Files
+
           </label>
 
+          <div class="file-support">
+            All file types supported
+          </div>
+
+          <div class="file-examples">
+            PDF · Excel · Word · Images · Email · Outlook · Audio · Other
+          </div>
+
         </div>
 
-
-        <!-- File validation -->
-
+        <!-- FILE VALIDATION -->
         <div
-          *ngIf="submit && f['abc'].errors"
-          class="invalid-feedback d-block"
-        >
-          File is required
+          class="field-error file-error"
+          *ngIf="submit && myFile.length === 0">
+
+          <mat-icon>error_outline</mat-icon>
+          Please attach at least one file.
+
         </div>
 
+        <!-- FILE LIST -->
+        <div class="file-list-section">
 
-        <!-- Selected file -->
+          <!-- FILE LIST HEADER -->
+          <div
+            class="file-list-heading"
+            *ngIf="myFile.length > 0">
 
-        <div
-          *ngIf="files"
-          class="selected-file mt-1"
-        >
-          {{ files.name }}
+            <div>
+              <h4>Selected Files</h4>
+
+              <p>
+                {{ myFile.length }} file(s) ·
+                {{ formatFileSize(totalFileSize) }} total
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="clear-all-btn"
+              (click)="clearAllFiles()">
+
+              Clear All
+
+            </button>
+
+          </div>
+
+          <!-- EMPTY FILES -->
+          <div
+            class="empty-files"
+            *ngIf="myFile.length === 0">
+
+            <mat-icon>folder_open</mat-icon>
+
+            <p>No files selected yet</p>
+
+            <small>
+              Your selected attachments will appear here.
+            </small>
+
+          </div>
+
+          <!-- SELECTED FILE ROWS -->
+          <div
+            class="file-row"
+            *ngFor="let file of myFile; let i = index">
+
+            <div class="file-type-icon">
+              <mat-icon>
+                {{ getFileIcon(file) }}
+              </mat-icon>
+            </div>
+
+            <div class="file-information">
+
+              <strong [title]="file.name">
+                {{ file.name }}
+              </strong>
+
+              <small>
+                {{ formatFileSize(file.size) }}
+              </small>
+
+            </div>
+
+            <button
+              type="button"
+              class="remove-file-btn"
+              matTooltip="Remove file"
+              (click)="removeFile(i)">
+
+              <mat-icon>close</mat-icon>
+
+            </button>
+
+          </div>
+
         </div>
 
+        <!-- INFORMATION -->
+        <div class="upload-information">
+
+          <mat-icon>info_outline</mat-icon>
+
+          <span>
+            Please verify your attachments before uploading.
+            Email files such as .msg and .eml can also be selected.
+          </span>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- FIXED BOTTOM FOOTER -->
+    <div class="dialog-footer">
+
+      <div class="footer-note">
+        <mat-icon>security</mat-icon>
+        Expense documents are submitted securely.
       </div>
 
+      <div class="footer-buttons">
 
+        <!-- CANCEL -->
+        <button
+          mat-stroked-button
+          type="button"
+          class="cancel-btn"
+          (click)="onNoClick1()">
 
-      <!-- =================================================
-           EXPENSE
-           ================================================= -->
+          <mat-icon>close</mat-icon>
+          Cancel
 
-      <div class="mt-3">
+        </button>
 
-        <label class="form-label">
-          Expense
-          <span class="required">*</span>
-        </label>
+        <!-- UPLOAD -->
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="upload-btn">
 
+          <mat-icon>cloud_upload</mat-icon>
+          Upload Documents
 
-        <mat-form-field
-          appearance="outline"
-          class="w-100"
-        >
-
-          <mat-select
-            formControlName="DocumentType"
-            placeholder="Select Expense"
-          >
-
-
-            <!-- Search -->
-
-            <mat-option>
-
-              <ngx-mat-select-search
-                [formControl]="documentTypeSearchCtrl"
-                placeholderLabel="Search Expense..."
-                noEntriesFoundLabel="No Expense found"
-              >
-              </ngx-mat-select-search>
-
-            </mat-option>
-
-
-            <!-- Expense options -->
-
-            <mat-option
-              *ngFor="
-                let doc of filteredDocumentTypes
-              "
-              [value]="doc"
-            >
-
-              {{ doc }}
-
-            </mat-option>
-
-          </mat-select>
-
-
-          <!-- Validation -->
-
-          <mat-error
-            *ngIf="
-              submit &&
-              f['DocumentType'].hasError('required')
-            "
-          >
-            Please select Expense
-          </mat-error>
-
-        </mat-form-field>
+        </button>
 
       </div>
 
-
-
-      <!-- =================================================
-           DESCRIPTION
-           ================================================= -->
-
-      <div class="mt-2">
-
-        <label class="form-label">
-          Description
-          <span class="required">*</span>
-        </label>
-
-
-        <mat-form-field
-          appearance="outline"
-          class="w-100"
-        >
-
-          <textarea
-            matInput
-            formControlName="Description"
-            rows="3"
-            maxlength="500"
-            placeholder="Enter description"
-          ></textarea>
-
-
-          <mat-hint align="end">
-            {{
-              addEditAttachmentForm
-                .get('Description')
-                ?.value?.length || 0
-            }}/500
-          </mat-hint>
-
-
-          <!-- Required -->
-
-          <mat-error
-            *ngIf="
-              submit &&
-              f['Description'].hasError('required')
-            "
-          >
-            Description is required
-          </mat-error>
-
-
-          <!-- Minimum length -->
-
-          <mat-error
-            *ngIf="
-              submit &&
-              f['Description'].hasError('minlength')
-            "
-          >
-            Description must be at least 3 characters
-          </mat-error>
-
-
-          <!-- Maximum length -->
-
-          <mat-error
-            *ngIf="
-              submit &&
-              f['Description'].hasError('maxlength')
-            "
-          >
-            Description cannot exceed 500 characters
-          </mat-error>
-
-        </mat-form-field>
-
-      </div>
-
-
-    </mat-dialog-content>
-
-
-
-    <!-- =====================================================
-         BUTTONS
-         ===================================================== -->
-
-    <mat-dialog-actions
-      align="end"
-      class="dialog-footer"
-    >
-
-      <button
-        mat-raised-button
-        color="primary"
-        type="button"
-        (click)="onSubmit()"
-      >
-
-        <mat-icon>
-          upload
-        </mat-icon>
-
-        Upload Data
-
-      </button>
-
-
-      <button
-        mat-raised-button
-        color="warn"
-        type="button"
-        mat-dialog-close
-      >
-
-        Cancel
-
-      </button>
-
-    </mat-dialog-actions>
+    </div>
 
   </form>
 

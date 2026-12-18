@@ -1,140 +1,312 @@
-<h3 mat-dialog-title class="text-center">
-  Account Name : {{ accountName }}
+
+<h3 mat-dialog-title class="dialog-title">
+  <i class="fa fa-folder-open"></i>
+  Account Name: {{accountName}}
 </h3>
 
-<!-- Spinner -->
-<div *ngIf="!showFiv" class="text-center p-3">
-  <h5>File Size is Big so it will take some time to Upload</h5>
+<div *ngIf="isUploading" class="upload-loader">
   <app-spinner></app-spinner>
+  <h5>Uploading your files...</h5>
+  <p>Please wait. Large files may take some time.</p>
 </div>
 
-<form [formGroup]="addEditAttachmentForm" *ngIf="showFiv">
+<form
+  [formGroup]="addEditAttachmentForm"
+  *ngIf="!isUploading"
+  (ngSubmit)="onSubmit()">
 
-  <!-- 🔽 SCROLLABLE FORM BODY -->
-  <mat-dialog-content class="dialog-content mt-1">
+  <mat-dialog-content class="dialog-content">
 
-    <div class="col-sm-12"> <label>Upload file here</label>
-         <div class=" file-container center text-center" > <label>Upload file here</label>
-             <input type="file" class="file" placeholder="File Name" multiple accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav" (change)= "onFileUpload($event)" [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-              <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback"> <div *ngIf ="f['abc'].errors">FIle is required</div> 
-            </div> <label>Upload file here</label> </div> </div> <div *ngIf ="files"> {{files.name}} </div>
+    <div class="row g-3 attachment-layout">
 
-    <!-- Binding -->
-    <div class="mt-2">
-      <label>Binding Paperwork</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="Binding">
-          <mat-option
-            value="Binding Requests Emails – From LDH Team to Binding Team / Parm">
-            Binding Requests Emails – From LDH Team to Binding Team / Parm
-          </mat-option>
-          <mat-option
-            value="Binding Requests Emails – To Carrier / MGAs">
-            Binding Requests Emails – To Carrier / MGAs
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+      <!-- ================================= -->
+      <!-- LEFT SIDE: DOCUMENT CLASSIFICATION -->
+      <!-- ================================= -->
+
+      <div class="col-lg-5 col-md-5 classification-column">
+
+        <div class="metadata-section classification-scroll">
+
+          <div class="section-heading">
+            <div>
+              <h5>
+                <i class="fa fa-folder-open"></i>
+                Document Classification
+              </h5>
+             
+            </div>
+          </div>
+
+          <div class="classification-fields">
+
+            <!-- BINDING -->
+            <div class="form-group">
+              <label>Binding Paperwork</label>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-select formControlName="Binding">
+                  <mat-option value="">Select Binding Paperwork</mat-option>
+
+                  <mat-option value="Binding Requests Emails – From LDH Team to Binding Team / Parm">
+                    Binding Requests Emails – From LDH Team to Binding Team / Parm
+                  </mat-option>
+
+                  <mat-option value="Binding Requests Emails – To Carrier / MGAs">
+                    Binding Requests Emails – To Carrier / MGAs
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- POLICIES -->
+            <div class="form-group" style="margin-top: -5px;">
+              <label>Policies</label>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-select formControlName="Policies">
+                  <mat-option value="">Select Policy</mat-option>
+                  <mat-option value="Physical Damage">Physical Damage</mat-option>
+                  <mat-option value="General Liability">General Liability</mat-option>
+                  <mat-option value="Motor Truck Cargo">Motor Truck Cargo</mat-option>
+                  <mat-option value="Auto Liability">Auto Liability</mat-option>
+                  <mat-option value="Package">Package</mat-option>
+                  <mat-option value="Excess Liability">Excess Liability</mat-option>
+                  <mat-option value="Contingent Cargo">Contingent Cargo</mat-option>
+                  <mat-option value="Contingent Auto Liability">Contingent Auto Liability</mat-option>
+                  <mat-option value="Dec Pages">Dec Pages</mat-option>
+                  <mat-option value="Non-Truck Liability">Non-Truck Liability</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- PROPOSAL -->
+            <div class="form-group">
+              <label>Proposals & Initial Down Payments</label>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-select formControlName="Proposal">
+                  <mat-option value="">Select Proposal</mat-option>
+
+                  <mat-option value="Finalized Proposal – Signed & Accepted by Insured for Bind">
+                    Finalized Proposal – Signed & Accepted by Insured for Bind
+                  </mat-option>
+
+                  <mat-option value="All Proposals – Not Signed">
+                    All Proposals – Not Signed
+                  </mat-option>
+
+                  <mat-option value="Down Payment – Insured">
+                    Down Payment – Insured
+                  </mat-option>
+
+                  <mat-option value="Down Payment – Carrier">
+                    Down Payment – Carrier
+                  </mat-option>
+
+                  <mat-option value="Proposal sent to insured">
+                    Proposal sent to insured
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- BORS -->
+            <div class="form-group">
+              <label>BORs</label>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-select formControlName="Bors">
+                  <mat-option value="">Select BOR</mat-option>
+                  <mat-option value="All BORs – Not Signed">
+                    All BORs – Not Signed
+                  </mat-option>
+                  <mat-option value="Signed BORs">Signed BORs</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- NOTICE -->
+            <div class="form-group">
+              <label>Notice</label>
+
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-select formControlName="Notice">
+                  <mat-option value="">Select Notice</mat-option>
+
+                  <mat-option value="Non-Renewal - From Carrier">
+                    Non-Renewal - From Carrier
+                  </mat-option>
+
+                  <mat-option value="Cancellation – NOC – From Carrier">
+                    Cancellation – NOC – From Carrier
+                  </mat-option>
+
+                  <mat-option value="Reinstatement – NOC – From Carrier">
+                    Reinstatement – NOC – From Carrier
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================== -->
+      <!-- RIGHT SIDE: ATTACHMENTS -->
+      <!-- ============================== -->
+
+      <div class="col-lg-7 col-md-7 attachment-column">
+
+        <div class="upload-section attachment-fixed">
+
+          <div class="section-heading">
+            <div>
+              <h5>
+                <i class="fa fa-paperclip"></i>
+                Attachments
+              </h5>
+              <p>Select multiple files to upload</p>
+            </div>
+
+            <span class="file-counter">
+              {{selectedFiles.length}} Files
+            </span>
+          </div>
+
+          <!-- UPLOAD DROPZONE -->
+
+          <label class="upload-dropzone">
+
+            <input
+              type="file"
+              multiple
+              hidden
+              accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+              (change)="onFileUpload($event)">
+
+            <div class="upload-icon">
+              <i class="fa fa-cloud-upload"></i>
+            </div>
+
+            <h5>Click here to browse files</h5>
+            <p>PDF, Excel, Word, PowerPoint and Images</p>
+
+            <span class="browse-btn">
+              <i class="fa fa-plus"></i>
+              Choose Files
+            </span>
+
+          </label>
+
+          <!-- VALIDATION -->
+
+          <div
+            *ngIf="submit && selectedFiles.length === 0"
+            class="file-error">
+
+            <i class="fa fa-exclamation-circle"></i>
+            Please select at least one file.
+
+          </div>
+
+          <!-- SELECTED FILES -->
+
+          <div class="file-list" *ngIf="selectedFiles.length > 0">
+
+            <div class="file-list-header">
+              <strong>
+                <i class="fa fa-folder-open"></i>
+                Selected Files
+              </strong>
+
+              <span>
+                {{selectedFiles.length}} files • {{totalFileSize}}
+              </span>
+            </div>
+
+            <div class="file-list-body">
+
+              <div
+                class="file-item"
+                *ngFor="let file of selectedFiles; let i = index">
+
+                <div class="file-icon">
+                  <i class="fa" [ngClass]="getFileIcon(file)"></i>
+                </div>
+
+                <div class="file-details">
+                  <strong [title]="file.name">
+                    {{file.name}}
+                  </strong>
+
+                  <small>
+                    {{getFileSize(file.size)}}
+                  </small>
+                </div>
+
+                <button
+                  type="button"
+                  class="remove-file"
+                  matTooltip="Remove file"
+                  (click)="removeFile(i)">
+
+                  <i class="fa fa-trash"></i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- EMPTY STATE -->
+
+          <div class="empty-files" *ngIf="selectedFiles.length === 0">
+
+            <i class="fa fa-file-o"></i>
+
+            <p>No files selected yet</p>
+
+            <small>Your selected documents will appear here.</small>
+
+          </div>
+
+        </div>
+      </div>
+
     </div>
 
-    <!-- Policies -->
-    <div>
-      <label>Policies</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="Policies">
-          <mat-option value="Physical Damage">Physical Damage</mat-option>
-          <mat-option value="General Liability">General Liability</mat-option>
-          <mat-option value="Motor Truck Cargo">Motor Truck Cargo</mat-option>
-          <mat-option value="Auto Liability">Auto Liability</mat-option>
-          <mat-option value="Package">Package</mat-option>
-          <mat-option value="Excess Liability">Excess Liability</mat-option>
-          <mat-option value="Contingent Cargo">Contingent Cargo</mat-option>
-          <mat-option value="Contingent Auto Liability">Contingent Auto Liability</mat-option>
-          <mat-option value="Dec Pages">Dec Pages</mat-option>
-          <mat-option value="Non-Truck Liability">Non-Truck Liability</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <!-- Proposal -->
-   <div class="compact-field">
-  <label>Proposals & Initial Down Payments</label>
-  <mat-form-field appearance="outline" class="w-100">
-    <mat-select formControlName="Proposal">
-      <mat-option value="Finalized Proposal – Signed & Accepted by Insured for Bind">
-        Finalized Proposal – Signed & Accepted by Insured for Bind
-      </mat-option>
-      <mat-option value="All Proposals – Not Signed">
-        All Proposals – Not Signed
-      </mat-option>
-      <mat-option value="Down Payment – Insured">
-        Down Payment – Insured
-      </mat-option>
-      <mat-option value="Down Payment – Carrier">
-        Down Payment – Carrier
-      </mat-option>
-      <mat-option value="Proposal sent to insured">
-        Proposal sent to insured
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-</div>
-
-
-    <!-- BOR -->
-    <div >
-      <label>BORs</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="Bors">
-          <mat-option value="All BORs – Not Signed">
-            All BORs – Not Signed
-          </mat-option>
-          <mat-option value="Signed BORs">
-            Signed BORs
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <!-- Notice -->
-    <div>
-      <label>Notice</label>
-      <mat-form-field appearance="outline" class="w-100">
-        <mat-select formControlName="Notice">
-          <mat-option value="Non-Renewal - From Carrier">
-            Non-Renewal - From Carrier
-          </mat-option>
-          <mat-option value="Cancellation – NOC – From Carrier">
-            Cancellation – NOC – From Carrier
-          </mat-option>
-          <mat-option value="Reinstatement – NOC – From Carrier">
-            Reinstatement – NOC – From Carrier
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    <!-- File Upload -->
-  
   </mat-dialog-content>
 
-  <!-- 🔒 FIXED BUTTONS -->
+  <!-- ============================== -->
+  <!-- FOOTER -->
+  <!-- ============================== -->
+
   <mat-dialog-actions align="end" class="dialog-footer">
 
     <button
       mat-raised-button
       color="primary"
-      (click)="onSubmit()"
-    >
-      <mat-icon>upload</mat-icon>
-      Upload Data
+      type="submit"
+      [disabled]="isUploading">
+
+      <i class="fa fa-cloud-upload"></i>
+      Upload {{selectedFiles.length}} Files
+
     </button>
 
     <button
       mat-raised-button
       color="warn"
-      mat-dialog-close
-    >
+      type="button"
+      mat-dialog-close>
+
+      <i class="fa fa-times"></i>
       Cancel
+
     </button>
 
   </mat-dialog-actions>

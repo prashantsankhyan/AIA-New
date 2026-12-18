@@ -1,9 +1,19 @@
-import { Component, Inject } from '@angular/core';
-import { MaterialModule } from '../../sharingModule/material/material.module';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+
+import { Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
+import {
+  MAT_DIALOG_DATA,
+  MatDialogRef
+} from '@angular/material/dialog';
+
+import { MaterialModule } from '../../sharingModule/material/material.module';
 import { AllApiService } from '../../_service/all-api.service';
 import { ToastrService } from 'ngx-toastr';
 import { ApiUrl } from '../../_core/apiUrl';
@@ -11,140 +21,224 @@ import { ApiUrl } from '../../_core/apiUrl';
 @Component({
   selector: 'app-re-added-data',
   standalone: true,
-  imports: [CommonModule,MaterialModule,RouterModule,ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule
+  ],
   templateUrl: './re-added-data.component.html',
   styleUrl: './re-added-data.component.scss'
 })
-export class ReAddedDataComponent {
-  showSpiner = true
-  retoreFormForm!:FormGroup ;
-  submit = false ;
-  alertMessage ="";
-  MarkedPolicyID ='';
-  messageSuccess = true;
-  dataResponse:any;
-  hideSaveButton = true;
-  AccountID:any;
-  setEffective = new Date(); 
-  Effective:any;
-  ChildPolicyID:any
+export class ReAddedDataComponent implements OnInit {
 
-  Expiration:any
-  LoginUserName:any;
-  constructor(@Inject(MAT_DIALOG_DATA) public data:any,
-  private fb: FormBuilder,private http:AllApiService ,
-  private cRouter:ActivatedRoute, private router:Router,
-  private toastr: ToastrService,public dialogRef: MatDialogRef<ReAddedDataComponent>) { }
+  showSpiner = false;
+  submit = false;
+
+  retoreFormForm!: FormGroup;
+
+  alertMessage = '';
+
+  AccountID: any;
+  MarkedPolicyID: any;
+  ChildPolicyID: any;
+
+  LoginUserName: any;
+
+  Effective = '';
+  Expiration = '';
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private fb: FormBuilder,
+    private http: AllApiService,
+    private toastr: ToastrService,
+    public dialogRef: MatDialogRef<ReAddedDataComponent>
+  ) {}
+
   ngOnInit(): void {
-   
+
     this.AccountID = this.data.AccountID;
-    this.MarkedPolicyID =this.data.MarkedPolicyID;
+    this.MarkedPolicyID = this.data.MarkedPolicyID;
     this.ChildPolicyID = this.data.ChildPolicyID;
-      this.LoginUserName = sessionStorage.getItem('UserName');
-    this.makeForm()
-    this.currentDate()
-  }
-  currentDate(){
-    let dte = new Date(this.setEffective)
-    var month = dte.getUTCMonth() + 1; //months from 1-12
-     var day = dte.getUTCDate();
-     var year = dte.getUTCFullYear() ;
-    
-     this.Effective  =month + "/" + day + "/" + year
-  }
-  changeNextDate(){
-    this.Effective
-    
-    let dte = new Date(this.Effective)
-     var month = dte.getUTCMonth() + 1; //months from 1-12
-     var day = dte.getUTCDate();
-     var year = dte.getUTCFullYear() +1;
-     let newdate  =month + "/" + day + "/" + year
-     this.Expiration = newdate 
+
+    this.LoginUserName = sessionStorage.getItem('UserName') || '';
+
+    this.currentDate();
+    this.makeForm();
   }
 
+  // Format date as yyyy-MM-dd
+  formatDateForApi(date: Date): string {
 
-   makeForm(){
-     
-      this.retoreFormForm = this.fb.group({
-        
-        AccountID:[this.AccountID ,[Validators.required,]],
-        MarkedPolicyID:[this.MarkedPolicyID],
-        ChildPolicyID:[this.ChildPolicyID,[Validators.required,]],
-        Effective:['',[Validators.required,]],
-         Expiration:['',[Validators.required,]],
-        CalculteExpiryDay:['No'],
-        UpdateExpiryDayStatusBy:[this.LoginUserName],
-      });
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  // Set current Effective and Expiration dates
+  currentDate(): void {
+
+    const today = new Date();
+
+    this.Effective = this.formatDateForApi(today);
+
+    const expiry = new Date(
+      today.getFullYear() + 1,
+      today.getMonth(),
+      today.getDate()
+    );
+
+    this.Expiration = this.formatDateForApi(expiry);
+  }
+
+  // Calculate next year expiration date
+  changeNextDate(): void {
+
+    if (!this.Effective) return;
+
+    const date = new Date(this.Effective + 'T00:00:00');
+
+    if (isNaN(date.getTime())) return;
+
+    date.setFullYear(date.getFullYear() + 1);
+
+    this.Expiration = this.formatDateForApi(date);
+
+    this.retoreFormForm.patchValue({
+      Expiration: this.Expiration
+    });
+  }
+
+  // Initialize Form
+  makeForm(): void {
+
+    this.retoreFormForm = this.fb.group({
+
+      AccountID: [
+        this.AccountID,
+        Validators.required
+      ],
+
+      MarkedPolicyID: [
+        this.MarkedPolicyID
+      ],
+
+      ChildPolicyID: [
+        this.ChildPolicyID,
+        Validators.required
+      ],
+
+      Effective: [
+        this.Effective,
+        Validators.required
+      ],
+
+      Expiration: [
+        this.Expiration,
+        Validators.required
+      ],
+
+      CalculteExpiryDay: ['No'],
+
+      UpdateExpiryDayStatusBy: [
+        this.LoginUserName
+      ]
+
+    });
+  }
+
+  // Submit Restore Data
+  onSubmit(): void {
+
+    this.submit = true;
+    this.alertMessage = '';
+
+    if (this.retoreFormForm.invalid) {
+
+      this.retoreFormForm.markAllAsTouched();
+
+      return;
     }
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.retoreFormForm.valid){
-      this.messageSuccess = true;
-      return
-    }
 
+    const formValue = this.retoreFormForm.getRawValue();
 
-   
-   let obj = JSON.parse(JSON.stringify(this.retoreFormForm.value))
+    // Keep dates in ISO date-only format
+    const obj = {
+      ...formValue,
+      Effective: formValue.Effective,
+      Expiration: formValue.Expiration
+    };
 
-     
+    console.log('Restore API Request:', obj);
 
-    this.http.addEditData(ApiUrl.restoreDeleteData,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-      
-        this.alertMessage =obj.ErrorMessage;
+    this.showSpiner = true;
 
-       
+    this.http.addEditData(ApiUrl.restoreDeleteData, obj).subscribe({
 
-       
-        // this.marketedName =this.listOfData[0].LineShortName
-        // alert(this.marketedName)
-     
-       this.showSuccess();
-      
-        console.log(obj)
-        
+      next: (data: any) => {
+
+        this.showSpiner = false;
+
+        console.log('Restore API Response:', data);
+
+        if (data?.response === 1 || data?.Response === 1) {
+
+          this.toastr.success(
+            'Data restored successfully',
+            '',
+            { timeOut: 1500 }
+          );
+
+          this.dialogRef.close(true);
+
+        } else {
+
+          this.alertMessage =
+            data?.errorMessage ||
+            data?.ErrorMessage ||
+            'Unable to restore data';
+
+          this.showError();
+        }
+      },
+
+      error: (error: any) => {
+
+        this.showSpiner = false;
+
+        console.error('Restore API Error:', error);
+
+        this.alertMessage =
+          error?.error?.errors?.['$.Effective']?.[0] ||
+          error?.error?.errors?.model?.[0] ||
+          error?.error?.title ||
+          'Something went wrong while restoring data';
+
+        this.showError();
       }
-    
-    )
+
+    });
   }
 
+  // Form Controls
   get f() {
     return this.retoreFormForm.controls;
-    
   }
 
-  showSuccess() {
-    this.toastr.success('New Marketd Add Please check and complete next step', '' ,{
-      timeOut: 1000,
-    });
-    
-   
-    this.onNoClick()
-    this.changeLocation()
-  
+  // Error Message
+  showError(): void {
+
+    this.toastr.error(
+      this.alertMessage,
+      '',
+      { timeOut: 3000 }
+    );
   }
 
-  showError(){
-    this.toastr.error(this.alertMessage, ' ', {
-   timeOut: 1000,
-  });
-  }
-  changeLocation() {
-  
-   
-    let currentRoute = this.router.url;
-    console.log("rute" , currentRoute)
-    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-    this.router.navigate([currentRoute]); 
-    }); 
-  }
+  // Close Dialog
   onNoClick(): void {
-    this.dialogRef.close();
-   
+    this.dialogRef.close(false);
   }
 }

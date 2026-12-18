@@ -413,7 +413,7 @@ getAllTruck(){
   this.trucks =[]
   this.markedPolicyId
   this.childPolicyID
-  alert(this.markedPolicyId)
+ 
 
   this.http.getAllDataByTwoId(ApiUrl.getAllClaimVehicle,this.markedPolicyId,this.childPolicyID).subscribe(
     data=>{
@@ -1121,11 +1121,22 @@ makeForm(){
   });
 }
 private convertToApiDate(value: any): string | null {
+ if (!value) return null;
 
-  if (!value) {
-    return null;
+  if (value instanceof Date) {
+
+    if (isNaN(value.getTime())) return null;
+
+    const year = value.getFullYear();
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+
+    const hours = String(value.getHours()).padStart(2, '0');
+    const minutes = String(value.getMinutes()).padStart(2, '0');
+    const seconds = String(value.getSeconds()).padStart(2, '0');
+
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
   }
-
   value = String(value).trim();
 
   // Already in API format: yyyy-MM-ddTHH:mm:ss
@@ -1244,6 +1255,11 @@ obj.dateofLoss = this.convertToApiDate(obj.dateofLoss);
 
 console.log('API DATE:', obj.dateofLoss);
 console.log('FINAL PAYLOAD:', JSON.stringify(obj, null, 2));
+console.log('FORM DATE:', obj.dateofLoss);
+
+obj.dateofLoss = this.convertToApiDate(obj.dateofLoss);
+
+console.log('API DATE:', obj.dateofLoss);
 this.http.addEditData(ApiUrl.addEditClaim, obj).subscribe({
   next: (data: any) => {
     const result = typeof data === 'string' ? JSON.parse(data) : data;

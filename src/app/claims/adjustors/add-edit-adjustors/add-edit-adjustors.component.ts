@@ -116,62 +116,70 @@ showSpiner = true
     this.messageSuccess = true
   }
 
-  onSubmit() {
-    this.submit = true ; 
-    this.messageSuccess = false;
-    if(!this.addEditAdjusterdForm.valid){
-      this.messageSuccess = true
-      
-      return
-    }
-   
+ onSubmit(): void {
+  this.submit = true;
 
-   let obj = JSON.parse(JSON.stringify(this.addEditAdjusterdForm.value))
-
-   if(this.AdjustID){
-    obj['AdjustID'] = this.AdjustID
+  if (this.addEditAdjusterdForm.invalid) {
+    this.addEditAdjusterdForm.markAllAsTouched();
+    return;
   }
 
-    this.http.addEditData(ApiUrl.addEditAdjuster,obj).pipe().subscribe(
-      data => {
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        this.dataResponse =obj.Data.Response;
-       
-        if(this.dataResponse == '0'){
-          this.errorMessage = obj.Data.ErrorMessage
-          this.error()
-        
-        }
-        else{
-          this.alertMessage = obj.Data.ErrorMessage
-          this.showSuccess()
-        }
-     
-        this.onNoClick1()
-        console.log(obj)
-        
+  const obj = {
+    ...this.addEditAdjusterdForm.value,
+    AdjustID: this.AdjustID || '0',
+    EnteredBy: this.LoginUserName
+  };
+
+  this.http.addEditData(ApiUrl.addEditAdjuster, obj).subscribe({
+    next: (data: any) => {
+
+      // API response string या object दोनों handle होंगे
+      const result = typeof data === 'string'
+        ? JSON.parse(data)
+        : data;
+
+      console.log('Adjuster API Response:', result);
+
+      // Actual API fields: response, errorMessage
+      if (Number(result?.response) === 1) {
+        this.alertMessage = result.errorMessage || 'Adjuster saved successfully';
+        this.showSuccess();
+      } else {
+        this.errorMessage = result?.errorMessage || 'Unable to save adjuster';
+        this.error();
       }
-    
-    )
-  }
+    },
+
+    error: (err: any) => {
+      console.error('Adjuster API Error:', err);
+
+      this.errorMessage =
+        err?.error?.errorMessage ||
+        err?.message ||
+        'Something went wrong while saving adjuster';
+
+      this.error();
+    }
+  });
+}
   
 
 
   
-  showSuccess() {
-    this.toastr.success(this.alertMessage, '' ,{
-      timeOut: 3000,
-    });
-    this.changeLocation()
-  } 
+showSuccess(): void {
+  this.toastr.success(this.alertMessage, '', {
+    timeOut: 3000
+  });
 
-  error() {
-    this.toastr.error(this.errorMessage, '' ,{
-      timeOut: 3000,
-    });
-    this.changeLocation()
-  }
+  // Dialog close होने पर parent component refresh कर सकता है
+  this.dialogRef.close(true);
+}
+
+error(): void {
+  this.toastr.error(this.errorMessage, '', {
+    timeOut: 3000
+  });
+}
   get f() {
     return this.addEditAdjusterdForm.controls;
     

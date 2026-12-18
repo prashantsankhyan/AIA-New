@@ -4,13 +4,13 @@ import { MaterialModule } from '../../../sharingModule/material/material.module'
 import { SpinnerComponent } from '../../../spinner/spinner.component';
 import { ApiUrl } from '../../../_core/apiUrl';
 import { AllApiService } from '../../../_service/all-api.service';
-import { MatDialog } from '@angular/material/dialog';
+
 import { ViewRemkarsPolicyIdComponent } from '../../../policy/view-remkars-policy-id/view-remkars-policy-id.component';
 import { ViewRemakrsAccoutBaseComponent } from '../view-remakrs-accout-base/view-remakrs-accout-base.component';
 import { CertsViewTruckDriverComponent } from '../certs-view-truck-driver/certs-view-truck-driver.component';
 import { CabCardComponent } from '../cab-card/cab-card.component';
 import { ListOfAllDriverTruckAndAnotherComponent } from '../../../policy/list-of-all-driver-truck-and-another/list-of-all-driver-truck-and-another.component';
-
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 @Component({
   selector: 'app-certs-view-policy',
   standalone: true,
@@ -30,7 +30,10 @@ export class CertsViewPolicyComponent {
   listOfEmpity:any;
   MarkedPolicyID:any;
   listOfExpirePolicy:any;
-    constructor(private http:AllApiService,public dialog: MatDialog,) { 
+  repostingTypeMap: { [key: number]: string } = {};
+    constructor(  private http: AllApiService,
+  public dialog: MatDialog,
+  private dialogRef: MatDialogRef<CertsViewPolicyComponent>) { 
       this.http.listen().subscribe((m:any)=>{
         console.log(m)
         this.getPolicyByAccountId()
@@ -65,7 +68,36 @@ export class CertsViewPolicyComponent {
       
     }
 
-    
+ getRepoting(data: any): void {
+  const childPolicyID = data?.childPolicyID;
+
+  if (!childPolicyID) return;
+
+  // Already fetched, don't call API again
+  if (this.repostingTypeMap[childPolicyID] !== undefined) return;
+
+  this.repostingTypeMap[childPolicyID] = '';
+
+  this.http.getAllDataId(ApiUrl.getPolicyStatus, childPolicyID)
+    .subscribe({
+      next: (response: any) => {
+        const obj = typeof response === 'string'
+          ? JSON.parse(response)
+          : response;
+
+        const repostingData = obj?.reposting?.[0];
+
+        this.repostingTypeMap[childPolicyID] =
+          repostingData?.repostingType || '';
+
+        console.log('Reposting Type:', this.repostingTypeMap[childPolicyID]);
+      },
+      error: (error: any) => {
+        console.error('Policy status API error:', error);
+        delete this.repostingTypeMap[childPolicyID];
+      }
+    });
+} 
    getPolicyByAccountId(){
   this.http.getAllDataId(ApiUrl.getAllPolicyByAccountId,this.AccountID).subscribe(
     data=>{
@@ -141,8 +173,11 @@ cabCard(data:any) {
     data: {MarkedPolicyID:this.MarkedPolicyID,ChildPolicyID:data.childPolicyID},
     
   });
+
 }
 
-
+closePopup(): void {
+  this.dialogRef.close();
+}
 
 }

@@ -22,7 +22,7 @@ export class UpdateAccoutTypeComponent {
   submit = false ;
   messageSuccess = true;
   accountDetailForm!:FormGroup ;
-  AccountID ='';
+  AccountID:any;
   accountName ='';
   alertMessage:any;
   listOfAccount:any =[];
@@ -38,6 +38,9 @@ constructor(@Inject(MAT_DIALOG_DATA) public data:any,private fb: FormBuilder, pr
 }
 ngOnInit(): void { 
  this.AccountID = this.data.AccountId;
+
+ localStorage.setItem('AccountID', this.AccountID);
+localStorage.setItem('accountId', this.AccountID);
  
  this.userName = sessionStorage.getItem('UserName')
 
@@ -66,106 +69,141 @@ changeAccountype(){
   this.AccountType = 'Client'
 }
 
-getDataByAccountId(){
-   
-  if(this.AccountID == '0') {
-   
+
+getDataByAccountId(): void {
+
+  if (!this.AccountID || this.AccountID === '0') {
     this.showSpiner = false;
-   console.log('no data found')
+    console.log('No Account ID found');
+    return;
   }
-  else{
 
-    this.showSpiner = true;
-   
-  
+  this.showSpiner = true;
 
-    this.http.getAllDataId(ApiUrl.getAllAccountById,this.AccountID).subscribe(data=>{
-      let response  = JSON.stringify(data)
-      let obj = JSON.parse(response);
-    
-      this.listOfDataById = obj.Accounts;  
+  this.http.getAllDataId(
+    ApiUrl.getAllAccountById,
+    this.AccountID
+  ).subscribe({
 
-      this.AccountID =  this.listOfDataById[0].AccountID
-     
-      this.accountDetailForm.controls['AccountID'].setValue(this.AccountID);
-      this.accountName =this.listOfDataById[0].AccountName
-      this.accountDetailForm.controls['AccountName'].setValue(this.listOfDataById[0].AccountName)
-      // this.AccountType  = this.listOfDataById[0].AccountType
-      //  alert(this.AccountType)
-      
-      this.accountDetailForm.controls['AccountType'].setValue(this.AccountType)
-      
-      this.accountDetailForm.controls['LookUpCode'].setValue(this.listOfDataById[0].LookUpCode)
-      this.accountDetailForm.controls['BDA'].setValue(this.listOfDataById[0].BDA)
-      this.accountDetailForm.controls['AccountSource'].setValue(this.listOfDataById[0].AccountSource)
-      this.accountDetailForm.controls['BusinessType'].setValue(this.listOfDataById[0].BusinessType)
-      this.accountDetailForm.controls['PhoneNumber'].setValue(this.listOfDataById[0].PhoneNumber)
-      this.accountDetailForm.controls['EmailID'].setValue(this.listOfDataById[0].EmailID)
-      this.accountDetailForm.controls['Description'].setValue(this.listOfDataById[0].Description)
-      this.accountDetailForm.controls['FaxNo'].setValue(this.listOfDataById[0].FaxNo)
-      this.accountDetailForm.controls['Country'].setValue(this.listOfDataById[0].Country)
-      this.accountDetailForm.controls['State'].setValue(this.listOfDataById[0].State)
-      this.accountDetailForm.controls['City'].setValue(this.listOfDataById[0].City)
-      this.EffectiveDate = this.listOfDataById[0].EffectiveDate
-      this.accountDetailForm.controls['EffectiveDate'].setValue(this.EffectiveDate);
-      this.accountDetailForm.controls['YearInBusiness'].setValue(this.listOfDataById[0].YearInBusiness);
-      this.accountDetailForm.controls['ZIP'].setValue(this.listOfDataById[0].ZIP);
-      this.Radius =this.listOfDataById[0].Radius;
-      this.accountDetailForm.controls['Radius'].setValue(this.Radius);
-      
-      this.accountDetailForm.controls['No_of_Unit'].setValue(this.listOfDataById[0].No_of_Unit);
-      this.accountDetailForm.controls['No_of_Driver'].setValue(this.listOfDataById[0].No_of_Driver);
-      this.accountDetailForm.controls['PolicyType'].setValue(this.listOfDataById[0].PolicyType);
-      this.accountDetailForm.controls['LastPremium'].setValue(this.listOfDataById[0].LastPremium);
-      this.accountDetailForm.controls['CA'].setValue(this.listOfDataById[0].CA)
+    next: (data: any) => {
 
-      this.accountDetailForm.controls['MC'].setValue(this.listOfDataById[0].MC);
-     
-       this.accountDetailForm.controls['GaragingAddress'].setValue(this.listOfDataById[0].GaragingAddress);
-           this.accountDetailForm.controls['GaragingCity'].setValue(this.listOfDataById[0].GaragingCity);
-           this.accountDetailForm.controls['GaragingState'].setValue(this.listOfDataById[0].GaragingState);
-           this.accountDetailForm.controls['GaragingPinCode'].setValue(this.listOfDataById[0].GaragingPinCode);
-      this.accountDetailForm.controls['OperationType'].setValue(this.listOfDataById[0].OperationType);
-      this.accountDetailForm.controls['EnteredBy'].setValue(this.listOfDataById[0].EnteredBy);
-      this.accountDetailForm.controls['UpdatedBy'].setValue(this.userName);
+      console.log('Account API Response:', data);
 
-      this.AccountRelationShipDetail = obj.AccountRelationShipDetail;
-     
-      obj.AccountRelationShipDetail.forEach((element:any) => {
-        this.loadRelationShipDetail();
-        this.AccountRelationShipDetail.length = 0;
-        const control = <FormArray>this.accountDetailForm.get('AccountRelationShipDetail');
-        control.removeAt(element);
-      
-     });
+      // API response property is lowercase
+      this.listOfDataById =
+        data?.accounts || data?.Accounts || [];
 
-     this.AccountIdentificationDetail = obj.AccountIdentificationDetail ;
+      if (!this.listOfDataById.length) {
+        this.showSpiner = false;
+        this.toastr.error('Account details not found');
+        return;
+      }
 
-     obj.AccountIdentificationDetail.forEach((element:any) => {
+      const account = this.listOfDataById[0];
+
+      this.AccountID = String(account.accountID);
+
+      localStorage.setItem('AccountID', this.AccountID);
+      localStorage.setItem('accountId', this.AccountID);
+
+      this.accountDetailForm.patchValue({
+
+        AccountID: account.accountID,
+        AccountName: account.accountName,
+        AccountType: this.AccountType,
+        LookUpCode: account.lookUpCode,
+        BDA: account.bda,
+        AccountSource: account.accountSource,
+        BusinessType: account.businessType,
+        PhoneNumber: account.phoneNumber,
+        EmailID: account.emailID,
+        Description: account.description,
+        FaxNo: account.faxNo,
+        Country: account.country,
+        State: account.state,
+        City: account.city,
+        EffectiveDate: account.effectiveDate,
+        YearInBusiness: account.yearInBusiness,
+        ZIP: account.zip,
+        Radius: account.radius,
+
+        No_of_Unit: account.no_of_Unit,
+        No_of_Driver: account.no_of_Driver,
+        PolicyType: account.policyType,
+        LastPremium: account.lastPremium,
+        CA: account.ca,
+        MC: account.mc,
+
+        GaragingAddress: account.garagingAddress,
+        GaragingCity: account.garagingCity,
+        GaragingState: account.garagingState,
+        GaragingPinCode: account.garagingPinCode,
+
+        OperationType: account.operationType,
+        EnteredBy: account.enteredBy,
+        UpdatedBy: this.userName
+
+      });
+
+      this.accountName = account.accountName;
+
+      // Relationship Details
+      this.AccountRelationShipDetail =
+        data?.accountRelationShipDetail || [];
+
+      const relationArray =
+        this.accountDetailForm.get('AccountRelationShipDetail') as FormArray;
+
+      relationArray.clear();
+
+      this.loadRelationShipDetail();
+
+      // Identification Details
+      this.AccountIdentificationDetail =
+        data?.accountIdentificationDetail || [];
+
+      const identificationArray =
+        this.accountDetailForm.get('AccountIdentificationDetail') as FormArray;
+
+      identificationArray.clear();
+
       this.loadIdentificationDetail();
-      this.AccountIdentificationDetail.length = 0;
-      const control = <FormArray>this.accountDetailForm.get('AccountIdentificationDetail');
-      control.removeAt(element);
-    
-   });
 
-   this.AccountPrimaryDetail = obj.AccountPrimaryDetail ;
+      // Primary Details
+      this.AccountPrimaryDetail =
+        data?.accountPrimaryDetail || [];
 
-   obj.AccountPrimaryDetail.forEach((element:any) => {
-    this.loadEmployeeDetails();
-    this.AccountPrimaryDetail.length = 0;
-    const control = <FormArray>this.accountDetailForm.get('AccountPrimaryDetail');
-    control.removeAt(element);
-  
- });
-      
-     
-     
-  
-    })
-  }
-  
+      const employeeArray =
+        this.accountDetailForm.get('AccountPrimaryDetail') as FormArray;
+
+      employeeArray.clear();
+
+      this.loadEmployeeDetails();
+
+      console.log('Account ID:', this.AccountID);
+      console.log('Account Name:', this.accountName);
+
+      // Note: This API currently returns childPolicyID as null.
+      console.log('Child Policy ID:', data?.childPolicyID);
+
+      this.showSpiner = false;
+
+    },
+
+    error: (err: any) => {
+
+      console.error('Account API Error:', err);
+
+      this.showSpiner = false;
+
+      this.toastr.error('Failed to load account details');
+
+    }
+
+  });
+
 }
+
 
 getAllData(){
   this.http.getAllData(ApiUrl.getAllAccountDetail).subscribe(
@@ -370,64 +408,94 @@ addIdentification(): void {
    
 }
 
-onSubmit() {
-  this.submit = true ; 
+
+onSubmit(): void {
+
+  this.submit = true;
   this.messageSuccess = false;
-  if(!this.accountDetailForm.valid){
-    this.messageSuccess = true
-    return
+
+  if (this.accountDetailForm.invalid) {
+    this.messageSuccess = true;
+    return;
   }
 
+  const formData = this.accountDetailForm.getRawValue();
 
- 
- let obj = JSON.parse(JSON.stringify(this.accountDetailForm.value))
-
-  if(this.AccountID){
-    obj['AccountID'] = this.AccountID
-    
+  if (this.AccountID) {
+    formData.AccountID = Number(this.AccountID);
   }
-   
-  
-  this.http.addEditData(ApiUrl.addAccountdetail,obj).pipe().subscribe(
-    data => {
-      let response  = JSON.stringify(data)
-      var obj = JSON.parse(response);
-     
-     
-      
-      this.alertMessage =obj.Data.ErrorMessage;
-    
-      if(obj.Data.Response == 0){
-         this.showError()
-      }
-      else{
-       
-     
-        if(this.alertMessage =='Existing Record Updated Successfully') {
-        
-          this.showSuccess();
-         
-         }
-        
-        else {
-          this.showSuccess()
-          this.AccountID = obj.Data.AccountID
-          this.accountName = obj.Data.AccountName
-          localStorage.setItem("accountId" ,this.AccountID)
-          localStorage.setItem("accountName" ,this.accountName)
-          this.pageNavigate()
-          
-       
-        }
-      }
-   
 
-      console.log(obj)
-      
+  console.log('Account Save Payload:', formData);
+
+  this.showSpiner = true;
+
+  this.http.addEditData(
+    ApiUrl.addAccountdetail,
+    formData
+  ).subscribe({
+
+    next: (res: any) => {
+
+      console.log('Account Save Response:', res);
+
+      this.showSpiner = false;
+
+      // API directly returns response, not Data
+      this.alertMessage = res?.errorMessage || 'Something went wrong';
+
+      if (Number(res?.response) !== 1) {
+        this.showError();
+        return;
+      }
+
+      // Get Account details
+      this.AccountID = String(
+        res?.accountID || this.AccountID || 0
+      );
+
+      this.accountName = res?.accountName || this.accountName;
+
+      // Save Account ID
+      localStorage.setItem('AccountID', this.AccountID);
+      localStorage.setItem('accountId', this.AccountID);
+      localStorage.setItem('accountName', this.accountName);
+
+      // ChildPolicyID may be null from Account API
+      if (res?.childPolicyID != null) {
+        localStorage.setItem(
+          'ChildPolicyID',
+          String(res.childPolicyID)
+        );
+      }
+
+      this.showSuccess();
+
+      console.log('Saved AccountID:', this.AccountID);
+      console.log('Saved ChildPolicyID:', res?.childPolicyID);
+
+      this.pageNavigate();
+
+    },
+
+    error: (err: any) => {
+
+      this.showSpiner = false;
+
+      console.error('Account Save Error:', err);
+
+      this.alertMessage =
+        err?.error?.errorMessage ||
+        err?.message ||
+        'Error saving account';
+
+      this.showError();
+
     }
-  
-  )
+
+  });
+
 }
+
 get f() {
   return this.accountDetailForm.controls;
   

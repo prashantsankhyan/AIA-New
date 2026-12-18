@@ -1,5 +1,6 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AllApiService } from '../../../_service/all-api.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ApiUrl } from '../../../_core/apiUrl';
@@ -14,125 +15,188 @@ import { HttpClientModule } from '@angular/common/http';
 @Component({
   selector: 'app-view-carrier-attachment',
   standalone: true,
-   imports: [CommonModule,MatButtonModule,FormsModule,RouterLink,MaterialModule,HttpClientModule,SpinnerComponent],
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    FormsModule,
+    RouterLink,
+    MaterialModule,
+    HttpClientModule,
+    SpinnerComponent
+  ],
   templateUrl: './view-carrier-attachment.component.html',
   styleUrl: './view-carrier-attachment.component.scss'
 })
-export class ViewCarrierAttachmentComponent {
+export class ViewCarrierAttachmentComponent implements OnInit {
 
+  showSpiner = true;
+  listOfAllFatchData: any[] = [];
+  id: any;
+  searchTerm = '';
+  teamName: any;
 
-  showSpiner = true
-  listOfAllFatchData:any =[];
-  id:any;
-  accountName ='';
-  MarkedPolicyId:any;
-  ChildPolicyID:any;
-  IsChildPolicyExist:any
-  EndorsementID:any;
-  searchTerm: string = '';
-  teamName:any;
-
-  
-
-
-
-   constructor(private route: ActivatedRoute,private http:AllApiService,private router:Router,public dialog: MatDialog,private cdr: ChangeDetectorRef ,) {
-
-     this.http.listen().subscribe((m:any)=>{
-      console.log(m)
-      this.getAllFile()
-    })
-   }
-
-
-  
-  ngOnInit(): void {
-      this.id = this.route.snapshot.paramMap.get('id');
-  
-    this.teamName =localStorage.getItem('teamName');
-    this.getAllFile()
+  constructor(
+    private route: ActivatedRoute,
+    private http: AllApiService,
+    private dialog: MatDialog,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.http.listen().subscribe(() => {
+      this.getAllFile();
+    });
   }
-  
- 
-  
-  
- 
 
-    // 🔽 Get all files & sort latest first
-  getAllFile() {
-    this.http
-      .getAllDataId(ApiUrl.getCarrilerUploadFile,this.id)
-      .subscribe(data => {
-        this.showSpiner = false;
+  ngOnInit(): void {
+    this.id = this.route.snapshot.paramMap.get('id');
+    this.teamName = localStorage.getItem('teamName');
+    this.getAllFile();
+  }
 
-        const obj = JSON.parse(JSON.stringify(data));
-        this.listOfAllFatchData = obj.AttachmentDetail || [];
+  getAllFile(): void {
+    this.showSpiner = true;
 
-        // Latest AttachmentDate on top
-      this.listOfAllFatchData.sort(
-  (a: any, b: any) =>
-    new Date(b.EnteredDate || 0).getTime() -
-    new Date(a.EnteredDate || 0).getTime()
-);
+    this.http.getAllDataId(ApiUrl.getCarrilerUploadFile, this.id)
+      .subscribe({
+        next: (data: any) => {
+          // API response camelCase hai
+          this.listOfAllFatchData = data?.attachmentDetail || [];
 
+          // Latest uploaded file first
+          this.listOfAllFatchData.sort(
+            (a: any, b: any) =>
+              new Date(b.enteredDate || 0).getTime() -
+              new Date(a.enteredDate || 0).getTime()
+          );
+
+          this.showSpiner = false;
+          this.cdr.detectChanges();
+        },
+        error: (error: any) => {
+          console.error('Attachment API Error:', error);
+          this.listOfAllFatchData = [];
+          this.showSpiner = false;
+          this.cdr.detectChanges();
+        }
       });
   }
 
-  // 🔍 Search ANY field
- get filteredAttachments() {
-  if (!this.searchTerm) {
-    return this.listOfAllFatchData;
-  }
+  get filteredAttachments(): any[] {
+    const term = this.searchTerm.trim().toLowerCase();
 
-  const term = this.searchTerm.toLowerCase();
-
-  return this.listOfAllFatchData.filter((item: any) =>
-    Object.keys(item).some(key => {
-      const value = item[key];
-
-      if (value === null || value === undefined) return false;
-
-      // ✅ Format date like UI (MM/dd/yyyy)
-      if (key === 'AttachmentDate') {
-        const d = new Date(value);
-        const formattedDate =
-          ('0' + (d.getMonth() + 1)).slice(-2) + '/' +
-          ('0' + d.getDate()).slice(-2) + '/' +
-          d.getFullYear();
-
-        return formattedDate.includes(term);
-      }
-
-      // Normal string/number search
-      return value.toString().toLowerCase().includes(term);
-    })
-  );
-}
-
-  onRowClick(file: any) {
-    const httpsFileUrl = file.FileUrl.replace('http://', 'https://');
-    console.log(httpsFileUrl); // Display the HTTPS version of the FileUrl
-  
-    const link = document.createElement('a');
-    link.href = httpsFileUrl;
-    link.download = file.FileName;
-  
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  
-addEditAttachement() {
-  const dialogRef = this.dialog.open(AddCarrierAttachmenetComponent, {
-    width: '800px',
-    height: '630px',
-    data: {
-      id: this.id
+    if (!term) {
+      return this.listOfAllFatchData;
     }
-  });
-}
 
- 
+    return this.listOfAllFatchData.filter((item: any) => {
+      const searchableValues = [
+        item.fileName,
+        item.fileType,
+        item.agencyEarned,
+        item.agencyStatement,
+        item.howToMakePayment,
+        item.payments,
+        item.parmjitDocuments,
+        item.sandyDocuments,
+        item.enteredBy,
+        item.enteredDate,
+        item.fileSizeInBytes
+      ];
 
+      return searchableValues.some(value =>
+        value !== null &&
+        value !== undefined &&
+        String(value).toLowerCase().includes(term)
+      );
+    });
+  }
+
+  getFileIcon(fileName: string): string {
+    const extension = fileName?.split('.').pop()?.toLowerCase();
+
+    switch (extension) {
+      case 'pdf': return 'fa-file-pdf-o';
+      case 'doc':
+      case 'docx': return 'fa-file-word-o';
+      case 'xls':
+      case 'xlsx': return 'fa-file-excel-o';
+      case 'ppt':
+      case 'pptx': return 'fa-file-powerpoint-o';
+      case 'jpg':
+      case 'jpeg':
+      case 'png':
+      case 'gif': return 'fa-file-image-o';
+      case 'eml':
+      case 'msg':
+      case 'email': return 'fa-envelope-o';
+      default: return 'fa-file-o';
+    }
+  }
+
+  getFileClass(fileName: string): string {
+    const extension = fileName?.split('.').pop()?.toLowerCase();
+
+    switch (extension) {
+      case 'pdf': return 'pdf';
+      case 'doc':
+      case 'docx': return 'word';
+      case 'xls':
+      case 'xlsx': return 'excel';
+      case 'ppt':
+      case 'pptx': return 'powerpoint';
+      case 'jpg':
+      case 'jpeg':
+      case 'png':
+      case 'gif': return 'image';
+      case 'eml':
+      case 'msg':
+      case 'email': return 'email';
+      default: return 'other';
+    }
+  }
+
+  formatFileSize(bytes: number): string {
+    if (!bytes) return '0 KB';
+
+    if (bytes < 1024) {
+      return bytes + ' B';
+    }
+
+    if (bytes < 1024 * 1024) {
+      return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  onRowClick(file: any): void {
+    if (!file?.fileUrl) {
+      return;
+    }
+
+    // API already returns HTTPS URL
+    window.open(file.fileUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  addEditAttachement(): void {
+    const dialogRef = this.dialog.open(AddCarrierAttachmenetComponent, {
+      width: '800px',
+      maxWidth: '95vw',
+      height: 'auto',
+      maxHeight: '90vh',
+      disableClose: true,
+      data: {
+        id: this.id
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((result: any) => {
+      if (result) {
+        this.getAllFile();
+      }
+    });
+  }
+
+  trackByFile(index: number, item: any): any {
+    return item.fileID || index;
+  }
 }

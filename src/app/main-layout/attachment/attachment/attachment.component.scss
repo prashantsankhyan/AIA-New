@@ -1,55 +1,644 @@
-body { 
- font-size: 140%; 
+
+:host {
+  display: block;
+  width: 100%;
+  color: #344054;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-h2 {
- text-align: center;
- padding: 20px 0;
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.attachment-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background: #f4f6f9;
 }
 
-table caption {
- padding: .5em 0;
+/* =====================================
+   LOADING
+===================================== */
+
+.attachment-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #667085;
+  font-size: 13px;
 }
 
-table.dataTable th,
-table.dataTable td {
- white-space: nowrap;
+/* =====================================
+   PAGE HEADER
+===================================== */
+
+.attachment-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 6px;
 }
 
-.p {
- text-align: center;
- padding-top: 140px;
- font-size: 14px;
-}
-th{
-
- font-size:x-small;
- font-weight: 400;
- 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-td {
- color: rgba(0, 0, 0, 0.753);
- font-size:x-small
-}
-.form-control {
- display: block;
- width: 100%;
- /* padding: 0.375rem 0.75rem; */
- font-size: 11px;
- font-weight: 100;
- line-height: 1.5;
- color: #212529;
- background-color: #fff;
- background-clip: padding-box;
- border: 1px solid #ced4da;
- appearance: none;
- border-radius: 0.25rem;
- transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
- height: 30px;
+.page-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf3fc;
+  color: #315f9f;
+  border-radius: 6px;
+  font-size: 19px;
 }
 
-.scrolling{
- height:500px;  
- overflow:scroll;
+.header-left h3 {
+  margin: 0 0 4px;
+  color: #263445;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.header-left p {
+  margin: 0;
+  color: #8490a2;
+  font-size: 12px;
+}
+
+/* =====================================
+   ADD ATTACHMENT BUTTON
+===================================== */
+
+.add-attachment-btn {
+  width: auto !important;
+  min-width: 0;
+  max-width: max-content;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+  border: 1px solid #285b9c;
+  border-radius: 5px;
+
+  background: #315f9f;
+  color: #fff;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-attachment-btn i {
+  font-size: 12px;
+}
+
+.add-attachment-btn:hover {
+  background: #244d82;
+  border-color: #244d82;
+  color: #fff;
+  box-shadow: none;
+  transform: none;
+}
+
+.add-attachment-btn:active {
+  background: #1d426f;
+}
+
+/* =====================================
+   FILTER CARD
+===================================== */
+
+.filter-card {
+  padding: 17px 19px;
+  margin-bottom: 16px;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.filter-heading {
+  margin-bottom: 15px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filter-heading i {
+  margin-right: 7px;
+  color: #5277a5;
+}
+
+.filter-card label {
+  display: block;
+  margin-bottom: 6px;
+  color: #566276;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =====================================
+   SEARCH INPUT
+===================================== */
+
+.search-input {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+
+  background: #fff;
+  border: 1px solid #d9dee7;
+  border-radius: 4px;
+
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus-within {
+  border-color: #527db5;
+  box-shadow: 0 0 0 2px rgba(49, 95, 159, 0.07);
+}
+
+.search-input i {
+  flex-shrink: 0;
+  color: #8995a7;
+  font-size: 12px;
+}
+
+.search-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #344054;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.search-input input::placeholder {
+  color: #a1a9b5;
+}
+
+/* =====================================
+   TABLE CARD
+===================================== */
+
+.attachment-table-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+/* =====================================
+   TABLE HEADER
+===================================== */
+
+.table-card-header {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid #e8ebf0;
+}
+
+.table-card-header h5 {
+  margin: 0 0 4px;
+  color: #29384b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.table-card-header p {
+  margin: 0;
+  color: #8a95a5;
+  font-size: 11px;
+}
+
+/* =====================================
+   FILE COUNT
+===================================== */
+
+.total-files {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f0f4f9;
+  color: #42658e;
+  border: 1px solid #e1e8f1;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.total-files i {
+  margin-right: 6px;
+}
+
+/* =====================================
+   TABLE WRAPPER
+===================================== */
+
+.attachment-table-wrapper {
+  width: 100%;
+  max-height: 570px;
+  overflow: auto;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.attachment-table {
+  width: 100%;
+  min-width: 900px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.attachment-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  padding: 12px 14px;
+  background: #f5f7fa;
+
+  color: #536176;
+  border-bottom: 1px solid #e1e6ed;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.attachment-table tbody td {
+  padding: 12px 14px;
+  background: #fff;
+  color: #566174;
+  border-bottom: 1px solid #edf0f3;
+
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.attachment-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.attachment-table tbody tr:hover td {
+  background: #f8fafd;
+}
+
+.attachment-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================================
+   FILE DETAILS
+===================================== */
+
+.file-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 210px;
+}
+
+.file-type-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eef3f9;
+  color: #466b9a;
+  border-radius: 5px;
+
+  font-size: 16px;
+}
+
+.file-name-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.file-title {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.file-name-details small {
+  margin-top: 3px;
+  color: #929cac;
+  font-size: 10px;
+}
+
+/* =====================================
+   DATE
+===================================== */
+
+.date-cell {
+  color: #667085;
+  white-space: nowrap;
+}
+
+.date-cell i {
+  margin-right: 6px;
+  color: #8997aa;
+}
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.description-badge {
+  display: inline-block;
+  padding: 5px 8px;
+  background: #f1f4f7;
+  color: #58677a;
+  border: 1px solid #e7ebf0;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =====================================
+   USER DETAILS
+===================================== */
+
+.user-cell {
+  color: #667085;
+  white-space: nowrap;
+}
+
+.user-cell i {
+  margin-right: 6px;
+  color: #8997aa;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.view-btn,
+.download-btn {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+}
+
+.view-btn {
+  background: #edf3fa;
+  border-color: #e0e9f4;
+  color: #315f9f;
+}
+
+.view-btn:hover {
+  background: #315f9f;
+  border-color: #315f9f;
+  color: #fff;
+}
+
+.download-btn {
+  background: #edf6f0;
+  border-color: #e0eee4;
+  color: #398257;
+}
+
+.download-btn:hover {
+  background: #398257;
+  border-color: #398257;
+  color: #fff;
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.empty-state {
+  padding: 45px 15px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 13px;
+
+  background: #f0f3f7;
+  color: #8795a8;
+  border-radius: 50%;
+
+  font-size: 23px;
+}
+
+.empty-state h5 {
+  margin-bottom: 6px;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.empty-state p {
+  margin-bottom: 17px;
+  color: #929cac;
+  font-size: 12px;
+}
+
+/* =====================================
+   TABLE FOOTER
+===================================== */
+
+.table-footer {
+  padding: 11px 18px;
+  background: #fafbfc;
+  border-top: 1px solid #e8ebf0;
+  color: #8792a3;
+  font-size: 11px;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+.attachment-table-wrapper::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.attachment-table-wrapper::-webkit-scrollbar-track {
+  background: #f4f6f8;
+}
+
+.attachment-table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd3df;
+  border-radius: 10px;
+}
+
+.attachment-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #aab5c4;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+  .attachment-page {
+    padding: 12px;
+  }
+
+  .attachment-top-header {
+    padding: 14px;
+  }
+
+  .header-left h3 {
+    font-size: 15px;
+  }
+
+  .filter-card {
+    padding: 14px;
+  }
+
+  .table-card-header {
+    padding: 13px 14px;
+  }
+
+  .attachment-table-wrapper {
+    max-height: 500px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .attachment-page {
+    padding: 9px;
+  }
+
+  .attachment-top-header {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .header-left {
+    gap: 9px;
+  }
+
+  .page-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .header-left h3 {
+    font-size: 13px;
+  }
+
+  .header-left p {
+    font-size: 10px;
+  }
+
+  .add-attachment-btn {
+    width: auto !important;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .filter-card {
+    padding: 12px;
+  }
+
+  .filter-heading {
+    font-size: 12px;
+  }
+
+  .table-card-header {
+    padding: 12px;
+  }
+
+  .table-card-header h5 {
+    font-size: 13px;
+  }
+
+  .total-files {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .attachment-table-wrapper {
+    max-height: 450px;
+  }
+
+  .empty-state {
+    padding: 35px 12px;
+  }
 }

@@ -1,92 +1,214 @@
+
 <app-nav-bar></app-nav-bar>
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
-<div class="container-fluid" style="background-color: white;">
- 
- 
- <div *ngIf ="!showSpiner">
-  <a routerLink ="/marketed" class="btn btn-primary" class="d"  data-title="<-Back To"></a>
 
-  <div class="card-header mt-2">
-    <div class="row p-1">
-      <div class="col-sm-2 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.FileName" (ngModelChange)="onFileNameChange($event)" style="font-size: xx-small;" placeholder="Search By File Name">
-      </div> 
-      <div class="col-sm-2 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.Description" (ngModelChange)="onDescriptionChange($event)" style="font-size: xx-small;" placeholder="Search By Description">
-      </div>
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.AttachmentDate" (ngModelChange)="onAttachmentDateChange($event)" style="font-size: xx-small;"placeholder="Search By Date">
-       </div>
-       <div class="col-sm-2 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.PolicyType" (ngModelChange)="onPolicyTypeChange($event)" style="font-size: xx-small;"placeholder="Search By Policy Type">
-      </div>
-       
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.EnteredBy" (ngModelChange)="onEnteredByChange($event)" style="font-size: xx-small;" placeholder="Search By Enter By">
-       </div>
-      
-      <div class="col-sm-2 mt- mb-1" style="text-align: right;">
-        <a href="javascript:void(0)" (click)="addEditAttachement($event)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm " style="margin-right: 10px;"><i class="fas fa-check fa-sm text-white-50"></i> Add Attachment </a>
-       
-       
-    
-       </div>
-    </div>
+<div class="attachment-page">
+
+  <!-- Loader -->
+  <div *ngIf="showSpiner" class="loader-wrapper">
+    <app-spinner></app-spinner>
   </div>
- 
-  
- 
-   <!-- <div class="row mt-2">
-    <div class="col-sm-1">
-     <button class="btn btn-outline-primary" style="font-size: xx-small;" (click) ="addEditAttachement($event)">Attach File Here</button>
-    
- 
-    </div>
-    <div class="col-sm-3">
-      <input type="text" name="search"id="search"class="form-control "[(ngModel)]="searchCriteria.AttachmentDate" (ngModelChange)="onAttachmentDateChange($event)" style="border-radius: 35px;font-size: xx-small;">
-    </div>
-   </div> -->
-   
 
-   
-      <div class="scrollable-table-body mt-3" >
-        
-       <table  class="table table-bordered">
-             <thead >
-               <tr>
-             
-                 <th style="width: 200px;">File Path</th>
-                
-                
-                 <th style="width: 100px;">Date </th>
-                 
-                 
-                 <th style="width: 500px;">Description</th>
-                 <th style="width: 100px;">Policy Type</th>
-                 
-                 <th style="width: 100px;">Attached By </th>
-                 <!-- <th style="width: 20px;"></th> -->
-                
-               </tr>
-             </thead>
-             <tbody>
-               <tr *ngFor ="let data of listOfAllFatchData |  searchMarketAttachemnt:searchCriteria " (dblclick)="onRowClick(data)">
-              
-                 <td style="width: 350px;">{{data.FileName}}</td>
-                 <td style="width: 150px;">{{data.AttachmentDate | date :'MM/dd/yyyy'}}</td>
-                
-                <td style="width: 500px;">{{data.Description}}</td>
-                <td style="width: 500px;">{{data.PolicyType}}</td>
-                <td style="width: 150px;">{{data.EnteredBy}}</td>
-                
-             
-               </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- </div>
+  <div *ngIf="!showSpiner" class="container-fluid">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <a routerLink="/marketed" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+          Back
+        </a>
+
+        <div>
+         
+          <p>Manage and download uploaded documents</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="add-attachment-btn"
+        (click)="addEditAttachement($event)">
+        <mat-icon>add</mat-icon>
+        ADD FILE
+      </button>
+    </div>
+
+    <!-- Search Filters -->
+    <div class="filter-card">
+
+      <div class="filter-heading">
+        <div>
+          <mat-icon>filter_list</mat-icon>
+          <span>Search Attachments</span>
+        </div>
+
+        <span class="file-count">
+          {{ listOfAllFatchData.length }} Files
+        </span>
+      </div>
+
+      <div class="row g-2">
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+          <label>File Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchCriteria.FileName"
+            (ngModelChange)="onFileNameChange($event)"
+            placeholder="Search file name">
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+          <label>Description</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchCriteria.Description"
+            (ngModelChange)="onDescriptionChange($event)"
+            placeholder="Search description">
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+          <label>Attachment Date</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchCriteria.AttachmentDate"
+            (ngModelChange)="onAttachmentDateChange($event)"
+            placeholder="Search date">
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+          <label>Policy Type</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchCriteria.PolicyType"
+            (ngModelChange)="onPolicyTypeChange($event)"
+            placeholder="Search policy type">
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6">
+          <label>Entered By</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="searchCriteria.EnteredBy"
+            (ngModelChange)="onEnteredByChange($event)"
+            placeholder="Search user">
+        </div>
+
+        <div class="col-xl-2 col-md-4 col-sm-6 d-flex align-items-end">
+          <button
+            type="button"
+            class="clear-filter-btn w-100"
+            (click)="searchCriteria = {
+              FileName: '',
+              Description: '',
+              AttachmentDate: '',
+              EnteredBy: '',
+              PolicyType: ''
+            }">
+            <mat-icon>refresh</mat-icon>
+            Clear Filters
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Attachment Table -->
+    <div class="table-card">
+
+      <div class="table-heading">
+        <div>
+          <h5>Uploaded Documents</h5>
+          <small>Double-click a row to download the file</small>
+        </div>
+      </div>
+
+      <div class="table-responsive attachment-table-wrapper">
+
+        <table class="table attachment-table">
+
+          <thead>
+            <tr>
+              <th style="min-width: 250px;">File Name</th>
+              <th style="min-width: 130px;">Date</th>
+              <th style="min-width: 180px;">Description</th>
+              <th style="min-width: 180px;">Policy Type</th>
+              <th style="min-width: 140px;">Entered By</th>
+              <th style="min-width: 100px;" class="text-center">Download</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let data of listOfAllFatchData | searchMarketAttachemnt:searchCriteria"
+              (dblclick)="onRowClick(data)">
+
+              <td>
+                <div class="file-name-cell">
+                  <mat-icon class="file-icon">
+                    {{ getFileIcon(data.fileType) }}
+                  </mat-icon>
+
+                  <span>{{ data.fileName }}</span>
+                </div>
+              </td>
+
+              <td>
+                {{ data.attachmentDate | date:'MM/dd/yyyy' }}
+              </td>
+
+              <td>
+                <span class="description-badge">
+                  {{ data.description || '-' }}
+                </span>
+              </td>
+
+              <td>
+                {{ data.policyType || '-' }}
+              </td>
+
+              <td>
+                {{ data.enteredBy || '-' }}
+              </td>
+
+              <td class="text-center">
+                <button
+                  type="button"
+                  mat-icon-button
+                  color="primary"
+                  matTooltip="Download File"
+                  (click)="onRowClick(data); $event.stopPropagation()">
+                  <mat-icon>download</mat-icon>
+                </button>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr
+              *ngIf="(listOfAllFatchData | searchMarketAttachemnt:searchCriteria).length === 0">
+
+              <td colspan="6">
+                <div class="empty-state">
+                  <mat-icon>folder_open</mat-icon>
+                  <h6>No Attachments Found</h6>
+                  <p>No documents match your search criteria.</p>
+                </div>
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+  </div>
 </div>

@@ -1,563 +1,633 @@
-<div *ngIf ="showSpiner">
-  <app-spinner></app-spinner>
 
+<div class="transaction-page">
 
-</div>
-<div  *ngIf ="!showSpiner">
-  <form [formGroup]="addEditTransactionForm">
-
-    <div class="container-fluid">
-  
-
-     <div class="scrolling">
-     
-        <table class="table table-bordered table-hover" style="width:100%">
-          <thead class="table-header">
-            <tr>
-              <th>Select Policy &#9660;</th>
-              <th>CR</th>
-              <th>BR</th>
-              <th> Policy Date </th>
-              <th>Policy Code	</th>
-             
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor ="let data of listOfPolicy ;let idx=index; " [ngClass] = "{'selected-row' : data.markedPolicyID == MarkedPolicyID && data.childPolicyID == Policy}"   (click)="getServiceId(data);"  #firstRow tabindex="0">
-              <td   *ngIf ="data.stageType !== 'In-Process'"   >{{data.lineName}}/{{data.lineShortName}}</td>
-              <td   *ngIf ="data.stageType !== 'In-Process'">{{data.issuingCompanyName}}</td>
-              <td   *ngIf ="data.stageType !== 'In-Process'">{{data.brokerName}}</td>
-              
-              
-              
-              <td  *ngIf ="data.stageType !== 'In-Process'">{{data.effective | date:'MM/dd/yyyy'}} - {{data.expiration | date:'MM/dd/yyyy'}}</td>
-              <td *ngIf ="data.stageType !== 'In-Process'">{{data.childPolicyName}}</td>
-            </tr>
-           
-          </tbody>
-        </table>
-     
-      <input type="text"  formControlName ="Policy" class="form-control" style="display: none;">
-     </div>
-     <div style="text-align: center;">
-      <div *ngIf ="showSpinnerOnLoadEndroesement" class="spinner-border mb-5 mt-5"  role="status">
-        <span class="visually-hidden">Loading...</span>
-      </div>
-     </div>
-    
-    
-    
-     <div *ngIf ="!showSpinnerOnLoadEndroesement" class="container1 mt-1">
-      <div style="margin-left: 1px;margin-right: 1px;margin-top: 1px;">
-<input   #descInput type="text" class="form-control" placeholder="Search By Description" style=" border-color: transparent !important;
-  box-shadow: none !important;"  autocomplete="off">
-      </div>
-     
-        <table class="table table-bordered table-hover mt-1" style="width:100%">
-          <thead class="table-header">
-            <tr>
-              <th>Select No &#9660; </th>
-              <th> Status</th>
-             
-              <th>Stage	</th>
-              <th>Effective</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-           <ng-container *ngIf="listOfEndorsements?.length > 0; else noDataTemplate">
-    <tr *ngFor="let data of listOfEndorsements; let idx = index"
-        [ngClass]="{'selected-row': data.endorsementID == EndorsementID}"
-        (click)="getIdFromData(data); changeTableRowColor(idx)"  (dblclick)="viewSubmitChangeRequest(data)">
-      <td *ngIf="data.stage !== null">{{data.idBasedOnAMC == null ? data.lineName : data.idBasedOnAMC}}</td>
-      <td *ngIf="data.stage !== null">{{data.policyStatus}}</td>
-      <td *ngIf="data.stage !== null">{{data.stage}}</td>
-      <td *ngIf="data.stage !== null">{{data.effectiveDate | date:'MM/dd/yyyy'}}</td>
-      <td *ngIf="data.stage !== null">{{data.description}}</td>
-    </tr>
-  </ng-container>
-
-  <!-- Template for no data or no selection -->
-  <ng-template #noDataTemplate>
-    <tr>
-     <td colspan="5" style="padding: 60px 0; text-align: center;">
-      <div style="display: inline-block; color: rgba(0, 0, 0, 0.701); font-weight: 500; font-size: 1.1rem;">
-        &#9650; PLEASE SELECT POLICY FIRST
-      </div>
-    </td>
-    </tr>
-  </ng-template>
-
-           
-          </tbody>
-        </table>
-     
-      <!-- <input type="text" [(ngModel)]="Service" formControlName ="Service" class="form-control" style="display: none;"> -->
-     </div>
-
-     <div class="row mt-2">
-      <div class="col-sm-3 ">
-        <label>Code</label>
-       
-        <select class="form-select formControl" formControlName ="TransCode"   aria-label="Default select example"  >
-          <option hidden value="" disabled selected  > Select Code</option>
-         <option value="NEW Policy">NEW Policy</option>
-         <option value="ENDROSEMENT">ENDROSEMENT-ADD-DELET</option>
-         <option value="COMPANY FINANCE">COMPANY FINANCE</option>
-         <option value="CANC-CANCELLATION">CANC - CANCELLATION</option>
-         <option value="AUDIT-ANUAL AUDIT">AUDIT-ANUAL AUDIT</option>
-         <option value="REIN-REINSTATEMENT">REIN REINSTATEMENT</option>
-         <option value="RENB-RENEWAL">RENB-RENEWAL</option>
-         <option value="REWR-REWRITE">REWR -REWRITE</option>
-
-        </select>
-       
-      </div>
-       <div class="col-sm-3 ">
-        <label>Payment Mode</label>
-       
-        <select class="form-select formControl" formControlName ="PaymentMode"   aria-label="Default select example"  >
-          <option hidden value="" disabled selected  > Select Mode</option>
-         <option value="Monthly">Monthly </option>
-       
-
-        </select>
-       
-      </div>
-      
-      <div class="col-sm-3">
-        <label> Amount</label>
-        <input type="number"
-       class="form-control"
-       formControlName="Amount">
-     
-      </div>
-
-       <div class="col-sm-3">
-  <label>State </label>
-
-  
-   <select class="form-select formControl" formControlName="State" aria-label="Default select example"(change)="onStateChange($any($event.target).value)">
-    <option hidden value="" disabled selected>Select State</option>
- <option value="Null">Null</option>
-    <option value="AK">AK</option>
-    <option value="AL">AL</option>
-    <option value="AR">AR</option>
-    <option value="AZ">AZ</option>
-    <option value="CA">CA</option>
-    <option value="CO">CO</option>
-    <option value="CT">CT</option>
-    <option value="DC">DC</option>
-    <option value="DE">DE</option>
-    <option value="FL">FL</option>
-    <option value="GA">GA</option>
-    <option value="HI">HI</option>
-    <option value="IA">IA</option>
-    <option value="ID">ID</option>
-    <option value="IL">IL</option>
-    <option value="IN">IN</option>
-    <option value="KS">KS</option>
-    <option value="KY">KY</option>
-    <option value="LA">LA</option>
-    <option value="MA">MA</option>
-    <option value="MD">MD</option>
-    <option value="ME">ME</option>
-    <option value="MI">MI</option>
-    <option value="MN">MN</option>
-    <option value="MO">MO</option>
-    <option value="MS">MS</option>
-    <option value="MT">MT</option>
-    <option value="NC">NC</option>
-    <option value="ND">ND</option>
-    <option value="NE">NE</option>
-    <option value="NH">NH</option>
-    <option value="NJ">NJ</option>
-    <option value="NM">NM</option>
-    <option value="NV">NV</option>
-    <option value="NY">NY</option>
-    <option value="OH">OH</option>
-    <option value="OK">OK</option>
-    <option value="OR">OR</option>
-    <option value="PA">PA</option>
-    <option value="PR">PR</option>
-    <option value="RI">RI</option>
-    <option value="SC">SC</option>
-    <option value="SD">SD</option>
-    <option value="TN">TN</option>
-    <option value="TX">TX</option>
-    <option value="UT">UT</option>
-    <option value="VA">VA</option>
-    <option value="VI">VI</option>
-    <option value="VT">VT</option>
-    <option value="WA">WA</option>
-    <option value="WI">WI</option>
-    <option value="WV">WV</option>
-    <option value="WY">WY</option>
-  </select>
-</div>
-   
-     
-      <div class="col-sm-3">
-        <label>Policy Fee</label>
-        <input type="number" class="form-control" formControlName ="PolicyFee">
-       
-      </div>
-      <!-- <div class="col-sm-3">
-        <label>Surplus Tax</label>
-        <input type="number" class="form-control"[(ngModel)]="SurpluxTax" formControlName ="SurpluxTax"(change)="getTotal() ;getOpeningBalance()" >
-      
-      </div> -->
-       <div class="col-sm-3">
-        <label>Surplus Tax</label>
-        <input type="number" class="form-control" formControlName ="SurpluxTax" >
-      
-      </div>
-      <div class="col-sm-3">
-        <label>Company Financed</label>
-        <input type="number" class="form-control" formControlName ="CompanyFinanced" >
-       
-      </div>
-      <div class="col-sm-3">
-        <label>Agency Discount</label>
-        <input type="number" class="form-control" formControlName ="AgencyDiscount" >
-      </div>
-      <div class="col-sm-3">
-        <label>Agency Fees</label>
-        <input type="number" class="form-control" formControlName ="AgencyFees" >
-      </div>
-    
-<!-- <div class="col-sm-3">
-  <label>Tax Rate</label>
-  <input type="number"
-         class="form-control"
-         formControlName="TaxRate"
-         readonly>
-</div> -->
-       <div class="col-sm-3">
-        <label>Stamping Fees </label>
-       
-         <input type="number"
-         class="form-control"
-         formControlName="StamingFee"
-         >
-        
-      
-      </div>
-      <div class="col-sm-3">
-  <label>Change Date</label>
-  <input
-    type="text"
-    class="form-control"
-    formControlName="EffectiveDate"
-    bsDatepicker
-    >
-</div>
-        
-    
-      <!-- <input type="number" class="form-control mt-1"[(ngModel)]="Total" formControlName ="Total" style="display:none" > -->
-      <input type="number" class="form-control" formControlName ="OpeningBalance" style="display:none" >
-    
-       
-         
-        <input type="text"  formControlName ="MarkedPolicyID" class="form-control" style="display: none;">
-      <div class="col-sm-3">
-  <label>Generate Invoice</label>
-  <input
-    type="text"
-    class="form-control"
-    formControlName="GenerateInvoice"
-    bsDatepicker
-    
-    [ngClass]="{
-      'is-invalid': submit && f['GenerateInvoice'].errors
-    }">
-
-  <div *ngIf="submit && f['GenerateInvoice'].errors"
-       class="invalid-feedback">
-    Generate Invoice is required
-  </div>
-</div>
-
-<div class="col-sm-3">
-  <label>A/R Due</label>
-
-  <input
-    type="text"
-    class="form-control"
-    formControlName="ARDue"
-    placeholder="dd/MM/yyyy"
-    readonly
-    [ngClass]="{
-      'is-invalid': submit && f['ARDue'].errors
-    }">
-
-  <div *ngIf="submit && f['ARDue'].errors"
-       class="invalid-feedback">
-    A/R Due is required
-  </div>
-</div>
-          <div class="col-sm-3 mb-2">
-          <label>Note</label>
-          <textarea class="form-control" rows="3" formControlName="Notes"></textarea>
-         
-         
-        </div>
-        <div class="col-sm-3 mt-4">
-         
-
-          <div  *ngIf ="messageSuccess"  style="margin-top: 25px;">
-             <a *ngIf="HideShowButtoon !== '0'" href="javascript:void(0)"  (click)="onSubmit();"><img src="assets/save_8361323.png" width="40px" height="40px" ></a>
-             <!-- <a href="javascript:void(0)"  style="margin-left: 30px;"  mat-dialog-close><img src="../../../assets/cancel.png" width="40px" height="40px" ></a> -->
-          <!-- <a href="javascript:void(0)"  class="d-none d-sm-inline-block btn btn-sm btn-danger shadow-sm"  mat-dialog-close><i class="fas fa-times fa-sm text-white-50"></i> Cancel</a> -->
-        
-            <!-- <button type="button" class="btn btn-outline-success " style="width: 120px;height: 30px;font-size: small;" (click)="onSubmit()" > Save</button>
-            <button type="button" class="btn btn-outline-danger " style="width: 120px;margin-left: 10px;height: 30px;font-size: small;" mat-dialog-close>cancel</button>
-               -->
-             
-            
-            </div>
-       
-
-        </div>
-        <!-- <div class="col-sm-3 mt-2">
-          <label>Account month </label>
-          <input type="text" class="form-control mt-1" [(ngModel)] ="AccountMonth" formControlName="AccountMonth"    bsDatepicker [ngClass]= "{ 'is-invalid': submit && f['AccountMonth'].errors }">
-          <div *ngIf ="submit && f['AccountMonth'].errors" class="invalid-feedback">
-            <div *ngIf ="f['AccountMonth'].errors">EffectiveDate is required</div>
-        </div> 
-        </div> -->
-        <!-- <div class="col-sm-3  mt-1">
-          <label>Production month </label>
-          <input type="text" class="form-control mt-1" [(ngModel)] ="ProductionMonth"  formControlName="ProductionMonth"   bsDatepicker  [ngClass]= "{ 'is-invalid': submit && f['ProductionMonth'].errors }">
-          <div *ngIf ="submit && f['ProductionMonth'].errors" class="invalid-feedback">
-            <div *ngIf ="f['ProductionMonth'].errors">ProductionMonth is required</div>
-        </div> 
-        </div> -->
-      
-   
-    
-    
-       
-    
- 
-   
-  
-   
-    </div>
-   
- 
+  <!-- LOADER -->
+  <div *ngIf="showSpiner" class="page-loader">
+    <app-spinner></app-spinner>
   </div>
 
-  </form>
-</div>
-{{Total}}
-<!-- {{OpeningBalance}} -->
+  <form
+    *ngIf="!showSpiner"
+    [formGroup]="addEditTransactionForm"
+    class="transaction-form">
 
-<!-- <div *ngIf ="showSpiner">
-  <app-loader-spinner></app-loader-spinner>
-</div>
-<div  *ngIf ="!showSpiner">
+    <!-- ====================================== -->
+    <!-- SCROLLABLE CONTENT -->
+    <!-- ====================================== -->
 
-<form [formGroup]="addEditTransactionForm">
-  
-  <div class="container">
-    <div class="card">
-      <div class="card-header" style="background-color: #3f51b5; color: white;">
-        {{TransactionID ==undefined ?'Add':'Edit'}} Transaction
-       </div>
-    </div>
-  <div class=" " formArrayName ="Transactions"  *ngFor ="let data of formArr.controls;let i = index">
-   
-    <div [formGroupName] = "i" class="row mb-2   p-1">
-      <div class="col-sm-12">
-      
-        <div class="card mt-1">
-          <div class="container1">
-            <table class="table table-striped" style="width:100%">
-              <thead>
-                <tr>
-                  <th>Line</th>
-                  <th>Effective</th>
-                  <th>Policy Number	</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor ="let data of listOfPolicy ;let idx=index; let even=even;" [style.background-color]="rowClicked == idx ? '#adb5bd' : ''" [style.background-color] = "MarkedPolicyID == data.MarkedPolicyID  ? '#adb5bd' : ''"   (click)="getServiceId(data)" (click)="changeTableRowColor(idx)" >
-                  <td  *ngIf ="data.StageType !== 'In-Process'">{{data.Type}}</td>
-                  <td  *ngIf ="data.StageType !== 'In-Process'">{{data.Effective | date:'MM/dd/yyyy'}}</td>
-                  <td *ngIf ="data.StageType !== 'In-Process'">{{data.ChildPolicyName}}</td>
-                </tr>
-               
-              </tbody>
-            </table>
+    <div class="transaction-scroll-area">
+
+      <!-- POLICY SELECTION -->
+      <section class="selection-card policy-card">
+
+        <div class="section-title green-title">
+          <div class="title-icon">
+            <mat-icon>verified_user</mat-icon>
+          </div>
+
+          <div>
+            <h5>Policy Selection</h5>
+            <small>Select a policy to continue transaction</small>
           </div>
         </div>
-      
-      <input type="text" [(ngModel)]="Policy" formControlName ="Policy" class="form-control" style="display: none;">
-     
-       </div>
-  
-      <div class="col-sm-3">
-        <label>Service</label>
-       
-        <select class="form-select formControl mt-2"  formControlName="Service"  aria-label="Default select example" style="margin-top: 28px;" aria-placeholder="select Policy first">
-          <option hidden value="" disabled selected  > Select Policy</option>
-          <ng-container *ngFor="let data of listOfEndorsements ;let i = index">
-            <option *ngIf ="data.Stage !== null && i !== 0"   value="{{data.EndorsementID}}" >
 
-              <span  >{{data.Description}}</span> </option>
-          </ng-container>
-      
-        </select>
-       
-      </div>
-  
-     
-    
-      
-       
-        <div class="col-sm-3 mt-1">
-          <label>Code</label>
-         
-          <select class="form-select formControl mt-1" formControlName ="TransCode"   aria-label="Default select example" style="margin-top: 28px;"  >
-            <option hidden value="" disabled selected  > Select Code</option>
-           <option value="Agency Fees">AGEE -Agency Fees</option>
-           <option value="Company FInanced">CFIN -Agency Fees</option>
-           <option value="Agency Fees">NEWB -New Physical</option>
-           <option value="Renewal">RENB -Renewal</option>
+        <div class="table-scroll">
 
-          </select>
-         
-        </div>
-        
-        <div class="col-sm-3 mt-1">
-          <label> Amount</label>
-          <input type="number" class="form-control mt-1" formControlName="Amount" >
-       
-        </div>
-       
-        <div class="col-sm-3 mt-1">
-          <label>Policy Fee</label>
-          <input type="number" class="form-control mt-1" formControlName ="PolicyFee">
-         
-        </div>
-        <div class="col-sm-3 mt-1">
-          <label>Surplus Tax</label>
-          <input type="number" class="form-control mt-1" formControlName ="SurpluxTax" >
-        
-        </div>
-        <div class="col-sm-3 mt-1">
-          <label>Company Financed</label>
-          <input type="number" class="form-control mt-1" formControlName ="CompanyFinanced" >
-         
-        </div>
-        <div class="col-sm-3 mt-1">
-          <label>EffectiveDate</label>
-          <input type="text" class="form-control mt-1" [(ngModel)]="EffectiveDate"  formControlName="EffectiveDate" bsDatepicker  >
-         
-    
-        </div>
-      
-  
-      
-     
-      
-      
-    
-      
-   
-     
-    
-      <div class="col-sm-3 mt-4">
-        <div class="btn-group  gap-2 ">
-        
-            <button class="btn btn-success"  (click)="addnewLineRow()" >+</button>
-            <button  class="btn btn-danger" color="warn" (click)="remove(i)" >-</button>
-           
-        
-        
-        </div>
-     
-                  
-        
+          <table class="table office-table">
 
-      </div>
-  
-     </div>
-  </div>
+            <thead>
+              <tr>
+                <th>Policy Type</th>
+                <th>Issuing Company</th>
+                <th>Broker</th>
+                <th>Policy Period</th>
+                <th>Policy Number</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <ng-container *ngFor="let data of listOfPolicy; let idx = index">
+
+                <tr
+                  *ngIf="data.stageType !== 'In-Process'"
+                  [ngClass]="{
+                    'selected-row':
+                      data.markedPolicyID == MarkedPolicyID &&
+                      data.childPolicyID == Policy
+                  }"
+                  (click)="getServiceId(data)">
+
+                  <td>{{data.lineName}} / {{data.lineShortName}}</td>
+                  <td>{{data.issuingCompanyName}}</td>
+                  <td>{{data.brokerName}}</td>
+
+                  <td>
+                    {{data.effective | date:'MM/dd/yyyy'}}
+                    -
+                    {{data.expiration | date:'MM/dd/yyyy'}}
+                  </td>
+
+                  <td>{{data.childPolicyName}}</td>
+
+                </tr>
+
+              </ng-container>
+
+              <tr *ngIf="!listOfPolicy?.length">
+                <td colspan="5" class="empty-row">
+                  No policies available
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <input
+          type="text"
+          formControlName="Policy"
+          class="d-none">
+
+      </section>
+
+
+      <!-- ====================================== -->
+      <!-- ENDORSEMENT SELECTION -->
+      <!-- ====================================== -->
+
+      <section class="selection-card endorsement-card">
+
+        <div class="section-title green-title">
+
+          <div class="title-icon">
+            <mat-icon>assignment_turned_in</mat-icon>
+          </div>
+
+          <div>
+            <h5>Endorsement Selection</h5>
+            <small>Select the endorsement for this transaction</small>
+          </div>
+
+        </div>
+
+        <!-- LOADING -->
+        <div class="loading-area" *ngIf="showSpinnerOnLoadEndroesement">
+
+          <div class="spinner-border text-success" role="status"></div>
+
+          <span>Loading endorsements...</span>
+
+        </div>
+
+
+        <div *ngIf="!showSpinnerOnLoadEndroesement">
+
+          <!-- SEARCH -->
+          <div class="search-box">
+
+            <mat-icon>search</mat-icon>
+
+            <input
+              #descInput
+              type="text"
+              placeholder="Search by description"
+              autocomplete="off">
+
+          </div>
+
+
+          <!-- ENDORSEMENT TABLE -->
+          <div class="table-scroll">
+
+            <table class="table office-table">
+
+              <thead>
+                <tr>
+                  <th>Endorsement No.</th>
+                  <th>Status</th>
+                  <th>Stage</th>
+                  <th>Effective Date</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <ng-container
+                  *ngIf="listOfEndorsements?.length > 0; else noDataTemplate">
+
+                  <tr
+                    *ngFor="let data of listOfEndorsements; let idx = index"
+                    [hidden]="data.stage === null"
+                    [ngClass]="{
+                      'selected-row': data.endorsementID == EndorsementID
+                    }"
+                    (click)="getIdFromData(data); changeTableRowColor(idx)"
+                    (dblclick)="viewSubmitChangeRequest(data)">
+
+                    <td>
+                      {{data.idBasedOnAMC == null
+                        ? data.lineName
+                        : data.idBasedOnAMC}}
+                    </td>
+
+                    <td>{{data.policyStatus}}</td>
+
+                    <td>{{data.stage}}</td>
+
+                    <td>
+                      {{data.effectiveDate | date:'MM/dd/yyyy'}}
+                    </td>
+
+                    <td>{{data.description}}</td>
+
+                  </tr>
+
+                </ng-container>
+
+
+                <ng-template #noDataTemplate>
+
+                  <tr>
+                    <td colspan="5" class="empty-row">
+
+                      <mat-icon>info_outline</mat-icon>
+
+                      <span>Please select a policy first</span>
+
+                    </td>
+                  </tr>
+
+                </ng-template>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ====================================== -->
+      <!-- TRANSACTION DETAILS -->
+      <!-- ====================================== -->
+
+      <section class="details-card">
+
+        <div class="section-title normal-title">
+
+          <div class="title-icon">
+            <mat-icon>receipt_long</mat-icon>
+          </div>
+
+          <div>
+            <h5>Transaction Details</h5>
+            <small>Enter transaction and financial information</small>
+          </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+          <!-- Transaction Code -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Transaction Code</label>
+
+            <select class="form-select" formControlName="TransCode">
+
+              <option hidden value="" disabled>Select Code</option>
+
+              <option value="NEW Policy">NEW Policy</option>
+
+              <option value="ENDROSEMENT">
+                ENDROSEMENT-ADD-DELET
+              </option>
+
+              <option value="COMPANY FINANCE">
+                COMPANY FINANCE
+              </option>
+
+              <option value="CANC-CANCELLATION">
+                CANC - CANCELLATION
+              </option>
+
+              <option value="AUDIT-ANUAL AUDIT">
+                AUDIT-ANUAL AUDIT
+              </option>
+
+              <option value="REIN-REINSTATEMENT">
+                REIN REINSTATEMENT
+              </option>
+
+              <option value="RENB-RENEWAL">
+                RENB-RENEWAL
+              </option>
+
+              <option value="REWR-REWRITE">
+                REWR - REWRITE
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Payment Mode -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Payment Mode</label>
+
+            <select class="form-select" formControlName="PaymentMode">
+
+              <option hidden value="" disabled>Select Mode</option>
+
+              <option value="Monthly">Monthly</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Amount -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Amount</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="Amount">
+
+          </div>
+
+
+          <!-- State -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>State</label>
+
+            <select
+              class="form-select"
+              formControlName="State"
+              (change)="onStateChange($any($event.target).value)">
+
+              <option hidden value="" disabled>Select State</option>
+
+              <option value="Null">Null</option>
+              <option value="AK">AK</option>
+              <option value="AL">AL</option>
+              <option value="AR">AR</option>
+              <option value="AZ">AZ</option>
+              <option value="CA">CA</option>
+              <option value="CO">CO</option>
+              <option value="CT">CT</option>
+              <option value="DC">DC</option>
+              <option value="DE">DE</option>
+              <option value="FL">FL</option>
+              <option value="GA">GA</option>
+              <option value="HI">HI</option>
+              <option value="IA">IA</option>
+              <option value="ID">ID</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+              <option value="KS">KS</option>
+              <option value="KY">KY</option>
+              <option value="LA">LA</option>
+              <option value="MA">MA</option>
+              <option value="MD">MD</option>
+              <option value="ME">ME</option>
+              <option value="MI">MI</option>
+              <option value="MN">MN</option>
+              <option value="MO">MO</option>
+              <option value="MS">MS</option>
+              <option value="MT">MT</option>
+              <option value="NC">NC</option>
+              <option value="ND">ND</option>
+              <option value="NE">NE</option>
+              <option value="NH">NH</option>
+              <option value="NJ">NJ</option>
+              <option value="NM">NM</option>
+              <option value="NV">NV</option>
+              <option value="NY">NY</option>
+              <option value="OH">OH</option>
+              <option value="OK">OK</option>
+              <option value="OR">OR</option>
+              <option value="PA">PA</option>
+              <option value="PR">PR</option>
+              <option value="RI">RI</option>
+              <option value="SC">SC</option>
+              <option value="SD">SD</option>
+              <option value="TN">TN</option>
+              <option value="TX">TX</option>
+              <option value="UT">UT</option>
+              <option value="VA">VA</option>
+              <option value="VI">VI</option>
+              <option value="VT">VT</option>
+              <option value="WA">WA</option>
+              <option value="WI">WI</option>
+              <option value="WV">WV</option>
+              <option value="WY">WY</option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Policy Fee -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Policy Fee</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="PolicyFee">
+
+          </div>
+
+
+          <!-- Surplus Tax -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Surplus Tax</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="SurpluxTax">
+
+          </div>
+
+
+          <!-- Company Financed -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Company Financed</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="CompanyFinanced">
+
+          </div>
+
+
+          <!-- Agency Discount -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Agency Discount</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="AgencyDiscount">
+
+          </div>
+
+
+          <!-- Agency Fees -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Agency Fees</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="AgencyFees">
+
+          </div>
+
+
+          <!-- Stamping Fees -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Stamping Fees</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="StamingFee">
+
+          </div>
+
+
+          <!-- Change Date -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Change Date</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="EffectiveDate"
+              bsDatepicker>
+
+          </div>
+
+        </div>
+
+
+        <!-- Hidden Fields -->
+        <input
+          type="number"
+          formControlName="OpeningBalance"
+          class="d-none">
+
+        <input
+          type="text"
+          formControlName="MarkedPolicyID"
+          class="d-none">
+
+      </section>
+
+
+      <!-- ====================================== -->
+      <!-- BILLING DETAILS -->
+      <!-- ====================================== -->
+
+      <section class="details-card billing-card">
+
+        <div class="section-title normal-title">
+
+          <div class="title-icon">
+            <mat-icon>calendar_month</mat-icon>
+          </div>
+
+          <div>
+            <h5>Billing Details</h5>
+            <small>Invoice and payment due information</small>
+          </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+          <!-- Generate Invoice -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Generate Invoice</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="GenerateInvoice"
+              bsDatepicker
+              [ngClass]="{
+                'is-invalid': submit && f['GenerateInvoice'].errors
+              }">
+
+            <div
+              *ngIf="submit && f['GenerateInvoice'].errors"
+              class="invalid-feedback">
+
+              Generate Invoice is required
+
+            </div>
+
+          </div>
+
+
+          <!-- AR Due -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>A/R Due</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="ARDue"
+              placeholder="dd/MM/yyyy"
+              readonly
+              [ngClass]="{
+                'is-invalid': submit && f['ARDue'].errors
+              }">
+
+            <div
+              *ngIf="submit && f['ARDue'].errors"
+              class="invalid-feedback">
+
+              A/R Due is required
+
+            </div>
+
+          </div>
+
+
+          <!-- Notes -->
+          <div class="col-xl-3 col-md-6">
+
+            <label>Notes</label>
+
+            <textarea
+              class="form-control notes-input"
+              rows="2"
+              formControlName="Notes"
+              placeholder="Enter transaction notes">
+            </textarea>
+
+          </div>
+
+        </div>
+
+      </section>
+
     </div>
-  
 
-  
-   <div>
-    
-   </div>
-   <div class="card p-4" style="margin-top: 10px;">
-    <div class="row">
-      <div class="card-header" style="background-color: #3f51b5; color: white;">
-        Billing
-       </div>
-     
-      <input type="text" [(ngModel)]="MarkedPolicyID" formControlName ="MarkedPolicyID" class="form-control" style="display: none;">
-      <div class="col-sm-3 mt-2">
-        <label class="">Generate Invoice</label>
-        <input type="text" class="form-control "[(ngModel)] ="GenerateInvoice" formControlName="GenerateInvoice" (ngModelChange) = "setArDate()" bsDatepicker   [ngClass]= "{ 'is-invalid': submit && f['GenerateInvoice'].errors }">
-        <div *ngIf ="submit && f['GenerateInvoice'].errors" class="invalid-feedback">
-          <div *ngIf ="f['GenerateInvoice'].errors">GenerateInvoice is required</div>
-      </div> 
+
+    <!-- ====================================== -->
+    <!-- FIXED BOTTOM FOOTER -->
+    <!-- ====================================== -->
+
+    <div class="transaction-footer">
+
+      <div class="footer-info">
+
+        <mat-icon>receipt_long</mat-icon>
+
+        <span>Transaction Information</span>
+
       </div>
-  
-      <div class="col-sm-3 mt-2">
-        <label>A/R Due </label>
-        <input type="text" class="form-control mt-1" [(ngModel)] ="ARDue"  formControlName="ARDue" bsDatepicker [ngClass]= "{ 'is-invalid': submit && f['ARDue'].errors }">
-        <div *ngIf ="submit && f['ARDue'].errors" class="invalid-feedback">
-          <div *ngIf ="f['ARDue'].errors">EffectiveDate is required</div>
-      </div> 
+
+
+      <div class="footer-actions">
+
+        <button
+          *ngIf="messageSuccess && HideShowButtoon !== '0'"
+          type="button"
+          class="save-button"
+          (click)="onSubmit()">
+
+          <mat-icon>save</mat-icon>
+
+          Save Transaction
+
+        </button>
+
+
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="onNoClick1()">
+
+          <mat-icon>close</mat-icon>
+
+          Cancel
+
+        </button>
+
       </div>
-      <div class="col-sm-3 mt-2">
-        <label>Account month </label>
-        <input type="text" class="form-control mt-1" [(ngModel)] ="AccountMonth" formControlName="AccountMonth"    bsDatepicker [bsConfig]="{ dateInputFormat: 'MMMM Do YYYY' }" [ngClass]= "{ 'is-invalid': submit && f['AccountMonth'].errors }">
-        <div *ngIf ="submit && f['AccountMonth'].errors" class="invalid-feedback">
-          <div *ngIf ="f['AccountMonth'].errors">EffectiveDate is required</div>
-      </div> 
-      </div>
-      <div class="col-sm-3  mt-1">
-        <label>Production month </label>
-        <input type="text" class="form-control mt-1" [(ngModel)] ="ProductionMonth"  formControlName="ProductionMonth"   bsDatepicker [bsConfig]="{ dateInputFormat: 'MMMM Do YYYY' }" [ngClass]= "{ 'is-invalid': submit && f['ProductionMonth'].errors }">
-        <div *ngIf ="submit && f['ProductionMonth'].errors" class="invalid-feedback">
-          <div *ngIf ="f['ProductionMonth'].errors">ProductionMonth is required</div>
-      </div> 
-      </div>
-      <div class="col-sm-3 mt-1">
-        <label>Department</label>
-        <select class="form-select formControl mt-1" formControlName ="Department"  aria-label="Default select example" style="margin-top: 28px;"[ngClass]= "{ 'is-invalid': submit && f['Department'].errors }" >
-          <option hidden value="" disabled selected  > Select State</option>
-          <option  value="1">COMMERCIAL Line</option>
-         
-          
-         
-        </select>
-        <div *ngIf ="submit && f['Department'].errors" class="invalid-feedback">
-          <div *ngIf ="f['Department'].errors">Department is required</div>
-      </div> 
-  
-      </div>
+
     </div>
-  
-   </div>
-    
+
   </form>
 
-  
-   <div class="text-center mt-1 mb-2">
-    <div class="btn-group  gap-2  ">
-     
-        <button mat-stroked-button class="text-right" style="background-color: #3f51b5 !important;color:white" (click)="onSubmit()" >{{TransactionID ==undefined ?'Save':'Update'}}</button>
-        <button mat-stroked-button class="text-right" color="warn" mat-button mat-dialog-close>Clear</button>
-       
-      
-      </div>
 </div>
- -->
-
-

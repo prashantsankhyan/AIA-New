@@ -1,61 +1,168 @@
-<div class="container">
- <div class="card mt-2">
-     <div  class="card-header" style="background-color: #3f51b5; color: white;">
-         <a href="javascript:void(0)" style=" color: white;text-decoration: dashed;" >  Upload Vehcicle Only</a>  
-       </div>
- </div>
- 
 
-    <form [formGroup]="addExcelForm">
-        <div class="row">
-          
-          
-            <div class="col-sm-12 mt-3">
-                <label>Upload Excel File</label>
-              
-                <div class=" file-container center  text-center mt-2" >
-                               
-                 <label>Upload file here</label>
-                 <input
-                 type="file"
-                 class="file"
-                 placeholder="File Name"
-                 multiple
-                 accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf"
-                 
-                 (change)= "onFileUpload($event)"  />
-                 <!-- <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                     <div *ngIf ="f['abc'].errors">FIle is required</div>
-                 </div> -->
-                 <label>Upload file here</label>
-             </div>
-              
-            </div>
-          
-          
-           
-          
-           
-          
-          
-          
-          
-        
-            <div class="text-center mt-5">
-                <div  *ngIf ="showFiv">
-                            
-                    <button style="width: 140px;color: green;" class="learn-more"(click)="onSubmit()">Save</button>
-                    <button style="width: 140px; color: red; margin-left: 10px;" class="learn-more" mat-dialog-close>Cancel</button>
-                                           
-                                               
-                                              
-                                             
-             </div>
-              </div>
-       
+<div class="container-fluid upload-attachment-page">
+
+  <div class="upload-card">
+
+    <!-- HEADER -->
+    <div class="upload-card-header">
+      <div class="header-title">
+        <div class="header-icon">
+          <i class="fa fa-file-excel"></i>
         </div>
-       
-       </form>
 
+        <div>
+          <h5>Upload Vehicle Excel</h5>
+          <p>Upload vehicle details using an Excel file</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form [formGroup]="addExcelForm" (ngSubmit)="onSubmit()">
+
+      <div class="upload-card-body">
+
+        <div class="upload-instruction">
+          <label>Upload Excel File <span>*</span></label>
+          <small>Choose an Excel file or drag and drop it below.</small>
+        </div>
+
+        <!-- FILE UPLOAD AREA -->
+        <div class="file-container"
+             [class.dragging]="isDragging"
+             (dragover)="onDragOver($event)"
+             (dragleave)="onDragLeave($event)"
+             (drop)="onFileDrop($event)">
+
+          <input
+            type="file"
+            #fileInput
+            class="file-input"
+            accept=".xlsx,.xls"
+            multiple
+            (change)="onFileUpload($event)"
+          />
+
+          <div class="upload-content">
+
+            <div class="upload-icon">
+              <i class="fa fa-cloud-upload-alt"></i>
+            </div>
+
+            <h6>Drag & Drop your Excel file here</h6>
+
+            <p>or click below to browse files</p>
+
+            <button
+              type="button"
+              class="browse-btn"
+              (click)="fileInput.click()">
+              <i class="fa fa-folder-open"></i>
+              Browse Files
+            </button>
+
+            <div class="supported-files">
+              Supported formats: XLS, XLSX
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SELECTED FILES -->
+        <div class="selected-files-section"
+             *ngIf="myFile && myFile.length > 0">
+
+          <div class="selected-files-header">
+            <h6>
+              <i class="fa fa-paperclip"></i>
+              Selected Files
+            </h6>
+
+            <span class="file-count">
+              {{ myFile.length }} File(s)
+            </span>
+          </div>
+
+          <div class="selected-file-list">
+
+            <div class="selected-file-item"
+                 *ngFor="let file of myFile; let i = index">
+
+              <div class="selected-file-icon">
+                <i class="fa fa-file-excel"></i>
+              </div>
+
+              <div class="selected-file-info">
+                <div class="selected-file-name">
+                  {{ file.name }}
+                </div>
+
+                <small>
+                  {{ formatFileSize(file.size) }}
+                </small>
+              </div>
+
+              <button
+                type="button"
+                class="remove-file-btn"
+                title="Remove file"
+                (click)="removeFile(i)">
+                <i class="fa fa-times"></i>
+              </button>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- VALIDATION -->
+        <div class="upload-validation"
+             *ngIf="submit && (!myFile || myFile.length === 0)">
+          <i class="fa fa-exclamation-circle"></i>
+          Please select an Excel file.
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="upload-card-footer">
+
+        <div class="footer-note">
+          <i class="fa fa-info-circle"></i>
+          Please verify the selected file before saving.
+        </div>
+
+        <div class="footer-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            mat-dialog-close>
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="!myFile || myFile.length === 0">
+
+            <i class="fa fa-save"></i>
+            Save
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- LOADING -->
+      <div class="upload-loading" *ngIf="!showFiv">
+        <span class="spinner-border spinner-border-sm"></span>
+        Processing...
+      </div>
+
+    </form>
+
+  </div>
 
 </div>

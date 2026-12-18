@@ -6,25 +6,7 @@
 <div *ngIf="!showSpinner" class="container-fluid endorsement-page">
 
   <!-- Page Header -->
-  <div class="page-header">
-    <div class="header-content">
-      <div class="header-icon">
-        <i class="fa fa-list-alt"></i>
-      </div>
-      <div>
-        <h3>Endorsement Management</h3>
-        <p>Manage, review and track policy endorsements</p>
-      </div>
-    </div>
 
-    <div class="reporting-type">
-      <span class="reporting-label">Reporting Type</span>
-      <span class="reporting-value">
-        <i class="fa fa-refresh"></i>
-        {{ repostingType }}
-      </span>
-    </div>
-  </div>
 
   <!-- Action Cards -->
   <div class="row g-3 action-row">
@@ -34,7 +16,7 @@
            routerLink="/endorsement/listOfPolicyForEndrosement">
         <div class="action-info">
           <span>Navigation</span>
-          <h5>Previous Page</h5>
+          <h5>PREVIOUS PAGE</h5>
           <small>Back to policy list</small>
         </div>
         <div class="action-icon">
@@ -47,7 +29,7 @@
       <div class="action-card excel-card" (click)="exportToExcel()">
         <div class="action-info">
           <span>Export Data</span>
-          <h5>Excel Data</h5>
+          <h5>EXCEL DATA</h5>
           <small>Download records</small>
         </div>
         <div class="action-icon">
@@ -60,9 +42,9 @@
       <div class="action-card attachment-card"
            (click)="naviageteToanotherPage()">
         <div class="action-info">
-          <span>Policy Documents</span>
-          <h5>Attachments</h5>
-          <small>View policy documents</small>
+          <span>Endorsement Documents</span>
+          <h5>ATTACHED FILE</h5>
+          <small>View Endorsement Documents</small>
         </div>
         <div class="action-icon">
           <img src="assets/attached.png" alt="Attachments">
@@ -74,8 +56,8 @@
       <div class="action-card add-card"
            (click)="addEditEndrocement($event)">
         <div class="action-info">
-          <span>Create New</span>
-          <h5>Add Endorsement</h5>
+          <span>({{repostingType}})</span>
+          <h5>ADD ENDORSEMENT</h5>
           <small>Create new endorsement</small>
         </div>
         <div class="action-icon">
@@ -132,7 +114,7 @@
           <i class="fa fa-search"></i>
           <input type="text"
                  placeholder="Search name..."
-                 [(ngModel)]="searchCriteria.Entered"
+                 [(ngModel)]="searchCriteria.EnteredBy"
                  (ngModelChange)="onEnteredChange($event)">
         </div>
       </div>
@@ -160,7 +142,7 @@
             <th>Stage</th>
             <th>Entered Info</th>
            
-            <th class="text-center">Request - Driver / Vehicle</th>
+            <th >Request - View</th>
             <th class="text-center">Actions</th>
           </tr>
         </thead>
@@ -227,13 +209,13 @@
             <td>
               <div class="user-info">
                 <span>{{ data.updatedBy }}</span>
-                <small>{{ data.enteredBy }}</small>
+                <span>{{ data.enteredBy }}</span>
               </div>
             </td>
 
           
 
-            <td class="text-center">
+            <td>
 
                <button type="button"
                       class="icon-action request-btn"

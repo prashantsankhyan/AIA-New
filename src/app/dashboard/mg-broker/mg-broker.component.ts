@@ -1,16 +1,9 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ApiUrl } from '../../_core/apiUrl';
-
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
 import { MaterialModule } from '../../sharingModule/material/material.module';
-import { AddEditMarketdComponent } from '../../marketed/add-edit-marketd/add-edit-marketd.component';
-import { DeleteSaleTeamNoteComponent } from '../delete-sale-team-note/delete-sale-team-note.component';
-import { DeleteSaleProspectiveAccountComponent } from '../delete-sale-prospective-account/delete-sale-prospective-account.component';
-import { DeleteSaleClientAccountComponent } from '../delete-sale-client-account/delete-sale-client-account.component';
-import { AddEditTransactionComponent } from '../../transaction/add-edit-transaction/add-edit-transaction.component';
-import { AddEditClaimComponent } from '../../claim/add-edit-claim/add-edit-claim.component';
 import { SearchFilterPipe } from '../search-filter.pipe';
 import { SpinnerComponent } from '../../spinner/spinner.component';
 import { CommonModule } from '@angular/common';
@@ -19,105 +12,173 @@ import { DeteteBrokerComponent } from './detete-broker/detete-broker.component';
 import { AllApiService } from '../../_service/all-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
-
 @Component({
   selector: 'app-mg-broker',
   standalone: true,
-  imports: [CommonModule,MaterialModule,ReactiveFormsModule,FormsModule,SearchFilterPipe,SpinnerComponent],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule,
+    FormsModule,
+    SearchFilterPipe,
+    SpinnerComponent
+  ],
   templateUrl: './mg-broker.component.html',
   styleUrl: './mg-broker.component.scss'
 })
-export class MgBrokerComponent {
+export class MgBrokerComponent implements OnInit {
+
   showSpiner = true;
-  listOfBroker:any =[]
-searchText: string = '';
+  listOfBroker: any[] = [];
+  searchText = '';
 
-  constructor( private http:AllApiService,private router:Router, private route: ActivatedRoute,public dialog: MatDialog,private cdr: ChangeDetectorRef){
-    this.http.listen().subscribe((m:any)=>{
-      console.log(m)
-      this.getListOfBroker()
-    })
+  constructor(
+    private http: AllApiService,
+    private router: Router,
+    private route: ActivatedRoute,
+    public dialog: MatDialog,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.http.listen().subscribe(() => {
+      this.getListOfBroker();
+    });
   }
 
-
-  ngOnInit(){
-
-    this.getListOfBroker()
-     localStorage.removeItem('brokerName');
-   
+  ngOnInit(): void {
+    localStorage.removeItem('brokerName');
+    this.getListOfBroker();
   }
 
-  getListOfBroker(){
-    this.http.getAllData(ApiUrl.getAllBroker).subscribe(
-      data=>{
-        this.showSpiner = false
-        let response = JSON.stringify(data)
-        var obj  = JSON.parse(response)
-        this.listOfBroker = obj.Brokers;
-        
-       
-       
-        
-      })
+  getListOfBroker(): void {
+    this.showSpiner = true;
 
+    this.http.getAllData(ApiUrl.getAllBroker).subscribe({
+      next: (data: any) => {
+        console.log('Broker API Response:', data);
+
+        // API returns brokers in camelCase
+        this.listOfBroker = data?.brokers || [];
+
+        this.showSpiner = false;
+        this.cdr.detectChanges();
+      },
+      error: (error: any) => {
+        console.error('Broker API Error:', error);
+        this.listOfBroker = [];
+        this.showSpiner = false;
+        this.cdr.detectChanges();
+      }
+    });
   }
-get filteredBroker() {
-    if (!this.searchText) return this.listOfBroker;
 
-    const text = this.searchText.toLowerCase();
+  get filteredBroker(): any[] {
+    const text = this.searchText.trim().toLowerCase();
 
-    return this.listOfBroker.filter((b: any) =>
-      (b.AccountName || '').toLowerCase().includes(text) ||
-      (b.LookUpCode || '').toLowerCase().includes(text) ||
-      (b.City || '').toLowerCase().includes(text) ||
-      (b.StateCode || '').toLowerCase().includes(text) ||
-      (b.PrimaryNumber || '').toLowerCase().includes(text)
+    const activeBrokers = this.listOfBroker.filter(
+      (broker: any) => broker.isDeleted !== true
+    );
+
+    if (!text) {
+      return activeBrokers;
+    }
+
+    return activeBrokers.filter((b: any) => {
+      const searchableValues = [
+        b.accountName,
+        b.lookUpCode,
+        b.address1,
+        b.address2,
+        b.city,
+        b.stateCode,
+        b.regionProvince,
+        b.zipCode,
+        b.primaryNumber,
+        b.primaryEmailAddress,
+        b.websiteAddress
+      ];
+
+      return searchableValues.some(value =>
+        value !== null &&
+        value !== undefined &&
+        String(value).toLowerCase().includes(text)
+      );
+    });
+  }
+  getBrokerAddress(data: any): string {
+  return [
+    data.address1,
+    data.address2,
+    data.city,
+    data.stateCode,
+    data.zipCode
+  ]
+    .filter(value => value !== null && value !== undefined && String(value).trim() !== '')
+    .join(', ') || '-';
+}
+
+  addEditBroker(data: any = null): void {
+
+    const dialogRef = this.dialog.open(AddEditBrokerComponent, {
+      width: '900px',
+      maxWidth: '95vw',
+      height: 'auto',
+      maxHeight: '90vh',
+      disableClose: true,
+      data: data ? {
+        BrokerID: data.brokerID,
+        AccountName: data.accountName,
+        CarrierName: data.accountName,
+        LookUpCode: data.lookUpCode,
+        Address1: data.address1,
+        Address2: data.address2,
+        City: data.city,
+        StateCode: data.stateCode,
+        ZIP: data.zipCode,
+        Phone: data.primaryNumber,
+        EmailID: data.primaryEmailAddress,
+        Website: data.websiteAddress,
+        Description: data.websiteDescription
+      } : null
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getListOfBroker();
+      }
+    });
+  }
+
+  deleteBroker(data: any): void {
+    const dialogRef = this.dialog.open(DeteteBrokerComponent, {
+      width: '400px',
+      maxWidth: '95vw',
+      height: 'auto',
+      data: {
+        BrokerID: data.brokerID
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getListOfBroker();
+      }
+    });
+  }
+
+  goToAttachment(data: any): void {
+    localStorage.setItem('brokerName', JSON.stringify(data.accountName));
+
+    this.router.navigate(
+      ['viewBroker', data.brokerID],
+      { relativeTo: this.route }
     );
   }
 
-  addEditBroker(data:any){
-    let BrokerID = data.BrokerID;
-    let CarrierName = data.CarrierName
-    let NAIC = data.NAIC
-    let Phone =data.Phone
-    let State = data.State
-    let City = data.City
-    let ZIP = data.ZIP
-    let Website = data.Website
-    let FaxNo = data.FaxNo
-    let Address = data.Address
-    let EmailID = data.EmailID
-    let Description = data.Description
-
-    this.dialog.open(AddEditBrokerComponent ,{
-      width: '900px',
-      height:'500px',
-     data: {BrokerID:BrokerID,CarrierName:CarrierName,NAIC:NAIC,Phone:Phone,State:State,City:City}
-    });
-    
-
+  getInitial(name: string): string {
+    return name?.trim()?.charAt(0)?.toUpperCase() || 'B';
   }
-  deleteBroker(data:any){
-    let BrokerID = data.BrokerID
 
-   this.dialog.open(DeteteBrokerComponent ,{
-     width: '350px',
-     height:'200px',
-    data: {BrokerID:BrokerID}
-   });
- }
-
-goToAttachment(data: any) {
-  this.router.navigate(
-    ['viewBroker', data.BrokerID],
-    { relativeTo: this.route }
-  );
-  this.storeBrokerName(data)
-}
-
-storeBrokerName(data: any) {
-  localStorage.setItem('brokerName', JSON.stringify(data.AccountName));
-}
-
-
+  trackByBroker(index: number, item: any): any {
+    return item.brokerID || index;
+  }
 }

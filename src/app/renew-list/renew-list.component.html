@@ -1,91 +1,280 @@
 
-  <div *ngIf ="showSpiner">
-    <app-spinner></app-spinner>
-   </div>
-   
-    <div class="container-fluid" *ngIf ="!showSpiner">
-<div class="card mt-1">
-  <div class="row p-1">
-    <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.AccountName" (ngModelChange)="onAccountNameChange($event)"   placeholder="Search By Account">
+<div class="renew-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>Renewal Management</h2>
+      <p>Manage policies, track expirations and process renewals.</p>
     </div>
-    <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.LookUpCode" (ngModelChange)="onLookUpCodeChange($event)"   placeholder="Search By DOT">
-    </div>
-   
-    <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.ChildPolicyName" (ngModelChange)="onChildPolicyChange($event)"   placeholder="Search By Policy Number">
-    </div>
-    <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.Expiration" (ngModelChange)="onExpirationChange($event)"   placeholder="MM/DD/YYYY">
-    </div>
-   
-    <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.ExpireInDays" (ngModelChange)="onExpireInDaysChange($event)"   placeholder="Search By Panding  Days">
-    </div>
-     <div class="col-sm-2">
-      <input type="text" class="form-control"[(ngModel)]="searchCriteria.ExpireInDaysTo" (ngModelChange)="onExpireInDaysToChange($event)"   placeholder="Search By To  Days">
+
+    <div class="header-right">
+      <div class="total-policy">
+        <i class="fa fa-file-contract"></i>
+        <div>
+          <span>Total Policies</span>
+          <strong>{{ listOfAllRenew.length }}</strong>
+        </div>
+      </div>
     </div>
   </div>
-</div>
- 
- <div class="scrollable-table-body mt-2">
-      
-  <table  class="table table-bordered table-hover dt-responsive">
- 
-    <thead>
-      <tr>
-        
-        <th>Account </th>
-        <th>DOT</th>
-        <th>Policy Details</th>
-        <th>Policy Number</th>
-       
-        <th>Carrier</th>
-        <!-- <th>Broker Name</th> -->
-       
-        
-        
-        <th></th>
-        <th style="width: 30px;">Days</th>
-        <th style="width: 30px;"></th>
-       
-      </tr>
-    </thead>
-    <tbody>
-    
-       <tr *ngFor = "let data of listOfAllRenew|  searchRenewList: searchCriteria  ">
-        <td>{{data.AccountName}}</td>
-        <td>{{data.LookUpCode}}</td>
-         <td>{{data.LineName}}/{{data.LineShortName}} <br/>
-        {{data.Effective|date:'MM/dd/yyyy'}} -{{data.Expiration|date:'MM/dd/yyyy'}}
-        </td>
-         <td>{{data.ChildPolicyName}}</td>
-        
-         <td>{{data.IssuingCompanyName}}</td>
-         <!-- <td>{{data.BrokerName}}</td> -->
-         <td>{{data.StageType}}</td>
-         <td [ngStyle]="{ color: data.ExpireInDays <= -2 ? 'red' : 'inherit' }">{{ data.ExpireInDays <= -2 ? 'EX' : data.ExpireInDays }}</td>
-         <td>
-          <a href="javascript:void(0)" [matMenuTriggerFor]="menu" style="text-align: center;font-size: small;">
-              <i class="fa fa-cog" aria-hidden="true"></i>
-          </a>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="listOfAllData(data)">List Of All Data</button>
-            <button mat-menu-item (click)="detailList(data)">Account details</button>
-           
-            <button mat-menu-item (click)="restoreData(data)">Renew</button>
-        
-          </mat-menu>
-      </td>
-       </tr>
-     
-   
-     
-    </tbody>
-   
-  </table>
 
-</div>
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="loading-container">
+    <app-spinner></app-spinner>
+  </div>
 
+  <ng-container *ngIf="!showSpiner">
+
+    <!-- Search Filters -->
+    <div class="filter-card">
+
+      <div class="filter-heading">
+        <div>
+          <i class="fa fa-filter"></i>
+          <strong>Search & Filters</strong>
+        </div>
+
+        <button class="clear-btn" (click)="clearSearch()">
+          <i class="fa fa-refresh"></i> Clear Filters
+        </button>
+      </div>
+
+      <div class="filter-grid">
+
+        <div class="filter-field">
+          <label>Account Name</label>
+          <div class="input-wrapper">
+            <i class="fa fa-building"></i>
+            <input type="text"
+              [(ngModel)]="searchCriteria.AccountName"
+              (ngModelChange)="onAccountNameChange($event)"
+              placeholder="Search account">
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label>DOT Number</label>
+          <div class="input-wrapper">
+            <i class="fa fa-hashtag"></i>
+            <input type="text"
+              [(ngModel)]="searchCriteria.LookUpCode"
+              (ngModelChange)="onLookUpCodeChange($event)"
+              placeholder="Enter DOT">
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label>Policy Number</label>
+          <div class="input-wrapper">
+            <i class="fa fa-file-alt"></i>
+            <input type="text"
+              [(ngModel)]="searchCriteria.ChildPolicyName"
+              (ngModelChange)="onChildPolicyChange($event)"
+              placeholder="Search policy">
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label>Expiration Date</label>
+          <div class="input-wrapper">
+            <i class="fa fa-calendar"></i>
+            <input type="text"
+              [(ngModel)]="searchCriteria.Expiration"
+              (ngModelChange)="onExpirationChange($event)"
+              placeholder="MM/DD/YYYY">
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label>Days From</label>
+          <div class="input-wrapper">
+            <i class="fa fa-clock"></i>
+            <input type="number"
+              [(ngModel)]="searchCriteria.ExpireInDays"
+              (ngModelChange)="onExpireInDaysChange($event)"
+              placeholder="Minimum days">
+          </div>
+        </div>
+
+        <div class="filter-field">
+          <label>Days To</label>
+          <div class="input-wrapper">
+            <i class="fa fa-clock"></i>
+            <input type="number"
+              [(ngModel)]="searchCriteria.ExpireInDaysTo"
+              (ngModelChange)="onExpireInDaysToChange($event)"
+              placeholder="Maximum days">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Policy Table -->
+    <div class="table-card">
+
+      <div class="table-header">
+        <div>
+          <h5>Renewal Policies</h5>
+          <span>Policy records and expiration details</span>
+        </div>
+
+        <div class="record-count">
+          {{ (listOfAllRenew | searchRenewList: searchCriteria).length }}
+          Records
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="renew-table">
+
+          <thead>
+            <tr>
+              <th>ACCOUNT DETAILS</th>
+              <th>DOT NUMBER</th>
+              <th>POLICY DETAILS</th>
+              <th>POLICY NUMBER</th>
+              <th>INSURANCE CARRIER</th>
+              <th>STAGE</th>
+              <th class="text-center">EXPIRY DAYS</th>
+              <th class="text-center">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let data of listOfAllRenew | searchRenewList: searchCriteria">
+
+              <!-- Account -->
+              <td>
+                <div class="account-info">
+                  <div class="account-icon">
+                    <i class="fa fa-building"></i>
+                  </div>
+                  <div>
+                    <strong>{{ data.accountName || data.AccountName }}</strong>
+                    <small>{{ data.emailID || data.EmailID || 'No email available' }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <!-- DOT -->
+              <td>
+                <span class="dot-number">
+                  {{ data.lookUpCode || data.LookUpCode || '-' }}
+                </span>
+              </td>
+
+              <!-- Policy Details -->
+              <td>
+                <div class="policy-info">
+                  <strong>
+                    {{ data.lineName || data.LineName }}
+                    <span class="line-short">
+                      {{ data.lineShortName || data.LineShortName }}
+                    </span>
+                  </strong>
+                  <small>
+                    {{ data.effective || data.Effective | date:'MM/dd/yyyy' }}
+                    -
+                    {{ data.expiration || data.Expiration | date:'MM/dd/yyyy' }}
+                  </small>
+                </div>
+              </td>
+
+              <!-- Policy Number -->
+              <td>
+                <strong class="policy-number">
+                  {{ data.childPolicyName || data.ChildPolicyName }}
+                </strong>
+              </td>
+
+              <!-- Carrier -->
+              <td>
+                <span class="carrier-name">
+                  {{ data.issuingCompanyName || data.IssuingCompanyName || '-' }}
+                </span>
+              </td>
+
+              <!-- Stage -->
+              <td>
+                <span class="stage-badge"
+                  [ngClass]="{
+                    'stage-issued': (data.stageType || data.StageType)?.toLowerCase() === 'issue',
+                    'stage-pending': (data.stageType || data.StageType)?.toLowerCase() !== 'issue'
+                  }">
+                  <span class="stage-dot"></span>
+                  {{ data.stageType || data.StageType || 'Pending' }}
+                </span>
+              </td>
+
+              <!-- Expiry Days -->
+              <td class="text-center">
+                <span class="expiry-badge"
+                  [ngClass]="{
+                    'expiry-danger': (data.expireInDays ?? data.ExpireInDays) < 0,
+                    'expiry-warning': (data.expireInDays ?? data.ExpireInDays) >= 0 &&
+                                      (data.expireInDays ?? data.ExpireInDays) <= 30,
+                    'expiry-normal': (data.expireInDays ?? data.ExpireInDays) > 30
+                  }">
+
+                  <ng-container *ngIf="(data.expireInDays ?? data.ExpireInDays) < 0">
+                    EXPIRED
+                  </ng-container>
+
+                  <ng-container *ngIf="(data.expireInDays ?? data.ExpireInDays) >= 0">
+                    {{ data.expireInDays ?? data.ExpireInDays }} Days
+                  </ng-container>
+
+                </span>
+              </td>
+
+              <!-- Actions -->
+              <td class="text-center">
+                <button class="action-btn"
+                  [matMenuTriggerFor]="menu">
+                  <i class="fa fa-ellipsis-v"></i>
+                </button>
+
+                <mat-menu #menu="matMenu" xPosition="before">
+
+                  <button mat-menu-item (click)="listOfAllData(data)">
+                    <i class="fa fa-list text-primary me-2"></i>
+                    List Of All Data
+                  </button>
+
+                  <button mat-menu-item (click)="detailList(data)">
+                    <i class="fa fa-user text-info me-2"></i>
+                    Account Details
+                  </button>
+
+                  <button mat-menu-item (click)="restoreData(data)">
+                    <i class="fa fa-sync-alt text-success me-2"></i>
+                    Renew Policy
+                  </button>
+
+                </mat-menu>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="(listOfAllRenew | searchRenewList: searchCriteria).length === 0">
+              <td colspan="8">
+                <div class="empty-state">
+                  <i class="fa fa-folder-open"></i>
+                  <h5>No Policies Found</h5>
+                  <p>Try changing your search filters.</p>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </ng-container>
 </div>

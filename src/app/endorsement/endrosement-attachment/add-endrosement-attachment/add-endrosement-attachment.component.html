@@ -1,166 +1,364 @@
 
-<div class="container">
- <div *ngIf ="!showFiv">
-     <h5>File Size is  Big sow it will take some time to Upload</h5>
-     <app-spinner></app-spinner>
-   </div>
-   
- 
-   
-    <div class="container-fluid " *ngIf ="showFiv">
-    
- <h4 style="text-align: center;"> Account Name  : {{accountName}}</h4>
-       
-         <form [formGroup] ="addEditAttachmentForm"> 
-            <mat-dialog-content>
-            
-            
-                <div class=""> 
-                    <div class="form-floating">
-                        <select class="form-select form-select-sm" formControlName="PolicyType" aria-label=".form-select-sm example" >
-                    
-                            <option hidden value="" disabled selected  >Select Policy Type</option>
-                            <option value="Package">Package</option>
-                            <option  value="AL">AL -Auto Liability</option>
-                            <option value="PD">PD</option>
-                            <option value="MTC">MTC -Motor Truck Cargo</option>
-                            <option value="General Liability">General Liability</option>
-                            <option value="Contingent Auto Liability">Contingent Auto Liability</option>
-                            <option value="Contingent Motor Truck Cargo">Contingent Motor Truck Cargo</option>
-                            <option value="Non-Trucking Liability">Non-Trucking Liability</option>
-                            <option value="Excess Liability">Excess Liability</option>
-                            <option value="Umbrella Liability">Umbrella Liability</option>
-                            <option value="Contingent Excess Liability">Contingent Excess Liability</option>
-                            <option value="Occupational Accidental">Occupational Accidental</option>
-                            <option value="Worker Compensation"> Worker Compensation</option>
-                          </select>
-                          <label>Under  Policy</label>
-                        </div>
+<div class="attachment-container">
+
+  <!-- Upload Loader -->
+  <div *ngIf="!showFiv" class="upload-loader">
+    <app-spinner></app-spinner>
+    <h5>Uploading your files...</h5>
+    <p>Please wait while your files are uploading.</p>
+  </div>
+
+  <div *ngIf="showFiv">
+
+    <!-- Header -->
+    <div class="attachment-header">
+      <div class="header-icon">
+        <i class="fas fa-cloud-upload-alt"></i>
+      </div>
+
+      <div>
+        <h4>Upload Attachment</h4>
+        <p>{{ accountName }}</p>
+      </div>
+    </div>
+
+    <form
+      [formGroup]="addEditAttachmentForm"
+      (ngSubmit)="onSubmit()">
+
+      <mat-dialog-content>
+
+        <div class="row g-3 attachment-row">
+
+          <!-- LEFT SIDE -->
+          <div class="col-md-6">
+
+            <div class="left-details-panel">
+
+              <div class="section-heading">
+                <i class="fas fa-file-alt"></i>
+                FILE DETAILS
+              </div>
+
+              <!-- Policy Type -->
+              <div class="mb-3">
+                <label class="form-label">Policy Type</label>
+
+                <select
+                  class="form-select"
+                  formControlName="PolicyType">
+
+                  <option value="">Select Policy Type</option>
+                  <option value="Package">Package</option>
+                  <option value="AL">AL - Auto Liability</option>
+                  <option value="PD">PD</option>
+                  <option value="MTC">MTC - Motor Truck Cargo</option>
+                  <option value="General Liability">General Liability</option>
+                  <option value="Contingent Auto Liability">Contingent Auto Liability</option>
+                  <option value="Contingent Motor Truck Cargo">Contingent Motor Truck Cargo</option>
+                  <option value="Non-Trucking Liability">Non-Trucking Liability</option>
+                  <option value="Excess Liability">Excess Liability</option>
+                  <option value="Umbrella Liability">Umbrella Liability</option>
+                  <option value="Contingent Excess Liability">Contingent Excess Liability</option>
+                  <option value="Occupational Accidental">Occupational Accidental</option>
+                  <option value="Worker Compensation">Worker Compensation</option>
+
+                </select>
+              </div>
+
+              <!-- Transaction Type -->
+              <div class="mb-3">
+                <label class="form-label">Transaction Type</label>
+
+                <select
+                  class="form-select"
+                  formControlName="TransactionType">
+
+                  <option value="">Select Transaction Type</option>
+                  <option value="Received">Received</option>
+                  <option value="Send">Send</option>
+
+                </select>
+              </div>
+
+              <!-- Team -->
+              <div class="mb-3">
+                <label class="form-label">By Team</label>
+
+                <select
+                  class="form-select"
+                  formControlName="TeamName">
+
+                  <option value="Endrosement">Endorsement</option>
+
+                </select>
+              </div>
+
+              <!-- Description -->
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+
+                <textarea
+                  class="form-control"
+                  formControlName="Description"
+                  rows="5"
+                  placeholder="Enter attachment description">
+                </textarea>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="col-md-6">
+
+            <div class="right-upload-panel">
+
+              <!-- Upload Heading -->
+              <div class="section-heading">
+
+                <i class="fas fa-cloud-upload-alt"></i>
+                UPLOAD DOCUMENTS
+
+                <span class="file-count">
+                  {{ myFile.length }} Files
+                </span>
+
+              </div>
+
+              <!-- DRAG AND DROP UPLOAD BOX -->
+              <div
+                class="upload-box"
+                [class.drag-over]="isDragOver"
+                [class.upload-disabled]="isUploading"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onFileDrop($event)">
+
+                <input
+                  type="file"
+                  id="attachmentFiles"
+                  multiple
+                  accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav,.msg,.eml"
+                  [disabled]="isUploading"
+                  (change)="onFileUpload($event)">
+
+                <label
+                  for="attachmentFiles"
+                  class="upload-label">
+
+                  <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                  </div>
+
+                  <h6>
+                    {{ isDragOver
+                      ? 'Drop Your Files Here'
+                      : 'Drag & Drop Your Files Here' }}
+                  </h6>
+
+                  <p>
+                    Or click below to browse files from your computer
+                  </p>
+
+                  <span>
+                    PDF, Excel, Word, Images, PPT, WAV etc.
+                  </span>
+
+                  <div class="browse-file-btn">
+                    <i class="fas fa-folder-open me-2"></i>
+                    Browse Files
+                  </div>
+
+                </label>
+              </div>
+
+              <!-- SELECTED FILES HEADING -->
+              <div class="selected-file-heading">
+
+                <span>
+                  <i class="fas fa-folder-open"></i>
+                  Selected Attachments
+                </span>
+
+                <span class="file-count">
+                  {{ myFile.length }}
+                </span>
+
+              </div>
+
+              <!-- FILE LIST -->
+              <div class="file-list-container">
+
+                <!-- Empty State -->
+                <div
+                  *ngIf="myFile.length === 0"
+                  class="empty-files">
+
+                  <i class="fas fa-folder-open"></i>
+
+                  <h6>No Files Selected</h6>
+
+                  <p>Your selected files will appear here.</p>
+
                 </div>
 
+                <!-- Selected Files -->
+                <div
+                  class="file-card"
+                  *ngFor="let file of myFile; let i = index">
 
-                <div class="mt-1 mb-1"> 
-                    <div class="form-floating">
-                        <select class="form-select form-select-sm" formControlName="TransactionType" aria-label=".form-select-sm example" >
-                    
-                            <option hidden value="" disabled selected  >Select Type</option>
-                            <option value="Received">Received</option>
-                            <option  value="Send">Send</option>
-                         
-                          </select>
-                          <label>Select   Type</label>
-                        </div>
+                  <!-- FILE ICON -->
+                  <div class="file-icon">
+
+                    <!-- PDF -->
+                    <i
+                      class="fas fa-file-pdf"
+                      *ngIf="file.name.toLowerCase().endsWith('.pdf')">
+                    </i>
+
+                    <!-- EXCEL -->
+                    <i
+                      class="fas fa-file-excel"
+                      *ngIf="
+                        file.name.toLowerCase().endsWith('.xlsx') ||
+                        file.name.toLowerCase().endsWith('.xls')
+                      ">
+                    </i>
+
+                    <!-- IMAGE -->
+                    <i
+                      class="fas fa-file-image"
+                      *ngIf="file.type.startsWith('image/')">
+                    </i>
+
+                    <!-- WORD -->
+                    <i
+                      class="fas fa-file-word"
+                      *ngIf="
+                        file.name.toLowerCase().endsWith('.doc') ||
+                        file.name.toLowerCase().endsWith('.docx')
+                      ">
+                    </i>
+
+                    <!-- POWERPOINT -->
+                    <i
+                      class="fas fa-file-powerpoint"
+                      *ngIf="
+                        file.name.toLowerCase().endsWith('.ppt') ||
+                        file.name.toLowerCase().endsWith('.pptx')
+                      ">
+                    </i>
+
+                    <!-- AUDIO -->
+                    <i
+                      class="fas fa-file-audio"
+                      *ngIf="file.name.toLowerCase().endsWith('.wav')">
+                    </i>
+
+                    <!-- TEXT -->
+                    <i
+                      class="fas fa-file-alt"
+                      *ngIf="file.name.toLowerCase().endsWith('.txt')">
+                    </i>
+
+                    <!-- OTHER SUPPORTED FILE -->
+                    <i
+                      class="fas fa-file"
+                      *ngIf="
+                        !file.type.startsWith('image/') &&
+                        !file.name.toLowerCase().endsWith('.pdf') &&
+                        !file.name.toLowerCase().endsWith('.xlsx') &&
+                        !file.name.toLowerCase().endsWith('.xls') &&
+                        !file.name.toLowerCase().endsWith('.doc') &&
+                        !file.name.toLowerCase().endsWith('.docx') &&
+                        !file.name.toLowerCase().endsWith('.ppt') &&
+                        !file.name.toLowerCase().endsWith('.pptx') &&
+                        !file.name.toLowerCase().endsWith('.wav') &&
+                        !file.name.toLowerCase().endsWith('.txt')
+                      ">
+                    </i>
+
+                  </div>
+
+                  <!-- FILE DETAILS -->
+                  <div class="file-details">
+
+                    <h6 [title]="file.name">
+                      {{ file.name }}
+                    </h6>
+
+                    <span>
+                      {{ (file.size / 1024).toFixed(2) }} KB
+                    </span>
+
+                  </div>
+
+                  <!-- REMOVE FILE -->
+                  <button
+                    type="button"
+                    class="remove-file"
+                    (click)="removeFile(i)"
+                    [disabled]="isUploading"
+                    title="Remove File">
+
+                    <i class="fas fa-trash-alt"></i>
+
+                  </button>
+
                 </div>
-                
-               
-            
-                <div class="mb-1"> 
-                    <div class="form-floating "> 
-               
-                        <select class="form-select" formControlName ="TeamName">
-                   
-                         <option value ="Endrosement">Endrosement</option>
-                       </select>
-                       <label > By Team</label>
-                      </div>
-                </div>
-            
-                 
-                 <div class="col-sm-12 ">
-                     <label>Upload file here</label>
-                     <div class=" file-container center  text-center mt-2" >
-                         
-                         <label>Upload file here</label>
-                         <input
-                         type="file"
-                         class="file"
-                         placeholder="File Name"
-                         multiple
-                         accept=".xlsx,.xls,image/*,.doc, .docx,.ppt, .pptx,.txt,.pdf,.wav"
-                         
-                         (change)= "onFileUpload($event)"  [ngClass]= "{ 'is-invalid': submit && f['abc'].errors }" />
-                         <div *ngIf ="submit && f['abc'].errors" class="invalid-feedback">
-                             <div *ngIf ="f['abc'].errors">FIle is required</div>
-                         </div>
-                         <label>Upload file here</label>
-                     </div>
-                 </div>
-                  
-                    
-             <div *ngIf ="files">
-                 {{files.name}}
-              
-             </div>
-             <div class="mt-3 mb-3"> 
-                <div class="form-floating">
-                    <!-- <select class="form-select form-select-sm" formControlName="Description" aria-label=".form-select-sm example"[ngClass]= "{ 'is-invalid': submit && f['Description'].errors }">
-                   
-                        <option hidden value="" disabled selected  >Select Description Type</option>
-                        <option value="Agency communication">Agency communication</option>
-                        <option  value="Application">Application</option>
-                        <option value="Company Reports">Company Reports</option>
-                        <option value="Drivers">Drivers</option>
-                        <option value="Vehicles">Vehicles</option>
-                        <option value="IFTA">IFTA</option>
-                        <option value="Loss Runs">Loss Runs</option>
-                        <option value="Endorsement ">Endorsement </option>
-                        <option value="Submissions">Submissions</option>
-                        <option value="Quote">Quote</option>
-                        <option value="Cab Card">Cab Card</option>
-                      </select> -->
-                    
 
-                      <textarea
-  class="form-control"
-  formControlName="Description"
-  rows="4"
-  placeholder="Enter Description"
-  [ngClass]="{ 'is-invalid': submit && f['Description'].errors }">
-</textarea>
+              </div>
 
-                       <div *ngIf ="submit && f['Description'].errors" class="invalid-feedback">
-                           <div *ngIf ="f['Description'].errors">Description is required</div>
-                       </div>
-                       <label>Description</label>
-                </div>
-                
-               
-             </div>
+              <!-- FILE SUMMARY -->
+              <div
+                class="file-summary"
+                *ngIf="myFile.length > 0">
 
-            
-                     
-               
-           
-         
-            </mat-dialog-content>
-         </form>
-      
-     <mat-dialog-actions align="end">
-        <div class="text-center mt-4 mb-4">
-         <div style="text-align: right;">
+                <i class="fas fa-check-circle"></i>
 
-            <a href="javascript:void(0)"  (click)="onSubmit();" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm me-2"><i class="fas fa-check fa-sm text-white-50"></i> Upload File </a>
-            <a href="javascript:void(0)"  class="d-none d-sm-inline-block btn btn-sm btn-danger shadow-sm"  mat-dialog-close><i class="fas fa-times fa-sm text-white-50"></i> Cancel</a>
-          
-          
-             
-            
-           
-           </div>
-       </div>
-       </mat-dialog-actions>
-     
-         <!-- <div class="text-center mt-5 mb-5">
-             <div class="btn-group  gap-2  " >
-                
-                 <button mat-stroked-button class="text-right" (click)="onSubmit()">Save</button>
-                 <button mat-stroked-button class="text-right" color="warn" mat-button mat-dialog-close>Clear</button>
-                
-               
-               </div>
-         </div> -->
-     
-     </div>
-  
+                {{ myFile.length }} file(s) ready to upload
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </mat-dialog-content>
+
+      <!-- FOOTER -->
+      <mat-dialog-actions
+        align="end"
+        class="attachment-footer">
+
+        <button
+          type="button"
+          class="btn btn-light me-2"
+          mat-dialog-close
+          [disabled]="isUploading">
+
+          <i class="fas fa-times me-1"></i>
+          Cancel
+
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isUploading || myFile.length === 0">
+
+          <i class="fas fa-cloud-upload-alt me-1"></i>
+
+          {{ isUploading ? 'Uploading...' : 'Upload Files' }}
+
+        </button>
+
+      </mat-dialog-actions>
+
+    </form>
+
+  </div>
 
 </div>

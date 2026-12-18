@@ -1,86 +1,239 @@
 
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
-<div *ngIf ="!showSpiner">
- <div class="card mt-3">
-  <div class="row p-2">
-    <div class="col-sm-3 ">
-   <input
-  type="text"
-  class="form-control"
-  placeholder="Search Broker"
-  
-  [(ngModel)]="searchText"
-/>
-     
-   </div>
- 
-   <div class="col-sm-2">
-    
-   </div>
-   <div class="col-sm-2">
-   
-  </div>
-  <div class="col-sm-2 ">
-    
-  </div>
-  <div class="col-sm-3" style="text-align: right;">
-  
-     <button class="btn" style="background-color: #1397d5;color: white;" (click)="addEditBroker($event)" ><span style="margin-left: 15px;margin-right: 15px;"> ADD BROKER </span></button>
-   
-  </div>
-  </div>
-</div>
- <div class="scrollable-table-body mt-3" >
-   
-     <table  class="table table-bordered">
-    
-       <thead>
-         <tr>
-           <th >Broker Name</th>
-           <th>LookUpCode</th>
-           
-          
-           <th>Address </th>
-          
-           <th>Website</th>
-          
-          <th ></th>
-          <th ></th>
-         
-          
-         </tr>
-       </thead>
-       <tbody>
-       
-        <ng-container *ngFor="let data of filteredBroker">
-         <tr *ngIf="!data.IsDeleted"(click)="goToAttachment(data)">
-           <td>{{data.AccountName}}</td>
-           <td>{{data.LookUpCode}}</td>
-           <td>{{data.Address1}}-{{data.City}}-{{data.StateCode}}-{{data.ZIP}}-{{data.PrimaryNumber}}</td>
-          
-           <td>{{data.WebsiteAddress}}</td>
-           <td >
-             <a style="color: red;" (click)="deleteBroker(data)">
-               <i class="fa fa-trash fa-fw" aria-hidden="true"></i>
-             </a>
-            
-           </td>
-           <td> <a style="color: green;" (click)="addEditBroker(data)">
-              <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-            </a>
-          </td>
-          
-         </tr>
-       </ng-container>
-        
-      
-        
-       </tbody>
-      
-     </table>
-  
- </div>
- </div>
+<div class="broker-page">
 
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="showSpiner">
+    <app-spinner></app-spinner>
+  </div>
+
+  <ng-container *ngIf="!showSpiner">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-title">
+        <div class="header-icon">
+            <div class="summary-count">{{ listOfBroker.length }}</div>
+        </div>
+
+        <div>
+          <h2>Broker Management</h2>
+          <p>Manage your brokers and view their details</p>
+        </div>
+      </div>
+
+     
+    </div>
+
+    <!-- Summary and Search -->
+    <div class="toolbar">
+
+     
+
+     
+
+    </div>
+
+    <!-- Broker Table -->
+    <div class="broker-table-card">
+
+      <div class="table-heading">
+        <div>
+            <div class="search-box">
+        <i class="fa fa-search"></i>
+
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search broker name, city, phone, email...">
+
+        <button
+          *ngIf="searchText"
+          type="button"
+          class="clear-search"
+          (click)="searchText = ''"
+          title="Clear search">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+        </div>
+ <button
+        type="button"
+        class="add-broker-btn"
+        (click)="addEditBroker()">
+        <i class="fa fa-plus"></i>
+        Add Broker
+      </button>
+   
+      </div>
+
+      <div class="table-responsive">
+        <table class="broker-table">
+
+          <thead>
+            <tr>
+              <th>BROKER NAME</th>
+              <th>LOOKUP CODE</th>
+              <th>ADDRESS</th>
+              <th>CONTACT</th>
+              <th>WEBSITE</th>
+              <th class="action-heading">ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let data of filteredBroker; trackBy: trackByBroker"
+              class="broker-row"
+              (click)="goToAttachment(data)">
+
+              <!-- Broker Name -->
+              <td>
+                <div class="broker-name-cell">
+                  <div class="broker-avatar">
+                    {{ getInitial(data.accountName) }}
+                  </div>
+
+                  <div class="broker-name-info">
+                    <span class="broker-name">
+                      {{ data.accountName || 'Unnamed Broker' }}
+                    </span>
+                    <span class="broker-id">
+                      Broker ID: {{ data.brokerID }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Lookup Code -->
+              <td>
+                <span class="lookup-code">
+                  {{ data.lookUpCode || '-' }}
+                </span>
+              </td>
+
+              <!-- Address -->
+            <!-- Address -->
+<td>
+  <div class="address-info">
+    <span>{{ getBrokerAddress(data) }}</span>
+  </div>
+</td>
+
+              <!-- Contact -->
+              <td>
+                <div class="contact-info">
+
+                  <span *ngIf="data.primaryNumber">
+                    <i class="fa fa-phone"></i>
+                    {{ data.primaryNumber }}
+                  </span>
+
+                  <span *ngIf="data.primaryEmailAddress" class="email-text">
+                    <i class="fa fa-envelope-o"></i>
+                    {{ data.primaryEmailAddress }}
+                  </span>
+
+                  <span *ngIf="!data.primaryNumber && !data.primaryEmailAddress">
+                    -
+                  </span>
+
+                </div>
+              </td>
+
+              <!-- Website -->
+              <td>
+                <a
+                  *ngIf="data.websiteAddress"
+                  class="website-link"
+                  [href]="
+                    data.websiteAddress.startsWith('http')
+                      ? data.websiteAddress
+                      : 'https://' + data.websiteAddress
+                  "
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="$event.stopPropagation()">
+                  <i class="fa fa-globe"></i>
+                  {{ data.websiteAddress }}
+                </a>
+
+                <span *ngIf="!data.websiteAddress">-</span>
+              </td>
+
+              <!-- Actions -->
+              <td>
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="action-btn edit-btn"
+                    title="Edit Broker"
+                    (click)="$event.stopPropagation(); addEditBroker(data)">
+                  <i class="fa fa-pencil-square-o"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="action-btn delete-btn"
+                    title="Delete Broker"
+                    (click)="$event.stopPropagation(); deleteBroker(data)">
+                  
+ <i class="fa fa-trash"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="action-btn view-btn"
+                    title="View Attachments"
+                    (click)="$event.stopPropagation(); goToAttachment(data)">
+                  
+                     <i class="fa fa-paperclip"></i>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredBroker.length === 0">
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-icon">
+                    <i class="fa fa-users"></i>
+                  </div>
+
+                  <h3>No Brokers Found</h3>
+
+                  <p *ngIf="searchText">
+                    No brokers match "{{ searchText }}".
+                  </p>
+
+                  <p *ngIf="!searchText">
+                    No brokers have been added yet.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="empty-add-btn"
+                    (click)="addEditBroker()">
+                    <i class="fa fa-plus"></i>
+                    Add First Broker
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer" *ngIf="filteredBroker.length > 0">
+        Showing {{ filteredBroker.length }} of {{ listOfBroker.length }} brokers
+      </div>
+
+    </div>
+
+  </ng-container>
+</div>

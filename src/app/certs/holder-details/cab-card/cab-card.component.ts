@@ -90,7 +90,10 @@ export class CabCardComponent {
       };
 
       console.log('Policy Data:', policy.accountID);
-
+     console.log('Policy Data:', this.policyData);
+      console.log('Child Policy:', this.policyData.ChildPolicyName);
+      console.log('Effective:', this.policyData.Effective);
+      console.log('Expiration:', this.policyData.Expiration);
       // Call Carrier API after getting IssuingCompany
       this.getCarrierDetial(policy.issuingCompany);
       this.getDataByAccountId(policy.accountID)
@@ -113,6 +116,7 @@ export class CabCardComponent {
 
     // store carrier data here
     this.carrierData = data?.carrier?.[0] || {};
+     console.log('Carrier Response  tt:', this.carrierData);
    
   });
 }

@@ -1,79 +1,257 @@
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
-<div class="container-fluid" style="background-color: white;">
- <div *ngIf ="!showSpiner">
 
+<div class="attachment-page">
 
-  <div class="card-header mt-2">
-    <div class="row p-1">
-      <div class="col-sm-3 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.FileName" (ngModelChange)="onFileNameChange($event)" style="font-size: xx-small;" placeholder="Search By File Name">
-      </div> 
-      <div class="col-sm-3 mt- mb-1">
-        <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.Description" (ngModelChange)="onDescriptionChange($event)" style="font-size: xx-small;" placeholder="Search By Description">
-      </div>
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.AttachmentDate" (ngModelChange)="onAttachmentDateChange($event)" style="font-size: xx-small;"placeholder="Search By Date">
-       </div>
-     
-       
-       <div class="col-sm-2 mt- mb-1">
-         <input type="text" name="search"class="form-control"[(ngModel)]="searchCriteria.EnteredBy" (ngModelChange)="onEnteredByChange($event)" style="font-size: xx-small;" placeholder="Search By Enter By">
-       </div>
-      
-      <div class="col-sm-2 mt- mb-1" style="text-align: right;">
-        <a href="javascript:void(0)" (click)="addEditAttachement($event)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm " style="margin-right: 10px;"><i class="fas fa-check fa-sm text-white-50"></i> Add Attachment </a>
-       
-       
-    
-       </div>
-    </div>
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="attachment-loading">
+    <app-spinner></app-spinner>
+    <p>Loading attachments...</p>
   </div>
- 
-  
- 
 
+  <div *ngIf="!showSpiner">
 
-   
-      <div class="card mt-3 scrolling" style="box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); ">
+    <!-- Page Header -->
+    <div class="attachment-top-header">
+
+      <div class="header-left">
+        <div class="page-icon">
+          <i class="fa fa-folder-open"></i>
+        </div>
+
+        <div>
+          <h3>ACCOUNT RELATED FILE</h3>
+          <p>Manage and view all account documents</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="add-attachment-btn"
+        (click)="addEditAttachement()">
+
+        <i class="fa fa-plus"></i>
+        <span>ADD FILE</span>
+
+      </button>
+
+    </div>
+
+    <!-- Search Filters -->
+    <div class="filter-card">
+
+      <div class="filter-heading">
+          <span class="total-files">
+          <i class="fa fa-folder"></i>
+          {{(listOfAllFatchData | srachSaleAttachemnt:searchCriteria).length}}
+          Files
+        </span> 
+        Search Documents 
         
-       <table  class="table table-bordered table-hover dt-responsive">
-             <thead >
-               <tr>
-                 <th style="width: 200px;">File Path</th>
-                
-                
-                 <th style="width: 150px;">Date </th>
-                 
-                 <th style="width: 500px;">Description</th>
-                 <th style="width: 150px;">Attached By </th>
-                 <th style="width: 20px;"></th>
-                
-               </tr>
-             </thead>
-             <tbody>
-               <tr *ngFor ="let data of listOfAllFatchData | srachSaleAttachemnt:searchCriteria" >
-              
-                 <td style="width: 350px;">{{data.FileName}}</td>
-                 <td style="width: 150px;">{{data.AttachmentDate | date :'MM/dd/yyyy'}}</td>
-                
-                <td style="width: 500px;">{{data.Description}}</td>
-                <td style="width: 150px;">{{data.EnteredBy}}</td>
-                
-                <td>
-                  <a [href]="data.FileUrl" target="_blank">
-                    <mat-icon>visibility</mat-icon>
-                  </a>
-                </td>
-             
-               </tr>
-             </tbody>
-           </table>
-     </div>
-   
+      </div>
+
+      <div class="row g-3">
+
+        <div class="col-xl-3 col-md-6">
+          <label>File Name
+           
+          </label>
+          <div class="search-input">
+            <i class="fa fa-file"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchCriteria.FileName"
+              (ngModelChange)="onFileNameChange($event)"
+              placeholder="Search file name">
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <label>Description</label>
+          <div class="search-input">
+            <i class="fa fa-align-left"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchCriteria.Description"
+              (ngModelChange)="onDescriptionChange($event)"
+              placeholder="Search description">
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <label>Attachment Date</label>
+          <div class="search-input">
+            <i class="fa fa-calendar"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchCriteria.AttachmentDate"
+              (ngModelChange)="onAttachmentDateChange($event)"
+              placeholder="Search date">
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+          <label>Entered By</label>
+          <div class="search-input">
+            <i class="fa fa-user"></i>
+            <input
+              type="text"
+              [(ngModel)]="searchCriteria.EnteredBy"
+              (ngModelChange)="onEnteredByChange($event)"
+              placeholder="Search entered by">
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Table Card -->
+    <div class="attachment-table-card">
+
   
- </div>
+
+      <div class="table-responsive attachment-table-wrapper">
+
+        <table class="table attachment-table">
+
+          <thead>
+            <tr>
+              <th>FILE NAME</th>
+              <th>DATE</th>
+              <th>DESCRIPTION</th>
+              <th>ENTERED BY</th>
+              <th>ATTACHED BY</th>
+              <th class="text-center">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let data of listOfAllFatchData | srachSaleAttachemnt:searchCriteria">
+
+              <!-- File Name -->
+              <td>
+                <div class="file-cell">
+
+                  <div class="file-type-icon">
+                    <i class="fa"
+                      [ngClass]="getFileIcon(data.FileName)">
+                    </i>
+                  </div>
+
+                  <div class="file-name-details">
+                    <span class="file-title">
+                      {{data.FileName}}
+                    </span>
+
+                    <small>
+                      {{data.FileType}}
+                      <span *ngIf="data.FileSizeInBytes">
+                        • {{formatFileSize(data.FileSizeInBytes)}}
+                      </span>
+                    </small>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- Date -->
+              <td>
+                <div class="date-cell">
+                  <i class="fa fa-calendar-alt"></i>
+                  {{data.AttachmentDate | date:'MM/dd/yyyy'}}
+                </div>
+              </td>
+
+              <!-- Description -->
+              <td>
+                <span class="description-badge">
+                  {{data.Description || 'N/A'}}
+                </span>
+              </td>
+
+              <!-- Entered By -->
+              <td>
+                <div class="user-cell">
+                  <i class="fa fa-user-circle"></i>
+                  {{data.EnteredBy || 'N/A'}}
+                </div>
+              </td>
+
+              <!-- Attached By -->
+              <td>
+                <div class="user-cell">
+                  <i class="fa fa-user"></i>
+                  {{data.AttachedBy || 'N/A'}}
+                </div>
+              </td>
+
+              <!-- Actions -->
+              <td class="text-center">
+                <div class="action-buttons">
+
+                  <button
+                    type="button"
+                    class="view-btn"
+                    title="View Attachment"
+                    (click)="onRowClick(data)">
+                    <i class="fa fa-eye"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="download-btn"
+                    title="Download Attachment"
+                    (click)="downloadFile(data)">
+                    <i class="fa fa-download"></i>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="(listOfAllFatchData | srachSaleAttachemnt:searchCriteria).length === 0">
+
+              <td colspan="6">
+
+                <div class="empty-state">
+                  <div class="empty-icon">
+                    <i class="fa fa-folder-open"></i>
+                  </div>
+
+                  <h5>No Attachments Found</h5>
+                  <p>No documents match your search criteria.</p>
+
+                  <button
+                    type="button"
+                    class="add-attachment-btn"
+                    (click)="addEditAttachement()">
+                    <i class="fa fa-plus"></i>
+                    Add First Attachment
+                  </button>
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="table-footer">
+        Showing
+        {{(listOfAllFatchData | srachSaleAttachemnt:searchCriteria).length}}
+        attachment(s)
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
-
-

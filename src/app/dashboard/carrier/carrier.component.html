@@ -1,82 +1,163 @@
 
- <div *ngIf ="showSpiner">
-   <app-spinner></app-spinner>
+<div class="carrier-page">
+
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="loading-container">
+    <app-spinner></app-spinner>
   </div>
-  <div *ngIf ="!showSpiner">
-   <div class="card mt-3">
-    <div class="row p-2">
-      <div class="col-sm-3 ">
-       <input
-  type="text"
-  class="form-control"
-  placeholder="Search carrier"
- 
-  [(ngModel)]="searchText"
-/>
-       
-     </div>
-   
-     <div class="col-sm-2">
-      
-     </div>
-     <div class="col-sm-2">
-     
-    </div>
-    <div class="col-sm-2 ">
-      
-    </div>
-    <div class="col-sm-3" style="text-align: right;">
 
-     
-        <button class="btn" style="background-color: #1397d5;color: white;" (click)="addEditCarrier($event)" ><span style="margin-left: 15px;margin-right: 15px;"> ADD CARRIER </span></button>
-    </div>
-    </div>
-  </div>
-   <div class="scrollable-table-body mt-3" >
-     
-       <table  class="table table-bordered table-hover dt-responsive">
-      
-         <thead>
-           <tr>
-             <th >Carrier Name</th>
-             <th>Phone</th>
-             
-            
-             <th>Address </th>
-            
-            <th></th>
-            <th>
+  <ng-container *ngIf="!showSpiner">
 
-            </th>
-            
-           </tr>
-         </thead>
-         <tbody>
-         
-          <ng-container *ngFor="let data of filteredCarrier">
-           <tr *ngIf="!data.IsDeleted" (click)="goToAttachment(data)">
-             <td>{{data.CarrierName}}</td>
-             <td>{{data.Phone}}</td>
-             <td>{{data.Address}} {{data.City}} {{data.State}} {{data.ZIP}}</td>
-             <td>
-               <a style="color: red;" (click)="deleteCarrier(data)">
-                 <i class="fa fa-trash fa-fw" aria-hidden="true"></i>
-               </a>
-             </td>
-             <td>
-               <a style="color: green;"(click)="addEditCarrier(data)">
-                 <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-               </a>
-             </td>
-           </tr>
-         </ng-container>
-          
-        
-          
-         </tbody>
-        
-       </table>
-    
-   </div>
-   </div>
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h2>Carrier Management</h2>
+        <p>Manage and maintain your insurance carriers</p>
+      </div>
 
+      <button class="add-carrier-btn" (click)="addEditCarrier(null)">
+        <i class="fa fa-plus"></i>
+        Add Carrier
+      </button>
+    </div>
+
+    <!-- Main Card -->
+    <div class="carrier-card">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+
+        <div class="search-wrapper">
+          <i class="fa fa-search"></i>
+          <input
+            type="text"
+            placeholder="Search carrier name, phone, city, state..."
+            [(ngModel)]="searchText">
+          <span
+            *ngIf="searchText"
+            class="clear-search"
+            (click)="searchText = ''">
+            <i class="fa fa-times"></i>
+          </span>
+        </div>
+
+        <div class="record-count">
+          <span>Total Carriers</span>
+          <strong>{{ filteredCarrier.length }}</strong>
+        </div>
+
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="carrier-table">
+
+          <thead>
+            <tr>
+              <th>Carrier Name</th>
+              <th>Phone Number</th>
+              <th>Address</th>
+              <th class="text-center">Attachments</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <ng-container *ngFor="let data of filteredCarrier">
+
+              <tr *ngIf="!data.isDeleted">
+
+                <td>
+                  <div class="carrier-info">
+                    <div class="carrier-avatar">
+                      {{ (data.carrierName || 'C').charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div class="carrier-name">
+                      <strong>{{ data.carrierName }}</strong>
+                      <small>NAIC: {{ data.naic || '-' }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                  <span class="phone-text">
+                    <i class="fa fa-phone"></i>
+                    {{ data.phone || '-' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="address-text">
+                    {{ data.address || '' }}
+                    <span>
+                      {{ data.city || '' }}
+                      {{ data.state || '' }}
+                      {{ data.zip || '' }}
+                    </span>
+                    <span *ngIf="!data.address && !data.city && !data.state && !data.zip">-</span>
+                  </div>
+                </td>
+
+                <td class="text-center">
+                  <button
+                    type="button"
+                    class="attachment-btn"
+                    (click)="goToAttachment(data); $event.stopPropagation()">
+                    <i class="fa fa-paperclip"></i>
+                    View
+                  </button>
+                </td>
+
+                <td class="text-center">
+                  <div class="action-buttons">
+
+                    <button
+                      type="button"
+                      class="edit-btn"
+                      title="Edit Carrier"
+                      (click)="addEditCarrier(data); $event.stopPropagation()">
+                     <i class="fa fa-pencil-square-o"></i>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-btn"
+                      title="Delete Carrier"
+                      (click)="deleteCarrier(data); $event.stopPropagation()">
+                      <i class="fa fa-trash"></i>
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+
+            </ng-container>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredCarrier.length === 0">
+              <td colspan="5">
+                <div class="empty-state">
+                  <i class="fa fa-building-o"></i>
+                  <h4>No Carriers Found</h4>
+                  <p>Try changing your search or add a new carrier.</p>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div class="table-footer">
+        Showing {{ filteredCarrier.length }} carrier(s)
+      </div>
+
+    </div>
+
+  </ng-container>
+</div>

@@ -99,7 +99,7 @@
  <table class="table table-bordered table-hover dt-responsive" style="margin: 0; padding: 0; border-collapse: collapse;">
   <thead>
     <tr>
-      <th style="background-color: rgba(0, 0, 0, 0.024);">List Of Holder Details</th>
+      <th style="background-color: rgba(0, 0, 0, 0.024);">List Of Holder Details (Double Click)</th>
       <th style="background-color: rgba(0, 0, 0, 0.024);">	CERTIFICATE NUMBER</th>
        <th style="background-color: rgba(0, 0, 0, 0.024);">Enter Date</th>
         <th style="background-color: rgba(0, 0, 0, 0.024);">Enter By</th>
@@ -109,7 +109,8 @@
   </thead>
   <tbody>
     <tr *ngFor ="let data of listOFHolderDetails|searchHolder:searchCriteria">
-      <td (click)="addEditAttachement(data)"> {{data.holdingDetails}}</td>
+      <td  (dblclick)="!data.holdingAttachmentExists ? addEditAttachement(data) : null"
+       [style.cursor]="!data.holdingAttachmentExists ? 'pointer' : 'default'"> {{data.holdingDetails}}</td>
       <td > {{data.holdingID}}</td>
       <td > {{data.enteredDateTime | date:'MM/dd/yyyy'}}</td>
       

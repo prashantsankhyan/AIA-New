@@ -1,47 +1,106 @@
-.form-control {
- display: block;
- width: 100%;
- /* padding: 0.375rem 0.75rem; */
 
- font-weight: 100;
- line-height: 1.5;
- color: #212529;
- background-color: #fff;
- background-clip: padding-box;
- border: 1px solid #ced4da;
- appearance: none;
- border-radius: 0.25rem;
- transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-
-}
-.form-select {
- display: block;
- width: 100%;
- /* padding: 0.375rem 0.75rem; */
- font-size: 11px;
- font-weight: 100;
- line-height: 1.5;
- color: #212529;
- background-color: #fff;
- background-clip: padding-box;
- border: 1px solid #ced4da;
- appearance: none;
- border-radius: 0.25rem;
- transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
- height: 26px;
+.broker-dialog {
+  background: #fff;
+  padding: 22px;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
-tr {
- border-color: bisque;
- border-style: hidden;
- border-width: 0;
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8edf3;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #263449;
+    margin: 0;
+  }
+
+  p {
+    color: #7b8794;
+    font-size: 13px;
+    margin: 5px 0 0;
+  }
 }
 
+.close-btn {
+  border: 0;
+  background: #f1f4f8;
+  color: #536174;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+}
 
-label {
- 
- font-size: medium;
- padding: 2px;
- color: #21252987;
+.form-section {
+  margin-bottom: 22px;
 
+  h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: #34445b;
+    border-left: 3px solid #3478d4;
+    padding-left: 10px;
+    margin-bottom: 18px;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 7px;
+  }
+
+  .form-control {
+    min-height: 40px;
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    font-size: 13px;
+
+    &:focus {
+      border-color: #3478d4;
+      box-shadow: 0 0 0 3px rgba(52, 120, 212, 0.1);
+    }
+  }
+
+  textarea.form-control {
+    min-height: 65px;
+  }
+}
+
+.required {
+  color: #dc3545;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #e8edf3;
+  padding-top: 18px;
+
+  button {
+    min-width: 120px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background: #2869bd;
+    border-color: #2869bd;
+  }
+}
+
+@media (max-width: 576px) {
+  .broker-dialog {
+    padding: 14px;
+  }
 }

@@ -1,61 +1,157 @@
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
-</div>
-<div class="container-fluid" *ngIf ="!showSpiner">
 
-   <div class="row mt-2 mb-2">
-    <div class="col-sm-3">
-      <input type="text" class="form-control" placeholder="search expire policy">
+<div class="expire-page">
+
+  <div *ngIf="showSpiner" class="loader-wrapper">
+    <app-spinner></app-spinner>
+  </div>
+
+  <div *ngIf="!showSpiner">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h3>
+          <i class="fa fa-calendar-times-o"></i>
+          Expired Policies
+        </h3>
+        <p>View and manage your expired policy records</p>
+      </div>
+
+      <div class="total-count">
+        <span>Total Policies</span>
+        <strong>{{listOfExpirePolicy.length}}</strong>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="filter-card">
+
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="searchText"
+          placeholder="Search policy, broker, carrier, line name...">
+
+        <i
+          *ngIf="searchText"
+          class="fa fa-times clear-icon"
+          (click)="clearSearch()">
+        </i>
+      </div>
+
+      <div class="search-result">
+        Showing {{filteredExpirePolicy.length}} of
+        {{listOfExpirePolicy.length}} policies
+      </div>
 
     </div>
-   
-    <div class="col-sm-9" style="text-align: right;">
-      <a><i class="fa fa-times-circle-o" aria-hidden="true"></i></a>
-      
 
-    </div>
+    <!-- Table -->
+    <div class="table-card">
 
-   </div>
-   <table  class="table" >
- 
-     <thead>
-       <tr>
-         <th >Line Name</th>
-         <th> Policy Nummber</th>
-         <th>Effective-Expiration</th>
-        
-         <th>Broker Name</th>
-         <th>Carrier</th>
-         
-         <th>Description</th>
-         <th>Type</th>
-         <th>Staus</th>
-       </tr>
-     </thead>
-     <tbody>
-      
-       
-         <tr *ngFor ="let data of listOfExpirePolicy" >
-           <td ><span>{{data.LineName}}/{{data.LineShortName}}</span></td>
-           <td>{{data.ChildPolicyName}}</td>
-           <td ><span>{{data.Effective | date :'MM/dd/yyyy'}}-{{data.Expiration | date :'MM/dd/yyyy'}}</span></td>
-          
-           <td >{{data.BrokerName}}</td>
-           <td >{{data.IssuingCompanyName}}</td>
-           <td >{{data.Description}}</td>
-           <td >{{data.StageType}}</td>
+      <div class="table-responsive">
+
+        <table class="table expire-table">
+
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Line Name</th>
+              <th>Policy Number</th>
+              <th>Effective - Expiration</th>
+              <th>Broker Name & Carrier</th>
            
-           <td >{{data.Policy_Status}}</td>
-           <td><span style="background-color: black;color: white;">{{data.HighLightPolicy == false ?'':'Going To expire'}}</span></td>
-         
-          </tr>
-        
-       
-     
-     </tbody>
-    
-   </table>
- 
+              <th>Description</th>
+              <th>Stage</th>
+            
+            </tr>
+          </thead>
 
+          <tbody>
+
+            <tr *ngFor="let data of filteredExpirePolicy; let i = index"(click)="listOfAllData(data)">
+
+              <td>
+                <span class="row-number">{{i + 1}}</span>
+              </td>
+
+              <td>
+                <div class="line-info">
+                  <strong>{{data.lineName}}</strong>
+                  <small>{{data.lineShortName}}</small>
+                </div>
+              </td>
+
+              <td>
+                <span class="policy-number">
+                  {{data.childPolicyName || 'N/A'}}
+                </span>
+              </td>
+
+              <td>
+                <div class="date-info">
+                  <span>{{data.effective | date:'MM/dd/yyyy'}}</span>
+                  <small>to {{data.expiration | date:'MM/dd/yyyy'}}</small>
+                </div>
+              </td>
+
+              <td>
+                <span class="broker-name">
+                  {{data.brokerName || 'N/A'}}
+                  <br/>
+                  {{data.issuingCompanyName || 'N/A'}}
+                </span>
+              </td>
+
+             
+
+              <td>
+                {{data.description || 'N/A'}}
+              </td>
+
+              <td>
+                <span class="stage-badge">
+                  {{data.stageType || 'N/A'}}
+                </span>
+              </td>
+
+           
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredExpirePolicy.length === 0">
+              <td colspan="10">
+
+                <div class="empty-state">
+                  <i class="fa fa-folder-open-o"></i>
+
+                  <h5>
+                    {{searchText ? 'No Matching Policies Found' : 'No Expired Policies Found'}}
+                  </h5>
+
+                  <p>
+                    {{searchText
+                    ? 'Try searching with another policy number or broker name.'
+                    : 'There are currently no expired policy records.'}}
+                  </p>
+
+                </div>
+
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </div>

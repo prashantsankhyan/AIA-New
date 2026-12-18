@@ -21,7 +21,7 @@ export class AddCarrierAttachmenetComponent {
   submit = false ;
   id:any
   FileDisplay!: string | ArrayBuffer;
-  files: any;
+
   file:any
   listOfAllFolder:any =[];
   fileName ='';
@@ -29,12 +29,13 @@ export class AddCarrierAttachmenetComponent {
    userPermission:any;
    name =''
    detail =''
-   myFile:string [] =[]
+  
    saveButtonShow = true;
    userName:any;
    accountName:any;
    teamName:any;
-
+myFile: File[] = [];
+files: File | null = null;
    constructor(@Inject(MAT_DIALOG_DATA) public data:any,private route: ActivatedRoute,private fb: FormBuilder, private http:AllApiService,private toastr: ToastrService ,private cRouter:ActivatedRoute,private router: Router,public dialog: MatDialog,public dialogRef: MatDialogRef<AddCarrierAttachmenetComponent>){
  
    }
@@ -92,82 +93,198 @@ export class AddCarrierAttachmenetComponent {
   }
 
 
-  onSubmit(): void {
-    this.submit  = true ;
-    this.showFiv = !this.showFiv
-   
-    if(this.addEditAttachmentForm.invalid){
-     this.showFiv = true
-      return ;
-    }
-    const productFormData = new FormData();
+ onSubmit(): void {
 
-    for(let i=0 ; i< this.myFile.length; i++){
-      productFormData.append('abc',this.myFile[i])
-      
-    }
-   
-    productFormData.append('Id',this.addEditAttachmentForm.get('Id')?.value);
-    // productFormData.append('FolderID',this.addEditAttachmentForm.get('FolderID')?.value);
-    productFormData.append('AgencyEarned',this.addEditAttachmentForm.get('AgencyEarned')?.value);
-    productFormData.append('AgencyStatement',this.addEditAttachmentForm.get('AgencyStatement')?.value);
-    // productFormData.append('ChangeType',this.addEditAttachmentForm.get('ChangeType')?.value);
-    productFormData.append('HowToMakePayment',this.addEditAttachmentForm.get('HowToMakePayment')?.value);
-    productFormData.append('Payments',this.addEditAttachmentForm.get('Payments')?.value);
-    productFormData.append('ParmjitDocuments',this.addEditAttachmentForm.get('ParmjitDocuments')?.value);
-    productFormData.append('SandyDocuments',this.addEditAttachmentForm.get('SandyDocuments')?.value);
-    productFormData.append('EnteredBy',this.addEditAttachmentForm.get('EnteredBy')?.value);
+  this.submit = true;
 
-    // Object.keys(this.productForm).map((key) =>{
-    //   productFormData.append(key,this.productForm[key].value);
-    // });
-    
-    
-    this._addProduct(productFormData);
-  
+  if (this.myFile.length === 0) {
+    this.addEditAttachmentForm.get('abc')?.markAsTouched();
+    return;
   }
 
+  if (this.addEditAttachmentForm.invalid) {
+    return;
+  }
 
+  const productFormData = new FormData();
 
-    private _addProduct(productData: FormData): void {
-      this.changeLocation()
-    this.http.addEditFormData(ApiUrl.carrierUploadFiles,productData).pipe().subscribe(
-        data => {
+  // Attach all selected files
+  this.myFile.forEach(file => {
+    productFormData.append('abc', file, file.name);
+  });
 
-         this.changeLocation()
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-       
-         this.showSuccess();
-         this.onNoClick1()
-      
-      },
-       
+  const formValue = this.addEditAttachmentForm.getRawValue();
+
+  productFormData.append('Id', String(formValue.Id ?? ''));
+
+  productFormData.append('AgencyEarned', String(formValue.AgencyEarned ?? ''));
+
+  productFormData.append('AgencyStatement', String(formValue.AgencyStatement ?? ''));
+
+  productFormData.append('HowToMakePayment', String(formValue.HowToMakePayment ?? ''));
+
+  productFormData.append('Payments', String(formValue.Payments ?? ''));
+
+  productFormData.append('ParmjitDocuments', String(formValue.ParmjitDocuments ?? ''));
+
+  productFormData.append('SandyDocuments', String(formValue.SandyDocuments ?? ''));
+
+  productFormData.append('EnteredBy', String(formValue.EnteredBy ?? ''));
+
+  this._addProduct(productFormData);
+}
+
+private _addProduct(productData: FormData): void {
+
+  this.showFiv = false;
+
+  this.http.addEditFormDataText(
+    ApiUrl.carrierUploadFiles,
+    productData
+  ).subscribe({
+
+    next: (data: any) => {
+
+      this.showFiv = true;
+
+      console.log('Carrier attachment response:', data);
+
+      this.toastr.success('Documents uploaded successfully', 'Success', {
+        timeOut: 3000
+      });
+
+      this.dialogRef.close(true);
+
+      this.changeLocation();
+
+    },
+
+    error: (error: any) => {
+
+      this.showFiv = true;
+
+      console.error('Carrier attachment upload error:', error);
+      console.error('Response body:', error?.error);
+
+      this.toastr.error(
+        'Upload response could not be processed. Please check the API response.',
+        'Upload Error',
+        { timeOut: 5000 }
       );
-  }
+
+    }
+
+  });
+
+}
+
+
+
 
   
-  onFileUpload(event:any): void {
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    }
-    // if (this.files) {
-    //   this.addEditAttachmentForm.patchValue({ abc: this.files });
-    //   this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    //   const fileReader = new FileReader();
-    //   fileReader.onload = () => {
-    //     this.FileDisplay =fileReader.result!;
-    //   };
-    //   fileReader.readAsDataURL(this.files);
-    // }
-    console.log("filer", this.myFile)
+ onFileUpload(event: Event): void {
+  const input = event.target as HTMLInputElement;
 
-    this.detail  = this.files.name
+  if (input.files?.length) {
+    this.addSelectedFiles(Array.from(input.files));
   }
 
+  // Same file ko dobara select karne ki permission
+  input.value = '';
+}
+
+onDragOver(event: DragEvent): void {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+onDragLeave(event: DragEvent): void {
+  event.preventDefault();
+}
+
+onDropFiles(event: DragEvent): void {
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (event.dataTransfer?.files.length) {
+    this.addSelectedFiles(Array.from(event.dataTransfer.files));
+  }
+}
+
+private addSelectedFiles(selectedFiles: File[]): void {
+  selectedFiles.forEach(file => {
+    const alreadyExists = this.myFile.some(
+      existing =>
+        existing.name === file.name &&
+        existing.size === file.size &&
+        existing.lastModified === file.lastModified
+    );
+
+    if (!alreadyExists) {
+      this.myFile.push(file);
+    }
+  });
+
+  this.files = this.myFile.length
+    ? this.myFile[this.myFile.length - 1]
+    : null;
+
+  this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
+  this.addEditAttachmentForm.get('abc')?.updateValueAndValidity();
+}
+
+removeFile(index: number): void {
+  this.myFile.splice(index, 1);
+
+  this.files = this.myFile.length
+    ? this.myFile[this.myFile.length - 1]
+    : null;
+
+  this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
+  this.addEditAttachmentForm.get('abc')?.updateValueAndValidity();
+}
+
+formatFileSize(size: number): string {
+  if (size < 1024) return size + ' B';
+  if (size < 1024 * 1024) return (size / 1024).toFixed(1) + ' KB';
+
+  return (size / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+getFileIcon(fileName: string): string {
+  const extension = fileName.split('.').pop()?.toLowerCase();
+
+  switch (extension) {
+    case 'pdf':
+      return 'fa-file-pdf-o';
+
+    case 'doc':
+    case 'docx':
+      return 'fa-file-word-o';
+
+    case 'xls':
+    case 'xlsx':
+      return 'fa-file-excel-o';
+
+    case 'ppt':
+    case 'pptx':
+      return 'fa-file-powerpoint-o';
+
+    case 'jpg':
+    case 'jpeg':
+    case 'png':
+    case 'gif':
+      return 'fa-file-image-o';
+
+    case 'eml':
+    case 'msg':
+    case 'email':
+      return 'fa-envelope-o';
+
+    default:
+      return 'fa-file-o';
+  }
+}
 
   
 

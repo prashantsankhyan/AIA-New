@@ -211,14 +211,28 @@ viewRemkarsByChiledPolciy(data:any){
   
 }
 
-updateStage(data:any){
-  this.ChildPolicyID = data.childPolicyID
-  this.dialog.open(AddStageComponent ,{
+// updateStage(data:any){
+//   this.ChildPolicyID = data.childPolicyID
+//   this.dialog.open(AddStageComponent ,{
+//     width: '400px',
+//     height:'320px',
+//    data: {ChildPolicyID:this.ChildPolicyID }
+//   });
+//  }
+updateStage(data: any) {
+
+  this.ChildPolicyID = data.childPolicyID;
+
+  this.dialog.open(AddStageComponent, {
     width: '400px',
-    height:'320px',
-   data: {ChildPolicyID:this.ChildPolicyID }
+    height: '320px',
+    data: {
+      ChildPolicyID: data.childPolicyID,
+      StageType: data.stageType
+    }
   });
- }
+
+}
    
  addEndrocement(data:any){
   this.dialog.open(AddEditEndrosementComponent ,{
@@ -277,7 +291,7 @@ addPlicyRepostingStatus(data:any){
 
 expirePolicyList(){
   this.dialog.open(ExpirePolicyListComponent ,{
-    width: '1400px',
+    width: '1600px',
     height:'700px',
    
   });

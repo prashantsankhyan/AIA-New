@@ -209,8 +209,8 @@ deleteSupportVehicle:'VehicleNew/DeleteVehicleNew',
 
 
 //account Team //
-getDataForAccountingTeam:'FAttachmentLR/GetAllAccountingTeamAttachment',
-addAccountIngAttachement:'FAttachmentLR/UploadingAccountingTeamAttachment',
+getDataForAccountingTeam:'FAttachmentBindingTeam/GetAllAccountingTeamAttachment',
+addAccountIngAttachement:'FAttachmentBindingTeam/UploadingAccountingTeamAttachment',
 carrierUploadFiles:'FAttCarrier/UploadMultiFiles',
 getCarrilerUploadFile:'FAttCarrier/GetAllFileDetails',
 

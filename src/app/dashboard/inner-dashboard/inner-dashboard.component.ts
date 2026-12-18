@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { AllApiService } from '../../_service/all-api.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ApiUrl } from '../../_core/apiUrl';
 
@@ -23,7 +23,7 @@ import { AccountTeamComponent } from '../../account-team/account-team.component'
 @Component({
   selector: 'app-inner-dashboard',
   standalone: true,
-  imports: [CommonModule,MaterialModule,AppRegistraionComponent,RenewListComponent,ReactiveFormsModule,FormsModule,SearchFilterPipe,SpinnerComponent,AccountTeamComponent],
+  imports: [CommonModule,MaterialModule,AppRegistraionComponent,RenewListComponent,ReactiveFormsModule,FormsModule,SearchFilterPipe,SpinnerComponent,AccountTeamComponent,RouterLink],
   templateUrl: './inner-dashboard.component.html',
   styleUrl: './inner-dashboard.component.scss'
 })
@@ -1123,14 +1123,14 @@ console.log('Complete Selected Account:', data);
     getNoteByAccountId(data:any){
       this.clearLocalStorageValue();
      this.showLoddingMessageForSale = true;
-      let accountId = data.AccountID
+      let accountId = data.accountID
      
       this.http.getAllDataId(ApiUrl.getGetNoteByAccout,accountId).subscribe(
         data=>{
          this.showLoddingMessageForSale = false
           let response = JSON.stringify(data)
           var obj  = JSON.parse(response)
-          this.listOFNote = obj.VoiceDetail
+          this.listOFNote = obj.voiceDetail
          
          
           
@@ -1170,7 +1170,7 @@ console.log('Complete Selected Account:', data);
     }
   
     onNoteRowClick(file: any) {
-      const apiUrl = `https://www.the-aia.com/api/Voice/GetNoteSaleTeam/${file.FileID}`;
+      const apiUrl = `https://aiainfo.in/api/Voice/GetNoteSaleTeam/${file.FileID}`;
   
       // Create an audio element
       const audio = new Audio(apiUrl);
@@ -1274,58 +1274,51 @@ console.log('Complete Selected Account:', data);
      
   
     }
-    addTranshaction(data:any) {
-      this.clearLocalStorageValue();
-      this.accountId = data.accountID
-        this.accountName = data.accountName
-        this.lookUpCode = data.lookUpCode;
-        this.emailID = data.emailID;
-        this.phoneNumber = data.phoneNumber
-        const locationData = {
-          City: data.city,
-          State: data.state,
-          ZIP: data.zip,
-          Description: data.description
-        };
-        if (!data) {
-       
-          console.error('Submission is undefined or null');
-          return;
-      }
-      try {
-          const name = data.accountPrimaryDetail[0].name;
-          this.ownerName =name
-          
-          if (!name) {
-          
-              console.error('Name is undefined or null');
-              return;
-          }
-          // Rest of the code
-      } catch (error) {
-       
-        this.ownerName ='null'
-          // console.error('Error accessing Name property', error);
-      }
-        let TransactionID = '0'
+ addTranshaction(data: any) {
 
-        localStorage.setItem("accountId" ,this.accountId)
-        localStorage.setItem("accountName" ,this.accountName)
-        localStorage.setItem("lookUpCode" ,this.lookUpCode)
-        localStorage.setItem("emailID" ,this.emailID)
-        localStorage.setItem("phoneNumber" ,this.phoneNumber)
-        localStorage.setItem("ownerName" ,this.ownerName)
-        localStorage.setItem("locationData", JSON.stringify(locationData));
-      //  const dialogRef = this.dialog.open(AddEditTransactionComponent, {
-      //     width: '1400px',
-      //     height: '700px',
-      //     data: {TransactionID:TransactionID},
-      //   });
-        this.router.navigateByUrl('/transaction');
-     
-  
-    }
+  // Validate data first
+  if (!data) {
+    console.error('Submission is undefined or null');
+    return;
+  }
 
+  this.clearLocalStorageValue();
+
+  this.accountId = data.accountID;
+  this.accountName = data.accountName;
+  this.lookUpCode = data.lookUpCode;
+  this.emailID = data.emailID;
+  this.phoneNumber = data.phoneNumber;
+
+  const locationData = {
+    City: data.city || '',
+    State: data.state || '',
+    ZIP: data.zip || '',
+    Description: data.description || ''
+  };
+
+  // Safely get owner name
+  this.ownerName = '';
+
+  if (
+    Array.isArray(data.accountPrimaryDetail) &&
+    data.accountPrimaryDetail.length > 0
+  ) {
+    this.ownerName = data.accountPrimaryDetail[0]?.name || '';
+  }
+
+  // Store values in localStorage
+  localStorage.setItem('accountId', String(this.accountId || ''));
+  localStorage.setItem('accountName', this.accountName || '');
+  localStorage.setItem('lookUpCode', this.lookUpCode || '');
+  localStorage.setItem('emailID', this.emailID || '');
+  localStorage.setItem('phoneNumber', this.phoneNumber || '');
+  localStorage.setItem('ownerName', this.ownerName || '');
+  localStorage.setItem('locationData', JSON.stringify(locationData));
+
+  // Navigate to transaction page
+  this.router.navigateByUrl('/transaction');
+}
 
     addClaim(data:any) {
        this.selectedAccountName = data.accountName;

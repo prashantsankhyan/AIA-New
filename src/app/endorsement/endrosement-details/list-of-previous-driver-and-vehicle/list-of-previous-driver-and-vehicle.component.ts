@@ -102,7 +102,7 @@ onDriverLicenceNoChange(newDriverLicenceNo: string) {
       this.showSpiner  = false ;
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.listOfAllDriver = obj.Drivers
+     this.listOfAllDriver = obj.drivers
      this.driverLength = this.listOfAllDriver.length
     }
   );
@@ -136,7 +136,7 @@ getVehicle() {
       this.showSpiner  = false ;
       let response  = JSON.stringify(data)
       let obj = JSON.parse(response)
-     this.listOfAllVehicle =  data?.Vehicles;
+     this.listOfAllVehicle =  data?.vehicles;
    });}
 
    

@@ -54,7 +54,8 @@ export class AccountSummarayComponent {
   ngOnInit() {
     this.userName = sessionStorage.getItem('UserName')
     this.marketedName = localStorage.getItem('marketedName')
-    this.accountId = JSON.parse(localStorage.getItem('accountId')||'{}')
+    this.accountId = this.getNumericAccountId();
+     
     if (this.marketedName === 'AL') {
       this.hideAl = false;
       this.hidePd = true;
@@ -125,6 +126,37 @@ export class AccountSummarayComponent {
   //     }
   //   );
   // }
+getNumericAccountId(): number | null {
+
+  const raw: any = localStorage.getItem('accountId');
+
+  if (!raw) return null;
+
+  let value: any = raw;
+
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    value = raw;
+  }
+
+  // If localStorage contains an object
+  if (typeof value === 'object' && value !== null) {
+    value =
+      value.accountID ??
+      value.AccountID ??
+      value.accountId ??
+      value.AccountId ??
+      value.id ??
+      value.ID;
+  }
+
+  const accountId = Number(value);
+
+  return Number.isInteger(accountId) && accountId > 0
+    ? accountId
+    : null;
+}
 
   loadDataFromApi() {
   this.http.getAllDataId(ApiUrl.getAccountSummary, this.accountId).subscribe({
@@ -247,29 +279,27 @@ patchFormArray(
     this.initializeFormArray(formArrayName, 8);
   }
 }
-  makeForm() {
-    this.accountSummaryForm = this.fb.group({
-      AccountSummaryID: ['0'],
-      AccountID: [this.accountId, [Validators.required]],
-      // MarkedPolicyID: [this.MarkedPolicyID, [Validators.required]],
-      Liability: [''],
-      // ChildPolicyID: [this.ChildPolicyID],
-    
-      LossRunSummaray:this.fb.array([]),
-      AutoLiability:this.fb.array([]),
-      AutoPhysicalDamage:this.fb.array([]),
-      MoterTruckCargo: this.fb.array([]),
-    });
-    const rowCounts: { [key: string]: number } = {
-      LossRunSummaray: 8,
-      AutoLiability: 8,
-      AutoPhysicalDamage: 8,
-      MoterTruckCargo: 8,
-      
-    };
+makeForm() {
+  this.accountSummaryForm = this.fb.group({
+    AccountSummaryID: [0],
+    AccountID: [this.accountId, Validators.required],
+    Liability: [''],
 
-    this.initializeFormArrays(rowCounts);
-  }
+    LossRunSummaray: this.fb.array([]),
+    AutoLiability: this.fb.array([]),
+    AutoPhysicalDamage: this.fb.array([]),
+    MoterTruckCargo: this.fb.array([])
+  });
+
+  const rowCounts: { [key: string]: number } = {
+    LossRunSummaray: 8,
+    AutoLiability: 8,
+    AutoPhysicalDamage: 8,
+    MoterTruckCargo: 8
+  };
+
+  this.initializeFormArrays(rowCounts);
+}
   initializeFormArrays(rowCounts: { [key: string]: number }) {
     Object.keys(rowCounts).forEach(formArrayName => {
       this.initializeFormArray(formArrayName, rowCounts[formArrayName]);
@@ -492,12 +522,28 @@ onSubmit() {
     return;
   }
 
+  const accountId = this.getNumericAccountId();
+
+  if (accountId === null) {
+    this.messageSuccess = true;
+    this.toastr.error('Invalid Account ID. Please login again.');
+    return;
+  }
+
   const obj: any = this.accountSummaryForm.getRawValue();
 
-  obj.AccountSummaryID = this.AccountSummaryID || obj.AccountSummaryID || 0;
-  obj.AccountID = this.accountId;
+  obj.AccountSummaryID = Number(
+    this.AccountSummaryID || obj.AccountSummaryID || 0
+  );
+
+  // IMPORTANT: AccountID must be number, not string
+  obj.AccountID = accountId;
+
+  console.log('Account Summary Payload:', obj);
+  console.log('AccountID Type:', typeof obj.AccountID);
 
   this.http.addEditData(ApiUrl.addEditAccountSummary, obj).subscribe({
+
     next: (data: any) => {
       console.log('Save API Response:', data);
 
@@ -512,13 +558,25 @@ onSubmit() {
 
     error: (error: any) => {
       console.error('Save API Error:', error);
+      console.error('Validation Details:', error?.error?.errors);
+
       this.messageSuccess = true;
 
-      this.toastr.error(
-        error?.error?.errorMessage || 'Something went wrong!',
-        '',
-        { timeOut: 3000 }
-      );
+      const errors = error?.error?.errors;
+
+      if (errors) {
+        Object.keys(errors).forEach(key => {
+          this.toastr.error(
+            `${key}: ${errors[key].join(', ')}`,
+            '',
+            { timeOut: 5000 }
+          );
+        });
+      } else {
+        this.toastr.error('Something went wrong!', '', {
+          timeOut: 3000
+        });
+      }
     }
   });
 }

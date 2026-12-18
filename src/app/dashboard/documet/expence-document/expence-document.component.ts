@@ -323,101 +323,83 @@ export class ExpenceDocumentComponent {
      ONLY EXPENSE DOCUMENT RECORDS
      ========================================================= */
 
-  getAllFile(): void {
 
-    this.showSpiner = true;
+getAllFile(): void {
 
+  this.showSpiner = true;
 
-    this.http
-      .getAllData(ApiUrl.getDataForAccountingTeam)
-      .subscribe({
+  this.http
+    .getAllData(ApiUrl.getDataForAccountingTeam)
+    .subscribe({
 
-        next: (data: any) => {
+      next: (data: any) => {
 
-          this.showSpiner = false;
+        this.showSpiner = false;
 
+        console.log('Expense Document API Response:', data);
 
-          console.log(
-            'Expense Document API Response:',
-            data
+        // API response camelCase
+        const allFiles = data?.attachmentDetail || [];
+
+        // DocumentType खाली होने पर Invoice को fallback रखें
+        this.listOfAllFatchData = allFiles
+          .map((item: any) => {
+
+            const documentType =
+              (item.documentType || item.invoice || '').trim();
+
+            return {
+              ...item,
+
+              // Normalize properties for existing HTML
+              FileID: item.fileID,
+              FileName: item.fileName,
+              FileType: item.fileType,
+              FileSizeInBytes: item.fileSizeInBytes,
+              FileUrl: item.fileUrl,
+              DocumentType: documentType,
+              EnteredDate: item.enteredDate,
+              EnteredBy: item.enteredBy,
+              Description: item.description,
+              Invoice: item.invoice,
+              AgencyDocument: item.agencyDocument
+            };
+
+          })
+          .filter((item: any) =>
+            item.DocumentType !== ''
           );
 
+        // Latest first
+        this.listOfAllFatchData.sort(
+          (a: any, b: any) =>
+            new Date(b.EnteredDate || 0).getTime() -
+            new Date(a.EnteredDate || 0).getTime()
+        );
 
-          const allFiles =
-            data?.AttachmentDetail || [];
+        this.pageIndex = 0;
 
+        console.log(
+          'Expense Document Records:',
+          this.listOfAllFatchData
+        );
 
-          /* =================================================
-             ONLY RECORDS HAVING DocumentType
-             ================================================= */
+      },
 
-          this.listOfAllFatchData =
-            allFiles.filter((item: any) =>
+      error: (error) => {
 
-              item.DocumentType !== null &&
+        this.showSpiner = false;
 
-              item.DocumentType !== undefined &&
+        console.error('Expense Document API Error:', error);
 
-              item.DocumentType
-                .toString()
-                .trim() !== ''
+        this.listOfAllFatchData = [];
 
-            );
+      }
 
+    });
 
-          /* =================================================
-             LATEST FIRST
-             ================================================= */
+}
 
-          this.listOfAllFatchData.sort(
-            (a: any, b: any) =>
-
-              new Date(
-                b.EnteredDate || 0
-              ).getTime()
-
-              -
-
-              new Date(
-                a.EnteredDate || 0
-              ).getTime()
-
-          );
-
-
-          /* =================================================
-             RESET PAGE
-             ================================================= */
-
-          this.pageIndex = 0;
-
-
-          console.log(
-            'Expense Document Records:',
-            this.listOfAllFatchData
-          );
-
-        },
-
-
-        error: (error) => {
-
-          this.showSpiner = false;
-
-
-          console.error(
-            'Expense Document API Error:',
-            error
-          );
-
-
-          this.listOfAllFatchData = [];
-
-        }
-
-      });
-
-  }
 
 
   /* =========================================================
@@ -624,29 +606,21 @@ export class ExpenceDocumentComponent {
      ADD EXPENSE DOCUMENT
      ========================================================= */
 
-  addEditAttachement(): void {
+ addEditAttachement(): void {
+  const dialogRef = this.dialog.open(AddExoenceDocumentComponent, {
+    width: '950px',
+    maxWidth: '95vw',
+    height: '750px',
+    data: {
+      accountId: this.accountId
+    }
+  });
 
-    const dialogRef =
-      this.dialog.open(
-        AddExoenceDocumentComponent,
-        {
-          width: '800px'
-        }
-      );
-
-
-    /* =======================================================
-       REFRESH LIST AFTER UPLOAD
-       ======================================================= */
-
-    dialogRef
-      .afterClosed()
-      .subscribe(() => {
-
-        this.getAllFile();
-
-      });
-
-  }
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      this.getAllFile();
+    }
+  });
+}
 
 }

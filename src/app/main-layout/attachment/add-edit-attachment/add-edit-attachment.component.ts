@@ -29,7 +29,7 @@ export class AddEditAttachmentComponent {
    userPermission:any;
    name =''
    detail =''
-   myFile:string [] =[]
+  myFile: File[] = [];
    saveButtonShow = true;
    userName:any;
    accountName:any;
@@ -89,78 +89,147 @@ export class AddEditAttachmentComponent {
   }
 
 
-  onSubmit(): void {
-    this.submit  = true ;
-    this.showFiv = !this.showFiv
-   
-    if(this.addEditAttachmentForm.invalid){
-     this.showFiv = true
-      return ;
-    }
-    const productFormData = new FormData();
+onSubmit(): void {
 
-    for(let i=0 ; i< this.myFile.length; i++){
-      productFormData.append('abc',this.myFile[i])
-      
-    }
-   
-    productFormData.append('AccountID',this.addEditAttachmentForm.get('AccountID')?.value);
-    // productFormData.append('FolderID',this.addEditAttachmentForm.get('FolderID')?.value);
-    productFormData.append('AttachedBy',this.addEditAttachmentForm.get('AttachedBy')?.value);
-    productFormData.append('Description',this.addEditAttachmentForm.get('Description')?.value);
-    productFormData.append('EnteredBy',this.addEditAttachmentForm.get('EnteredBy')?.value);
-    productFormData.append('TeamName',this.addEditAttachmentForm.get('TeamName')?.value);
+  this.submit = true;
 
-    // Object.keys(this.productForm).map((key) =>{
-    //   productFormData.append(key,this.productForm[key].value);
-    // });
-    
-    
-    this._addProduct(productFormData);
-  
+  if (this.addEditAttachmentForm.invalid || this.myFile.length === 0) {
+    return;
   }
 
+  this.showFiv = false;
+
+  const productFormData = new FormData();
+
+  this.myFile.forEach(file => {
+    productFormData.append('abc', file, file.name);
+  });
+
+  productFormData.append('AccountID', String(this.accountId));
+  productFormData.append('AttachedBy', String(this.addEditAttachmentForm.get('AttachedBy')?.value || ''));
+  productFormData.append('Description', String(this.addEditAttachmentForm.get('Description')?.value || ''));
+  productFormData.append('EnteredBy', String(this.userName || ''));
+  productFormData.append('TeamName', String(this.teamName || ''));
+
+  this._addProduct(productFormData);
+}
 
 
-    private _addProduct(productData: FormData): void {
-      this.changeLocation()
-    this.http.addEditFormData(ApiUrl.addEditFileAttachment,productData).pipe().subscribe(
-        data => {
 
-         this.changeLocation()
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-       
-         this.showSuccess();
-         this.onNoClick1()
-      
-      },
-       
+ private _addProduct(productData: FormData): void {
+
+  this.http.addEditFormDataText(
+    ApiUrl.addEditFileAttachment,
+    productData
+  ).subscribe({
+
+    next: (data: any) => {
+
+      console.log('Upload API Response:', data);
+
+      this.toastr.success('File uploaded successfully', 'Success', {
+        timeOut: 3000
+      });
+
+      this.showFiv = true;
+      this.dialogRef.close(true);
+      this.changeLocation();
+    },
+
+    error: (error: any) => {
+
+      console.error('Upload Error:', error);
+      console.error('Status:', error.status);
+      console.error('Response Body:', error.error);
+
+      this.showFiv = true;
+
+      this.toastr.error(
+        'File upload response error. Please check API response.',
+        'Upload Failed'
       );
-  }
+    }
+
+  });
+}
 
   
-  onFileUpload(event:any): void {
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    }
-    // if (this.files) {
-    //   this.addEditAttachmentForm.patchValue({ abc: this.files });
-    //   this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    //   const fileReader = new FileReader();
-    //   fileReader.onload = () => {
-    //     this.FileDisplay =fileReader.result!;
-    //   };
-    //   fileReader.readAsDataURL(this.files);
-    // }
-    console.log("filer", this.myFile)
 
-    this.detail  = this.files.name
+
+isDragging = false;
+
+
+
+onDragOver(event: DragEvent): void {
+  event.preventDefault();
+  event.stopPropagation();
+  this.isDragging = true;
+}
+
+onDragLeave(event: DragEvent): void {
+  event.preventDefault();
+  event.stopPropagation();
+  this.isDragging = false;
+}
+
+onFileDrop(event: DragEvent): void {
+  event.preventDefault();
+  event.stopPropagation();
+
+  this.isDragging = false;
+
+  const files = event.dataTransfer?.files;
+
+  if (files && files.length > 0) {
+    this.addSelectedFiles(Array.from(files));
+  }
+}
+
+onFileUpload(event: Event): void {
+  const input = event.target as HTMLInputElement;
+
+  if (input.files && input.files.length > 0) {
+    this.addSelectedFiles(Array.from(input.files));
   }
 
+  input.value = '';
+}
+
+addSelectedFiles(files: File[]): void {
+
+  const allowedExtensions = [
+    'xlsx', 'xls', 'doc', 'docx',
+    'ppt', 'pptx', 'txt', 'pdf', 'wav'
+  ];
+
+  const validFiles = files.filter(file => {
+    const extension = file.name.split('.').pop()?.toLowerCase();
+
+    return !!extension && (
+      allowedExtensions.includes(extension) ||
+      file.type.startsWith('image/')
+    );
+  });
+
+  this.myFile = [...this.myFile, ...validFiles];
+
+  this.addEditAttachmentForm.patchValue({
+    abc: this.myFile.length ? this.myFile : null
+  });
+
+  this.addEditAttachmentForm.get('abc')?.updateValueAndValidity();
+}
+
+removeFile(index: number): void {
+
+  this.myFile = this.myFile.filter((_, i) => i !== index);
+
+  this.addEditAttachmentForm.patchValue({
+    abc: this.myFile.length ? this.myFile : null
+  });
+
+  this.addEditAttachmentForm.get('abc')?.updateValueAndValidity();
+}
 
   
 

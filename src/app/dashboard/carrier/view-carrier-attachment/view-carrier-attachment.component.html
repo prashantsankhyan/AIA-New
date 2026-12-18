@@ -1,99 +1,201 @@
 
+<div class="attachment-page">
 
-
-  <div *ngIf ="showSpiner">
-<app-spinner></app-spinner>
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="showSpiner">
+    <app-spinner></app-spinner>
   </div>
- 
 
-<div class="container-fluid" style="background-color: white;">
- <div *ngIf ="!showSpiner">
+  <ng-container *ngIf="!showSpiner">
 
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <a routerLink="/dashboard/_carrier" class="back-button" title="Back to Carriers">
+          <i class="fa fa-arrow-left"></i>
+        </a>
 
+        <div class="header-title">
+          <h2>Carrier Attachments</h2>
+          <p>Manage and view all uploaded carrier documents</p>
+        </div>
+      </div>
 
- 
- 
-  
- 
-   
-  <div class="row mt-2" >
-    <div class="col-sm-4 mt-1">
-       <a routerLink ="/dashboard/_carrier" class="btn btn-primary" class="d"  data-title="Back To Previous"></a>
-
-    </div>
-    
-   
-    <div class="col-sm-3">
-   <input
-      type="text"
-      class="form-control mt-2"
-      placeholder="Search attachments..."
-      [(ngModel)]="searchTerm"
-    />
-
-    </div>
-     <div class="col-sm-3">
-      
+      <button class="add-button" type="button" (click)="addEditAttachement()">
+        <i class="fa fa-plus"></i>
+        <span>Add Attachment</span>
+      </button>
     </div>
 
-     <div class="col-sm-2 mt-2" style="text-align: right;">
-    
-      <button (click)="addEditAttachement()" type="button" class="d1"data-title="ADD ATTACHMENT" >ADD ATTACHMENT</button>
-    
+    <!-- Summary and Search -->
+    <div class="toolbar">
+      <div class="summary">
+        <div class="summary-icon">
+          <i class="fa fa-folder-open"></i>
+        </div>
+        <div>
+          <div class="summary-number">{{ listOfAllFatchData.length }}</div>
+          <div class="summary-label">Total Documents</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input
+          type="text"
+          placeholder="Search file, category, date or user..."
+          [(ngModel)]="searchTerm">
+        <button
+          *ngIf="searchTerm"
+          type="button"
+          class="clear-search"
+          (click)="searchTerm = ''"
+          title="Clear search">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
     </div>
-   </div>
-    
-   
-   
 
-   
-      <div class="scrollable-table-body" >
-        
-       <table  class="table table-bordered table-hover dt-responsive">
-             <thead >
-               <tr>
-                 <th >File</th>
-                 <th >Agency Earned & Unearned Commissions</th>
-                 <th >Statement</th>
-                
-                 <th >Make Payment</th>
-                 <th>Payments</th>
-                 
-                 <th >Doucment</th>
+    <!-- Attachment Table -->
+    <div class="table-card">
 
-               
-                 <th>Enter</th>
-               
-                 
-                
-               </tr>
-             </thead>
-             <tbody>
-               <tr *ngFor="let data of filteredAttachments" (click)="onRowClick(data)">
-                <td>{{data.FileName}}</td>
-                <td>{{data.AgencyEarned}}</td>
-                <td>{{data.AgencyStatement}}</td>
-                <td>{{data.HowToMakePayment}}</td>
-                 <td>{{data.Payments}}</td>
-                
+      <div class="table-heading">
+        <div>
+          <h3>Document Library</h3>
+          <p>Recently uploaded documents appear first.</p>
+        </div>
 
-                
-               
-                 <td>{{data.ParmjitDocuments}}-{{data.SandyDocuments}}</td>
+        <span class="result-count">
+          {{ filteredAttachments.length }} Documents
+        </span>
+      </div>
 
-             
-                <td>{{data.EnteredDate | date: 'MM/dd/yyyy'}}<br/>{{data.EnteredBy}}</td>
-               
-               
-               
-                
-               </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- </div>
+      <div class="table-responsive">
+        <table class="attachment-table">
+          <thead>
+            <tr>
+              <th class="file-column">FILE</th>
+              <th>AGENCY EARNED & UNEARNED COMMISSIONS</th>
+              <th>STATEMENT</th>
+              <th>MAKE PAYMENT</th>
+              <th>PAYMENTS</th>
+              <th>DOCUMENTS</th>
+              <th>UPLOADED BY</th>
+              <th class="action-column">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr
+              *ngFor="let data of filteredAttachments; trackBy: trackByFile"
+              (click)="onRowClick(data)"
+              class="attachment-row">
+
+              <!-- File -->
+              <td>
+                <div class="file-cell">
+                  <div class="file-icon" [ngClass]="getFileClass(data.fileName)">
+                    <i class="fa" [ngClass]="getFileIcon(data.fileName)"></i>
+                  </div>
+
+                  <div class="file-details">
+                    <span class="file-name" [title]="data.fileName">
+                      {{ data.fileName }}
+                    </span>
+                    <span class="file-size">
+                      {{ formatFileSize(data.fileSizeInBytes) }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.agencyEarned || '-' }}
+                </span>
+              </td>
+
+              <td>{{ data.agencyStatement || '-' }}</td>
+
+              <td>{{ data.howToMakePayment || '-' }}</td>
+
+              <td>{{ data.payments || '-' }}</td>
+
+              <td>
+                <div class="document-tags">
+                  <span *ngIf="data.parmjitDocuments" class="document-tag">
+                    {{ data.parmjitDocuments }}
+                  </span>
+                  <span *ngIf="data.sandyDocuments" class="document-tag">
+                    {{ data.sandyDocuments }}
+                  </span>
+                  <span *ngIf="!data.parmjitDocuments && !data.sandyDocuments">
+                    -
+                  </span>
+                </div>
+              </td>
+
+              <!-- Uploaded By -->
+              <td>
+                <div class="uploaded-by">
+                  <div class="user-avatar">
+                    <i class="fa fa-user"></i>
+                  </div>
+                  <div>
+                    <span class="user-name">{{ data.enteredBy || '-' }}</span>
+                    <span class="upload-date">
+                      {{ data.enteredDate | date:'MM/dd/yyyy' }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Action -->
+              <td class="action-column">
+                <button
+                  type="button"
+                  class="view-button"
+                  title="Open document"
+                  (click)="$event.stopPropagation(); onRowClick(data)">
+                  <i class="fa fa-external-link"></i>
+                </button>
+              </td>
+
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredAttachments.length === 0">
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-icon">
+                    <i class="fa fa-folder-open-o"></i>
+                  </div>
+
+                  <h3>No Documents Found</h3>
+
+                  <p *ngIf="searchTerm">
+                    No attachments match "{{ searchTerm }}".
+                  </p>
+                  <p *ngIf="!searchTerm">
+                    No documents have been uploaded for this carrier yet.
+                  </p>
+
+                  <button
+                    type="button"
+                    class="empty-add-button"
+                    (click)="addEditAttachement()">
+                    <i class="fa fa-plus"></i>
+                    Add First Attachment
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </ng-container>
 </div>
-
-

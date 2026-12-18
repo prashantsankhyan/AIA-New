@@ -207,16 +207,16 @@
                 <div class="file-icon">
 
                   <i
-                    [ngClass]="getFileIcon(data.FileType)"
+                    [ngClass]="getFileIcon(data.fileType)"
                   ></i>
 
                 </div>
 
                 <div
                   class="file-name"
-                  [title]="data.FileName"
+                  [title]="data.fileName"
                 >
-                  {{ data.FileName }}
+                  {{ data.fileName }}
                 </div>
 
               </div>
@@ -229,7 +229,7 @@
             <td>
 
               <span class="document-badge">
-                {{ data.AgencyDocument || '—' }}
+                {{ data.agencyDocument || '—' }}
               </span>
 
             </td>
@@ -241,9 +241,9 @@
 
               <span
                 class="description-text"
-                [title]="data.Description || ''"
+                [title]="data.description || ''"
               >
-                {{ data.Description || '—' }}
+                {{ data.description || '—' }}
               </span>
 
             </td>
@@ -254,7 +254,7 @@
             <td>
 
               <span class="date-text">
-                {{ data.EnteredDate | date:'MM/dd/yyyy' }}
+                {{ data.enteredDate | date:'MM/dd/yyyy' }}
               </span>
 
             </td>
@@ -267,11 +267,11 @@
               <div class="user-cell">
 
                 <div class="user-avatar">
-                  {{ (data.EnteredBy || '?').charAt(0).toUpperCase() }}
+                  {{ (data.enteredBy || '?').charAt(0).toUpperCase() }}
                 </div>
 
                 <span>
-                  {{ data.EnteredBy || '—' }}
+                  {{ data.enteredBy || '—' }}
                 </span>
 
               </div>

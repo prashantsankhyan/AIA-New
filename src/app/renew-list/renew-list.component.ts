@@ -10,6 +10,7 @@ import { ApiUrl } from '../_core/apiUrl';
 import { SearchRenewListPipe } from './search-renew-list.pipe';
 import { ReAddedDataComponent } from './re-added-data/re-added-data.component';
 import { ListOfAllDataOfRenewComponent } from './list-of-all-data-of-renew/list-of-all-data-of-renew.component';
+import { ListOfAllDriverTruckAndAnotherComponent } from '../policy/list-of-all-driver-truck-and-another/list-of-all-driver-truck-and-another.component';
 
 @Component({
   selector: 'app-renew-list',
@@ -88,28 +89,37 @@ export class RenewListComponent {
         this.showSpiner = false
         let response = JSON.stringify(data)
         let obj  = JSON.parse(response)
-        this.listOfAllRenew = obj.ChildPolicys
+        this.listOfAllRenew = obj.childPolicys
 
       }
     )
   }
 
-
-    restoreData(data:any) {
-        const dialogRef = this.dialog.open(ReAddedDataComponent, {
-          width: '400px',
-          data: {MarkedPolicyID:data.MarkedPolicyID,AccountID:data.AccountID,ChildPolicyID:data.ChildPolicyID},  
-        });
+restoreData(data: any): void {
+  const dialogRef = this.dialog.open(ReAddedDataComponent, {
+    width: '400px',
+    disableClose: true,
+    data: {
+      MarkedPolicyID: data.markedPolicyID ?? data.MarkedPolicyID,
+      AccountID: data.accountID ?? data.AccountID,
+      ChildPolicyID: data.childPolicyID ?? data.ChildPolicyID
     }
+  });
 
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      this.getAllData()
+    }
+  });
+}
 
 
   completeNextStep(data:any){
     const locationData = {
-      City: data.City,
-      State: data.State,
-      ZIP: data.ZIP,
-      Description: data.Description
+      City: data.city,
+      State: data.state,
+      ZIP: data.zip,
+      Description: data.description
     };
 
     localStorage.setItem("locationData", JSON.stringify(locationData));
@@ -139,15 +149,29 @@ export class RenewListComponent {
   }
 
 
-  listOfAllData(data:any){
-    let AccountId  = data.AccountID
-    const dialogRef = this.dialog.open(ListOfAllDataOfRenewComponent, {
-      width: '1800px',
-      height: '800px',
-      data: {AccountID:data.AccountID,ChildPolicyID:data.ChildPolicyID,MarkedPolicyID:data.MarkedPolicyID},  
-    });
-   
-  }
+// renew-list.component.ts
+listOfAllData(data: any): void {
+  const dialogRef = this.dialog.open(ListOfAllDriverTruckAndAnotherComponent, {
+    width: '90vw',
+    maxWidth: '1200px',
+    height: '85vh',
+    maxHeight: '85vh',
+    autoFocus: false,
+    panelClass: 'renew-driver-dialog',
+    data: {
+      AccountID: data.accountID ?? data.AccountID,
+      ChildPolicyID: data.childPolicyID ?? data.ChildPolicyID,
+      MarkedPolicyID: data.markedPolicyID ?? data.MarkedPolicyID
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      this.getAllData();
+    }
+  });
+}
+
 
   clearLocalStorage(){
     localStorage.removeItem('MarkedPolicyID')
@@ -159,6 +183,17 @@ export class RenewListComponent {
 
 
  
+
+clearSearch() {
+  this.searchCriteria = {
+    Expiration: '',
+    LookUpCode: '',
+    ExpireInDays: '',
+    ExpireInDaysTo: '',
+    ChildPolicyName: '',
+    AccountName: ''
+  };
+}
 
 
 

@@ -1,101 +1,345 @@
 
+<div class="attachment-page">
 
- <hr class="policy-divider">
+  <!-- PAGE HEADER -->
+  <div class="page-header">
 
-<div *ngIf ="showSpiner">
- <app-spinner></app-spinner>
+    <div class="header-left">
+
+      <div class="header-icon"(click)="backGack()" style="cursor: pointer;">
+        <mat-icon><img src="../../../assets/back.png" style="height: 30px;margin-top: -15px;"></mat-icon>
+      </div>
+
+      <div>
+        <h2>Claim Documents</h2>
+        <p>Manage, view and download claim-related documents.</p>
+      </div>
+
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      class="upload-button"
+      (click)="addEditAttachement()"
+    >
+      <mat-icon>cloud_upload</mat-icon>
+      Upload Documents
+    </button>
+
+  </div>
+
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+
+      <div class="summary-icon blue">
+        <mat-icon>folder_open</mat-icon>
+      </div>
+
+      <div>
+        <span>Total Documents</span>
+        <h3>{{ listOfAllFatchData.length }}</h3>
+      </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+      <div class="summary-icon green">
+        <mat-icon>storage</mat-icon>
+      </div>
+
+      <div>
+        <span>Total Storage</span>
+        <h3>{{ formatFileSize(totalFileSize) }}</h3>
+      </div>
+
+    </div>
+
+
+    <div class="summary-card">
+
+      <div class="summary-icon orange">
+        <mat-icon>description</mat-icon>
+      </div>
+
+      <div>
+        <span>PDF Documents</span>
+        <h3>
+       {{ pdfCount }}
+        </h3>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="document-container">
+
+    <!-- TOOLBAR -->
+    <div class="document-toolbar">
+
+      <div>
+        <h3>All Documents</h3>
+        <p>Uploaded claim files and policy records</p>
+      </div>
+
+      <div class="toolbar-actions">
+
+        <mat-form-field
+          appearance="outline"
+          class="search-field"
+          subscriptSizing="dynamic"
+        >
+
+          <mat-icon matPrefix>search</mat-icon>
+
+          <input
+            matInput
+            [(ngModel)]="searchTerm"
+            placeholder="Search documents..."
+          />
+
+          <button
+            *ngIf="searchTerm"
+            matSuffix
+            mat-icon-button
+            (click)="searchTerm = ''"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+
+        </mat-form-field>
+
+        <button
+          mat-icon-button
+          matTooltip="Refresh documents"
+          (click)="getAllFile()"
+        >
+          <mat-icon>refresh</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOADER -->
+    <div *ngIf="showSpiner" class="loading-area">
+
+      <app-spinner></app-spinner>
+
+      <p>Loading claim documents...</p>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div
+      class="table-responsive"
+      *ngIf="!showSpiner"
+    >
+
+      <table class="document-table">
+
+        <thead>
+
+          <tr>
+            <th>DOCUMENT</th>
+            <th>POLICY TYPE</th>
+            <th>DESCRIPTION</th>
+            <th>UPLOADED DATE</th>
+            <th>FILE SIZE</th>
+            <th class="text-center">ACTION</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let item of filteredAttachments"
+            (click)="onRowClick(item)"
+            class="document-row"
+          >
+
+            <!-- FILE NAME -->
+            <td>
+
+              <div class="file-cell">
+
+                <div
+                  class="file-type-icon"
+                  [ngClass]="getFileClass(item.fileType)"
+                >
+
+                  <mat-icon>
+                    {{ getFileIcon(item.fileType) }}
+                  </mat-icon>
+
+                </div>
+
+                <div class="file-name-info">
+
+                  <strong>{{ item.fileName }}</strong>
+
+                  <small>
+                    {{ item.fileType | uppercase }}
+                    <span>•</span>
+                    ID: {{ item.fileID }}
+                  </small>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- POLICY -->
+            <td>
+
+              <span class="policy-badge">
+                {{ item.policyType || 'General' }}
+              </span>
+
+            </td>
+
+
+            <!-- DESCRIPTION -->
+            <td>
+
+              <span class="description-text">
+                {{ item.description || 'No description' }}
+              </span>
+
+            </td>
+
+
+            <!-- DATE -->
+            <td>
+
+              <div class="date-cell">
+
+                <strong>
+                  {{ item.attachmentDate | date:'MM/dd/yyyy' }}
+                </strong>
+
+                <small>
+                  {{ item.attachmentDate | date:'hh:mm a' }}
+                </small>
+
+              </div>
+
+            </td>
+
+
+            <!-- SIZE -->
+            <td>
+
+              <span class="file-size">
+                {{ formatFileSize(item.fileSizeInBytes) }}
+              </span>
+
+            </td>
+
+
+            <!-- ACTION -->
+            <td>
+
+              <div class="action-buttons">
+
+                <button
+                  mat-icon-button
+                  color="primary"
+                  matTooltip="View document"
+                  (click)="onRowClick(item); $event.stopPropagation()"
+                >
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button
+                  mat-icon-button
+                  color="primary"
+                  matTooltip="Download document"
+                  (click)="downloadFile(item, $event)"
+                >
+                  <mat-icon>download</mat-icon>
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY -->
+          <tr *ngIf="filteredAttachments.length === 0">
+
+            <td colspan="6">
+
+              <div class="empty-state">
+
+                <mat-icon>folder_off</mat-icon>
+
+                <h3>No Documents Found</h3>
+
+                <p>
+                  {{
+                    searchTerm
+                      ? 'Try another search keyword.'
+                      : 'No claim documents have been uploaded yet.'
+                  }}
+                </p>
+
+                <button
+                  *ngIf="!searchTerm"
+                  mat-raised-button
+                  color="primary"
+                  (click)="addEditAttachement()"
+                >
+                  <mat-icon>cloud_upload</mat-icon>
+                  Upload First Document
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- FOOTER -->
+   <div class="table-footer" *ngIf="!showSpiner">
+
+  <span>
+    Showing
+    <strong>{{ filteredAttachments.length }}</strong>
+    of
+    <strong>{{ totalDocuments }}</strong>
+    documents
+  </span>
+
+  <span>
+    <mat-icon>lock</mat-icon>
+    Secure Claim Documents
+  </span>
+
 </div>
 
-<div  class="container-fluid attachment-page" *ngIf ="!showSpiner">
- 
-  <!-- <a routerLink ="/policy"><i class="fa fa-angle-double-left" aria-hidden="true"></i> BACK TO</a> -->
- 
+  </div>
 
-
-
- 
-  
- 
-   <div class="row mt-2" >
-    <div class="col-sm-4 mt-1">
-       <a routerLink ="/claims/listOfClaims" class="btn btn-primary" class="d"  data-title="Back To Claim"></a>
-
-    </div>
-    
-   
-    <div class="col-sm-3">
-    <input
-  type="text"
-  class="form-control mt-1 mb-3 text-center"
-  placeholder="Search File Here"
-  [(ngModel)]="searchTerm"
-/>
-
-    </div>
-     <div class="col-sm-3">
-      
-    </div>
-
-     <div class="col-sm-2 mt-2" style="text-align: right;">
-      <a (click)="addEditAttachement()" href="javascript:void(0)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" style="margin-right: 10px;"><i  class="fas fa-check fa-sm text-white-50"></i> Add Attachment </a>
-      
-    
- 
-    </div>
-   </div>
-   
-
-   
-      <div class="scrollable-table-body" >
-        
-       <table  class="table table-bordered table-hover dt-responsive" *ngIf="!showSpiner">
-             <thead >
-               <tr>
-                 <th >File Path</th>
-              
-                  <th >Policy Type</th>
-                
-                
-                 <th >Description </th>
-                 <th>Date</th>
-
-
-                 
-                 
-                 
-                 <th >Enter By </th>
-               
-                
-               </tr>
-             </thead>
-             <tbody>
-            <tr
-        *ngFor="let data of filteredAttachments"
-        (click)="onRowClick(data)"
-        style="cursor: pointer"
-      >
-        <td>{{ data.FileName }}</td>
-      
-        <td>{{ data.PolicyType || '—' }}</td>
-        <td>{{ data.Description || '—' }}</td>
-     
-        <td>{{ data.AttachmentDate | date:'MM/dd/yyyy' }}</td>
-        <td>{{ data.EnteredBy }}</td>
-      </tr>
-
-      <tr *ngIf="filteredAttachments.length === 0">
-        <td colspan="7" class="text-center text-muted">
-          No records found
-        </td>
-      </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- 
 </div>
- 
-
-
-

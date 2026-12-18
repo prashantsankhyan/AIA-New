@@ -1,159 +1,234 @@
 
+<div class="policy-page">
 
-  <div class="container-fluid page-background" >
-<div *ngIf ="showSpiner">
-  <app-spinner></app-spinner>
- </div>
- <div *ngIf ="!showSpiner">
+  <!-- Loading -->
+  <div *ngIf="showSpiner" class="loading-container">
+    <app-spinner></app-spinner>
+    <p>Loading policy records...</p>
+  </div>
 
-  
- 
+  <ng-container *ngIf="!showSpiner">
 
+    <!-- Current Policies -->
+    <section class="policy-section">
 
+      <div class="section-header">
+        <div class="section-heading" (click)="closePopup()">
+          <div class="section-icon current-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div>
+            <h3>Current Policies</h3>
+            <p>Active policy records and details</p>
+          </div>
+        </div>
 
+        <span class="section-count current-count">
+          {{ listOfPolicy?.length || 0 }} Records
+        </span>
+      </div>
 
+      <div class="table-responsive" *ngIf="listOfPolicy?.length; else noCurrentPolicies">
 
-  
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>Line Name</th>
+              <th>Policy Number</th>
+              <th>Policy Period</th>
+              <th>Broker Name</th>
+              <th>Carrier</th>
+             
+             
+              <th class="text-center">Remarks</th>
+            </tr>
+          </thead>
 
-  
-   <!-- <mat-tab-group class="mt-3 mb-3" (selectedTabChange)="onTabChange($event)" (click)="onTabClick($event)">
-  <mat-tab label="Policy List"></mat-tab>
-  <mat-tab label="Expired Data"></mat-tab>
-  <mat-tab label="Current Delete"></mat-tab>
-  <mat-tab label="All Renew"></mat-tab>
-</mat-tab-group> -->
-    
-  
- <div class="scrolling mt-1" >
+          <tbody>
+            <tr *ngFor="let data of listOfPolicy"(mouseenter)="getRepoting(data)"
+                (dblclick)="viewRemkarsByChiledPolciy(data)"
+                [ngClass]="{
+                  'stage-yellow':data.stageType !== 'Issue'
+                }">
 
-  <table class="table table-bordered table-hover dt-responsive" *ngIf="showTableIfDataHave; else emptyState">
-    <thead>
-      <tr>
-        <th style="text-align: center;">Line Name</th>
-        <th style="text-align: center;">Policy Number</th>
-        <th style="text-align: center;">Date</th>
-        <th style="text-align: center;">Broker Name</th>
-        <th style="text-align: center;">Carrier</th>
-        <th style="text-align: center;">Description</th>
-        <th style="text-align: center;">Stage</th>
-        <th style="text-align: center;"></th>
+             <td>
+    <span class="line-name">
+      {{ data.lineName }}{{ data.lineShortName }}
+
+      <br />
+
+      <span style="font-size: 10px;">
+        {{ data.description || '-' }}
+      </span>
+
+      <br />
+
+      <span class="reposting-type">
        
-       
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let data of listOfPolicy" (dblclick)="viewRemkarsByChiledPolciy(data)">
-        <td  >{{ data.lineName }}/{{ data.lineShortName }}</td>
-        <td
-    style="text-align: center; cursor: pointer;"
-    (click)="listOfDriverTruckData(data)">
-    {{ data.childPolicyName }}
+        {{ repostingTypeMap[data.childPolicyID] || 'Loading...' }}
+      </span>
+    </span>
   </td>
-        <td style="text-align: center;">{{ data.effective | date:'MM/dd/yyyy' }}  {{ data.expiration | date:'MM/dd/yyyy' }}</td>
-        <td style="text-align: center;">{{ data.brokerName }}</td>
-        <td style="text-align: center;"(click)="cabCard(data)">{{ data.issuingCompanyName }}</td>
-        <td style="text-align: center;">{{ data.description }}</td>
-        <td style="text-align: center;">{{ data.stageType }}</td>
-        <td style="text-align: center;" (click)="viewAccountBane(data)">remarks</td>
-        
-      
-      
-      </tr>
-    </tbody>
-  </table>
 
-  <ng-template #emptyState>
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Line Name</th>
-          <th>Effective</th>
-          <th>Expiration</th>
-          <th>P.Number</th>
-          <th>Payable</th>
-          <th>Description</th>
-          <th>Stage</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td colspan="8" class="text-center" style="padding: 40px;">
-            <i class="fa fa-folder-open-o fa-5x" aria-hidden="true" style="color: #ccc;"></i>
-            <h3>No policies available.</h3>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </ng-template>
+              <td>
+                <span class="policy-number"
+                      (click)="listOfDriverTruckData(data)">
+                  {{ data.childPolicyName }}
+                </span>
+              </td>
 
-</div>
+              <td class="period-cell">
+                <span>{{ data.effective | date:'MM/dd/yyyy' }}</span>
+                <span class="period-separator">-</span>
+                <span>{{ data.expiration | date:'MM/dd/yyyy' }}</span>
+              </td>
 
-<div class="scrolling" >
+              <td>{{ data.brokerName || '-' }}</td>
 
-  <table class="table table-bordered table-hover dt-responsive" *ngIf="showTableIfDataHave; else emptyState">
-    <thead>
-      <tr>
-        <th style="text-align: center;">Ex-Line Name</th>
-          <th style="text-align: center;">Description</th>
-        <th style="text-align: center;">Policy Number</th>
-        <th style="text-align: center;">Ex-Policy Period</th>
-        <th style="text-align: center;">Broker Name</th>
-        <th style="text-align: center;">Carrier</th>
-      
+              <td>
+                <span class="carrier-name"
+                      (click)="cabCard(data)">
+                  {{ data.issuingCompanyName || '-' }}
+                </span>
+              </td>
+
+             
+          
+
+              <td class="text-center">
+                <button type="button"
+                        class="remarks-button"
+                        (click)="viewAccountBane(data)">
+                  <i class="fa fa-commenting-o"></i>
+                  Remarks
+                </button>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <ng-template #noCurrentPolicies>
+        <div class="empty-state">
+          <i class="fa fa-folder-open-o"></i>
+          <h4>No Current Policies</h4>
+          <p>There are currently no policy records available.</p>
+        </div>
+      </ng-template>
+
+    </section>
+
+
+    <!-- Expired Policies -->
+    <section class="policy-section expired-section">
+
+      <div class="section-header">
+        <div class="section-heading">
+          <div class="section-icon expired-icon">
+            <i class="fa fa-history"></i>
+          </div>
+          <div>
+            <h3>Expired Policies</h3>
+            <p>Previously expired policy records</p>
+          </div>
+        </div>
+
+        <span class="section-count expired-count">
+          {{ listOfExpirePolicy?.length || 0 }} Records
+        </span>
+      </div>
+
+      <div class="table-responsive" *ngIf="listOfExpirePolicy?.length; else noExpiredPolicies">
+
+        <table class="policy-table">
+          <thead>
+            <tr>
+              <th>Line Name</th>
+             
+              <th>Policy Number</th>
+              <th>Policy Period</th>
+              <th>Broker Name</th>
+              <th>Carrier</th>
+              <th class="text-center">Remarks</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let data of listOfExpirePolicy"(mouseenter)="getRepoting(data)"
+                (dblclick)="viewRemkarsByChiledPolciy(data)"
+                 [ngClass]="{
+                  'stage-yellow':data.stageType !== 'Issue'
+                }">
+
+                   <td>
+    <span class="line-name">
+      {{ data.lineName }}{{ data.lineShortName }}
+
+      <br />
+
+      <span style="font-size: 10px;">
+        {{ data.description || '-' }}
+      </span>
+
+      <br />
+
+      <span class="reposting-type">
        
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let data of listOfExpirePolicy"  (dblclick)="viewRemkarsByChiledPolciy(data)">
-        <td >{{ data.lineName }}/{{ data.lineShortName }}</td>
-        <td style="text-align: center;">{{ data.description }}</td>
-        <td     style="text-align: center; cursor: pointer;"
-    (click)="listOfDriverTruckData(data)">{{ data.childPolicyName }}</td>
-        <td style="text-align: center;">{{ data.effective | date:'MM/dd/yyyy' }} - {{ data.expiration | date:'MM/dd/yyyy' }}</td>
-        <td style="text-align: center;">{{ data.brokerName }}</td>
-        <td style="text-align: center;"(click)="cabCard(data)">{{ data.issuingCompanyName }}</td>
-        
-       
-     
-      </tr>
-    </tbody>
-  </table>
+        {{ repostingTypeMap[data.childPolicyID] || 'Loading...' }}
+      </span>
+    </span>
+  </td>
 
-  <ng-template #emptyState>
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Line Name</th>
-          <th>Effective</th>
-          <th>Expiration</th>
-          <th>P.Number</th>
-          <th>Payable</th>
-          <th>Description</th>
-          <th>Stage</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td colspan="8" class="text-center" style="padding: 40px;">
-            <i class="fa fa-folder-open-o fa-5x" aria-hidden="true" style="color: #ccc;"></i>
-            <h3>No policies available.</h3>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </ng-template>
+             
 
+              <td>
+                <span class="policy-number"
+                     (click)="listOfDriverTruckData(data)">
+                  {{ data.childPolicyName }}
+                </span>
+              </td>
+
+              <td class="period-cell">
+                <span>{{ data.effective | date:'MM/dd/yyyy' }}</span>
+                <span class="period-separator">-</span>
+                <span>{{ data.expiration | date:'MM/dd/yyyy' }}</span>
+              </td>
+
+              <td>{{ data.brokerName || '-' }}</td>
+
+              <td>
+                <span class="carrier-name"
+                      (click)="cabCard(data)">
+                  {{ data.issuingCompanyName || '-' }}
+                </span>
+              </td>
+                <td class="text-center">
+                <button type="button"
+                        class="remarks-button"
+                        (click)="viewAccountBane(data)">
+                  <i class="fa fa-commenting-o"></i>
+                  Remarks
+                </button>
+              </td>
+
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <ng-template #noExpiredPolicies>
+        <div class="empty-state">
+          <i class="fa fa-archive"></i>
+          <h4>No Expired Policies</h4>
+          <p>There are currently no expired policy records available.</p>
+        </div>
+      </ng-template>
+
+    </section>
+
+  </ng-container>
 </div>
-
-   
-
-  
-
- </div>
- </div>
-
-
-
-

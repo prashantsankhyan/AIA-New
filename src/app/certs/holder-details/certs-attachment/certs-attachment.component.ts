@@ -29,7 +29,7 @@ addEditAttachmentForm!:FormGroup ;
    userPermission:any;
    name =''
    detail =''
-   myFile:string [] =[]
+   myFile: File[] = [];
    saveButtonShow = true;
    userName:any;
    accountName:any;
@@ -87,80 +87,91 @@ addEditAttachmentForm!:FormGroup ;
   }
 
 
-  onSubmit(): void {
-    this.submit  = true ;
-    this.showFiv = !this.showFiv
-   
-    if(this.addEditAttachmentForm.invalid){
-     this.showFiv = true
-      return ;
-    }
-    const productFormData = new FormData();
+onSubmit(): void {
+  this.submit = true;
 
-    for(let i=0 ; i< this.myFile.length; i++){
-      productFormData.append('abc',this.myFile[i])
-      
-    }
-   
-    productFormData.append('AccountID',this.addEditAttachmentForm.get('AccountID')?.value);
-      productFormData.append('HoldingId',this.addEditAttachmentForm.get('HoldingId')?.value);
-    productFormData.append('AttachedBy',this.addEditAttachmentForm.get('AttachedBy')?.value);
-    productFormData.append('Description',this.addEditAttachmentForm.get('Description')?.value);
-    // productFormData.append('ChangeType',this.addEditAttachmentForm.get('ChangeType')?.value);
-    // productFormData.append('PolicyType',this.addEditAttachmentForm.get('PolicyType')?.value);
-    // productFormData.append('UnderPolicy',this.addEditAttachmentForm.get('UnderPolicy')?.value);
-    productFormData.append('EnteredBy',this.addEditAttachmentForm.get('EnteredBy')?.value);
-
-    // Object.keys(this.productForm).map((key) =>{
-    //   productFormData.append(key,this.productForm[key].value);
-    // });
-    
-    
-    this._addProduct(productFormData);
-  
+  if (this.addEditAttachmentForm.invalid || this.myFile.length === 0) {
+    this.addEditAttachmentForm.markAllAsTouched();
+    return;
   }
 
+  const productFormData = new FormData();
+
+  this.myFile.forEach((file: File) => {
+    productFormData.append('abc', file, file.name);
+  });
+
+  productFormData.append('AccountID', String(this.accountId));
+  productFormData.append('HoldingId', String(this.HoldingID));
+  productFormData.append(
+    'AttachedBy',
+    this.addEditAttachmentForm.get('AttachedBy')?.value || ''
+  );
+  productFormData.append(
+    'Description',
+    this.addEditAttachmentForm.get('Description')?.value || ''
+  );
+  productFormData.append('EnteredBy', this.userName || '');
+
+  this._addProduct(productFormData);
+}
 
 
-    private _addProduct(productData: FormData): void {
-      this.changeLocation()
-    this.http.addEditFormData(ApiUrl.uploadHolderCertificate,productData).pipe().subscribe(
-        data => {
+private _addProduct(productData: FormData): void {
+  this.saveButtonShow = false;
 
-         this.changeLocation()
-         const response  = JSON.stringify(data) ;
-         const  obj   = JSON.parse(response) ;
-       
-         this.showSuccess();
-         this.onNoClick1()
-      
-      },
-       
+  this.http.addEditFormDataText(
+    ApiUrl.uploadHolderCertificate,
+    productData
+  ).subscribe({
+    next: (data: any) => {
+      console.log('Upload Response:', data);
+
+      this.toastr.success('Certificate uploaded successfully', 'Success', {
+        timeOut: 3000
+      });
+
+      this.dialogRef.close(true);
+    },
+
+    error: (error: any) => {
+      console.error('Upload Error:', error);
+      console.error('Server Response:', error.error);
+
+      this.saveButtonShow = true;
+
+      this.toastr.error(
+        'Upload failed. Please check the server response.',
+        'Error',
+        { timeOut: 4000 }
       );
-  }
+    }
+  });
+}
 
   
-  onFileUpload(event:any): void {
-    this.files = event.target.files[0];
-    for(let i=0 ; i<(event.target.files.length);i++){
-      this.file = event.target.files[i]
-      this.myFile.push(event.target.files[i])
-      this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
-    }
-    // ✅ Remove file extension
-  const fileName = this.files.name;
-  const fileNameWithoutExtension = fileName.replace(/\.[^/.]+$/, "");  // removes .pdf, .docx, etc.
+  onFileUpload(event: any): void {
+  const selectedFiles = Array.from(event.target.files || []) as File[];
 
-  // ✅ Set file name (without extension) as description only if not already filled
-  const currentDescription = this.addEditAttachmentForm.get('Description')?.value;
-  if (!currentDescription) {
-    this.addEditAttachmentForm.get('Description')?.setValue(fileNameWithoutExtension);
+  if (!selectedFiles.length) {
+    return;
   }
 
-  this.detail = fileNameWithoutExtension;
-  console.log("Selected file(s):", this.myFile);
+  this.myFile.push(...selectedFiles);
+
+  this.addEditAttachmentForm.get('abc')?.setValue(this.myFile);
+
+  if (!this.addEditAttachmentForm.get('Description')?.value) {
+    const fileName = selectedFiles[0].name;
+    const nameWithoutExtension = fileName.replace(/\.[^/.]+$/, '');
+
+    this.addEditAttachmentForm
+      .get('Description')
+      ?.setValue(nameWithoutExtension);
   }
 
+  console.log('Selected Files:', this.myFile);
+}
 
   
 

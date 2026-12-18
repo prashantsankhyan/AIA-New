@@ -846,7 +846,7 @@ getVehicle(data: any) {
 //   this.trucks = [];
 
 //   const requests = this.idPairs.map(pair => {
-//     const url = `https://www.the-aia.com/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.MarkedPolicyID}/${pair.ChildPolicyID}`;
+//     const url = `https://aiainfo.in/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.MarkedPolicyID}/${pair.ChildPolicyID}`;
 //     return this.httpClient.get<any>(url).pipe(
 //       catchError(error => {
 //         console.error(`Error for policy ${pair.MarkedPolicyID}/${pair.ChildPolicyID}:`, error);
@@ -888,11 +888,13 @@ getAllTrucksParallel(): void {
   this.showSpiner = true;
   this.trucks = [];
 
-  // If endorsement vehicles are already loaded, show only those
+  // If endorsement vehicles are already loaded
   if (this.useEndorsementVehicles && this.listOfAllVehicle.length > 0) {
 
     this.apiTrucks = this.hideTrailers
-      ? this.listOfAllVehicle.filter(v => (v?.BodyType || '').toLowerCase() !== 'trailer')
+      ? this.listOfAllVehicle.filter(
+          v => (v?.bodyType || v?.BodyType || '').toLowerCase() !== 'trailer'
+        )
       : [...this.listOfAllVehicle];
 
     this.mergeAndDisplayTrucks();
@@ -901,33 +903,48 @@ getAllTrucksParallel(): void {
   }
 
   const requests = this.idPairs.map(pair => {
-    const url = `https://www.the-aia.com/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.markedPolicyID}/${pair.childPolicyID}`;
+    const url = `https://aiainfo.in/api/Vehicle/GetVehicleByChildandMarkedPolicyID/${pair.markedPolicyID}/${pair.childPolicyID}`;
 
     return this.httpClient.get<any>(url).pipe(
       catchError(error => {
-        console.error(`Error for policy ${pair.markedPolicyID}/${pair.childPolicyID}:`, error);
-        return of({ Vehicles: [] });
+        console.error(
+          `Error for policy ${pair.markedPolicyID}/${pair.childPolicyID}:`,
+          error
+        );
+
+        return of({ vehicles: [] });
       })
     );
   });
 
-  forkJoin(requests).subscribe((responses: any[]) => {
+  forkJoin(requests).subscribe({
+    next: (responses: any[]) => {
 
-    const allVehicles = responses.flatMap(res =>
-      Array.isArray(res.Vehicles) ? res.Vehicles : []
-    );
+      // API response property is lowercase: vehicles
+      const allVehicles = responses.flatMap(res =>
+        Array.isArray(res?.vehicles) ? res.vehicles : []
+      );
 
-    this.apiTrucks = this.hideTrailers
-      ? allVehicles.filter(v => (v?.BodyType || '').toLowerCase() !== 'trailer')
-      : allVehicles;
+      this.apiTrucks = this.hideTrailers
+        ? allVehicles.filter(
+            v => (v?.bodyType || v?.BodyType || '').toLowerCase() !== 'trailer'
+          )
+        : allVehicles;
 
-    console.log('Fetched trucks (from API):', this.apiTrucks.length);
+      console.log('Fetched trucks:', this.apiTrucks.length);
+      console.log('Vehicle data:', this.apiTrucks);
 
-    this.mergeAndDisplayTrucks();
-    this.showSpiner = false;
+      this.mergeAndDisplayTrucks();
+      this.showSpiner = false;
 
-    if (this.apiTrucks.length === 0) {
-      alert('No vehicles found.');
+      if (this.apiTrucks.length === 0) {
+        alert('No vehicles found.');
+      }
+    },
+    error: error => {
+      console.error('Vehicle API error:', error);
+      this.apiTrucks = [];
+      this.showSpiner = false;
     }
   });
 }

@@ -239,54 +239,89 @@ converToZero(data:any) {
 }
 
 
-addDataByExcelFile(data:any){
+// addDataByExcelFile(data:any){
 
   
+//   const dialogRef = this.dialog.open(AddDataByExcelComponent, {
+//     width: '600px',
+//     height: '540px',
+//     data: {AccountID:this.accountId,VehicleID:data.vehicleID,
+//       ChildPolicyID:data.childPolicyID,
+//       EndorsementID:data.endorsementID,
+//       MarkedPolicyID:data.markedPolicyID,
+//       Year:data.year,
+//       Make:data.make,
+//       Model:data.model,
+//       BodyType:data.bodyType,
+//       VIN:data.vin,
+//       OwnerShipType:data.ownerShipType,
+//       VehicleType:data.vehicleType,
+//       Value:data.value 
+//       ,EnteredBy:data.enteredBy }
+    
+//   });
+  
+
+// }
+addDataByExcelFile(data: any) {
+
   const dialogRef = this.dialog.open(AddDataByExcelComponent, {
     width: '600px',
-    height: '500px',
-    data: {AccountID:this.accountId,VehicleID:data.vehicleID,
-      ChildPolicyID:data.childPolicyID,
-      EndorsementID:data.endorsementID,
-      MarkedPolicyID:data.markedPolicyID,
-      Year:data.year,
-      Make:data.make,
-      Model:data.model,
-      BodyType:data.bodyType,
-      VIN:data.vin,
-      OwnerShipType:data.ownerShipType,
-      VehicleType:data.vehicleType,
-      Value:data.value 
-      ,EnteredBy:data.enteredBy }
-    
-  });
-  
+    maxWidth: '95vw',
+    maxHeight: '90vh',
+    height: 'auto',
+    panelClass: 'excel-upload-dialog',
+    autoFocus: false,
+    disableClose: true,
 
-}
-
-replaceDataByExcleFile(data:any){
-
-  
-  const dialogRef = this.dialog.open(ReplaceAllVehicleComponent, {
-    width: '600px',
-    height: '500px',
-    data: {AccountID:this.accountId,VehicleID:data.vehicleID,
-      ChildPolicyID:data.childPolicyID,
-      EndorsementID:data.endorsementID,
-      MarkedPolicyID:data.markedPolicyID,
-      Year:data.year,
-      Make:data.make,
-      Model:data.model,
-      BodyType:data.bodyType,
-      VIN:data.vin,
-      OwnerShipType:data.ownerShipType,
-      VehicleType:data.vehicleType,
-      Value:data.value 
-      ,EnteredBy:data.enteredBy }
-    
+    data: {
+      AccountID: this.accountId,
+      VehicleID: data.vehicleID,
+      ChildPolicyID: data.childPolicyID,
+      EndorsementID: data.endorsementID,
+      MarkedPolicyID: data.markedPolicyID,
+      Year: data.year,
+      Make: data.make,
+      Model: data.model,
+      BodyType: data.bodyType,
+      VIN: data.vin,
+      OwnerShipType: data.ownerShipType,
+      VehicleType: data.vehicleType,
+      Value: data.value,
+      EnteredBy: data.enteredBy
+    }
   });
 
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      // Refresh your vehicle list if required
+    }
+  });
 }
+
+// replaceDataByExcleFile(data:any){
+
+  
+//   const dialogRef = this.dialog.open(ReplaceAllVehicleComponent, {
+//     width: '600px',
+//     height: '540px',
+//     data: {AccountID:this.accountId,VehicleID:data.vehicleID,
+//       ChildPolicyID:data.childPolicyID,
+//       EndorsementID:data.endorsementID,
+//       MarkedPolicyID:data.markedPolicyID,
+//       Year:data.year,
+//       Make:data.make,
+//       Model:data.model,
+//       BodyType:data.bodyType,
+//       VIN:data.vin,
+//       OwnerShipType:data.ownerShipType,
+//       VehicleType:data.vehicleType,
+//       Value:data.value 
+//       ,EnteredBy:data.enteredBy }
+    
+//   });
+
+// }
 
 
 
@@ -305,6 +340,42 @@ replaceDataByExcleFile(data:any){
   //   });
     
   // }
+
+  replaceDataByExcleFile(data: any) {
+
+  const dialogRef = this.dialog.open(ReplaceAllVehicleComponent, {
+   width: '600px',
+    maxWidth: '95vw',
+    maxHeight: '90vh',
+    height: 'auto',
+    panelClass: 'excel-upload-dialog',
+    autoFocus: false,
+    disableClose: true,
+
+    data: {
+      AccountID: this.accountId,
+      VehicleID: data.vehicleID,
+      ChildPolicyID: data.childPolicyID,
+      EndorsementID: data.endorsementID,
+      MarkedPolicyID: data.markedPolicyID,
+      Year: data.year,
+      Make: data.make,
+      Model: data.model,
+      BodyType: data.bodyType,
+      VIN: data.vin,
+      OwnerShipType: data.ownerShipType,
+      VehicleType: data.vehicleType,
+      Value: data.value,
+      EnteredBy: data.enteredBy
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      // Refresh vehicle list if required
+    }
+  });
+}
 
   id = '';
 userName = '';

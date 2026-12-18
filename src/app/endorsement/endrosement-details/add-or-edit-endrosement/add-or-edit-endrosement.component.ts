@@ -197,7 +197,7 @@ export class AddOrEditEndrosementComponent implements OnInit {
         Validators.required
       ],
 
-      Code: [''],
+      Code: ['CHGE'],
 
       EnteredBy: [this.userName],
 

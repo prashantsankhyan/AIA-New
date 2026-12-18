@@ -1,242 +1,315 @@
+
 <app-transaction-nav-bar></app-transaction-nav-bar>
-<div *ngIf ="showSpiner">
-<app-spinner></app-spinner>
+
+<!-- Page Loader -->
+<div *ngIf="showSpiner" class="page-loader">
+  <app-spinner></app-spinner>
 </div>
-<div  *ngIf ="!showSpiner">
 
- <div class="container-fluid page-background">
+<div *ngIf="!showSpiner" class="transaction-page">
 
-   
+  <div class="container-fluid">
+
+    <!-- ================= ACTION CARD ================= -->
+
+    <div class="action-card">
+
+      <div class="action-heading">
+
+        <div class="heading-left">
+
+          <div class="heading-icon">
+            <mat-icon>receipt_long</mat-icon>
+          </div>
+
+          <div class="heading-text">
+            <h5>Transaction Management</h5>
+            <small>Manage invoices, attachments and transactions</small>
+          </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+          <!-- Attachments -->
+          <button *ngIf="submitFormAlert"
+            type="button"
+            class="action-btn attachment-btn"
+            (click)="goToAttachement()">
+
+            <mat-icon>attach_file</mat-icon>
+            <span style="text-transform: uppercase;">Attachments</span>
+
+          </button>
+
+          <!-- Generate Invoice -->
+          <button *ngIf="submitFormAlert"
+            type="button"
+            class="action-btn invoice-id-btn"
+            (click)="submitForm()">
+
+            <mat-icon>receipt</mat-icon>
+            <span style="text-transform: uppercase;">Generate Invoice ID</span>
+
+          </button>
+
+          <!-- Loading -->
+          <div *ngIf="!submitFormAlert" class="loading-invoice">
+            <span class="loading-dot"></span>
+            <span>Getting Invoice ID...</span>
+          </div>
+
+          <!-- Add Transaction -->
+          <button type="button"
+            class="action-btn add-btn"
+            (click)="addEditTransactions($event)">
+
+            <mat-icon>add_circle</mat-icon>
+            <span style="text-transform: uppercase;">Add Transaction</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= TRANSACTION TABLE CARD ================= -->
+
+    <div class="table-card">
+
     
- 
-  
-     <div class ="row mt-2" >
-       <div class="col-sm-4">
-        <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.ARDue" 
-         (ngModelChange)="onARDueChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By AR Due</button>
-	     </div>
-        
-       </div>
-       <div class="col-sm-4">
-         <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.GenerateInvoice" (ngModelChange)="onGenerateInvoiceChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By GE Date</button>
-	     </div>
-      </div>
-      <div class="col-sm-4">
-           <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.Child_EffectiveDate" (ngModelChange)="onChild_EffectiveDateChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By EF Date</button>
-	     </div>
-        
-      </div>
-      <div class="col-sm-4 mt-2">
-           <div class="container__item">
-			  <input type="text" class="form__field" [(ngModel)]="searchCriteria.Child_ExpirationDate" (ngModelChange)="onChild_ExpirationDateChange($event)"/>
-		    <button type="button" class="btn btn--primary btn--inside uppercase" >🔍By EX Date</button>
-	     </div>
-      
-      </div>
-    
-         <div class="col-sm-4 mt-2">
-        <div class="d-grid" style="text-align: right;" *ngIf ="submitFormAlert">
-      
-        <button class="btn bHeight" style="height: 35px;font-size: small;background-color: #1397d5;color: white;" (click)="goToAttachement()" > ATTACHMENT OF FILE HERE</button>
-       
-       </div>
-      
-      </div>
-      <div class="col-sm-2 mt-2">
-         <div class="d-grid" style="text-align: right;" *ngIf ="submitFormAlert">
-      
-        <button class="btn bHeight" style="height: 35px;font-size: small;background-color: #1397d5;color: white;" (click)="submitForm()" > Genrate Invoice ID  Here</button>
-       
-       </div>
-       <div class="" style="text-align: right;" *ngIf ="!submitFormAlert">
-         <p style="color: red; font-size: small;">Getting Invoice Id </p>
-       
-       </div>
 
-      </div>
-      <div class="col-sm-2 mt-2" style="text-align: right;">
-         
-       <div class=" d-grid" style="text-align: right;">
-        <!-- <input type="text" name="search"class="form-control" [(ngModel)]="searchCriteria.enteredBy" (ngModelChange)="onEnteredByChange($event)" placeholder="Search Enter By" style="border-radius: 40px;"> -->
 
-         <button class="btn bHeight" style="height: 35px;font-size: small; background-color: #1397d5;color: rgb(196, 244, 196);" (click)="addEditTransactions($event)" >ADD TRANSACTION DETAIL </button>
-      </div>
-      </div>
-      
-       
-    
-      </div>
+      <!-- Table Scroll: 9 Records Visible -->
+      <div class="table-responsive transaction-scroll">
 
-       
-  
-    <div class="scrolling mt-2">
+        <table class="table transaction-table">
 
-    
-       <table  class="table table-bordered " >
-         <thead class="">
-           <tr >
-             <th scope="col">SR.NO</th>
-             <th scope="col">InID</th>
-             <th scope="col">Policy Name </th>
-             <th scope="col">Policy Date</th>
-             
-             <th scope="col">Generate </th>
-             <th scope="col">ARDue Date </th>
-           
-            
-             <th scope="col">Description</th>
-             <th scope="col">Amount</th>
-             <!-- <th scope="col"> Fee</th>
-            
-             <th scope="col">SurpluxTax</th>
-             
-            
-             <th scope="col">Financed</th>
-             <th  scope="col">ADiscount</th>
-             <th scope="col">AgencyFees</th> -->
+          <thead>
+            <tr>
+              <th>SR.NO</th>
+              <th>IN ID</th>
+              <th>POLICY NAME</th>
+              <th>POLICY DATE</th>
+              <th>GENERATE</th>
+              <th>AR DUE DATE</th>
+              <th>DESCRIPTION</th>
+              <th>AMOUNT</th>
+              <th>BALANCE</th>
+              <th>ENTER BY</th>
+              <th>RECEIVED</th>
+              <th>STATUS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
 
-             <th scope="col"> Balance</th>
-             
-             <th scope="col">EnterBy</th>
-             <th scope="col"> Received</th>
-             
-             <th scope="col"></th>
-           
-             <th scope="col"></th>
-   
-           </tr>
-         </thead>
-         <tbody>
-           <tr *ngFor ="let data of listOfTransactions |  searchTransactionfilter: searchCriteria" >
-            <td style="width: 10px;">{{data.srNo}}</td>
-           
-             <td style="width: 10px;">{{data.invoiceID}}</td>
-             <td >{{data.lineShortName}}-{{data.lineName}} </td>
-             <td>{{data.child_EffectiveDate |date:'MM-dd-yyyy'}}- {{data.child_ExpirationDate | date:'MM-dd-yyyy'}}</td>
-            
-             <td>{{data.generateInvoice | date:'MM-dd-yyyy'}}</td>
-             <td> {{data.arDue | date:'MM-dd-yyyy'}}</td>
-            
-             <td >{{data.service == 0 ? data.childPolicy_Description : data.endorsement_Description}}  </td>
-            
-             <td >{{data.amount  | currency:'USD':'symbol':'1.2-2'}}</td>
-            
-             <!-- <td >{{data.PolicyFee  | currency:'USD':'symbol':'1.2-2'}}</td>
-             <td >{{data.SurpluxTax  | currency:'USD':'symbol':'1.2-2'}}</td>
-            
-            
-           
-           
-             <td>{{data.CompanyFinanced  | currency:'USD':'symbol':'1.2-2'}}</td>
-             <td>{{data.AgencyDiscount  | currency:'USD':'symbol':'1.2-2'}}</td>
+          <tbody>
 
-             <td>{{data.AgencyFees  | currency:'USD':'symbol':'1.2-2'}} </td>  -->
-             <td><span style="color: red; font-weight: 500;">{{data.openingBalance | currency:'USD':'symbol':'1.2-2'}}</span></td>
-              
-               <td>{{data.enteredBy }}</td>
-               <td style="color: green;">{{data.totalRecievedAmount | currency:'USD':'symbol':'1.2-2'}}</td>
-              
-               <td > 
-                <span *ngIf ="data.openingBalance !== 0"style="margin-left:15px"><input type="checkbox" class="form-check-input" value="{{data.transactionID}}" 
-                 (change)="cehckboxcehck($event)">
-                </span>
-               <span *ngIf ="data.openingBalance == 0"  style="color: green;"><i class="fa fa-check" aria-hidden="true"></i></span>
-               </td>
-            
-           
-              
-            
-              <td style="width: 10;">
-                <a [matMenuTriggerFor]="menu">  <i class="fa fa-cog" aria-hidden="true"></i></a>
-               
-              <mat-menu #menu="matMenu">
-                 <button   mat-menu-item   (click)="addEditTransactions(data)">
-                   <mat-icon>edit</mat-icon>
-                   <span >Edit</span>
-                 </button>
-                  <button   mat-menu-item   (click)="viewTransactions(data)">
-                   <mat-icon>visibility</mat-icon>
-                   <span >View</span>
-                 </button>
-                 
-                 <button *ngIf ="data.openingBalance !== 0" mat-menu-item (click)="manageBalance(data)">
-                   <mat-icon>balance</mat-icon>
-                   <span>Manage Balance</span>
-                 </button>
-                 <button  mat-menu-item  (click)="displayDataBrokerMG(data)">
-                   <mat-icon>balance</mat-icon>
-                   <span>MG & Carrier Name</span>
-                 </button>
-                 <button  mat-menu-item (click) ="addInvoice(data)">
-                   <mat-icon >picture_as_pdf</mat-icon>
-                   <span> Invoice</span>
-                 </button>
-                  <button *ngIf ="data.openingBalance == 0"  mat-menu-item (click) ="receipt(data)">
-                   <mat-icon >picture_as_pdf</mat-icon>
-                   <span> Receipt</span>
-                 </button>
-               </mat-menu> 
+            <tr *ngFor="let data of listOfTransactions | searchTransactionfilter: searchCriteria">
+
+              <!-- Serial -->
+              <td >
+                {{data.srNo}}
               </td>
-               <!-- <td></td>
-             <td><a href="javascript:void(0)" ><mat-icon></mat-icon></a></td> -->
-            
-   
-             
-           </tr>
-          
-         </tbody>
-         
-       </table>
+
+              <!-- Invoice ID -->
+              <td>
+                <span class="invoice-id">
+                  {{data.invoiceID}}
+                </span>
+              </td>
+
+              <!-- Policy Name -->
+              <td class="policy-name">
+                {{data.lineShortName}}-{{data.lineName}}
+              </td>
+
+              <!-- Policy Date -->
+              <td class="date-cell">
+                {{data.child_EffectiveDate | date:'MM-dd-yyyy'}}
+                <span class="date-separator">to</span>
+                {{data.child_ExpirationDate | date:'MM-dd-yyyy'}}
+              </td>
+
+              <!-- Generate Date -->
+              <td class="date-cell">
+                {{data.generateInvoice | date:'MM-dd-yyyy'}}
+              </td>
+
+              <!-- AR Due Date -->
+              <td class="date-cell">
+                {{data.arDue | date:'MM-dd-yyyy'}}
+              </td>
+
+              <!-- Description -->
+              <td class="description-cell">
+                {{data.service == 0 ? data.childPolicy_Description : data.endorsement_Description}}
+              </td>
+
+              <!-- Amount -->
+              <td class="amount-cell">
+                {{data.amount | currency:'USD':'symbol':'1.2-2'}}
+              </td>
+
+              <!-- Balance -->
+              <td>
+                <span class="balance-amount">
+                  {{data.openingBalance | currency:'USD':'symbol':'1.2-2'}}
+                </span>
+              </td>
+
+              <!-- Entered By -->
+              <td class="entered-cell">
+                {{data.enteredBy}}
+              </td>
+
+              <!-- Received -->
+              <td>
+                <span class="received-amount">
+                  {{data.totalRecievedAmount | currency:'USD':'symbol':'1.2-2'}}
+                </span>
+              </td>
+
+              <!-- Status -->
+              <td class="status-cell">
+
+                <label *ngIf="data.openingBalance !== 0"
+                  class="custom-checkbox">
+
+                  <input type="checkbox"
+                    [value]="data.transactionID"
+                    (change)="cehckboxcehck($event)">
+
+                  <span></span>
+
+                </label>
+
+                <span *ngIf="data.openingBalance == 0"
+                  class="paid-status">
+
+                  <i class="fas fa-check-circle"></i>
+                  Paid
+
+                </span>
+
+              </td>
+
+              <!-- Action Menu -->
+              <td class="action-cell">
+
+                <button type="button"
+                  class="menu-trigger"
+                  [matMenuTriggerFor]="menu">
+
+                  <mat-icon>more_horiz</mat-icon>
+
+                </button>
+
+                <mat-menu #menu="matMenu">
+
+                  <button mat-menu-item
+                    (click)="addEditTransactions(data)">
+                    <mat-icon>edit</mat-icon>
+                    <span>Edit</span>
+                  </button>
+
+                  <button mat-menu-item
+                    (click)="viewTransactions(data)">
+                    <mat-icon>visibility</mat-icon>
+                    <span>View</span>
+                  </button>
+
+                  <button *ngIf="data.openingBalance !== 0"
+                    mat-menu-item
+                    (click)="manageBalance(data)">
+                    <mat-icon>account_balance</mat-icon>
+                    <span>Manage Balance</span>
+                  </button>
+
+                  <button mat-menu-item
+                    (click)="displayDataBrokerMG(data)">
+                    <mat-icon>business</mat-icon>
+                    <span>MG & Carrier Name</span>
+                  </button>
+
+                  <button mat-menu-item
+                    (click)="addInvoice(data)">
+                    <mat-icon>picture_as_pdf</mat-icon>
+                    <span>Invoice</span>
+                  </button>
+
+                  <button *ngIf="data.openingBalance == 0"
+                    mat-menu-item
+                    (click)="receipt(data)">
+                    <mat-icon>receipt_long</mat-icon>
+                    <span>Receipt</span>
+                  </button>
+
+                </mat-menu>
+
+              </td>
+
+            </tr>
+
+
+            <!-- Empty State -->
+            <tr *ngIf="(listOfTransactions | searchTransactionfilter: searchCriteria)?.length === 0">
+
+              <td colspan="13" class="empty-state">
+
+                <div class="empty-icon">
+                  <mat-icon>folder_open</mat-icon>
+                </div>
+
+                <h6>No Transactions Found</h6>
+
+                <p>There are no transaction records to display.</p>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
       </div>
- 
-   <table class="table">
-     <thead >
-       <tr>
-       
-       </tr>
-     </thead>
-     <tbody>
-       <tr >
-        
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-         <td></td>
-        
-         <td></td>
-         <td></td>
-         <td></td>
-         <td><p >Total Opening Balance</p></td>
-         <td></td>
-         
-         <td> <p >{{TotalBalance | currency}}</p></td>
-       </tr>
-      
-     
-     </tbody>
-   </table>
-  
-
-    
-     
-
-  
-   
-      
-   </div>
- </div>
 
 
+      <!-- ================= TOTAL OPENING BALANCE ================= -->
 
+      <div class="total-balance-section">
+
+        <div class="balance-left">
+
+          <div class="total-icon">
+            <mat-icon>account_balance_wallet</mat-icon>
+          </div>
+
+          <div class="balance-info">
+            <h6>Total Opening Balance</h6>
+            <small>Outstanding transaction balance</small>
+          </div>
+
+        </div>
+
+        <div class="balance-right">
+
+          <span class="balance-currency">USD</span>
+
+          <span class="total-balance-amount">
+            {{TotalBalance | currency:'USD':'symbol':'1.2-2'}}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

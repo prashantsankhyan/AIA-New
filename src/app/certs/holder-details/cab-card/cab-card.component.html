@@ -110,7 +110,7 @@
           <div class="form-field">
             <label>COMPANY NUMBER</label>
             <div class="value">
-              {{ carrierData?.companyNumber || '' }}
+              {{ carrierData?.accountName || '' }}
               
             </div>
           </div>
@@ -118,7 +118,7 @@
           <div class="form-field">
             <label>POLICY NUMBER</label>
             <div class="value" style="margin-top: -13px;">
-              {{ policyData?.childPolicyName || '' }}
+              {{ policyData?.ChildPolicyName || '' }}
             </div>
           </div>
 
@@ -127,14 +127,14 @@
             <div>
               <label>EFFECTIVE DATE</label>
               <div class="value" style="margin-top: -13px;">
-                {{ policyData?.effective | date:'MM/dd/yyyy' }}
+                {{ policyData?.Effective | date:'MM/dd/yyyy' }}
               </div>
             </div>
 
             <div>
               <label>EXPIRATION DATE</label>
               <div class="value" style="margin-top: -13px;">
-                {{ policyData?.expiration | date:'MM/dd/yyyy' }}
+                {{ policyData?.Expiration | date:'MM/dd/yyyy' }}
               </div>
             </div>
 

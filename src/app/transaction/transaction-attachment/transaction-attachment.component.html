@@ -1,91 +1,292 @@
+
 <app-transaction-nav-bar></app-transaction-nav-bar>
-<hr class="policy-divider">
 
-  <div *ngIf ="showSpiner">
-    <app-spinner></app-spinner>
+<div class="attachment-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+
+    <div class="header-left"(click)="goToTransation()" style="cursor: pointer;">
+      <div class="header-icon">
+       <img src="assets/back.png" alt="Back" style="height: 20px;">
+      </div>
+
+      <div>
+        <h4 style="text-transform: uppercase;">Transaction Attachments</h4>
+        <p>View, search and manage transaction documents</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="add-attachment-btn"
+      (click)="addEditAttachement()" style="text-transform: uppercase;">
+
+      <i class="fas fa-plus"></i>
+      Add Attachment
+
+    </button>
+
   </div>
- 
 
-<div class="container-fluid" style="background-color: white;">
- <div *ngIf ="!showSpiner">
+  <!-- LOADER -->
+  <div *ngIf="showSpiner" class="page-loader">
+    <app-spinner></app-spinner>
+    <p>Loading attachments...</p>
+  </div>
 
+  <!-- MAIN CONTENT -->
+  <div *ngIf="!showSpiner" class="attachment-content">
 
+    <!-- TOOLBAR -->
+    <div class="toolbar">
 
- 
-  
- 
-   
-  <div class="row mt-2" >
-    <div class="col-sm-4 mt-1">
-       <a routerLink ="/transaction" class="btn btn-primary" class="d"  data-title="Back To Previous"></a>
+      <div class="toolbar-left">
+
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+
+          <input
+            type="text"
+            placeholder="Search file, finance, endorsement..."
+            [(ngModel)]="searchTerm">
+
+          <button
+            type="button"
+            *ngIf="searchTerm"
+            (click)="searchTerm = ''"
+            matTooltip="Clear Search">
+
+            <i class="fas fa-times"></i>
+
+          </button>
+        </div>
+
+      </div>
+
+      <div class="toolbar-right">
+
+        <div class="total-count">
+          <i class="fas fa-folder-open"></i>
+          <span style="text-transform: uppercase;">
+            {{ filteredAttachments.length }} Attachments
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-btn"
+          (click)="getAllFile()"
+          matTooltip="Refresh Attachments">
+
+          <i class="fas fa-sync-alt"></i>
+
+        </button>
+
+      </div>
 
     </div>
-    
-   
-    <div class="col-sm-3">
-    <input
-  type="text"
-  class="form-control mt-1 mb-3 text-center"
-  placeholder="Search File Here"
-  [(ngModel)]="searchTerm"
-/>
+
+    <!-- TABLE CARD -->
+    <div class="table-card">
+
+      <div class="table-heading">
+        <div>
+          <h5 style="text-transform: uppercase;">Attachment Records</h5>
+          <small>All uploaded transaction documents</small>
+        </div>
+      </div>
+
+      <!-- TABLE SCROLL -->
+      <div class="table-scroll">
+
+        <table class="attachment-table">
+
+          <thead>
+            <tr>
+              <th class="file-column">FILE NAME</th>
+              <th>FINANCE SECTION</th>
+              <th>ENDORSEMENT SECTION</th>
+              <th>AP INVOICE SECTION</th>
+              <th>DATE</th>
+              <th>ENTERED BY</th>
+              <th class="action-column">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let data of filteredAttachments | searchTransactionAttachemn:searchCriteria">
+
+              <!-- FILE NAME -->
+              <td>
+                <div class="file-cell">
+
+                  <div class="file-icon">
+                    <i [ngClass]="getAttachmentIcon(data.fileType || data.fileName)"></i>
+                  </div>
+
+                  <div class="file-info">
+                    <span class="file-name" [title]="data.fileName">
+                      {{ data.fileName }}
+                    </span>
+
+                    <small>
+                      {{ data.fileType }}
+                      <span *ngIf="data.fileSizeInBytes">
+                        • {{ formatFileSize(data.fileSizeInBytes) }}
+                      </span>
+                    </small>
+                  </div>
+
+                </div>
+              </td>
+
+              <!-- FINANCE -->
+              <td>
+                <span
+                  class="status-tag finance-tag"
+                  *ngIf="data.policyType">
+
+                  {{ data.policyType }}
+
+                </span>
+
+                <span class="empty-value" *ngIf="!data.policyType">
+                  -
+                </span>
+              </td>
+
+              <!-- ENDORSEMENT -->
+              <td>
+                <span
+                  class="status-tag endorsement-tag"
+                  *ngIf="data.transactionType">
+
+                  {{ data.transactionType }}
+
+                </span>
+
+                <span class="empty-value" *ngIf="!data.transactionType">
+                  -
+                </span>
+              </td>
+
+              <!-- AP INVOICE -->
+              <td>
+                <span
+                  class="description-text"
+                  *ngIf="data.description">
+
+                  {{ data.description }}
+
+                </span>
+
+                <span class="empty-value" *ngIf="!data.description">
+                  -
+                </span>
+              </td>
+
+              <!-- DATE -->
+              <td>
+                <div class="date-cell">
+                  <i class="far fa-calendar-alt"></i>
+
+                  {{
+                    data.attachmentDate
+                      ? (data.attachmentDate | date:'MM/dd/yyyy')
+                      : '-'
+                  }}
+                </div>
+              </td>
+
+              <!-- ENTERED BY -->
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">
+                    {{ (data.attachedBy || 'U').charAt(0) | uppercase }}
+                  </div>
+
+                  <span>
+                    {{ data.attachedBy || data.enteredBy || '-' }}
+                  </span>
+                </div>
+              </td>
+
+              <!-- ACTION -->
+              <td class="action-column">
+
+                <button
+                  type="button"
+                  class="download-btn"
+                  matTooltip="Download Attachment"
+                  (click)="onRowClick(data)">
+
+                  <i class="fas fa-download"></i>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+            <!-- EMPTY STATE -->
+            <tr
+              *ngIf="(filteredAttachments | searchTransactionAttachemn:searchCriteria).length === 0">
+
+              <td colspan="7">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+                    <i class="far fa-folder-open"></i>
+                  </div>
+
+                  <h5>No Attachments Found</h5>
+
+                  <p>
+                    No transaction documents match your search.
+                  </p>
+
+                  <button
+                    type="button"
+                    *ngIf="searchTerm"
+                    (click)="searchTerm = ''">
+
+                    Clear Search
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- TABLE FOOTER -->
+      <div class="table-footer">
+
+        <span>
+          Showing {{ (filteredAttachments | searchTransactionAttachemn:searchCriteria).length }}
+          of {{ listOfAllFatchData.length }} attachments
+        </span>
+
+        <span>
+          <i class="fas fa-shield-alt"></i>
+          Transaction Documents
+        </span>
+
+      </div>
 
     </div>
-     <div class="col-sm-3">
-      
-    </div>
 
-     <div class="col-sm-2 mt-2" style="text-align: right;">
-      <a (click)="addEditAttachement()" href="javascript:void(0)" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm" style="margin-right: 10px;"><i  class="fas fa-check fa-sm text-white-50"></i> ADD ATTACHMENT </a>
-      
-    
- 
-    </div>
-   </div>
-    
-   
-   
+  </div>
 
-   
-      <div class="scrollable-table-body" >
-        
-       <table  class="table table-bordered table-hover dt-responsive">
-             <thead >
-               <tr>
-                 <th >File Path</th>
-                 <th >Finance Section</th>
-                 <th >Endorsement Section</th>
-                
-                 <th >AP Invoice Section </th>
-                 
-                 <th >Date</th>
-                 <th>Enter By </th>
-                 
-                
-               </tr>
-             </thead>
-             <tbody>
-               <tr  *ngFor ="let data of filteredAttachments | searchTransactionAttachemn:searchCriteria" (click)="onRowClick(data)">
-                <td>{{data.FileName}}</td>
-                <td>{{data.PolicyType}}</td>
-                <td>{{data.TransactionType}}</td>
-                <td>{{data.Description}}</td>
-
-                
-                <td>{{data.AttachmentDate | date: 'MM/dd/yyyy'}}</td>
-             
-                <td>{{data.AttachedBy}}</td>
-              
-               
-               
-                
-               </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- </div>
 </div>
-
-

@@ -98,59 +98,59 @@ ngOnInit() {
   
   
 getAllFile(): void {
-
   this.showSpiner = true;
-
-  console.log('ACCOUNT ID:', this.accountId);
-  console.log('API URL:', ApiUrl.getHolderCertificateByAccountId);
 
   this.http.getAllDataId(
     ApiUrl.getHolderCertificateByAccountId,
     this.accountId
   ).subscribe({
-
     next: (data: any) => {
-
       console.log('HOLDING CERTIFICATE API RESPONSE:', data);
 
-      this.showSpiner = false;
+      const obj = typeof data === 'string' ? JSON.parse(data) : data;
 
-      this.listOfAllFatchData = data?.Holding_Attachments || [];
+      this.listOfAllFatchData = Array.isArray(obj?.holding_Attachments)
+        ? obj.holding_Attachments
+        : [];
 
       console.log('HOLDING ATTACHMENTS:', this.listOfAllFatchData);
 
+      this.showSpiner = false;
       this.cdr.detectChanges();
     },
-
     error: (error: any) => {
-
-      this.showSpiner = false;
-
-      console.error('API STATUS:', error.status);
-      console.error('API ERROR BODY:', error.error);
-      console.error('API ERROR MESSAGE:', error.message);
+      console.error('API ERROR:', error);
 
       this.listOfAllFatchData = [];
-
+      this.showSpiner = false;
       this.cdr.detectChanges();
     }
-
   });
 }
- onClickDataGetClick(file: any) {
-  const httpsFileUrl = file.FileUrl.replace('http://', 'https://');
-  const fileName = file.FileName;
+ onClickDataGetClick(file: any): void {
+  const fileUrl = file.FileUrl || file.fileUrl || file.filePath;
+  const fileName = file.FileName || file.fileName || 'Certificate';
 
-  
+  if (!fileUrl) {
+    this.toastrError('File URL not found.');
+    return;
+  }
+
+  const httpsFileUrl = fileUrl.replace(/^http:\/\//i, 'https://');
+
   const link = document.createElement('a');
   link.href = httpsFileUrl;
-  link.setAttribute('download', fileName);
-  link.setAttribute('target', '_blank'); 
-  link.style.display = 'none';
+  link.download = fileName;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
 
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+}
+
+toastrError(message: string): void {
+  alert(message);
 }
 // onRowClick(file: any) {
 //   const httpsFileUrl = file.FileUrl.replace('http://', 'https://');

@@ -1,99 +1,276 @@
 
+<div class="broker-attachments-page">
 
-
-  <div *ngIf ="showSpiner">
-<app-spinner></app-spinner>
+  <!-- LOADING -->
+  <div class="page-loader" *ngIf="showSpiner">
+    <app-spinner></app-spinner>
+    <p>Loading broker attachments...</p>
   </div>
- 
 
-<div class="container-fluid" style="background-color: white;">
- <div *ngIf ="!showSpiner">
+  <ng-container *ngIf="!showSpiner">
 
+    <!-- PAGE HEADER -->
+    <div class="page-header">
 
+      <div class="header-left">
 
- 
- 
-  
- 
-   
-  <div class="row mt-2" >
-    <div class="col-sm-4 mt-1">
-       <a routerLink ="/dashboard/_broker" class="btn btn-primary" class="d"  data-title="Back To Previous"></a>
+        <a
+          routerLink="/dashboard/_broker"
+          class="back-btn"
+          title="Back to Brokers">
+          <i class="fa fa-arrow-left"></i>
+        </a>
+
+        <div class="page-heading">
+          <div class="heading-icon">
+            <i class="fa fa-folder-open"></i>
+          </div>
+
+          <div>
+            <h2>BROKER ATTACHMENTS</h2>
+            <p>Manage and view all broker documents.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="add-attachment-btn"
+        (click)="addEditAttachement()">
+
+        <i class="fa fa-plus"></i>
+        Add Attachment
+
+      </button>
 
     </div>
-    
-   
-    <div class="col-sm-3">
-   <input
-      type="text"
-      class="form-control mt-2"
-      placeholder="Search attachments..."
-      [(ngModel)]="searchTerm"
-    />
+
+    <!-- BROKER SUMMARY -->
+    <div class="summary-card">
+
+      <div class="summary-icon">
+        <i class="fa fa-building"></i>
+      </div>
+
+      <div class="summary-info">
+        <span>Broker Name</span>
+        <h3>{{ accountName || 'Broker' }}</h3>
+      </div>
+
+      <div class="summary-count">
+        <div class="count-icon">
+          <i class="fa fa-paperclip"></i>
+        </div>
+
+        <div>
+          <strong>{{ filteredAttachments.length }}</strong>
+          <span>Attachments</span>
+        </div>
+      </div>
 
     </div>
-     <div class="col-sm-3">
-      
+
+    <!-- SEARCH AND TABLE CARD -->
+    <div class="attachment-card">
+
+      <div class="table-toolbar">
+
+        <div class="toolbar-title">
+          <h3>All Attachments</h3>
+          <p>View, search and download broker documents.</p>
+        </div>
+
+        <div class="search-box">
+          <i class="fa fa-search"></i>
+
+          <input
+            type="text"
+            placeholder="Search file, category, date..."
+            [(ngModel)]="searchTerm">
+
+          <button
+            type="button"
+            *ngIf="searchTerm"
+            class="clear-search"
+            (click)="searchTerm = ''"
+            title="Clear Search">
+            <i class="fa fa-times"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-responsive">
+
+        <table class="attachment-table">
+
+          <thead>
+            <tr>
+              <th class="file-column">FILE NAME</th>
+              <th>AGENCY EARNED & UNEARNED COMMISSIONS</th>
+              <th>AGENCY STATEMENT</th>
+              <th>HOW TO MAKE PAYMENT</th>
+              <th>PAYMENTS</th>
+              <th>BROKER DOCUMENTS</th>
+              <th>ENTERED DETAILS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              *ngFor="let data of filteredAttachments; let i = index">
+
+              <!-- FILE NAME -->
+              <td class="file-column">
+
+                <div class="file-cell">
+
+                  <div class="file-type-icon">
+                    <i [ngClass]="getFileIcon(data.FileName)"></i>
+                  </div>
+
+                  <div class="file-info">
+
+                    <a
+                      href="javascript:void(0)"
+                      class="file-name"
+                      (click)="onRowClick(data); $event.stopPropagation()"
+                      [title]="data.FileName">
+
+                      {{ data.fileName }}
+
+                    </a>
+
+                    <small>Click to download</small>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.agencyEarned || '—' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.agencyStatement || '—' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.howToMakePayment || '—' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.payments || '—' }}
+                </span>
+              </td>
+
+              <td>
+                <span class="category-text">
+                  {{ data.parmjitDocuments || data.SandyDocuments || '—' }}
+                </span>
+              </td>
+
+              <!-- ENTERED DETAILS -->
+              <td>
+
+                <div class="entered-details">
+                  <strong>
+                    {{ data.enteredDate | date:'MM/dd/yyyy' }}
+                  </strong>
+
+                  <small>
+                    <i class="fa fa-user"></i>
+                    {{ data.enteredBy || '—' }}
+                  </small>
+                </div>
+
+              </td>
+
+            </tr>
+
+            <!-- NO DATA -->
+            <tr *ngIf="filteredAttachments.length === 0">
+
+              <td colspan="7">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+                    <i class="fa fa-folder-open-o"></i>
+                  </div>
+
+                  <h3>
+                    {{ searchTerm ? 'No Matching Attachments' : 'No Attachments Found' }}
+                  </h3>
+
+                  <p>
+                    {{
+                      searchTerm
+                        ? 'Try searching with another keyword.'
+                        : 'There are no documents uploaded for this broker yet.'
+                    }}
+                  </p>
+
+                  <button
+                    type="button"
+                    *ngIf="!searchTerm"
+                    class="empty-add-btn"
+                    (click)="addEditAttachement()">
+
+                    <i class="fa fa-plus"></i>
+                    Upload First Attachment
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- TABLE FOOTER -->
+      <div class="table-footer">
+
+        <span>
+          Showing
+          <strong>{{ filteredAttachments.length }}</strong>
+          of
+          <strong>{{ listOfAllFatchData.length }}</strong>
+          attachments
+        </span>
+
+        <button
+          type="button"
+          class="refresh-btn"
+          (click)="getAllFile()">
+
+          <i class="fa fa-refresh"></i>
+          Refresh
+
+        </button>
+
+      </div>
+
     </div>
 
-     <div class="col-sm-2 mt-2" style="text-align: right;">
-    
-      <button (click)="addEditAttachement()" type="button" class="d1"data-title="ADD ATTACHMENT" >ADD ATTACHMENT</button>
-    
-    </div>
-   </div>
-    
-   
-   
+  </ng-container>
 
-   
-      <div class="scrollable-table-body" >
-        
-       <table  class="table table-bordered table-hover dt-responsive">
-             <thead >
-               <tr>
-                 <th >File</th>
-                 <th >Agency Earned & Unearned Commissions</th>
-                 <th >Statement</th>
-                
-                 <th >Make Payment</th>
-                 <th>Payments</th>
-                 
-                 <th >Doucment</th>
-
-               
-                 <th>Enter</th>
-               
-                 
-                
-               </tr>
-             </thead>
-             <tbody>
-               <tr *ngFor="let data of filteredAttachments" (click)="onRowClick(data)">
-                <td>{{data.FileName}}</td>
-                <td>{{data.AgencyEarned}}</td>
-                <td>{{data.AgencyStatement}}</td>
-                <td>{{data.HowToMakePayment}}</td>
-                 <td>{{data.Payments}}</td>
-                
-
-                
-               
-                 <td>{{data.ParmjitDocuments}}-{{data.SandyDocuments}}</td>
-
-             
-                <td>{{data.EnteredDate | date: 'MM/dd/yyyy'}}<br/>{{data.EnteredBy}}</td>
-               
-               
-               
-                
-               </tr>
-             </tbody>
-           </table>
-     </div>
-   
-  
- </div>
 </div>
-
-

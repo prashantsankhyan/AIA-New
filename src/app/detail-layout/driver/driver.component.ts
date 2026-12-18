@@ -225,47 +225,119 @@ addEditDriver(data:any) {
 }
 
 
-addDataByExcelFile(data:any){
+// addDataByExcelFile(data:any){
 
   
+//   const dialogRef = this.dialog.open(EditDataByExcelComponent, {
+//     width: '600px',
+//     height: '500px',
+//     data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
+//       ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
+//       YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
+//       StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
+//       ,Description:data.description,DriverStage:data.driverStage,
+//       DriverType:data.driverType,EndorsementID:data.endorsementID,
+//        AuthType:data.authType,MailReceived:data.mailReceived,
+//        Stage:data.stage,EffectiveDate:data.effectiveDate,
+//        EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
+//        Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
+    
+//   });
+// }
+
+
+// replaceDataByExcleFile(data:any){
+
+  
+//   const dialogRef = this.dialog.open(ReplaceAllDriverComponent, {
+//     width: '600px',
+//     height: '500px',
+//   data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
+//       ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
+//       YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
+//       StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
+//       ,Description:data.description,DriverStage:data.driverStage,
+//       DriverType:data.driverType,EndorsementID:data.endorsementID,
+//        AuthType:data.authType,MailReceived:data.mailReceived,
+//        Stage:data.stage,EffectiveDate:data.effectiveDate,
+//        EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
+//        Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
+    
+//   });
+// }
+
+
+addDataByExcelFile(data: any) {
   const dialogRef = this.dialog.open(EditDataByExcelComponent, {
     width: '600px',
-    height: '500px',
-    data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
-      ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
-      YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
-      StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
-      ,Description:data.description,DriverStage:data.driverStage,
-      DriverType:data.driverType,EndorsementID:data.endorsementID,
-       AuthType:data.authType,MailReceived:data.mailReceived,
-       Stage:data.stage,EffectiveDate:data.effectiveDate,
-       EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
-       Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
-    
+    maxWidth: '95vw',
+    height: 'auto',
+    maxHeight: '90vh',
+    panelClass: 'excel-upload-dialog',
+    autoFocus: false,
+    disableClose: true,
+    data: {
+      DriverID: data.driverID,
+      AccountID: this.accountId,
+      DriverName: data.driverName,
+      ChildPolicyID: data.childPolicyID,
+      MarkedPolicyID: data.markedPolicyID,
+      YearofLicenceIssued: data.yearofLicenceIssued,
+      DateofBirth: data.dateofBirth,
+      StateLicenced: data.stateLicenced,
+      DateofAdded: data.dateofAdded,
+      Action: data.action,
+      Description: data.description,
+      DriverStage: data.driverStage,
+      DriverType: data.driverType,
+      EndorsementID: data.endorsementID,
+      AuthType: data.authType,
+      MailReceived: data.mailReceived,
+      Stage: data.stage,
+      EffectiveDate: data.effectiveDate,
+      EnteredBy: data.enteredBy,
+      MartialStatus: data.martialStatus,
+      Gender: data.gender,
+      DriverLicenceNo: data.driverLicenceNo
+    }
   });
 }
 
-
-replaceDataByExcleFile(data:any){
-
-  
+replaceDataByExcleFile(data: any) {
   const dialogRef = this.dialog.open(ReplaceAllDriverComponent, {
     width: '600px',
-    height: '500px',
-  data: {DriverID:data.driverID ,AccountID:this.accountId,DriverName:data.driverName,
-      ChildPolicyID:data.childPolicyID, MarkedPolicyID:data.markedPolicyID ,
-      YearofLicenceIssued:data.yearofLicenceIssued ,DateofBirth:data.dateofBirth ,
-      StateLicenced:data.stateLicenced,DateofAdded:data.dateofAdded,Action:data.action
-      ,Description:data.description,DriverStage:data.driverStage,
-      DriverType:data.driverType,EndorsementID:data.endorsementID,
-       AuthType:data.authType,MailReceived:data.mailReceived,
-       Stage:data.stage,EffectiveDate:data.effectiveDate,
-       EnteredBy:data.enteredBy,MartialStatus:data.martialStatus,
-       Gender:data.gender,DriverLicenceNo:data.driverLicenceNo }
-    
+    maxWidth: '95vw',
+    height: 'auto',
+    maxHeight: '90vh',
+    panelClass: 'excel-upload-dialog',
+    autoFocus: false,
+    disableClose: true,
+    data: {
+      DriverID: data.driverID,
+      AccountID: this.accountId,
+      DriverName: data.driverName,
+      ChildPolicyID: data.childPolicyID,
+      MarkedPolicyID: data.markedPolicyID,
+      YearofLicenceIssued: data.yearofLicenceIssued,
+      DateofBirth: data.dateofBirth,
+      StateLicenced: data.stateLicenced,
+      DateofAdded: data.dateofAdded,
+      Action: data.action,
+      Description: data.description,
+      DriverStage: data.driverStage,
+      DriverType: data.driverType,
+      EndorsementID: data.endorsementID,
+      AuthType: data.authType,
+      MailReceived: data.mailReceived,
+      Stage: data.stage,
+      EffectiveDate: data.effectiveDate,
+      EnteredBy: data.enteredBy,
+      MartialStatus: data.martialStatus,
+      Gender: data.gender,
+      DriverLicenceNo: data.driverLicenceNo
+    }
   });
 }
-
 
 
 

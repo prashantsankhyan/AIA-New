@@ -101,6 +101,16 @@ export class AllApiService {
 
   return this.http.post<any>(apiUrl, json);
 }
+addEditDataNewDelee(url: string, json: any): Observable<any> {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post<any>(apiUrl, json, {
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    }
+  });
+}
 
   addEditDataDetail(url: string, body: any): Observable<any> {
   const apiUrl = `${environment.apiBaseUrl}${url}`;

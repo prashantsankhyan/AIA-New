@@ -989,11 +989,11 @@ aria-label="Search By Account Type"
 
     <div class="selection-title">
       <div class="selection-title-icon endorsement-title-icon">
-        <i class="fa fa-shield"></i>
+        <i class="fas fa-shield-alt"></i>
       </div>
 
       <div>
-        <h4>Select Account for Endorsement</h4>
+        <h4>SELECT ACCOUNT FOR ENDORSEMENT</h4>
         <p>Find an account and continue to endorsement management</p>
       </div>
     </div>
@@ -1074,7 +1074,7 @@ aria-label="Search By Account Type"
 
     <div class="account-table-heading">
       <div>
-        <h5>Available Accounts</h5>
+        <h5>ACCOUNTS</h5>
         <p>Select an account to view its endorsements</p>
       </div>
 
@@ -1109,7 +1109,7 @@ aria-label="Search By Account Type"
             <td class="account-name-cell">
               <div class="account-name-content">
                 <div class="account-avatar endorsement-avatar">
-                  <i class="fa fa-shield"></i>
+                <i class="fas fa-shield-alt"></i>
                 </div>
 
                 <div>
@@ -1120,7 +1120,7 @@ aria-label="Search By Account Type"
             </td>
 
             <td>
-              <span class="account-code">{{ data.lookUpCode }}</span>
+              <span >{{ data.lookUpCode }}</span>
             </td>
 
             <td>{{ data.phoneNumber }}</td>
@@ -1550,8 +1550,8 @@ aria-label="Search By Account Type"
 
     <h3>Documents</h3>
 
-    <p routerLink="/dashboard/document">
-      Please click on <strong >Document</strong> to continue.
+    <p routerLink="/dashboard/document" style="cursor: pointer;">
+      Please click on <strong >Document</strong> to continue
     </p>
 
     <div class="account-team-hint">
