@@ -1,0 +1,271 @@
+
+<div class="permission-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h2>Login Permissions</h2>
+      <p>Manage user access and login permissions</p>
+    </div>
+
+    <button class="refresh-btn"
+            type="button"
+            (click)="getAllLoginList()"
+            [disabled]="showSpiner">
+      <span class="refresh-icon">↻</span>
+      <span>Refresh</span>
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon total-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <div>
+        <span>Total Users</span>
+        <h3>{{ totalUsers }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon granted-icon">
+        <i class="bi bi-check-circle"></i>
+      </div>
+      <div>
+        <span>Granted</span>
+        <h3>{{ grantedUsers }}</h3>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon denied-icon">
+        <i class="bi bi-x-circle"></i>
+      </div>
+      <div>
+        <span>Denied</span>
+        <h3>{{ deniedUsers }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Card -->
+  <div class="permission-card">
+
+    <!-- Search Header -->
+    <div class="table-header">
+
+      <div class="section-title">
+        <h3>All Login Users</h3>
+        <p>Manage individual user permissions</p>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search username, email or team..."
+        />
+
+        <button
+          *ngIf="searchText"
+          type="button"
+          class="clear-search"
+          (click)="searchText = ''">
+          ×
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Loader -->
+    <div class="loading-area" *ngIf="showSpiner">
+      <div class="loader"></div>
+      <span>Loading users...</span>
+    </div>
+
+    <!-- User List -->
+    <ng-container *ngIf="!showSpiner">
+
+      <!-- Desktop Table -->
+      <div class="desktop-view">
+
+        <table class="permission-table">
+          <thead>
+            <tr>
+              <th>USER</th>
+              <th>EMAIL ADDRESS</th>
+              <th>TEAM</th>
+              <th>LOGIN ACCESS</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let user of filteredLoginList">
+
+              <td>
+                <div class="user-info">
+                  <div class="user-avatar">
+                    {{ (user.userName || 'U').charAt(0) }}
+                  </div>
+
+                  <div>
+                    <strong>{{ user.userName }}</strong>
+                    <small>ID: {{ user.loginID }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td class="email-cell">
+                {{ user.emailID || '-' }}
+              </td>
+
+              <td>
+                <div class="team-info">
+                  <strong>{{ user.team || '-' }}</strong>
+                  <small *ngIf="user.teamType">
+                    {{ user.teamType }}
+                  </small>
+                </div>
+              </td>
+
+              <td>
+                <label class="permission-toggle"
+                       [class.disabled]="user.saving">
+                  <input
+                    type="checkbox"
+                    [checked]="user.permissionGranted"
+                    [disabled]="user.saving"
+                    (change)="updatePermission(user, $event)"
+                  />
+                  <span class="toggle-slider"></span>
+                </label>
+              </td>
+
+              <td>
+                <span class="status-badge"
+                      [class.status-active]="user.permissionGranted"
+                      [class.status-denied]="!user.permissionGranted">
+                  <span class="status-dot"></span>
+                  {{ user.permissionGranted ? 'Granted' : 'Denied' }}
+                </span>
+
+                <small class="saving-text" *ngIf="user.saving">
+                  Saving...
+                </small>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <!-- Mobile User Cards -->
+      <div class="mobile-view">
+
+        <div class="mobile-user-card"
+             *ngFor="let user of filteredLoginList">
+
+          <!-- User Header -->
+          <div class="mobile-user-header">
+
+            <div class="user-info">
+              <div class="user-avatar">
+                {{ (user.userName || 'U').charAt(0) }}
+              </div>
+
+              <div class="user-details">
+                <strong>{{ user.userName }}</strong>
+                <small>Login ID: {{ user.loginID }}</small>
+              </div>
+            </div>
+
+            <span class="status-badge"
+                  [class.status-active]="user.permissionGranted"
+                  [class.status-denied]="!user.permissionGranted">
+              <span class="status-dot"></span>
+              {{ user.permissionGranted ? 'Granted' : 'Denied' }}
+            </span>
+
+          </div>
+
+          <!-- User Details -->
+          <div class="mobile-user-details">
+
+            <div class="detail-row">
+              <i class="bi bi-envelope"></i>
+              <span>{{ user.emailID || '-' }}</span>
+            </div>
+
+            <div class="detail-row">
+              <i class="bi bi-people"></i>
+              <span>
+                {{ user.team || '-' }}
+                <small *ngIf="user.teamType">
+                  ({{ user.teamType }})
+                </small>
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Permission Control -->
+          <div class="mobile-permission">
+
+            <div class="permission-label">
+              <strong>Login Access</strong>
+              <small *ngIf="user.saving">Saving...</small>
+              <small *ngIf="!user.saving">
+                {{ user.permissionGranted ? 'Access Enabled' : 'Access Disabled' }}
+              </small>
+            </div>
+
+            <label class="permission-toggle mobile-toggle"
+                   [class.disabled]="user.saving">
+
+              <input
+                type="checkbox"
+                [checked]="user.permissionGranted"
+                [disabled]="user.saving"
+                (change)="updatePermission(user, $event)"
+              />
+
+              <span class="toggle-slider"></span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state"
+           *ngIf="filteredLoginList.length === 0">
+
+        <i class="bi bi-search"></i>
+
+        <strong>No users found</strong>
+
+        <p>Try another username, email or team.</p>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="table-footer">
+        Showing {{ filteredLoginList.length }} of {{ totalUsers }} users
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>

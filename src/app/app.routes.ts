@@ -117,6 +117,12 @@ export const routes: Routes = [
   loadChildren:()=> import('./master-dashboard/master-dashboard.module').then(m=>m.MasterDashboardModule)
 },
 
+{
+  path:'`login`permission`',
+  loadChildren:()=> import('./login-permission/login-permission.module').then(m=>m.LoginPermissionModule)
+},
+
+
 
 
 ];

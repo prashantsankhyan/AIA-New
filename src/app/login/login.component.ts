@@ -105,105 +105,128 @@ handleStorageChange = (event: StorageEvent) => {
   }
 
 
-  onSubmit() {
-     this.waitingMessage = true
-    this.submit = true ; 
-    this.messageSuccess = false;
-   
-    if(!this.confirmLogin.valid){
-      this.messageSuccess = true;
-      this.waitingMessage = false
-      return
-    }
-   let obj = JSON.parse(JSON.stringify(this.confirmLogin.value))
-   
-    this.http.addEditData(ApiUrl.LogingHere,obj).pipe(timeout(60000), // 1 minute timeout
-    catchError((error) => {
-      // Handle timeout or network errors here
-      if (error.name === 'TimeoutError') {
-        this.errorMessage = 'The request timed out. Please check your internet connection.';
-      } else {
-        this.errorMessage = 'An unexpected error occurred. Please try again later.';
-      }
-      // this.showSpinner = false; // Hide the spinner
-      this.error(); // Show error message
-      return throwError(error); // Propagate the error
-    })).subscribe(
-      data => {
-        
-       this.waitingMessage = false
-        
-        let response  = JSON.stringify(data)
-        var obj = JSON.parse(response);
-        console.log(obj)
-       
-
-        if(obj.response == '1'){
-         this.dispalyFull = false;
-         this.loginDone = true
-          
-          this.clearTeamName()
-          this.loginId =obj.loginDetail[0].loginID
-        
-        
-          let teamName =obj.loginDetail[0].team
-          let Password =obj.loginDetail[0].password
-          let UserName =obj.loginDetail[0].userName
-          let TeamType =obj.loginDetail[0].teamType
-          console.log('TeamName from server:', `"${teamName}"`);
-         
-          localStorage.setItem('teamName',teamName)
-          sessionStorage.setItem('Password',Password)
-          sessionStorage.setItem('UserName',UserName)
-          localStorage.setItem('TeamType','asdkjhkdjhdkjhkjshkaskja')
-          this.saveLoginTime();
-         
-          this.messageSuccess = true;
-        
-          //  setTimeout(() => {
-              
-             
-          //     this.router.navigate(['/dashboard'])
-          //      this.saveUserData()
-          //    }, 5000); 
-
- this.saveUserData();
-
-this.router.navigate(['/dashboard'])
-
-
   
-        }
-        else{
+onSubmit() {
 
-          if(obj.errorMessage ==='Already Login To Another Machine'){
-             this.alredyExitMesssgae = true
-          }
-        this.showWrongPassword = true;
-         this.dispalyFull = false;
+  this.waitingMessage = true;
+  this.submit = true;
+  this.messageSuccess = false;
 
-         setTimeout(() => {
-         this.showWrongPassword = false;
-         this.dispalyFull = true;
-
-          this.router.navigate(['/login']); // Redirect after 15 seconds
-         }, 5000); // 15,000 ms = 15 seconds
-         
-        
-
-           this.messageSuccess = true;
-         
-        
-       
-
-          
-
-        }
- 
-      }
-    
-    )
+  if (!this.confirmLogin.valid) {
+    this.messageSuccess = true;
+    this.waitingMessage = false;
+    return;
   }
+
+  const loginObj = this.confirmLogin.value;
+
+  this.http.addEditData(ApiUrl.LogingHere, loginObj)
+    .pipe(
+      timeout(60000),
+      catchError((error) => {
+
+        this.waitingMessage = false;
+
+        if (error.name === 'TimeoutError') {
+          this.errorMessage = 'The request timed out. Please check your internet connection.';
+        } else {
+          this.errorMessage = 'An unexpected error occurred. Please try again later.';
+        }
+
+        this.error();
+
+        return throwError(() => error);
+      })
+    )
+    .subscribe({
+
+      next: (data: any) => {
+
+        this.waitingMessage = false;
+
+        console.log('Login Response:', data);
+
+        if (data.response == 1) {
+
+          const loginData = data.loginDetail?.[0];
+
+          // Check login permission
+          if (!loginData || loginData.permissionGranted !== true) {
+
+            this.errorMessage = 'Your login permission has not been granted. Please contact administrator.';
+            this.error();
+
+            this.showWrongPassword = true;
+            this.dispalyFull = false;
+
+            setTimeout(() => {
+              this.showWrongPassword = false;
+              this.dispalyFull = true;
+              this.router.navigate(['/login']);
+            }, 5000);
+
+            return;
+          }
+
+          // Permission Granted - Login Successful
+
+          this.dispalyFull = false;
+          this.loginDone = true;
+
+          this.clearTeamName();
+
+          this.loginId = loginData.loginID;
+
+          const teamName = loginData.team;
+          const Password = loginData.password;
+          const UserName = loginData.userName;
+          const TeamType = loginData.teamType;
+
+          console.log('TeamName from server:', teamName);
+
+          localStorage.setItem('teamName', teamName || '');
+          sessionStorage.setItem('Password', Password || '');
+          sessionStorage.setItem('UserName', UserName || '');
+          localStorage.setItem('TeamType', 'asdkjhkdjhdkjhkjshkaskja');
+
+          this.saveLoginTime();
+
+          this.messageSuccess = true;
+
+          this.saveUserData();
+
+          this.router.navigate(['/dashboard']);
+
+        } else {
+
+          if (data.errorMessage === 'Already Login To Another Machine') {
+            this.alredyExitMesssgae = true;
+          }
+
+          this.showWrongPassword = true;
+          this.dispalyFull = false;
+
+          this.errorMessage = data.errorMessage || 'Invalid username or password.';
+          this.error();
+
+          setTimeout(() => {
+            this.showWrongPassword = false;
+            this.dispalyFull = true;
+            this.router.navigate(['/login']);
+          }, 5000);
+
+          this.messageSuccess = true;
+        }
+
+      },
+
+      error: (error) => {
+        console.error('Login API Error:', error);
+      }
+
+    });
+}
+
 
  
   get f() {

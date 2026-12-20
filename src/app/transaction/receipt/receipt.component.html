@@ -18,11 +18,11 @@
      <img src="assets/img/logo.png" style="height: 100px;">
      <p style="color: #000000f0 !important;
     font-family: sans-serif;
-    font-size: medium !important;font-weight: bold;margin-top: 20px;">Received By :- <span  style="font-weight: 500;margin-left: 11px;">{{ data.Detail[0]?.EnteredBy }} <br/><span style="margin-left: 125px;margin-top: 10px;">Amerigo Insurance Agency</span></span></p>
+    font-size: medium !important;font-weight: bold;margin-top: 20px;">Received By :- <span  style="font-weight: 500;margin-left: 11px;">{{ data.detail[0]?.enteredBy }} <br/><span style="margin-left: 125px;margin-top: 10px;">Amerigo Insurance Agency</span></span></p>
 
       <p style="color: #000000f0 !important;
     font-family: sans-serif;
-    font-size: medium !important;font-weight: bold;margin-top: 20px;">Received From: :- <span  style="font-weight: 500;margin-left: 0px;">{{ data.AccountName }} <br/><span style="margin-left: 130px; margin-top: 10px;">{{data.City}}- {{data.State}} - {{data.ZIP}} - {{data.Description}}</span></span></p>
+    font-size: medium !important;font-weight: bold;margin-top: 20px;">Received From :- <span  style="font-weight: 500;margin-left: 0px;">{{ data.accountName }} <br/><span style="margin-left: 130px; margin-top: 10px;">{{data.city}}- {{data.state}} - {{data.zip}} - {{data.description}}</span></span></p>
     
  
         
@@ -69,7 +69,7 @@
            <td style="color: #000000f0 !important;
     font-family: sans-serif;
     font-size: medium !important;
-    padding: 10px;"> {{data.LookUpCode}}</td>
+    padding: 10px;"> {{data.lookUpCode}}</td>
            <td style="color: #000000f0 !important;
     font-family:sans-serif;
     font-size: medium !important;
@@ -91,7 +91,7 @@
                    <th class="col-sm-6" style="color: #000000f0 !important;
     font-family:sans-serif;
     font-size: medium !important;
-    padding: 10px;text-align: center;"> {{data.ReceiveAmount | currency}} </th>
+    padding: 10px;text-align: center;"> {{data.receiveAmount | currency}} </th>
                   
                  </tr>
                </thead>
@@ -103,7 +103,7 @@
  </div>
 
 </div>
-<p style="margin-top: 200px;font-family: sans-serif;font-size: medium;color: #000000f0 " *ngFor ="let data of listForPdf">This is to certify that we received payment from the above listed insured in the amount of : <span style="font-size: larger;">{{data.ReceiveAmount | currency}}</span> </p>
+<p style="margin-top: 200px;font-family: sans-serif;font-size: medium;color: #000000f0 " *ngFor ="let data of listForPdf">This is to certify that we received payment from the above listed insured in the amount of : <span style="font-size: larger;">{{data.receiveAmount | currency}}</span> </p>
 
 <div >
 

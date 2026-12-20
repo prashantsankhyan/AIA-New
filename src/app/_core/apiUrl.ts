@@ -267,7 +267,9 @@ loginStartDate:'Login/StartLoginSession',
   listOfVehicleEndrosemetTimeByEndrsementId:'Vehicle/GetVehicleLogByMarkChildEnd',
 
   endrosementDriverLogApi:'Driver/GetDeletedLogDriverByChildPolicyIDMarkedIDEndrosementID',
-  endrosementVehicleLogApi:'Vehicle/GetDeletedLogDriverByChildPolicyIDMarkedIDEndrosementID'
+  endrosementVehicleLogApi:'Vehicle/GetDeletedLogDriverByChildPolicyIDMarkedIDEndrosementID',
+  getPermissionToLogin:'Login/UpdateLoginPermission',
+  autoLogoutUser:'Login/AutoLogoutUsers',
 
 
 

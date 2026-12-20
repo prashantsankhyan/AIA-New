@@ -40,7 +40,7 @@ export class ReceiptComponent {
     this.http.getAllDataByTwoId(ApiUrl.getDatForInvoice,this.AccountId,this.InvoiceID).subscribe(data=>{
       let response = JSON.stringify(data)
       let obj  = JSON.parse(response)
-      this.listForPdf = obj.Detail ;
+      this.listForPdf = obj.detail ;
        this.showSpinner = false;
 
     

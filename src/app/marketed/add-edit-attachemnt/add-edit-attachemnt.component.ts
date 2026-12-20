@@ -195,48 +195,75 @@ export class AddEditAttachemntComponent implements OnInit {
   }
 
   // ADD MULTIPLE FILES
-  addSelectedFiles(selectedFiles: File[]): void {
+ 
+addSelectedFiles(selectedFiles: File[]): void {
 
-    const allowedExtensions = [
-      'xlsx', 'xls',
-      'jpg', 'jpeg', 'png', 'gif',
-      'doc', 'docx',
-      'ppt', 'pptx',
-      'txt', 'pdf',
-      'wav'
-    ];
+  const allowedExtensions = [
+    // Excel
+    'xlsx', 'xls', 'xlsm', 'xlsb', 'csv',
 
-    selectedFiles.forEach(file => {
+    // PDF
+    'pdf',
 
-      const extension = file.name
-        .split('.')
-        .pop()
-        ?.toLowerCase();
+    // Word
+    'doc', 'docx', 'docm', 'rtf',
 
-      if (!extension || !allowedExtensions.includes(extension)) {
+    // PowerPoint
+    'ppt', 'pptx', 'pptm',
 
-        this.toastr.warning(
-          `File format not supported: ${file.name}`,
-          'Invalid File'
-        );
+    // Email
+    'eml', 'msg',
 
-        return;
-      }
+    // Images
+    'jpg', 'jpeg', 'png', 'gif',
+    'bmp', 'webp', 'svg', 'tif', 'tiff',
 
-      const alreadyExists = this.myFile.some(
-        existing =>
-          existing.name === file.name &&
-          existing.size === file.size &&
-          existing.lastModified === file.lastModified
+    // Text
+    'txt', 'log', 'xml', 'json',
+
+    // Audio
+    'wav', 'mp3', 'aac', 'ogg', 'm4a',
+
+    // Video
+    'mp4', 'avi', 'mov', 'wmv', 'mkv',
+
+    // Archives
+    'zip', 'rar', '7z', 'tar', 'gz',
+
+    // Other
+    'odt', 'ods', 'odp'
+  ];
+
+  selectedFiles.forEach(file => {
+
+    const extension = file.name
+      .split('.')
+      .pop()
+      ?.toLowerCase();
+
+    if (!extension || !allowedExtensions.includes(extension)) {
+      this.toastr.warning(
+        `File format not supported: ${file.name}`,
+        'Invalid File'
       );
+      return;
+    }
 
-      if (!alreadyExists) {
-        this.myFile.push(file);
-      }
-    });
+    const alreadyExists = this.myFile.some(
+      existing =>
+        existing.name === file.name &&
+        existing.size === file.size &&
+        existing.lastModified === file.lastModified
+    );
 
-    this.updateFileList();
-  }
+    if (!alreadyExists) {
+      this.myFile.push(file);
+    }
+  });
+
+  this.updateFileList();
+}
+
 
   // UPDATE SELECTED FILE LIST AND FORM
   updateFileList(): void {

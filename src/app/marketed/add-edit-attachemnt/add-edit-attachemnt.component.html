@@ -45,12 +45,25 @@
             <mat-icon>folder_open</mat-icon>
             Browse Files
 
-            <input
-              type="file"
-              hidden
-              multiple
-              accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
-              (change)="onFileUpload($event)">
+          <input
+  type="file"
+  hidden
+  multiple
+  accept="
+    .xlsx,.xls,.xlsm,.xlsb,.csv,
+    .pdf,
+    .doc,.docx,.docm,.rtf,
+    .ppt,.pptx,.pptm,
+    .txt,.xml,.json,
+    .eml,.msg,
+    image/*,
+    audio/*,
+    video/*,
+    .zip,.rar,.7z,.tar,.gz,
+    .odt,.ods,.odp
+  "
+  (change)="onFileUpload($event)"
+>
           </label>
 
           <div class="supported-format">
